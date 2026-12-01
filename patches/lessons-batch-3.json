@@ -1,0 +1,70 @@
+{
+  "43": {
+    "vocabulary": [
+      ["riconoscere il disagio", "ghi nhận sự bất tiện của khách", "Capisco che l’attesa è stata lunga e ha creato un disagio."],
+      ["chiedere l’ora di arrivo", "hỏi khách đã đến lúc mấy giờ", "Può dirmi a che ora è arrivato al punto d’incontro?"],
+      ["controllare l’avviso inviato", "kiểm tra thông báo đã gửi", "Controllerò l’avviso inviato questa mattina."],
+      ["proporre un rimedio concreto", "đề xuất cách khắc phục cụ thể", "Vi proporrò un rimedio concreto dopo aver parlato con l’ufficio."],
+      ["recuperare il tempo perso", "bù lại thời gian đã mất", "Vediamo se è possibile recuperare il tempo perso."],
+      ["trasmettere il reclamo all’ufficio", "chuyển khiếu nại cho văn phòng", "Trasmetterò il reclamo all’ufficio."],
+      ["dare un aggiornamento entro dieci minuti", "cập nhật tình hình trong vòng mười phút", "Vi darò un aggiornamento entro dieci minuti."],
+      ["verificare che la soluzione vada bene", "kiểm tra xem cách xử lý có phù hợp với khách", "Può dirmi se questa soluzione le va bene?"]
+    ],
+    "dialogue": [
+      ["Ospite", "Possiamo comunque visitare il mercato?", "Chúng tôi vẫn có thể ghé chợ chứ?"],
+      ["Guida", "Controllo il tempo a disposizione. Tra dieci minuti vi dirò se possiamo includerlo.", "Tôi kiểm tra thời gian còn lại. Mười phút nữa tôi sẽ báo có ghé được không."],
+      ["Ospite", "Va bene. Vorremmo sapere anche a che ora finisce il tour.", "Được ạ. Chúng tôi cũng muốn biết tour kết thúc lúc mấy giờ."]
+    ]
+  },
+  "45": {
+    "vocabulary": [
+      ["consultare il sito ufficiale del museo", "xem trang chính thức của bảo tàng", "Consulterò il sito ufficiale del museo."],
+      ["gli orari festivi", "giờ mở cửa vào ngày lễ", "Sul sito c’è una pagina con gli orari festivi."],
+      ["l’avviso di chiusura straordinaria", "thông báo đóng cửa đột xuất", "C’è un avviso di chiusura straordinaria per domani?"],
+      ["l’orario dell’ultimo ingresso", "giờ vào cửa muộn nhất", "Qual è l’orario dell’ultimo ingresso?"],
+      ["una conferma dalla biglietteria", "xác nhận từ quầy vé", "Aspetterò una conferma dalla biglietteria."],
+      ["il calendario delle aperture", "lịch các ngày mở cửa", "Controllerò il calendario delle aperture prima di risponderle."],
+      ["un’alternativa in caso di chiusura", "phương án khác nếu địa điểm đóng cửa", "Se il museo sarà chiuso, cercherò un’alternativa."],
+      ["inviare il link alla pagina degli orari", "gửi liên kết tới trang giờ mở cửa", "Le invierò il link alla pagina degli orari appena lo trovo."]
+    ],
+    "dialogue": [
+      ["Ospite", "Se il museo è chiuso, c’è un’alternativa?", "Nếu bảo tàng đóng cửa thì có phương án khác không?"],
+      ["Guida", "Controllerò anche gli orari di un altro museo vicino. Le scriverò appena ho una conferma.", "Tôi sẽ kiểm tra cả giờ của một bảo tàng khác gần đây. Có xác nhận là tôi sẽ nhắn cho quý khách."],
+      ["Ospite", "Grazie. Può inviarmi anche il link agli orari?", "Cảm ơn. Anh/chị có thể gửi cho tôi cả liên kết tới trang giờ mở cửa không?"]
+    ]
+  },
+  "48": {
+    "vocabulary": [
+      ["collegare una tappa alla successiva", "nối nội dung điểm dừng này với điểm tiếp theo", "Collegherò una tappa alla successiva con una frase breve."],
+      ["partire da un dettaglio visibile", "bắt đầu từ một chi tiết có thể nhìn thấy", "Partirò da un dettaglio visibile sulla facciata."],
+      ["sviluppare un tema in tre tappe", "triển khai một chủ đề qua ba điểm dừng", "Svilupperò il tema della vita quotidiana in tre tappe."],
+      ["alternare racconto e osservazione", "xen kẽ lời kể với quan sát thực tế", "Alternerò racconto e osservazione per coinvolgere il gruppo."],
+      ["tagliare un aneddoto secondario", "bỏ bớt một mẩu chuyện phụ", "Se siamo in ritardo, taglierò un aneddoto secondario."],
+      ["tenere cinque minuti di margine", "để dư năm phút", "Terrò cinque minuti di margine per gli imprevisti."],
+      ["ritrovare il gruppo dopo una sosta", "gặp lại đoàn sau khi dừng nghỉ", "Dove ritroverò il gruppo dopo la sosta?"],
+      ["provare il copione a voce alta", "tập đọc kịch bản thành tiếng", "Proverò il copione a voce alta prima di registrare il tour."]
+    ],
+    "dialogue": [
+      ["Collega", "E se qualcuno interrompe il racconto con una domanda?", "Nếu có người hỏi chen vào lúc bạn đang kể chuyện thì sao?"],
+      ["Guida", "Rispondo brevemente. Poi collego la risposta alla tappa successiva.", "Mình trả lời ngắn gọn. Sau đó mình nối câu trả lời với điểm dừng tiếp theo."],
+      ["Collega", "Bene, così il gruppo capisce perché ci spostiamo.", "Tốt, vậy đoàn hiểu vì sao mình chuyển sang điểm khác."]
+    ]
+  },
+  "49": {
+    "vocabulary": [
+      ["riformulare una domanda imprevista", "diễn đạt lại một câu hỏi bất ngờ", "Riformulerò la domanda imprevista per capire se ho capito bene."],
+      ["rispondere con un esempio concreto", "trả lời bằng một ví dụ cụ thể", "Risponderò con un esempio concreto tratto dalla visita."],
+      ["segnare il minuto dell’esitazione", "ghi mốc phút lúc bị ngập ngừng", "Segnerò il minuto in cui ho esitato nella registrazione."],
+      ["misurare il tempo delle risposte", "đo thời lượng trả lời", "Misurerò il tempo delle risposte durante la prova."],
+      ["separare i dubbi linguistici dai dubbi sui fatti", "tách chỗ chưa chắc về cách diễn đạt khỏi chỗ chưa chắc về dữ kiện", "Durante l’ascolto separerò i dubbi linguistici dai dubbi sui fatti."],
+      ["rimandare la risposta a dopo la verifica", "hẹn trả lời sau khi xác minh", "Se la data non è certa, risponderò dopo averla verificata."],
+      ["rileggere la scheda di valutazione", "đọc lại phiếu đánh giá", "Rileggerò la scheda di valutazione dopo aver ascoltato la registrazione."],
+      ["riprovare il passaggio più debole", "luyện lại đoạn yếu nhất", "Proverò di nuovo il passaggio più debole prima del prossimo tour."]
+    ],
+    "dialogue": [
+      ["Collega", "Come capisci se la risposta è stata chiara?", "Làm sao bạn biết câu trả lời đã rõ ràng?"],
+      ["Guida", "Chiedo a chi ascolta di ripetere il punto principale con parole sue.", "Mình nhờ người nghe nhắc lại ý chính bằng lời của họ."],
+      ["Collega", "Ottimo. Poi proviamo con una domanda che non hai preparato.", "Tốt. Sau đó thử với một câu hỏi bạn chưa chuẩn bị nhé."]
+    ]
+  }
+}
