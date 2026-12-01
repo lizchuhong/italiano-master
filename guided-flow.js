@@ -393,7 +393,8 @@
       if (reference?.accepted) {
         const right = matchesAnswer(field.value, step);
         status.dataset.result = right ? 'right' : 'wrong';
-        status.textContent = right ? 'Đúng.' : 'Chưa đúng. Đáp án của bài là «' + reference.accepted.join(' / ') + '». Bạn có thể sửa và thử lại.';
+        status.textContent = right ? 'Đúng.' : 'Khác đáp án mẫu «' + reference.blocks[0].text +
+          '». Nếu bạn nghĩ câu của mình cũng đúng, hãy so với ngữ cảnh rồi tự đánh giá.';
       } else if (reference?.blocks?.length) {
         status.textContent = 'Hãy so câu trả lời của bạn với mẫu trong bài.';
         ref.append(prose(reference.blocks));

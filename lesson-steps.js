@@ -41,7 +41,7 @@
 
   // A numbered answer is attached only to its matching lettered exercise. Translations,
   // production and answers with commentary remain a model for the learner to compare.
-  function referenceFor(item, section, heading, entry) {
+  function referenceFor(item, section, heading, entry, key) {
     if (sectionNumber(item.sections[section]) !== 8) return;
     const answerKey = item.sections.find(s => sectionNumber(s) === 9);
     if (!answerKey) return;
@@ -70,7 +70,8 @@
     const fixedForm = /_{2,}/.test(entry.text) || /\bAccordo\b/i.test(heading);
     const closed = fixedForm && !/nhiều cách|ví dụ:|phụ thuộc/i.test(content[0]?.text || '') &&
       short.every(value => /^[\p{L}'’]+(?: [\p{L}'’]+){0,2}$/u.test(value));
-    return { blocks: [{ type: 'text', text: match.text }], accepted: closed ? short : undefined };
+    const alternatives = window.AnswerAlternatives['L' + item.number + ':' + key] || [];
+    return { blocks: [{ type: 'text', text: match.text }], accepted: closed ? [...short, ...alternatives] : undefined };
   }
 
   const normalizeAnswer = text => text.normalize('NFC').toLocaleLowerCase('it')
@@ -119,10 +120,13 @@
       if (group) {
         flush();
         if (group.intro) context = [...context, { type: 'text', text: group.intro }];
-        group.entries.forEach((prompt, i) => cards.push(entry('b' + index + '-q' + (i + 1), 'question', {
-          title: heading || title, entry: prompt, number: ++number, context,
-          reference: referenceFor(item, section, heading, prompt)
-        })));
+        group.entries.forEach((prompt, i) => {
+          const key = 'b' + index + '-q' + (i + 1);
+          cards.push(entry(key, 'question', {
+            title: heading || title, entry: prompt, number: ++number, context,
+            reference: referenceFor(item, section, heading, prompt, key)
+          }));
+        });
         return;
       }
       // Each video is a separate listening activity.

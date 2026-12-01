@@ -112,7 +112,7 @@ try {
         accepts(2, /___ attrazione/, ["l'", "un’", "un’attrazione"]),
         accepts(3, /Il tour ___ alle nove/, ['inizia', 'comincia']),
         accepts(8, /Ieri ___ il museo/, ['ho visitato', 'abbiamo visitato', 'hanno visitato', 'ha visitato', 'avete visitato']),
-        accepts(15, /Il prezzo include|nel prezzo/, ['incluso', 'compreso']),
+        accepts(15, /Il pranzo non è ___/, ['incluso', 'compreso']),
       ];
     });
     assert(alternatives.every(Boolean), 'Đáp án thay thế chưa đủ: ' + alternatives.join(', '));

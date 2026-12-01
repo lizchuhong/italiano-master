@@ -1,10 +1,10 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v35';
+const CACHE = PREFIX + 'v36';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
   './', './index.html', './curriculum.js', './italian-deep-practice.js',
   './study-style.css', './manifest.webmanifest', './icon.svg', './travel-atlas.js',
-  './learning-plus.js?v=25', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=1', './lesson-steps.js?v=1', './guided-flow.js?v=27',
+  './learning-plus.js?v=25', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=1', './answer-alternatives.js?v=1', './lesson-steps.js?v=2', './guided-flow.js?v=28',
   './daily-review.js?v=4',
   './italian-tour-day.js?v=23', './italian-pronunciation.js?v=25',
   './italian-study-lessons.js?v=22',
