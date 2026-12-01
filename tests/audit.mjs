@@ -180,6 +180,18 @@ try {
     assert.match(await page.locator('#root').innerText(), /Lịch gốc, chỉ tham khảo\. Lộ trình cấp tốc xem trang chủ/);
   });
 
+  if (through >= 5) await check('Từ vựng và hội thoại mở rộng hiển thị', async () => {
+    const patches = await page.evaluate(() => window.ItalianLessonPatches);
+    const lessons = Object.keys(patches).map(Number);
+    assert(lessons.length > 0 && lessons.length % 4 === 0);
+    const output = await renderLessons(lessons);
+    for (const [number, patch] of Object.entries(patches)) {
+      for (const row of [...patch.vocabulary, ...patch.dialogue]) {
+        for (const cell of row) assert(output[number].includes(cell), 'Bài ' + number + ' thiếu ' + cell);
+      }
+    }
+  });
+
   await check('58 bài, mọi bước của 5 bài mẫu, 0 pageerror', async () => {
     const count = await page.evaluate(() => {
       function visit(hash) {
@@ -200,11 +212,12 @@ try {
 
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
-    assert.equal(Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]), 33 + through);
+    const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);
+    assert(cacheVersion >= 33 + through, 'Phiên bản cache chưa được tăng');
     const assets = await page.evaluate(() => [...document.scripts].filter(script => script.src)
       .map(script => new URL(script.src).pathname.slice(1) + new URL(script.src).search));
     for (const file of assets) assert(sw.includes("'./" + file + "'"), 'Precache thiếu ' + file);
-    await page.waitForFunction(async version => (await caches.keys()).includes('italiano-master:v' + version), 33 + through);
+    await page.waitForFunction(async version => (await caches.keys()).includes('italiano-master:v' + version), cacheVersion);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   });
 

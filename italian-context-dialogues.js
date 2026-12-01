@@ -248,13 +248,21 @@
     const dialogue = rows[lesson.number];
     const section = lesson.sections?.[10];
     if (!dialogue || !section) continue;
+    const patch = window.ItalianLessonPatches?.[lesson.number];
+    const turns = patch ? [...dialogue, ...patch.dialogue] : dialogue;
+    if (patch) {
+      const vocabulary = lesson.sections.find(item => /Vocabolario|Lessico/i.test(item.title));
+      const table = vocabulary.blocks.find(block => block.type === 'table');
+      table.rows[0].push('Ví dụ');
+      table.rows.push(...patch.vocabulary);
+    }
     section.guideLabel = 'Hội thoại mẫu theo chủ đề';
     section.blocks = [
       {type:'text', text:'Tình huống luyện tập giả lập. Tự trả lời trước, sau đó đọc theo vai và điều chỉnh thông tin theo dữ kiện đã xác minh.'},
-      {type:'table', rows:[['Vai', 'Italiano', 'Tiếng Việt'], ...dialogue]},
+      {type:'table', rows:[['Vai', 'Italiano', 'Tiếng Việt'], ...turns]},
       {type:'text', text:'Tập lại hai lượt: đổi vai, sau đó trả lời không nhìn mẫu. Với giá, giờ, điều kiện và lịch sử, kiểm tra nguồn thực tế trước khi dùng với khách.'}
     ];
-    section.sampleText = dialogue.map(line => line[1]).join(' ');
+    section.sampleText = turns.map(line => line[1]).join(' ');
     section.isReferenceDialogue = true;
     section.sources = lesson.sections?.[1]?.sources || [];
     if (lesson.number === 22) section.sources = [
