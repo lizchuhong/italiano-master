@@ -263,16 +263,27 @@
   const hasRehearsal = number => rehearsals.some(([lesson]) => lesson === number);
   const rehearsalKey = number => number === finalLesson ? 'rehearsal' : 'rehearsal-' + number;
 
-  function practicePanel(number) {
+  function practicePanel(number, step) {
     const isFinal = number === finalLesson;
     const panel = create('section', '', 'study-part tour-lesson-practice');
     panel.append(create('h3', isFinal ? 'Luyện dẫn tour tiếng Ý cả ngày' : 'Nhập vai với khách', 'study-part-heading'),
       create('p', 'Nghe câu khách, trả lời thành tiếng rồi xử lý câu hỏi tiếp. Hỏi lại chi tiết còn thiếu và xác nhận bước tiếp theo. Sau đó mở mẫu để đối chiếu và thử lại với biến thể thứ hai.'));
-    const cards = scenariosFor(number).map(scenario => scenarioCard(scenario, isFinal));
+    const choices = scenariosFor(number);
+    const visible = step ? [choices[step.index]] : choices;
+    const cards = visible.map(scenario => scenarioCard(scenario, isFinal));
+    if (step) {
+      cards[0].box.open = true;
+      if (step.surprise) cards[0].showCase(1);
+    }
     if (isFinal) {
       panel.append(create('p', 'Giờ trên màn hình là giờ của lịch mẫu. Xen lúc thuyết minh với lúc để khách quan sát, hỏi và nghỉ. Khi tập cùng người đối thoại, nhờ họ đổi chi tiết, hỏi nối hoặc ngắt lời.'));
       let last = -1;
       panel.append(action('Bốc tình huống bất ngờ', () => {
+        if (step) {
+          const other = (step.index + 1 + Math.floor(Math.random() * (choices.length - 1))) % choices.length;
+          step.choose(other);
+          return;
+        }
         let index = Math.floor(Math.random() * (cards.length - (last >= 0 ? 1 : 0)));
         if (last >= 0 && index >= last) index++;
         last = index;
@@ -331,5 +342,5 @@
     return parts.join(' ');
   }
 
-  window.ItalianTourDay = { hasPractice: number => scenariosFor(number).length > 0, practicePanel, hasRehearsal, rehearsalPanel, progress };
+  window.ItalianTourDay = { scenarioTitles: number => scenariosFor(number).map(s => s.title), hasPractice: number => scenariosFor(number).length > 0, practicePanel, hasRehearsal, rehearsalPanel, progress };
 })();

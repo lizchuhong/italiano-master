@@ -7,7 +7,11 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const qs=(s)=>root.querySelector(s);
 const today=()=>new Date().toISOString().slice(0,10);
 const dayAfter=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-state.lpQuiz||={};state.lpReview||={};state.lpMilestones||={};state.lpEvidence||={};state.lpTour||={};state.lpReadiness||={};
+function prepareTools() {
+  for (const key of ['lpQuiz','lpReview','lpMilestones','lpEvidence','lpTour','lpReadiness']) state[key] ||= {};
+}
+prepareTools();
+window.addEventListener('italiano-progress-restored', prepareTools);
 const labelItem=(d)=>C?d.id:'I'+d.number;
 const idOfCurrent=()=>labelItem(items[current]);
 const panel=(title,body)=>'<section class="lp-panel"><h2>'+title+'</h2>'+body+'</section>';
@@ -72,6 +76,13 @@ function quizQuestions(item){
  let offset=[...labelItem(item)].reduce((a,c)=>a+c.charCodeAt(0),0)%bank.length;
  return bank.slice(offset).concat(bank.slice(0,offset)).map((q,i)=>({q:q[0],options:q[1],correct:q[2],explain:q[3],id:i}));
 }
+function saveQuiz(item, questions, selected) {
+  if (selected.length !== questions.length || !questions.every((q, i) => Number.isInteger(selected[i]) && selected[i] >= 0 && selected[i] < q.options.length)) return;
+  const score = questions.filter((q, i) => selected[i] === q.correct).length;
+  (state.lpQuiz ||= {})[labelItem(item)] = { score, total: questions.length, date: today(), answers: [...selected] };
+  sync();
+  return score;
+}
 function quizPanel(item) {
   const key = labelItem(item);
   const questions = quizQuestions(item);
@@ -114,9 +125,7 @@ function quizPanel(item) {
       output.textContent = 'Hãy chọn đáp án cho cả 3 câu.';
       return;
     }
-    const score = questions.filter((question, index) => selected[index] === question.correct).length;
-    (state.lpQuiz ||= {})[key] = { score, total: questions.length, date: today(), answers: selected };
-    sync();
+    const score = saveQuiz(item, questions, selected);
     output.innerHTML = '<h4>Kết quả ' + score + '/' + questions.length + '</h4>' +
       questions.map((question, index) =>
         '<p><strong>Câu ' + (index + 1) + ' · ' + (selected[index] === question.correct ? 'Đúng' : 'Cần xem lại') +
@@ -292,5 +301,5 @@ function backup(){
  const target=qs('.lp-page');target.append(button('Tải bản sao lưu JSON',()=>exportData()),button('Mở Tiến độ để nhập JSON',()=>progressView(),'secondary'));
  const date=state.lpBackupReminder||'';const p=document.createElement('p');p.className='lp-muted';p.textContent='Lần nhắc sao lưu gần nhất: '+(date||'chưa có');target.append(p);target.append(button('Đánh dấu đã sao lưu hôm nay',()=>{state.lpBackupReminder=today();sync();p.textContent='Đã ghi nhận hôm nay: '+today()},'secondary'));
 }
-window.LearningPlus={quizView,quizPanel,srsView,trips,capstones,backup,readiness};
+window.LearningPlus={quizView,quizPanel,quizQuestions,saveQuiz,srsView,trips,capstones,backup,readiness};
 })();

@@ -74,79 +74,77 @@
     card.append(archive);
   }
 
-  function addQuestions(card, item, section) {
-    const lessonId = codeApp ? item.id : 'I' + item.number;
-    const suffix = lessonId + ':s' + section + ':';
-    const prefix = 'q:' + suffix;
-    const rendered = new Set();
-    let number = 0;
-    const answerFor = key => {
-      rendered.add(key);
-      return buildAnswer(key, ++number);
-    };
-
-    const questionFor = (prompt, key) => {
-      const question = document.createElement('div');
-      question.className = 'study-question';
-      const answer = answerFor(key);
-      const field = answer.querySelector('textarea');
-      prompt.id = field.id + '-prompt';
-      field.setAttribute('aria-describedby', prompt.id);
-      question.append(prompt, answer);
-      return question;
-    };
-    const pair = (prompt, key) => {
-      const following = prompt.nextSibling;
-      const container = prompt.parentNode;
-      container.insertBefore(questionFor(prompt, key), following);
-    };
-
-    if (window.GuidedStudy.hasExercises(item, section)) {
-      const sectionData = item.sections[section];
-      const numberedOnly = !codeApp && /^16\. Economia/.test(sectionData.title);
-      const acceptsParagraph = !codeApp && /^9\. Esercizi/.test(sectionData.title);
-      const nodes = new Map([...card.querySelectorAll(':scope > [data-block-index]')]
-        .map(node => [Number(node.dataset.blockIndex), node]));
-
-      sectionData.blocks.forEach((block, index) => {
-        const node = nodes.get(index);
-        const text = block.text?.trim();
-        if (!node || !text || /^https?:\/\//.test(text)) return;
-
-        const key = prefix + 'b' + index;
-        if (listTypes.has(block.type)) {
-          if (numberedOnly && block.type !== 'number') return;
-          pair(node, key);
-          return;
-        }
-        if (!textTypes.has(block.type)) return;
-
-        const markers = [...text.matchAll(/(?:^|\s)(\d{1,2})\)\s*/g)];
-        if (markers.length > 1) {
-          const group = document.createDocumentFragment();
-          const context = text.slice(0, markers[0].index).trim();
-          if (context) {
-            const intro = document.createElement('p');
-            intro.textContent = context;
-            group.append(intro);
-          }
-          markers.forEach((marker, i) => {
-            const prompt = document.createElement('p');
-            prompt.className = 'question-prompt';
-            prompt.textContent = text.slice(marker.index + marker[0].length, markers[i + 1]?.index).trim();
-            group.append(questionFor(prompt, key + ':p' + i));
-          });
-          node.replaceWith(group);
-        } else if (acceptsParagraph || /^(?:hãy |viết |dịch |lập |tạo |vẽ |mô tả |liệt kê |so sánh |nêu |sửa:|ghi âm |tập |bài viết:|write |create |add |implement |run |test |fix |explain )|\bBài viết:/i.test(text)) {
-          pair(node, key + ':p0');
-        }
-      });
-    }
-
-    showSavedAnswers(card, [prefix, 'extra:' + suffix], rendered);
+  function numberedParts(text) {
+    const markers = [...text.matchAll(/(?:^|\s)(\d{1,2})\)\s*/g)];
+    return markers.map((marker, i) => ({
+      number: Number(marker[1]),
+      text: text.slice(marker.index + marker[0].length, markers[i + 1]?.index).trim(),
+      start: marker.index
+    }));
   }
 
-  window.StudyAnswers = { render: addQuestions };
+  // Keep the exact keys produced by the section reader, including paragraph sub-indices.
+  function describe(item, section, index) {
+    const source = item.sections[section], block = source.blocks[index], text = block.text?.trim();
+    if (!text || /^https?:\/\//.test(text) || /https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//.test(text)) return;
+    const key = 'q:' + (codeApp ? item.id : 'I' + item.number) + ':s' + section + ':b' + index;
+    if (listTypes.has(block.type)) {
+      if (!codeApp && /^16\. Economia/.test(source.title) && block.type !== 'number') return;
+      return { entries: [{ key, text }] };
+    }
+    if (!textTypes.has(block.type)) return;
+    const parts = numberedParts(text);
+    if (parts.length > 1) return {
+      intro: text.slice(0, parts[0].start).trim(),
+      entries: parts.map((part, i) => ({ key: key + ':p' + i, text: part.text, ordinal: part.number }))
+    };
+    if ((!codeApp && /^9\. Esercizi/.test(source.title)) || /^(?:hãy |viết |dịch |lập |tạo |vẽ |mô tả |liệt kê |so sánh |nêu |sửa:|ghi âm |tập |bài viết:|write |create |add |implement |run |test |fix |explain )|\bBài viết:/i.test(text)) {
+      return { entries: [{ key: key + ':p0', text }] };
+    }
+  }
+
+  function question(entry, number) {
+    const wrap = document.createElement('div');
+    wrap.className = 'study-question';
+    const prompt = document.createElement('p');
+    prompt.className = 'question-prompt';
+    prompt.textContent = entry.text;
+    const answer = buildAnswer(entry.key, number);
+    const field = answer.querySelector('textarea');
+    prompt.id = field.id + '-prompt';
+    field.setAttribute('aria-describedby', prompt.id);
+    wrap.append(prompt, answer);
+    return wrap;
+  }
+
+  function archive(card, item, section, rendered) {
+    const suffix = (codeApp ? item.id : 'I' + item.number) + ':s' + section + ':';
+    showSavedAnswers(card, ['q:' + suffix, 'extra:' + suffix], rendered);
+  }
+
+  function addQuestions(card, item, section) {
+    const keys = new Set();
+    if (window.GuidedStudy.hasExercises(item, section)) {
+      for (const node of card.querySelectorAll(':scope > [data-block-index]')) {
+        const group = describe(item, section, Number(node.dataset.blockIndex));
+        if (!group) continue;
+        const replacement = document.createDocumentFragment();
+        if (group.intro) {
+          const intro = document.createElement('p');
+          intro.textContent = group.intro;
+          replacement.append(intro);
+        }
+        group.entries.forEach(entry => {
+          keys.add(entry.key);
+          replacement.append(question(entry, keys.size));
+        });
+        node.replaceWith(replacement);
+      }
+    }
+    archive(card, item, section, keys);
+  }
+
+  window.StudyAnswers = { render: addQuestions, describe, question, archive, numberedParts };
 
   if (!codeApp) {
     const originalNotes = notes;
