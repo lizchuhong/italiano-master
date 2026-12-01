@@ -129,7 +129,10 @@ try {
         const card = document.querySelector('.focus-card');
         if (!card || card.id !== 'muc-' + s.section || card.dataset.kind !== s.kind) throw Error('Bước lỗi ' + hash);
         card.querySelectorAll('details').forEach(box => { box.open = true; });
-        return card.innerText;
+        const front = card.innerText, flip = card.querySelector('.focus-vocab-flip');
+        if (!flip) return front;
+        flip.click();
+        return front + '\n' + card.innerText;
       }).join('\n');
     }
     return corpus;
@@ -224,6 +227,94 @@ try {
     });
     assert.equal(count, 58);
     await renderLessons([1, 8, 11, 28, 58]);
+    assert.deepEqual(errors, []);
+  });
+
+  if (through >= 5) await check('U1–U3 trang chủ, tab tuần và lộ trình bài học', async () => {
+    await go('#lo-trinh');
+    const visible = await page.evaluate(() => {
+      const cutoff = document.querySelector('.focus-bottom-nav').getBoundingClientRect().top;
+      return [...document.querySelectorAll('.focus-row')].filter(card => {
+        const bounds = card.getBoundingClientRect();
+        return bounds.top >= 0 && bounds.bottom <= cutoff;
+      }).length;
+    });
+    assert(visible >= 4, 'Chỉ thấy ' + visible + ' thẻ bài trong màn đầu');
+    assert.equal(await page.locator('details').count(), 0);
+    const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
+    const tabs = nav.locator('.focus-nav-tab');
+    assert.equal(await tabs.count(), 4);
+    assert((await tabs.evaluateAll(elements => elements.map(node => node.getBoundingClientRect().height))).every(h => h >= 44));
+    assert.equal(await page.getByRole('button', { name: /Công cụ/ }).count(), 0);
+    await nav.getByRole('button', { name: 'Thêm' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Thêm' });
+    assert(await sheet.getByRole('link', { name: 'Kiểm tra bài đã học' }).isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await sheet.count(), 0);
+    await nav.getByRole('link', { name: 'Ôn tập', exact: true }).click();
+    assert(page.url().endsWith('#on-tap'));
+    await nav.getByRole('link', { name: 'Lỗi của tôi' }).click();
+    assert(page.url().endsWith('#so-loi'));
+    await nav.getByRole('link', { name: 'Học', exact: true }).click();
+    await page.getByRole('tab', { name: /^Tuần 2/ }).click();
+    await page.getByRole('link', { name: /^Bài 11,/ }).click();
+    assert(page.url().endsWith('#bai/I11'));
+    await go('#lo-trinh');
+    const search = page.getByRole('searchbox');
+    await search.fill('Bài 58');
+    assert.equal(await page.locator('.focus-row').count(), 1);
+    assert.equal(await page.locator('.focus-row').getAttribute('href'), '#bai/I58');
+    await go('#bai/I1/0/b0');
+    assert.equal(await page.locator('.focus-stages li').count(), 4);
+    assert.equal(await page.locator('.focus-stages [aria-current="step"]').innerText(), 'Học bài');
+    assert.match(await page.locator('.focus-counter').innerText(), /1\/\d+ bước/);
+    assert.doesNotMatch(await page.locator('.focus-reader-info').innerText(), /Bước 1\s*\/\s*70/);
+    assert.equal(await page.locator('.focus-objectives li').count(), 3);
+    assert.match(await page.locator('.focus-time').innerText(), /~60–95 phút/);
+    assert.equal(await card.locator('details[open]').count(), 0);
+  });
+
+  if (through >= 5) await check('U4 lật thẻ, sao lưu trạng thái từ và chuỗi ngày học', async () => {
+    const words = await page.evaluate(() => LessonSteps.make(lessons[0]).steps.filter(s => s.kind === 'vocab'));
+    assert(words.length >= 4);
+    const first = words[0];
+    const vocabHash = '#bai/I1/' + first.section + '/' + first.key;
+    await go(vocabHash);
+    const flip = page.locator('.focus-vocab-flip');
+    assert.match(await flip.innerText(), /Tiếng Ý/);
+    await flip.click();
+    assert((await flip.innerText()).includes(first.row[1]));
+    await flip.click();
+    assert((await flip.innerText()).includes(first.row[0]));
+    await page.getByRole('button', { name: 'Chưa nhớ', exact: true }).click();
+    assert.equal(await page.evaluate(() => state.vocabFlags[1][0]), false);
+    await page.evaluate(count => {
+      for (let i = 1; i < count; i++) state.vocabFlags[1][i] = true;
+      save();
+    }, words.length);
+    await go('#bai/I1/tong-ket');
+    assert.match(await page.locator('.focus-review-vocab').innerText(), /Còn 1 từ chưa nhớ/);
+    await page.getByRole('button', { name: 'Ôn lại các từ này' }).click();
+    assert(page.url().endsWith(vocabHash));
+    await page.getByRole('button', { name: 'Về tổng kết' }).click();
+    assert(page.url().endsWith('#bai/I1/tong-ket'));
+    await go('#tien-do');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Xuất dữ liệu học tập/ }).click();
+    const backup = readFileSync(await (await download).path());
+    assert.equal(JSON.parse(backup).vocabFlags[1][0], false);
+    await page.evaluate(() => { delete state.vocabFlags; save(); });
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('input[type="file"]').setInputFiles({ name: 'progress.json', mimeType: 'application/json', buffer: backup });
+    await page.waitForFunction(() => state.vocabFlags?.[1]?.[0] === false);
+
+    assert.deepEqual(await page.evaluate(() => state.streak), { last: '2026-12-01', count: 1 });
+    await page.clock.setFixedTime(new Date('2026-12-02T00:30:00+07:00'));
+    await go(vocabHash);
+    await go('#bai/I1/0/b0');
+    assert.deepEqual(await page.evaluate(() => state.streak), { last: '2026-12-02', count: 2 });
+    await go('#lo-trinh');
+    assert.match(await page.locator('.focus-streak').innerText(), /2 ngày/);
     assert.deepEqual(errors, []);
   });
 

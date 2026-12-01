@@ -7,10 +7,6 @@
   const priority = sprint.flatMap(group => group.lessons).filter(n => byNumber.has(n));
   const prioritySet = new Set(priority);
   const sequence = [...priority, ...lessons.map(item => item.number).filter(n => !prioritySet.has(n))];
-  const extraTopics = [
-    ['Giao tiếp và ngữ pháp', 1, 14], ['Dẫn tour và thuyết minh', 15, 28],
-    ['Đặt tour, email và SEO', 29, 38], ['Ứng biến và portfolio', 39, 58]
-  ];
   const uiPrefix = 'italiano-master:reader:';
   const isDone = n => Boolean(state.done[n]);
   function currentNumber() {
@@ -29,13 +25,14 @@
   }
   const statusOf = n => isDone(n) ? 'Đã xong' : state.started[n] || state.reading?.id === 'I' + n ? 'Đang học' : 'Chưa học';
   const groupOf = n => sprint.findIndex(group => group.lessons.includes(n));
+  const goalOf = item => item.sections[0].blocks.find(block => block.text && !block.text.startsWith('Nắm chủ đề'))?.text || '';
   const plainClick = e => e.button === 0 && !e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey;
   const hashFor = (n, step) => '#bai/I' + n + (step ? '/' + step.section + '/' + step.key : '');
   const summaryHash = n => '#bai/I' + n + '/tong-ket';
   const normalize = s => s.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd').trim();
   const meterLabel = (n, total) => n + ' / ' + total;
   const localUI = new Map();
-  let cachedLesson, cachedPlan, toolsMenu;
+  let cachedLesson, cachedPlan, moreSheet, bottomTabs;
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -123,99 +120,137 @@
     return false;
   }
 
-  function lessonRow(n) {
-    const item = byNumber.get(n), stateText = statusOf(n);
+  function yesterdayISO() {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    return localISO(yesterday);
+  }
+
+  function streakCount() {
+    const streak = state.streak;
+    return [localISO(), yesterdayISO()].includes(streak?.last) && Number.isSafeInteger(streak.count)
+      ? Math.max(0, streak.count) : 0;
+  }
+
+  function markStudyDay() {
+    const previous = state.streak, today = localISO();
+    if (previous?.last === today) return;
+    state.streak = { last: today, count: streakCount() + 1 };
+    if (!persist()) state.streak = previous;
+  }
+
+  function lessonRow(n, activeNumber) {
+    const item = byNumber.get(n), status = statusOf(n);
+    let percent = isDone(n) ? 100 : 0;
+    if (status === 'Đang học') {
+      const plan = planFor(item);
+      percent = Math.min(99, Math.round(100 * (plan.steps.indexOf(resume(item, plan)) + 1) / plan.steps.length));
+    }
+    const stateText = isDone(n) ? 'Xong ✓' : status === 'Đang học' ? 'Đang học · ' + percent + '%' : status;
     const row = link('', hashFor(n), 'focus-row');
     row.dataset.lessonId = 'I' + n;
-    const mark = node('span', 'focus-row-number', isDone(n) ? '✓' : String(n));
+    row.dataset.status = isDone(n) ? 'done' : status === 'Đang học' ? 'active' : 'new';
+    if (n === activeNumber) row.setAttribute('aria-current', 'true');
+    row.setAttribute('aria-label', 'Bài ' + n + ', ' + item.title + ', ' + stateText);
+    const mark = node('span', 'focus-row-number', String(n).padStart(2, '0'));
     mark.setAttribute('aria-hidden', 'true');
     const name = node('span', 'focus-row-name');
-    name.append(node('small', '', 'Bài ' + n + (prioritySet.has(n) ? ' · Cấp tốc' : '')),
-      node('strong', '', item.title));
-    row.append(mark, name, node('span', 'focus-row-status', stateText));
-    row.dataset.status = isDone(n) ? 'done' : stateText === 'Đang học' ? 'active' : 'new';
+    const goal = goalOf(item);
+    name.append(node('strong', '', item.title));
+    if (goal) name.append(node('span', 'focus-row-goal', goal));
+    const meta = node('span', 'focus-row-meta');
+    meta.append(node('span', 'focus-row-status', stateText), progress(percent, 100, 'Tiến độ bài ' + n));
+    row.append(mark, name, meta);
     return row;
   }
 
-  function catalog() {
-    const catalog = details('Danh mục bài học', 'focus-catalog');
-    const head = catalog.querySelector('summary');
-    head.append(node('small', '', lessons.length + ' bài'));
-    const body = node('div', 'focus-catalog-body');
-    const field = node('input');
+  function catalog(activeNumber) {
+    const section = node('section', 'focus-catalog');
+    section.setAttribute('aria-label', 'Danh mục bài học');
+    const field = node('input', 'focus-search');
     field.type = 'search';
     field.id = 'lesson-search';
-    field.placeholder = 'Tên chủ đề hoặc số bài';
-    const caption = node('label', '', 'Tìm bài học');
-    caption.htmlFor = field.id;
-    const output = node('div', 'focus-groups'), announcement = statusLine();
-    const groups = sprint.map((g, i) => ({ name: 'Chặng ' + (i + 1) + ' · ' + g.title, ids: g.lessons, dates: g.dates, fast: true }));
-    for (const [name, first, last] of extraTopics) {
-      const ids = sequence.filter(n => !prioritySet.has(n) && n >= first && n <= last);
-      if (ids.length) groups.push({ name, ids, fast: false });
+    field.placeholder = 'Tìm bài theo số, tên hoặc chủ đề';
+    field.setAttribute('aria-label', 'Tìm trong 58 bài học');
+    const groups = [...sprint.map((group, i) => ({ ...group, label: 'Tuần ' + (i + 1), ids: group.lessons })),
+      { title: 'Chương trình mở rộng', label: 'Mở rộng', ids: sequence.filter(n => !prioritySet.has(n)) }];
+    let activeTab = groupOf(activeNumber);
+    if (activeTab < 0) activeTab = groups.length - 1;
+    const tabs = node('div', 'focus-week-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Tuần học');
+    const list = node('div', 'focus-lesson-list');
+    list.id = 'focus-lesson-list';
+    list.setAttribute('role', 'tabpanel');
+    const announcement = statusLine();
+    announcement.className = 'focus-search-status';
+    const controls = groups.map((group, i) => {
+      const control = button(group.label, () => select(i), 'focus-week-tab');
+      control.id = 'focus-week-' + i;
+      control.setAttribute('role', 'tab');
+      control.setAttribute('aria-controls', list.id);
+      if (group.dates) control.append(node('small', 'focus-group-dates', group.dates));
+      tabs.append(control);
+      return control;
+    });
+    function select(index) {
+      activeTab = index;
+      field.value = '';
+      draw();
     }
     function draw() {
-      output.replaceChildren();
-      const q = normalize(field.value);
-      const number = /^(?:bai\s*|i)?(\d+)$/.exec(q);
-      let count = 0, lastGroup;
-      for (const group of groups) {
-        const ids = group.ids.filter(n => byNumber.has(n) && (!q || (number ? n === Number(number[1]) :
-          normalize(group.name + ' ' + byNumber.get(n).title + (group.fast ? ' cấp tốc' : '')).includes(q))));
-        if (!ids.length) continue;
-        count += ids.length;
-        if (lastGroup !== group.fast) {
-          output.append(node('h3', 'focus-group-heading', group.fast ? 'Lộ trình cấp tốc' : 'Các bài mở rộng'));
-          lastGroup = group.fast;
-        }
-        const box = details(group.name, 'focus-group');
-        box.querySelector('summary').append(node('small', '', meterLabel(group.ids.filter(isDone).length, group.ids.length) + ' đã xong'));
-        box.open = Boolean(q);
-        if (group.dates) box.append(node('p', 'focus-group-dates', group.dates));
-        ids.forEach(n => box.append(lessonRow(n)));
-        output.append(box);
-      }
-      announcement.textContent = q ? (count ? count + ' bài phù hợp.' : 'Chưa tìm thấy bài phù hợp.') : '';
+      const query = normalize(field.value);
+      const number = /^(?:bai\s*|i)?(\d+)$/.exec(query);
+      const candidates = query ? sequence : groups[activeTab].ids;
+      const ids = candidates.filter(n => {
+        const item = byNumber.get(n);
+        if (!item) return false;
+        if (!query) return true;
+        if (number) return n === Number(number[1]);
+        const group = sprint[groupOf(n)];
+        const topic = group ? group.title + ' cấp tốc' : 'mở rộng';
+        return normalize([item.title, goalOf(item), topic].join(' ')).includes(query);
+      });
+      controls.forEach((control, index) => {
+        control.tabIndex = index === activeTab ? 0 : -1;
+        control.setAttribute('aria-selected', String(index === activeTab));
+      });
+      list.setAttribute('aria-labelledby', controls[activeTab].id);
+      list.replaceChildren(...ids.map(n => lessonRow(n, activeNumber)));
+      announcement.textContent = query ? (ids.length ? ids.length + ' bài phù hợp' : 'Chưa tìm thấy bài phù hợp.') : '';
     }
+    tabs.addEventListener('keydown', event => {
+      const next = { ArrowLeft: (activeTab + groups.length - 1) % groups.length,
+        ArrowRight: (activeTab + 1) % groups.length, Home: 0, End: groups.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      controls[next].focus();
+    });
     field.addEventListener('input', draw);
-    body.append(caption, field, announcement, output);
-    catalog.append(body);
+    section.append(tabs, field, announcement, list);
     draw();
-    return catalog;
+    return section;
   }
 
   function showHome() {
-    const n = currentNumber(), item = byNumber.get(n), g = groupOf(n);
-    const finished = sequence.every(isDone), continuing = Boolean(state.started[n] || state.reading?.id === 'I' + n);
-    const fast = g >= 0, plan = planFor(item), start = finished ? plan.steps[0] : resume(item, plan);
+    const n = currentNumber(), item = byNumber.get(n), plan = planFor(item);
+    const start = sequence.every(isDone) ? plan.steps[0] : resume(item, plan);
     const shell = node('div', 'focus-home');
     const course = node('div', 'focus-path-header');
-    course.append(node('p', 'focus-eyebrow', 'Lộ trình tiếng Ý'),
-      node('h1', '', fast ? 'Đón khách và dẫn tour' : 'Học tiếp chương trình mở rộng'));
-    const strip = node('div', 'focus-course-strip');
-    const overall = priority.filter(isDone).length;
-    strip.append(node('span', '', 'Tiến độ cấp tốc'), node('strong', '', overall + ' / ' + priority.length + ' bài'));
-    const segments = node('div', 'focus-segments');
-    segments.setAttribute('aria-hidden', 'true');
-    for (const group of sprint) {
-      segments.append(progress(group.lessons.filter(isDone).length, group.lessons.length, group.title));
-    }
-    course.append(strip, segments);
+    const title = node('h1', '', 'Lộ trình tiếng Ý');
+    const days = streakCount();
+    const streak = node('span', 'focus-streak', '🔥 ' + days + ' ngày');
+    streak.setAttribute('aria-label', 'Chuỗi học ' + days + ' ngày');
+    course.append(title, streak);
     const card = node('section', 'focus-current');
-    const tags = node('div', 'focus-tags');
-    if (fast) tags.append(chip('Cấp tốc'));
-    tags.append(node('span', '', 'Bài ' + n + ' · ' + (finished ? 'Ôn lại' : continuing ? 'Đang học' : 'Bài hiện tại')));
-    const title = node('h2', '', item.title);
-    if (n <= 18 && !/[ăâđêôơưãĩõũạ-ỹ]/iu.test(item.title.normalize('NFC'))) title.lang = 'it';
-    const goal = item.sections[0].blocks.find(b => b.text && !b.text.startsWith('Nắm chủ đề'))?.text;
-    card.append(tags, title);
-    if (goal) card.append(node('p', 'focus-goal', goal));
-    const meta = node('p', 'focus-resume-line', continuing && !finished
-      ? stages[start.stage] + ' · Bước ' + (plan.steps.indexOf(start) + 1) + ' / ' + plan.steps.length
-      : fast ? 'Chặng ' + (g + 1) + ' · ' + sprint[g].title : 'Chương trình mở rộng');
-    const cta = link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta');
-    card.append(meta, cta);
-    shell.append(course, card, catalog());
+    const copy = node('div', 'focus-current-copy');
+    const lessonTitle = node('h2', '', item.title);
+    if (n <= 18 && !/[ăâđêôơưãĩõũạ-ỹ]/iu.test(item.title.normalize('NFC'))) lessonTitle.lang = 'it';
+    copy.append(node('p', 'focus-tags', 'Bài ' + n + ' · ' + (isDone(n) ? 'Ôn lại' :
+      state.started[n] ? stages[start.stage] : 'Bài hiện tại')), lessonTitle);
+    card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
+    shell.append(course, card, catalog(n));
     root.append(shell);
   }
 
@@ -288,14 +323,84 @@
     box.append(actions, status, transcript);
     return box;
   }
-  function vocab(step) {
-    const box = node('dl', 'focus-vocab');
-    step.row.forEach((word, i) => {
-      const term = node('dt', '', step.headers[i] || '');
-      const meaning = node('dd', '', word);
-      if (i !== 1) meaning.lang = 'it';
-      box.append(term, meaning);
+  function vocab(item, step, index) {
+    const box = node('div', 'focus-vocab-card');
+    const [italian, meaning] = step.row;
+    const word = node('span', 'focus-vocab-word');
+    const language = node('span', 'focus-vocab-language');
+    const hint = node('span', 'focus-vocab-flip-hint', '↔  Lật thẻ');
+    let flipped = false;
+    const face = button('', () => {
+      flipped = !flipped;
+      draw();
+    }, 'focus-vocab-flip');
+    function draw() {
+      face.setAttribute('aria-pressed', String(flipped));
+      language.textContent = flipped ? 'Nghĩa tiếng Việt' : 'Tiếng Ý';
+      word.textContent = flipped ? meaning : italian;
+      word.lang = flipped ? 'vi' : 'it';
+    }
+    face.append(language, word, hint);
+    draw();
+    const voiceStatus = statusLine();
+    const voice = button('🔊 Nghe tiếng Ý', () => say(italian, .9, () => {
+      voiceStatus.textContent = 'Thiết bị chưa phát được tiếng Ý.';
+    }));
+    box.append(face, voice, voiceStatus);
+    const examples = node('dl', 'focus-vocab');
+    step.row.slice(2).forEach((text, i) => {
+      const value = node('dd', '', text);
+      value.lang = 'it';
+      examples.append(node('dt', '', step.headers[i + 2] || 'Ví dụ'), value);
     });
+    if (examples.childElementCount) box.append(examples);
+
+    const flags = node('div', 'focus-vocab-flags');
+    flags.setAttribute('role', 'group');
+    flags.setAttribute('aria-label', 'Mức độ ghi nhớ');
+    const status = statusLine();
+    const choices = [[false, 'Chưa nhớ'], [true, 'Đã nhớ']].map(([value, text]) => {
+      const control = button(text, () => {
+        const byLesson = (state.vocabFlags ||= {});
+        const saved = (byLesson[item.number] ||= {});
+        const old = saved[index];
+        saved[index] = value;
+        if (persist()) status.textContent = value ? 'Đã lưu: đã nhớ.' : 'Đã thêm vào danh sách ôn lại.';
+        else {
+          if (old === undefined) delete saved[index];
+          else saved[index] = old;
+          status.textContent = 'Chưa lưu được trên thiết bị này.';
+        }
+        updateFlags();
+      });
+      flags.append(control);
+      return [value, control];
+    });
+    function updateFlags() {
+      const value = state.vocabFlags?.[item.number]?.[index];
+      choices.forEach(([choice, control]) => control.setAttribute('aria-pressed', String(value === choice)));
+    }
+    updateFlags();
+    box.append(flags, status);
+    return box;
+  }
+
+  function goalView(blocks) {
+    const estimate = blocks.find(block => /^Ước tính/.test(block.text || ''));
+    const objectives = blocks.filter(block => block !== estimate);
+    const list = node('ul', 'focus-objectives');
+    objectives.slice(0, 3).forEach(block => list.append(node('li', '', block.text)));
+    const box = node('div', 'focus-goals');
+    box.append(list);
+    const duration = estimate?.text.match(/(\d+[–-]\d+) (phút|giờ)/);
+    if (duration) box.append(node('p', 'focus-time', '⏱ ~' + duration[1] + ' ' + duration[2] +
+      (duration[2] === 'phút' ? ' · chia 2 buổi được' : ' · chia nhiều buổi')));
+    const rest = [...objectives.slice(3), ...(estimate ? [estimate] : [])];
+    if (rest.length) {
+      const reveal = details('Xem thêm');
+      reveal.append(prose(rest));
+      box.append(reveal);
+    }
     return box;
   }
 
@@ -429,6 +534,12 @@
   function summary(item, plan) {
     const n = item.number, done = isDone(n), nextNumber = sequence.some(v => !isDone(v)) ? currentNumber() : undefined;
     const card = node('section', 'focus-summary');
+    if (done) {
+      card.classList.add('focus-celebration');
+      const badge = node('span', 'focus-summary-badge', '✓');
+      badge.setAttribute('aria-hidden', 'true');
+      card.append(badge);
+    }
     card.append(node('p', 'focus-eyebrow', 'Tổng kết · Bài ' + n),
       node('h1', '', done ? 'Đã hoàn thành bài ' + n : 'Tổng kết bài ' + n), node('p', 'focus-summary-title', item.title));
     const scores = node('dl', 'focus-stats');
@@ -440,11 +551,25 @@
       div.append(node('dt', '', name), node('dd', '', info));
       scores.append(div);
     };
+    const terms = plan.steps.filter(step => step.kind === 'vocab');
+    const unremembered = terms.filter((_, i) => state.vocabFlags?.[n]?.[i] !== true);
+    stat('Số bước trong bài', String(plan.steps.length));
+    if (terms.length) stat('Từ đã nhớ', meterLabel(terms.length - unremembered.length, terms.length));
     if (keys.length) stat('Câu đã nộp', meterLabel(submitted, keys.length));
     stat('Quiz kiến thức nền', quiz ? meterLabel(quiz.score, quiz.total) + ' đúng' : 'Chưa có kết quả');
     const speech = window.ItalianPronunciation.progress(n);
     const tour = window.ItalianTourDay.progress(n);
     card.append(scores);
+    if (terms.length) {
+      const review = node('div', 'focus-review-vocab');
+      review.append(node('p', '', 'Còn ' + unremembered.length + ' từ chưa nhớ'));
+      if (unremembered.length) {
+        review.append(button('Ôn lại các từ này', () => {
+          navigate(hashFor(n, unremembered[0]), { vocabReview: unremembered.map(step => hashFor(n, step)) });
+        }));
+      }
+      card.append(review);
+    }
     if (speech) card.append(node('p', 'focus-hint', speech));
     if (tour) card.append(node('p', 'focus-hint', tour));
     const msg = statusLine();
@@ -477,17 +602,33 @@
 
   function reader(item, plan, step, focus) {
     const n = item.number, supplementary = step.stage < 0;
-    const list = supplementary ? plan.extras.filter(s => s.section === step.section) : plan.steps;
-    const index = list.indexOf(step), nextStep = list[index + 1], saved = remember(item, step);
+    const words = plan.steps.filter(candidate => candidate.kind === 'vocab');
+    const reviewState = history.state?.vocabReview;
+    const reviewing = step.kind === 'vocab' && Array.isArray(reviewState) && reviewState.includes(hashFor(n, step));
+    const list = reviewing ? words.filter(candidate => reviewState.includes(hashFor(n, candidate))) :
+      supplementary ? plan.extras.filter(candidate => candidate.section === step.section) : plan.steps;
+    const index = list.indexOf(step), nextStep = list[index + 1];
+    const saved = reviewing || remember(item, step);
+    markStudyDay();
     const shell = node('div', 'focus-reader');
     const info = node('div', 'focus-reader-info');
     const heading = node('div', 'focus-mini-title');
     heading.append(node('strong', '', 'Bài ' + n), node('span', '', item.title));
     if (prioritySet.has(n)) heading.append(chip('Cấp tốc'));
+    const track = node('ol', 'focus-stages');
+    track.setAttribute('aria-label', 'Lộ trình bài học');
+    stages.forEach((name, stage) => {
+      const entry = node('li', 'focus-stage', name);
+      if (!supplementary && stage < step.stage) entry.dataset.past = 'true';
+      if (stage === step.stage) entry.setAttribute('aria-current', 'step');
+      track.append(entry);
+    });
+    const phase = supplementary || reviewing ? list : plan.steps.filter(candidate => candidate.stage === step.stage);
+    const at = phase.indexOf(step) + 1;
     const counter = node('div', 'focus-counter');
-    counter.append(node('span', '', supplementary ? 'Tài liệu bổ sung' : stages[step.stage]),
-      node('span', '', 'Bước ' + (index + 1) + ' / ' + list.length));
-    info.append(heading, counter, progress(index + 1, list.length, 'Vị trí trong ' + (supplementary ? 'tài liệu' : 'bài học')));
+    const phaseName = reviewing ? 'Ôn từ chưa nhớ' : supplementary ? 'Tài liệu bổ sung' : stages[step.stage];
+    counter.append(node('span', '', phaseName), node('span', '', at + '/' + phase.length + ' bước'));
+    info.append(heading, track, counter, progress(at, phase.length, 'Tiến độ ' + phaseName));
     const article = node('article', 'focus-card');
     article.dataset.kind = step.kind;
     article.id = 'muc-' + step.section;
@@ -496,17 +637,20 @@
     article.append(title);
     const body = node('div', 'focus-body'), footer = node('div', 'focus-footer'), msg = statusLine();
     const goNext = () => {
-      if (nextStep) navigate(hashFor(n, nextStep));
+      if (nextStep) navigate(hashFor(n, nextStep), reviewing ? { vocabReview: reviewState } : null);
+      else if (reviewing) navigate(summaryHash(n));
       else if (supplementary) navigate(hashFor(n, resume(item, plan)));
       else complete(item, msg);
     };
-    const next = button(nextStep ? 'Tiếp tục' : supplementary ? 'Về bước đang học' : 'Hoàn thành bài', goNext, 'study-primary focus-cta');
+    const next = button(nextStep ? 'Tiếp tục' : reviewing ? 'Về tổng kết' : supplementary ? 'Về bước đang học' : 'Hoàn thành bài', goNext, 'study-primary focus-cta');
     const back = list[index - 1];
-    footer.append(link(back ? 'Quay lại' : supplementary ? 'Về bài học' : 'Lộ trình',
+    if (reviewing) footer.append(button(back ? 'Quay lại' : 'Tổng kết',
+      () => navigate(back ? hashFor(n, back) : summaryHash(n), back ? { vocabReview: reviewState } : null), 'focus-back'));
+    else footer.append(link(back ? 'Quay lại' : supplementary ? 'Về bài học' : 'Lộ trình',
       back ? hashFor(n, back) : supplementary ? hashFor(n, resume(item, plan)) : '#lo-trinh', 'focus-back'));
     const source = item.sections[step.section];
     switch (step.kind) {
-      case 'vocab': body.append(node('p', 'focus-hint', 'Từ ' + step.ordinal + ' / ' + step.total), vocab(step)); break;
+      case 'vocab': body.append(node('p', 'focus-hint', 'Từ ' + step.ordinal + ' / ' + step.total), vocab(item, step, words.indexOf(step))); break;
       case 'sample': body.append(listening(source)); break;
       case 'pronunciation': body.append(window.ItalianPronunciation.practicePanel(item)); break;
       case 'recorder': body.append(window.ItalianPronunciation.recorderPanel(n)); break;
@@ -524,7 +668,7 @@
         body.append(bullets);
         break;
       }
-      default: body.append(prose(step.blocks));
+      default: body.append(step.section === 0 ? goalView(step.blocks) : prose(step.blocks));
     }
     if ((n === 18 && step.section === 0) || /tháng 10\b|\bOctober\b/i.test(body.textContent)) {
       const notice = node('p', 'focus-hint', 'Lịch gốc, chỉ tham khảo. Lộ trình cấp tốc xem ');
@@ -544,7 +688,7 @@
 
   const routes = {
     '#lo-trinh': showHome,
-    '#danh-muc': () => { showHome(); const d = root.querySelector('.focus-catalog'); d.open = true; d.scrollIntoView(); },
+    '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
     '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
     '#so-tay': notes, '#ke-hoach': plan, '#cap-do': window.LearningPlus.readiness,
@@ -563,7 +707,13 @@
     const tour = hash === '#tour-ca-ngay', item = byNumber.get(Number(tour ? 58 : lesson?.[1] ?? quiz?.[1]));
     window.ItalianPronunciation.dispose();
     window.speechSynthesis?.cancel();
-    toolsMenu.open = false;
+    if (moreSheet.open) moreSheet.close();
+    const selectedTab = item || !Object.hasOwn(routes, hash) || ['#lo-trinh', '#danh-muc'].includes(hash) ? 0 :
+      hash === '#on-tap' ? 1 : hash === '#so-loi' ? 2 : 3;
+    bottomTabs.forEach((tab, i) => {
+      if (i === selectedTab) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
     root.replaceChildren();
     root.classList.toggle('in-focus', Boolean(item) || !hash || ['#lo-trinh', '#danh-muc'].includes(hash));
     root.classList.toggle('in-lesson', Boolean(item));
@@ -584,11 +734,11 @@
       }
     } else (routes[hash] || showHome)();
     window.scrollTo(0, 0);
-    if (hash === '#danh-muc') root.querySelector('.focus-catalog > summary')?.scrollIntoView({ block: 'start' });
+    if (hash === '#danh-muc') root.querySelector('.focus-catalog')?.scrollIntoView({ block: 'start' });
     if (focus && !root.querySelector('.focus-card h1')) {
-      const heading = hash === '#danh-muc' ? root.querySelector('.focus-catalog > summary') : root.querySelector('h1, h2');
+      const heading = hash === '#danh-muc' ? root.querySelector('[role="tab"][aria-selected="true"]') : root.querySelector('h1, h2');
       if (heading) {
-        if (heading.tagName !== 'SUMMARY') heading.tabIndex = -1;
+        if (hash !== '#danh-muc') heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       }
     }
@@ -599,21 +749,46 @@
     const mark = node('span', 'study-brand-mark', 'it');
     mark.setAttribute('aria-hidden', 'true');
     brand.append(mark, node('strong', '', 'Italiano Master'));
-    toolsMenu = details('Công cụ', 'study-menu');
-    const menu = node('nav', 'study-menu-links');
-    menu.setAttribute('aria-label', 'Điều hướng và công cụ học');
-    for (const [name, href] of [
-      ['Lộ trình cấp tốc', '#lo-trinh'], ['Danh mục bài học', '#danh-muc'], ['Ôn tập từ vựng', '#on-tap'],
-      ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Tiến độ', '#tien-do'], ['Lịch ôn D1–D30', '#lich-on'],
-      ['Sổ lỗi tiếng Ý', '#so-loi'], ['Kế hoạch và phương pháp', '#ke-hoach'], ['Sổ tay', '#so-tay'],
-      ['Mốc ứng dụng thực tế', '#cap-do'], ['Điểm đến Việt Nam', '#diem-den'], ['Dự án tốt nghiệp', '#tot-nghiep'],
-      ['Sao lưu', '#sao-luu']
-    ]) menu.append(link(name, href, 'study-menu-link'));
-    toolsMenu.append(menu);
-    bar.append(brand, toolsMenu);
+    bar.append(brand);
     document.querySelector('.site-header').append(bar);
+
+    const nav = node('nav', 'focus-bottom-nav');
+    nav.setAttribute('aria-label', 'Điều hướng chính');
+    const links = [['Học', '#lo-trinh', '▤'], ['Ôn tập', '#on-tap', '↻'], ['Lỗi của tôi', '#so-loi', '✎']];
+    bottomTabs = links.map(([name, href, icon]) => navTab(link('', href, 'focus-nav-tab'), name, icon));
+    moreSheet = node('dialog', 'focus-more-sheet');
+    moreSheet.id = 'focus-more-sheet';
+    moreSheet.setAttribute('aria-labelledby', 'focus-more-title');
+    const more = navTab(button('', () => {
+      moreSheet.showModal();
+      more.setAttribute('aria-expanded', 'true');
+    }, 'focus-nav-tab'), 'Thêm', '⋯');
+    more.setAttribute('aria-controls', moreSheet.id);
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-haspopup', 'dialog');
+    bottomTabs.push(more);
+    nav.append(...bottomTabs);
+
+    const top = node('div', 'focus-sheet-header');
+    const title = node('h2', '', 'Thêm');
+    title.id = 'focus-more-title';
+    top.append(title, button('Đóng', () => moreSheet.close(), 'secondary'));
+    const menu = node('div', 'focus-sheet-links');
+    for (const [name, href] of [
+      ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
+      ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],
+      ['Sao lưu và khôi phục', '#sao-luu'], ['Kế hoạch và phương pháp', '#ke-hoach'],
+      ['Sổ tay', '#so-tay'], ['Mốc ứng dụng thực tế', '#cap-do'],
+      ['Điểm đến Việt Nam', '#diem-den'], ['Dự án tốt nghiệp', '#tot-nghiep']
+    ]) menu.append(link(name, href, 'focus-sheet-link'));
+    moreSheet.append(top, menu);
+    moreSheet.addEventListener('close', () => more.setAttribute('aria-expanded', 'false'));
+    moreSheet.addEventListener('click', event => {
+      if (event.target === moreSheet && (event.clientY < moreSheet.getBoundingClientRect().top ||
+        event.clientX < moreSheet.offsetLeft || event.clientX > moreSheet.offsetLeft + moreSheet.offsetWidth)) moreSheet.close();
+    });
+    document.body.append(nav, moreSheet);
     document.addEventListener('click', event => {
-      if (!toolsMenu.contains(event.target)) toolsMenu.open = false;
       const a = event.target.closest('a[href^="#"]');
       if (!a || event.defaultPrevented || !plainClick(event)) return;
       const h = a.getAttribute('href');
@@ -621,9 +796,14 @@
       event.preventDefault();
       navigate(h);
     });
-    toolsMenu.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { toolsMenu.open = false; toolsMenu.querySelector('summary').focus(); }
-    });
+  }
+
+  function navTab(element, name, icon) {
+    const mark = node('span', 'focus-nav-icon', icon);
+    mark.setAttribute('aria-hidden', 'true');
+    element.setAttribute('aria-label', name);
+    element.append(mark, node('span', '', name));
+    return element;
   }
 
   window.GuidedStudy = { hasExercises: window.LessonSteps.hasExercises };
