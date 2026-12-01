@@ -60,8 +60,18 @@ function tables(lessons, number) {
   return { vocabulary: vocabulary.rows, dialogue: dialogue.blocks.find(block => block.type === 'table').rows, audio: dialogue.sampleText };
 }
 
+const termKey = term => term.normalize('NFC').trim().toLocaleLowerCase('it')
+  .replace(/[’‘]/g, "'").replace(/\s+/g, ' ').replace(/[.?!…]+$/, '');
 const baseline = loadLessons('');
 const merged = loadLessons(generated);
+const knownTerms = new Set();
+for (const lesson of baseline) {
+  for (const section of lesson.sections.filter(section => /Vocabolario|Lessico/i.test(section.title))) {
+    for (const block of section.blocks.filter(block => block.type === 'table')) {
+      for (const [term] of block.rows.slice(1)) knownTerms.add(termKey(term));
+    }
+  }
+}
 for (const [number, patch] of Object.entries(patches)) {
   const original = tables(baseline, number);
   const result = tables(merged, number);
@@ -70,9 +80,13 @@ for (const [number, patch] of Object.entries(patches)) {
   assert.equal(result.dialogue.length, 8, 'Expected seven dialogue turns in lesson ' + number);
   assert.equal(JSON.stringify(result.vocabulary.slice(1)), JSON.stringify([...original.vocabulary.slice(1), ...patch.vocabulary]));
   assert.equal(JSON.stringify(result.dialogue.slice(1)), JSON.stringify([...original.dialogue.slice(1), ...patch.dialogue]));
-  const terms = result.vocabulary.slice(1).map(([term]) => term.normalize('NFC').trim()
-    .toLocaleLowerCase('it').replace(/[’‘]/g, "'").replace(/\s+/g, ' '));
+  const terms = result.vocabulary.slice(1).map(([term]) => termKey(term));
   assert.equal(new Set(terms).size, 12, 'Duplicate term in lesson ' + number);
+  for (const [term] of patch.vocabulary) {
+    const key = termKey(term);
+    assert(!knownTerms.has(key), 'Duplicate vocabulary in lesson ' + number + ': ' + term);
+    knownTerms.add(key);
+  }
   assert.equal(result.audio, result.dialogue.slice(1).map(([, line]) => line).join(' '), 'Incomplete audio in lesson ' + number);
 }
 if (process.argv.includes('--check')) assert.equal(read(patchScript), generated, 'Run node scripts/apply-patches.mjs');

@@ -192,6 +192,23 @@ try {
     }
   });
 
+  if (through >= 5) await check('Quiz bài 22 và 58', async () => {
+    for (const number of [22, 58]) {
+      const items = await page.evaluate(n => LearningPlus.quizQuestions(lessons.find(item => item.number === n)), number);
+      assert.equal(items.length, 3);
+      await go('#quiz/I' + number);
+      for (const [index, item] of items.entries()) {
+        const options = card.getByRole('radio');
+        assert.equal(await options.count(), 4);
+        await options.nth(item.correct).check();
+        assert.equal(await card.locator('[data-result="right"]').count(), 1);
+        if (index < 2) await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+      }
+      const score = await page.evaluate(n => state.lpQuiz['I' + n]?.score, number);
+      assert.equal(score, 3);
+    }
+  });
+
   await check('58 bài, mọi bước của 5 bài mẫu, 0 pageerror', async () => {
     const count = await page.evaluate(() => {
       function visit(hash) {

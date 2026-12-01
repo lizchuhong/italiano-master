@@ -1,0 +1,70 @@
+{
+  "28": {
+    "vocabulary": [
+      ["presentare il percorso in un minuto", "giới thiệu tuyến tham quan trong một phút", "Vi presenterò il percorso in un minuto."],
+      ["la durata di ogni tappa", "thời lượng của mỗi điểm dừng", "La durata di ogni tappa è scritta nel programma."],
+      ["calcolare i tempi degli spostamenti", "tính thời gian di chuyển", "Calcolerò i tempi degli spostamenti prima della prova."],
+      ["passare alla tappa successiva", "chuyển sang điểm dừng tiếp theo", "Tra poco passeremo alla tappa successiva. È qui vicino."],
+      ["accorciare una spiegazione", "rút ngắn một phần thuyết minh", "Se il gruppo è in ritardo, posso accorciare una spiegazione."],
+      ["prendere nota di una domanda difficile", "ghi lại một câu hỏi khó", "Prenderò nota della domanda difficile per verificare la risposta."],
+      ["riservare gli ultimi minuti alle domande", "dành những phút cuối cho hỏi đáp", "Riserverò gli ultimi minuti alle domande."],
+      ["chiudere con un riepilogo", "kết thúc bằng phần tóm tắt", "Chiuderò con un riepilogo delle tappe."]
+    ],
+    "dialogue": [
+      ["Ospite", "E se il gruppo si ferma più a lungo alla prima tappa?", "Nếu đoàn dừng lâu hơn ở điểm đầu tiên thì sao?"],
+      ["Guida", "Accorcio la seconda spiegazione così lasciamo qualche minuto per le domande.", "Tôi sẽ rút ngắn phần thuyết minh thứ hai để vẫn có vài phút hỏi đáp."],
+      ["Ospite", "D’accordo, alla fine le chiederò un dettaglio sulla prima tappa.", "Được ạ, cuối buổi tôi sẽ hỏi anh/chị một chi tiết về điểm dừng đầu tiên."]
+    ]
+  },
+  "31": {
+    "vocabulary": [
+      ["venire a prendervi in anticipo", "đến đón quý khách sớm hơn", "Possiamo venire a prendervi in anticipo? C’è un altro gruppo alle nove."],
+      ["spostare la partenza alle nove", "dời giờ khởi hành sang chín giờ", "Vi confermerò se possiamo spostare la partenza alle nove."],
+      ["l’entrata laterale dell’albergo", "lối vào bên hông khách sạn", "L’entrata laterale dell’albergo è sulla sinistra."],
+      ["chiedere conferma all’autista", "hỏi tài xế để xác nhận", "Chiederò conferma all’autista prima di cambiare l’orario."],
+      ["controllare il numero della prenotazione", "kiểm tra mã đặt chỗ", "Può controllare il numero della prenotazione?"],
+      ["inviare il nuovo indirizzo", "gửi địa chỉ mới", "Le invierò il nuovo indirizzo per messaggio."],
+      ["ricevere l’orario aggiornato", "nhận giờ đón đã cập nhật", "Riceverà l’orario aggiornato appena avremo la conferma."],
+      ["mantenere l’orario iniziale", "giữ nguyên giờ ban đầu", "Se le nove non vanno bene, si può mantenere l’orario iniziale?"]
+    ],
+    "dialogue": [
+      ["Cliente", "Se non è possibile alle nove, possiamo mantenere l’orario iniziale?", "Nếu chín giờ không được, chúng tôi có thể giữ giờ ban đầu không?"],
+      ["Operatrice", "Sì. Le scriverò appena avrò una risposta dall’autista.", "Được ạ. Tôi sẽ nhắn ngay khi tài xế trả lời."],
+      ["Cliente", "Grazie, aspettiamo il suo messaggio.", "Cảm ơn, chúng tôi sẽ đợi tin nhắn của anh/chị."]
+    ]
+  },
+  "32": {
+    "vocabulary": [
+      ["un supplemento per il trasporto", "phụ phí vận chuyển", "C’è un supplemento per il trasporto?"],
+      ["pagare i biglietti a parte", "trả riêng tiền vé", "I biglietti sono esclusi, quindi bisognerà pagarli a parte."],
+      ["la quota per i bambini", "mức giá dành cho trẻ em", "Qual è la quota per i bambini?"],
+      ["il totale per sei persone", "tổng tiền cho sáu người", "Qual è il totale per sei persone?"],
+      ["versare un acconto", "đặt cọc một phần tiền", "Per confermare la prenotazione si può versare un acconto?"],
+      ["pagare il saldo il giorno della visita", "thanh toán phần còn lại vào ngày tham quan", "Si può pagare il saldo il giorno della visita?"],
+      ["un preventivo con tutte le voci", "bản báo giá có đủ từng khoản", "Le invierò un preventivo con tutte le voci."],
+      ["chiedere il prezzo finale", "hỏi tổng giá phải trả", "Le scriverò per chiedere il prezzo finale."]
+    ],
+    "dialogue": [
+      ["Cliente", "Può indicare anche il totale per sei persone?", "Anh/chị có thể ghi cả tổng tiền cho sáu người không?"],
+      ["Operatrice", "Sì, indicherò il totale del servizio e il costo dei biglietti a parte.", "Được ạ, tôi sẽ ghi tổng tiền dịch vụ và tách riêng tiền vé."],
+      ["Cliente", "Perfetto. Così possiamo confrontare le due voci.", "Hay quá. Như vậy chúng tôi có thể đối chiếu hai khoản."]
+    ]
+  },
+  "38": {
+    "vocabulary": [
+      ["introdurre il tema della visita", "giới thiệu chủ đề chuyến tham quan", "Introdurrò il tema della visita al punto di partenza."],
+      ["annunciare le soste al gruppo", "thông báo các điểm dừng cho đoàn", "Vi annuncerò le soste prima di partire."],
+      ["verificare ciò che è compreso", "xác minh những gì đã bao gồm", "Verificherò ciò che è compreso nel prezzo."],
+      ["citare la fonte di un dato", "nêu nguồn của một dữ kiện", "Posso citare la fonte di un dato se il riferimento è chiaro."],
+      ["distinguere un fatto da un’ipotesi", "phân biệt sự thật với giả thuyết", "È importante distinguere un fatto da un’ipotesi."],
+      ["riprendere il filo del racconto", "quay lại mạch kể chuyện", "Dopo la domanda riprenderò il filo del racconto."],
+      ["concludere con le informazioni pratiche", "kết thúc bằng thông tin thiết thực", "Concluderò con le informazioni pratiche per il ritorno."],
+      ["controllare la durata della prova", "kiểm tra thời lượng buổi thi", "Controllerò la durata della prova con un timer."]
+    ],
+    "dialogue": [
+      ["Ospite", "E se le chiedo una data che non ricorda?", "Nếu tôi hỏi một mốc thời gian mà anh/chị không nhớ thì sao?"],
+      ["Guida", "Le dirò che devo controllarla. Alla fine ricorderò a tutti anche dove termina la visita.", "Tôi sẽ nói là cần kiểm tra lại. Cuối buổi tôi cũng sẽ nhắc cả đoàn chuyến tham quan kết thúc ở đâu."],
+      ["Ospite", "Va bene, alla fine le chiederò come tornare al punto di partenza.", "Được ạ, cuối buổi tôi sẽ hỏi anh/chị cách quay lại điểm xuất phát."]
+    ]
+  }
+}
