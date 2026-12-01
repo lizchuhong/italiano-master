@@ -1,0 +1,70 @@
+{
+  "55": {
+    "vocabulary": [
+      ["controllare il ritmo a metà percorso", "kiểm tra nhịp của tour khi đi được nửa tuyến", "A metà percorso controllerò se abbiamo rispettato i tempi."],
+      ["fissare un’ora per la pausa", "ấn định giờ nghỉ", "Fisserò un’ora per la pausa prima di partire."],
+      ["ridurre il tempo in una tappa affollata", "giảm thời gian ở điểm dừng đông người", "Se il cortile è affollato, resteremo lì meno a lungo."],
+      ["contare i partecipanti dopo la pausa", "đếm số khách sau giờ nghỉ", "Conterò i partecipanti dopo la pausa."],
+      ["adattare il passo al gruppo", "điều chỉnh tốc độ đi bộ theo đoàn", "Adatterò il passo al gruppo durante la salita."],
+      ["descrivere un oggetto senza copione", "mô tả một hiện vật mà không đọc kịch bản", "Descriverò l’oggetto senza copione durante la seconda tappa."],
+      ["riunire tutti davanti all’uscita", "tập hợp mọi người trước lối ra", "Riunirò tutti davanti all’uscita dopo la visita."],
+      ["concordare una sosta più breve", "thống nhất nghỉ ngắn hơn", "Se siete d’accordo, la sosta sarà più breve."]
+    ],
+    "dialogue": [
+      ["Ospite", "Se ci fermiamo più a lungo per la pausa, il tour finirà più tardi?", "Nếu chúng ta nghỉ lâu hơn thì tour sẽ kết thúc muộn hơn à?"],
+      ["Guida", "Possiamo accorciare la sosta successiva. Vi confermerò l’ora di arrivo alla fine della pausa.", "Ta có thể rút ngắn điểm dừng tiếp theo. Tôi sẽ xác nhận giờ đến nơi khi hết giờ nghỉ."],
+      ["Ospite", "Va bene. Avvisateci prima di ripartire, per favore.", "Được ạ. Vui lòng báo cho chúng tôi trước khi đi tiếp."]
+    ]
+  },
+  "56": {
+    "vocabulary": [
+      ["simulare un ritardo alla partenza", "mô phỏng việc khởi hành trễ", "Simulerò un ritardo alla partenza durante la prova."],
+      ["fare l’apertura senza leggere", "mở đầu buổi tour mà không đọc kịch bản", "Farò l’apertura senza leggere gli appunti."],
+      ["provare il saluto finale", "tập lời chào kết thúc", "Proverò il saluto finale prima della simulazione."],
+      ["fare la parte di un ospite", "đóng vai khách tham quan", "Durante la prova un collega farà la parte di un ospite."],
+      ["registrare la prova dall’inizio alla fine", "ghi âm buổi thi thử từ đầu tới cuối", "Registrerò la prova dall’inizio alla fine."],
+      ["valutare la chiarezza di una risposta difficile", "đánh giá độ rõ ràng của câu trả lời cho câu hỏi khó", "Valuterò se la risposta alla domanda difficile è stata chiara."],
+      ["annotare due errori da correggere per primi", "ghi hai lỗi cần sửa trước", "Riascolterò l’audio e annoterò due errori da correggere per primi."],
+      ["ripetere la simulazione con il cronometro", "làm lại bài thi thử có bấm giờ", "Ripeterò la simulazione con il cronometro."]
+    ],
+    "dialogue": [
+      ["Collega", "Tra l’apertura e il saluto finale, qual è il passaggio più difficile?", "Từ lúc mở đầu đến lời chào cuối, đoạn nào khó nhất với bạn?"],
+      ["Guida", "Il momento delle domande. Nella prossima prova mi aiuti con una domanda inattesa?", "Phần hỏi đáp. Buổi tập tới bạn giúp mình bằng một câu hỏi bất ngờ nhé?"],
+      ["Collega", "Certo. Poi confrontiamo le due registrazioni.", "Được chứ. Sau đó mình so sánh hai bản ghi nhé."]
+    ]
+  },
+  "57": {
+    "vocabulary": [
+      ["controllare l’accordo tra nome e aggettivo", "kiểm tra sự hòa hợp giữa danh từ và tính từ", "Controllerò l’accordo tra nome e aggettivo: una piazza grande, due piazze grandi."],
+      ["scegliere tra c’è e ci sono", "chọn giữa c’è và ci sono", "Per un solo museo dirò «c’è», per due musei dirò «ci sono»."],
+      ["distinguere il singolare dal plurale", "phân biệt số ít và số nhiều", "Farò un esercizio per distinguere il singolare dal plurale."],
+      ["rivedere le preposizioni di luogo", "ôn lại giới từ chỉ nơi chốn", "Rivedrò le preposizioni di luogo: si dice «a Roma» e «in Italia»."],
+      ["segnare gli errori che si ripetono", "đánh dấu lỗi xuất hiện lặp lại", "Segnerò gli errori che si ripetono nelle registrazioni."],
+      ["usare la frase in un nuovo contesto", "dùng câu trong một ngữ cảnh mới", "Userò la frase in un nuovo contesto: dal mercato al museo."],
+      ["rileggere la versione corretta ad alta voce", "đọc thành tiếng bản đã sửa", "Rileggerò la versione corretta ad alta voce."],
+      ["verificare la correzione senza appunti", "kiểm tra lại cách sửa khi không nhìn ghi chú", "Domani ripeterò la frase senza appunti per verificare la correzione."]
+    ],
+    "dialogue": [
+      ["Collega", "E se non ricordi la forma mentre parli?", "Nếu đang nói mà bạn không nhớ dạng đúng thì sao?"],
+      ["Guida", "Provo a dire una frase più semplice, poi controllo la registrazione.", "Mình thử nói một câu đơn giản hơn, sau đó nghe lại bản ghi."],
+      ["Collega", "Ottimo. Ora proviamo con un museo e con due musei.", "Tốt. Giờ thử với một bảo tàng rồi hai bảo tàng nhé."]
+    ]
+  },
+  "58": {
+    "vocabulary": [
+      ["aprire il tour con una breve presentazione", "mở đầu tour bằng phần giới thiệu ngắn", "Aprirò il tour con una breve presentazione della città."],
+      ["dare un orario di rientro realistico", "thông báo giờ quay về phù hợp thực tế", "Vi darò un orario di rientro realistico dopo aver controllato il traffico."],
+      ["precisare dove termina il percorso", "nói rõ tuyến tham quan kết thúc ở đâu", "Prima di partire preciserò dove termina il percorso."],
+      ["ammettere che un dato è da verificare", "thừa nhận rằng một dữ kiện cần kiểm tra", "Non sono sicura di questa data: la verificherò."],
+      ["inviare una risposta verificata dopo la visita", "gửi câu trả lời đã xác minh sau buổi tham quan", "Le invierò una risposta verificata dopo la visita."],
+      ["ringraziare il gruppo prima dei saluti", "cảm ơn cả đoàn trước khi chào tạm biệt", "Ringrazierò il gruppo per aver partecipato al tour."],
+      ["valutare il rispetto dei tempi e la chiarezza", "đánh giá việc bám thời lượng và độ rõ ràng", "Dopo l’esame valuterò il rispetto dei tempi e la chiarezza."],
+      ["individuare un punto da migliorare dopo l’esame", "xác định một điểm cần cải thiện sau kỳ thi", "Individuerò un punto da migliorare ascoltando la registrazione dell’esame."]
+    ],
+    "dialogue": [
+      ["Ospite", "Può mandarci il riferimento per e-mail?", "Anh/chị có thể gửi nguồn cho chúng tôi qua email không?"],
+      ["Guida", "Sì, vi manderò il riferimento dopo aver verificato il dato. Grazie per aver partecipato al tour.", "Được ạ, tôi sẽ gửi nguồn sau khi xác minh dữ kiện. Cảm ơn quý khách đã tham gia tour."],
+      ["Ospite", "Grazie a lei per averci accompagnati.", "Cảm ơn anh/chị đã dẫn chúng tôi đi tham quan."]
+    ]
+  }
+}
