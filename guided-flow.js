@@ -526,6 +526,11 @@
       }
       default: body.append(prose(step.blocks));
     }
+    if ((n === 18 && step.section === 0) || /tháng 10\b|\bOctober\b/i.test(body.textContent)) {
+      const notice = node('p', 'focus-hint', 'Lịch gốc, chỉ tham khảo. Lộ trình cấp tốc xem ');
+      notice.append(link('trang chủ', '#lo-trinh'));
+      body.append(notice);
+    }
     if (!saved) msg.textContent = 'Chưa lưu được vị trí học trên thiết bị này.';
     footer.append(next);
     article.append(body, msg);
