@@ -70,16 +70,113 @@ function category(item){if(!C){const n=item.number;return n>=15&&n<=18||n>=29&&n
  if(/deploy|docker|cloud|architecture|stakeholder|ci\/cd|operations|release/.test(t))return 'fde';
  return 'web';
 }
+function vocabularyRows(item) {
+  const sections = item.sections.filter(section => /Vocabolario|Lessico/i.test(section.title));
+  const rows = [];
+  for (const section of sections) {
+    for (const block of section.blocks.filter(block => block.type === 'table')) {
+      const [header, ...entries] = block.rows;
+      const exampleColumn = header.findIndex(cell => /esempio|ví dụ/i.test(cell));
+      for (const cells of entries) {
+        const [italian, meaning] = cells.map(cell => cell.trim());
+        if (italian && meaning) rows.push({ italian, meaning, example: cells[exampleColumn]?.trim() });
+      }
+    }
+  }
+  return rows;
+}
+
+const vocabulary = C ? null : new Map(items.map(item => [item.number, vocabularyRows(item)]));
+
+function seededShuffle(values, seed) {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(seed ^ seed >>> 15, seed | 1);
+    mixed ^= mixed + Math.imul(mixed ^ mixed >>> 7, mixed | 61);
+    const j = Math.floor(((mixed ^ mixed >>> 14) >>> 0) / 0x100000000 * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const optionKey = value => value.normalize('NFC').toLocaleLowerCase('it')
+  .replace(/[’‘]/g, "'").replace(/[.!?]+$/g, '').trim().replace(/\s+/g, ' ');
+
+function clozeRow(row) {
+  const example = row.example || row.italian;
+  const term = new Set((row.italian.match(/\p{L}+/gu) || []).map(optionKey));
+  const words = [...example.matchAll(/\p{L}+/gu)];
+  const keywords = words.filter(word => word[0].length > 3 && term.has(optionKey(word[0])));
+  const [word] = (keywords.length ? keywords : words).sort((a, b) => b[0].length - a[0].length);
+  const fill = example.slice(0, word.index) + '___' + example.slice(word.index + word[0].length);
+  return { fill, answer: word[0], example };
+}
+
+function italianQuiz(item) {
+  const rows = vocabulary.get(item.number);
+  const first = rows[0];
+  // Short two-column tables already use the Italian sentence as the example.
+  const second = rows.find(row => row !== first && row.example && optionKey(row.meaning) !== optionKey(first.meaning)) || first;
+  const cloze = clozeRow(first);
+  const group = window.LessonSteps.sprint.find(stage => stage.lessons.includes(item.number))?.lessons;
+  const end = [14, 28, 38, 58].find(number => item.number <= number);
+  const start = {14: 1, 28: 15, 38: 29, 58: 39}[end];
+  const nearby = (group || items.filter(other => other.number >= start && other.number <= end).map(other => other.number))
+    .filter(number => number !== item.number).sort((a, b) => Math.abs(a - item.number) - Math.abs(b - item.number));
+
+  function question(id, q, row, value, explain) {
+    const seed = item.number + id;
+    const answer = value(row);
+    const seen = new Set([optionKey(answer)]);
+    const choices = [answer];
+    function addDistractors(candidates) {
+      for (const candidate of candidates) {
+        if (choices.length === 4) break;
+        const option = value(candidate);
+        const key = optionKey(option);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        choices.push(option);
+      }
+    }
+    addDistractors(seededShuffle(rows.filter(candidate => candidate !== row), seed));
+    if (choices.length < 4) addDistractors(nearby.flatMap(number => vocabulary.get(number)));
+    const options = seededShuffle(choices, seed);
+    return { q, options, correct: options.indexOf(answer), explain, id };
+  }
+
+  const meaning = row => row.meaning;
+  const italian = row => row.italian;
+  return [
+    question(0, '«' + first.italian + '» nghĩa là gì?', first, meaning, first.italian + ' nghĩa là «' + first.meaning + '».'),
+    question(1, 'Cụm tiếng Ý nào tương ứng với «' + second.meaning + '»?', second, italian,
+      'Trong bài, «' + second.meaning + '» tương ứng với «' + second.italian + '».'),
+    question(2, 'Điền từ theo câu mẫu: ' + cloze.fill, first, row => clozeRow(row).answer,
+      'Câu mẫu đầy đủ: «' + cloze.example + '»')
+  ];
+}
+
 function quizQuestions(item){
+ if(!C) return italianQuiz(item);
  let bank=quizBank[category(item)]||quizBank.web;
  // Vary order without changing answer correctness.
  let offset=[...labelItem(item)].reduce((a,c)=>a+c.charCodeAt(0),0)%bank.length;
  return bank.slice(offset).concat(bank.slice(0,offset)).map((q,i)=>({q:q[0],options:q[1],correct:q[2],explain:q[3],id:i}));
 }
+function quizSignature(questions) {
+  return JSON.stringify(questions.map(({ q, options, correct }) => [q, options, correct]));
+}
+
+function quizResult(item, questions = quizQuestions(item)) {
+  const saved = state.lpQuiz?.[labelItem(item)];
+  return saved?.signature === quizSignature(questions) ? saved : undefined;
+}
+
 function saveQuiz(item, questions, selected) {
   if (selected.length !== questions.length || !questions.every((q, i) => Number.isInteger(selected[i]) && selected[i] >= 0 && selected[i] < q.options.length)) return;
   const score = questions.filter((q, i) => selected[i] === q.correct).length;
-  (state.lpQuiz ||= {})[labelItem(item)] = { score, total: questions.length, date: today(), answers: [...selected] };
+  (state.lpQuiz ||= {})[labelItem(item)] = { score, total: questions.length, date: today(), answers: [...selected], signature: quizSignature(questions) };
   sync();
   return score;
 }
@@ -89,10 +186,10 @@ function quizPanel(item) {
   const target = document.createElement('div');
   const note = document.createElement('p');
   note.className = 'lp-muted';
-  note.textContent = 'Ba câu ôn chung của nhóm chủ đề. Dùng đáp án và tiêu chí trong bài để đối chiếu bài tập cụ thể.';
+  note.textContent = C ? 'Ba câu ôn chung của nhóm chủ đề.' : 'Ba câu ôn từ vựng và câu mẫu của bài.';
   target.append(note);
 
-  const previous = state.lpQuiz?.[key];
+  const previous = quizResult(item, questions);
   const inputs = questions.map((question, index) => {
     const section = document.createElement('fieldset');
     section.className = 'lp-panel';
@@ -301,5 +398,5 @@ function backup(){
  const target=qs('.lp-page');target.append(button('Tải bản sao lưu JSON',()=>exportData()),button('Mở Tiến độ để nhập JSON',()=>progressView(),'secondary'));
  const date=state.lpBackupReminder||'';const p=document.createElement('p');p.className='lp-muted';p.textContent='Lần nhắc sao lưu gần nhất: '+(date||'chưa có');target.append(p);target.append(button('Đánh dấu đã sao lưu hôm nay',()=>{state.lpBackupReminder=today();sync();p.textContent='Đã ghi nhận hôm nay: '+today()},'secondary'));
 }
-window.LearningPlus={quizView,quizPanel,quizQuestions,saveQuiz,srsView,trips,capstones,backup,readiness};
+window.LearningPlus={quizView,quizPanel,quizQuestions,quizSignature,quizResult,saveQuiz,srsView,trips,capstones,backup,readiness};
 })();

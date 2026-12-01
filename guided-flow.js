@@ -325,11 +325,14 @@
 
   function quizStep(item, step, body, next) {
     const q = step.questions[step.index], key = 'I' + item.number, partialKey = key + '-quiz';
-    const previous = state.lpQuiz?.[key];
+    const quiz = window.LearningPlus;
+    const signature = quiz.quizSignature(step.questions);
+    const previous = quiz.quizResult(item, step.questions);
     const base = JSON.stringify(previous?.answers || []);
-    const draft = readUI(partialKey);
+    const savedDraft = readUI(partialKey);
+    const draft = savedDraft?.signature === signature && savedDraft.base === base ? savedDraft : undefined;
     const choices = Array.from({ length: step.questions.length }, (_, i) =>
-      (draft?.base === base ? draft.choices?.[i] : undefined) ?? previous?.answers?.[i] ?? -1);
+      draft?.choices?.[i] ?? previous?.answers?.[i] ?? -1);
     const form = node('fieldset', 'focus-quiz');
     form.append(node('legend', '', q.q));
     const status = statusLine();
@@ -349,9 +352,9 @@
       input.checked = choices[step.index] === i;
       input.addEventListener('change', () => {
         choices[step.index] = i;
-        writeUI(partialKey, { base, choices });
+        writeUI(partialKey, { signature, base, choices });
         if (choices.every(n => Number.isInteger(n) && n >= 0)) {
-          window.LearningPlus.saveQuiz(item, step.questions, choices);
+          quiz.saveQuiz(item, step.questions, choices);
           writeUI(partialKey, null);
         }
         show();
@@ -359,7 +362,7 @@
       option.append(input, node('span', '', value));
       form.append(option);
     });
-    body.append(node('p', 'focus-hint', 'Câu ' + (step.index + 1) + ' / ' + step.questions.length + ' · Ôn chung của nhóm chủ đề'), form, status);
+    body.append(node('p', 'focus-hint', 'Câu ' + (step.index + 1) + ' / ' + step.questions.length + ' · Ôn từ vựng của bài'), form, status);
     show();
   }
 
@@ -430,7 +433,7 @@
     const scores = node('dl', 'focus-stats');
     const keys = plan.steps.filter(s => s.entry).map(s => s.entry.key);
     const submitted = keys.filter(k => state.answers?.[k]?.status === 'submitted').length;
-    const quiz = state.lpQuiz?.['I' + n];
+    const quiz = window.LearningPlus.quizResult(item);
     const stat = (name, info) => {
       const div = node('div');
       div.append(node('dt', '', name), node('dd', '', info));
