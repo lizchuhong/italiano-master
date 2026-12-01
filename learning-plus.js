@@ -5,8 +5,8 @@ const C=typeof all!=='undefined' && Array.isArray(all);
 const items=C?all:lessons;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qs=(s)=>root.querySelector(s);
-const today=()=>new Date().toISOString().slice(0,10);
-const dayAfter=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const today=()=>localISO();
+const dayAfter=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return localISO(d)};
 function prepareTools() {
   for (const key of ['lpQuiz','lpReview','lpMilestones','lpEvidence','lpTour','lpReadiness']) state[key] ||= {};
 }

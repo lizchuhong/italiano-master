@@ -112,7 +112,7 @@
     }
     const firstVisit = !state.started[n];
     const movedSection = step.stage >= 0 && (old?.id !== 'I' + n || old.section !== step.section || old.index !== current);
-    if (firstVisit) state.started[n] = new Date().toISOString().slice(0, 10);
+    if (firstVisit) state.started[n] = localISO();
     if (step.stage >= 0) {
       if (movedSection) state.reading = { id: 'I' + n, index: current, section: step.section };
       writeUI('I' + n, { section: step.section, key: step.key });
