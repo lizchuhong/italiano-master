@@ -291,6 +291,19 @@
   pronouns.sections[9].blocks[7].text = '1) Le mostrerò la mappa. 2) La accompagnerò all’ingresso. 3) Le invierò la conferma. Cũng có thể dùng hiện tại để nói việc tương lai khi ngữ cảnh đã làm rõ thời gian.';
   relative.sections[8].blocks[0].text = 'A. Completa con che, cui o una forma di luogo adatta';
 
+  window.CURRICULUM.lessons[7].sections[1].blocks.push(
+    heading('Bảng chia imperfetto'),
+    { type: 'table', rows: [
+      ['Ngôi', '-are', '-ere', '-ire', 'essere'],
+      ['io', '-avo', '-evo', '-ivo', 'ero'],
+      ['tu', '-avi', '-evi', '-ivi', 'eri'],
+      ['lui / lei / Lei', '-ava', '-eva', '-iva', 'era'],
+      ['noi', '-avamo', '-evamo', '-ivamo', 'eravamo'],
+      ['voi', '-avate', '-evate', '-ivate', 'eravate'],
+      ['loro', '-avano', '-evano', '-ivano', 'erano'],
+    ] }
+  );
+
   const evidence = {
     19: 'Chọn một địa điểm đã biết. Thuyết minh 3 phút với một dữ kiện có nguồn và một quan sát tại chỗ. Ghi tên nguồn, câu tiếng Ý và chỗ cần kiểm thêm.',
     28: 'Dùng cue card từ bài 16 và ba chặng đã tập. Mời một người đóng vai khách hỏi ít nhất hai câu bạn chưa thấy trước. Lưu bản ghi và ghi hai chỗ cần sửa với mốc thời gian.',

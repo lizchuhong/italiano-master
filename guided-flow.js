@@ -206,7 +206,7 @@
     if (fast) tags.append(chip('Cấp tốc'));
     tags.append(node('span', '', 'Bài ' + n + ' · ' + (finished ? 'Ôn lại' : continuing ? 'Đang học' : 'Bài hiện tại')));
     const title = node('h2', '', item.title);
-    if (n <= 18) title.lang = 'it';
+    if (n <= 18 && !/[ăâđêôơưãĩõũạ-ỹ]/iu.test(item.title.normalize('NFC'))) title.lang = 'it';
     const goal = item.sections[0].blocks.find(b => b.text && !b.text.startsWith('Nắm chủ đề'))?.text;
     card.append(tags, title);
     if (goal) card.append(node('p', 'focus-goal', goal));
