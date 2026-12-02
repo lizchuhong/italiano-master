@@ -21,6 +21,20 @@
     }
   };
   for (const item of lessons) {
+    const extra=data['depth-extras']?.[item.number];
+    if (extra) {
+      if(Object.keys(extra.examples).length) {
+        const table=item.sections.find(s=>/^3\./.test(s.title)).blocks.find(b=>b.type==='table');
+        const [header,...rows]=table.rows;
+        const example=header.findIndex(h=>/ví dụ|esempio/i.test(h)), collocation=header.findIndex(h=>/collocation|chunk/i.test(h));
+        table.rows=[['Italiano','Tiếng Việt','Collocation / Chunk','Esempio completo'],
+          ...rows.map(row=>[row[0],row[1],row[collocation]||'',row[example]||extra.examples[row[0]]||''])];
+      }
+      const script=item.sections.find(s=>/^11\./.test(s.title));
+      const table=script.blocks.find(b=>b.type==='table');
+      table.rows.push(...extra.dialogue);
+      if(script.sampleText && extra.dialogue.length) script.sampleText=table.rows.slice(1).map(row=>row[1]).join(' ');
+    }
     const grammar=data.grammar[item.number];
     if (grammar) {
       const section=item.sections.find(s=>/^2\.\s/.test(s.title));

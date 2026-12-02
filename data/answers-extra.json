@@ -1,0 +1,146 @@
+{
+ "L26:depth-1": {
+  "prompt": "Qual è la ___ della casa?",
+  "answer": "specialità",
+  "alternatives": [],
+  "meaning": "món đặc trưng của quán"
+ },
+ "L26:depth-2": {
+  "prompt": "Si può ordinare un piatto da ___?",
+  "answer": "condividere",
+  "alternatives": [],
+  "meaning": "gọi một món"
+ },
+ "L26:depth-3": {
+  "prompt": "Si può vedere la lista degli ___?",
+  "answer": "ingredienti",
+  "alternatives": [],
+  "meaning": "các thành phần"
+ },
+ "L26:depth-4": {
+  "prompt": "Ho un’allergia alle ___. Può avvisare la cucina?",
+  "answer": "arachidi",
+  "alternatives": [],
+  "meaning": "dị ứng lạc (đậu phộng)"
+ },
+ "L26:depth-5": {
+  "prompt": "C’è un rischio di contaminazione ___?",
+  "answer": "crociata",
+  "alternatives": [],
+  "meaning": "sự nhiễm chéo"
+ },
+ "L26:depth-6": {
+  "prompt": "Quanto è grande una ___?",
+  "answer": "porzione",
+  "alternatives": [],
+  "meaning": "một phần ăn"
+ },
+ "L26:depth-7": {
+  "prompt": "C’è un’alternativa senza ___?",
+  "answer": "carne",
+  "alternatives": [],
+  "meaning": "một lựa chọn thay thế"
+ },
+ "L26:depth-8": {
+  "prompt": "Si può chiedere il ___ al tavolo?",
+  "answer": "conto",
+  "alternatives": [],
+  "meaning": "xin hóa đơn tính tiền"
+ },
+ "L31:depth-1": {
+  "prompt": "Possiamo venire a prendervi in ___? C’è un altro gruppo alle nove.",
+  "answer": "anticipo",
+  "alternatives": [],
+  "meaning": "đến đón quý khách sớm hơn"
+ },
+ "L31:depth-2": {
+  "prompt": "Vi confermerò se possiamo spostare la ___ alle nove.",
+  "answer": "partenza",
+  "alternatives": [],
+  "meaning": "dời giờ khởi hành sang chín giờ"
+ },
+ "L31:depth-3": {
+  "prompt": "L’entrata ___ dell’albergo è sulla sinistra.",
+  "answer": "laterale",
+  "alternatives": [],
+  "meaning": "lối vào bên hông khách sạn"
+ },
+ "L31:depth-4": {
+  "prompt": "Chiederò ___ all’autista prima di cambiare l’orario.",
+  "answer": "conferma",
+  "alternatives": [],
+  "meaning": "hỏi tài xế để xác nhận"
+ },
+ "L31:depth-5": {
+  "prompt": "Può controllare il ___ della prenotazione?",
+  "answer": "numero",
+  "alternatives": [],
+  "meaning": "kiểm tra mã đặt chỗ"
+ },
+ "L31:depth-6": {
+  "prompt": "Le invierò il nuovo ___ per messaggio.",
+  "answer": "indirizzo",
+  "alternatives": [],
+  "meaning": "gửi địa chỉ mới"
+ },
+ "L31:depth-7": {
+  "prompt": "Riceverà l’orario ___ appena avremo la conferma.",
+  "answer": "aggiornato",
+  "alternatives": [],
+  "meaning": "nhận giờ đón đã cập nhật"
+ },
+ "L31:depth-8": {
+  "prompt": "Se le nove non vanno bene, si può mantenere l’orario ___?",
+  "answer": "iniziale",
+  "alternatives": [],
+  "meaning": "giữ nguyên giờ ban đầu"
+ },
+ "L32:depth-1": {
+  "prompt": "C’è un ___ per il trasporto?",
+  "answer": "supplemento",
+  "alternatives": [],
+  "meaning": "phụ phí vận chuyển"
+ },
+ "L32:depth-2": {
+  "prompt": "I biglietti sono ___, quindi bisognerà pagarli a parte.",
+  "answer": "esclusi",
+  "alternatives": [],
+  "meaning": "trả riêng tiền vé"
+ },
+ "L32:depth-3": {
+  "prompt": "Qual è la ___ per i bambini?",
+  "answer": "quota",
+  "alternatives": [],
+  "meaning": "mức giá dành cho trẻ em"
+ },
+ "L32:depth-4": {
+  "prompt": "Qual è il ___ per sei persone?",
+  "answer": "totale",
+  "alternatives": [],
+  "meaning": "tổng tiền cho sáu người"
+ },
+ "L32:depth-5": {
+  "prompt": "Per confermare la prenotazione si può versare un ___?",
+  "answer": "acconto",
+  "alternatives": [],
+  "meaning": "đặt cọc một phần tiền"
+ },
+ "L32:depth-6": {
+  "prompt": "Si può pagare il ___ il giorno della visita?",
+  "answer": "saldo",
+  "alternatives": [],
+  "meaning": "thanh toán phần còn lại vào ngày tham quan"
+ },
+ "L32:depth-7": {
+  "prompt": "Le invierò un ___ con tutte le voci.",
+  "answer": "preventivo",
+  "alternatives": [],
+  "meaning": "bản báo giá có đủ từng khoản"
+ },
+ "L32:depth-8": {
+  "prompt": "Le scriverò per chiedere il prezzo ___.",
+  "answer": "finale",
+  "alternatives": [],
+  "meaning": "hỏi tổng giá phải trả"
+ }
+}

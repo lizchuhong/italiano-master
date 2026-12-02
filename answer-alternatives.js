@@ -16,3 +16,6 @@ window.AnswerAlternatives = {
   'L12:b1-q1': ['nel quale'],
   'L15:b1-q3': ['compreso'],
 };
+for (const [key, drill] of Object.entries(window.ItalianDepth?.['answers-extra'] || {})) {
+  if (drill.alternatives?.length) window.AnswerAlternatives[key]=drill.alternatives;
+}

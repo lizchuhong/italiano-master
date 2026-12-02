@@ -140,6 +140,27 @@
     });
     flush();
     if (!cards.length) cards.push(entry('inizio', 'blocks', { blocks: source.blocks }));
+    const extra=window.ItalianDepth?.['depth-extras']?.[item.number];
+    if(extra && sectionNumber(source)===8) {
+      const prefix='L'+item.number+':';
+      const bank=Object.entries(window.ItalianDepth['answers-extra']).filter(([key])=>key.startsWith(prefix));
+      bank.forEach(([id,drill],i)=>{
+        const key=id.slice(prefix.length);
+        const options=bank.slice(Math.floor(i/4)*4,Math.floor(i/4)*4+4).map(([,d])=>d.answer).sort((a,b)=>a.localeCompare(b,'it'));
+        const context=[{type:'text',text:'Chọn từ phù hợp với tình huống: '+options.join(' · ')}];
+        if(drill.meaning) context.push({type:'text',text:'Cụm cần nhớ: '+drill.meaning});
+        cards.push(entry(key,'question',{title:'Điền từ theo tình huống',number:++number,context,
+          entry:{key:'q:I'+item.number+':'+key,text:drill.prompt},
+          reference:{blocks:[{type:'text',text:drill.answer}],accepted:[drill.answer,...(window.AnswerAlternatives[id] || [])]}}));
+      });
+    }
+    if(extra && sectionNumber(source)===9) {
+      const table=item.sections.find(s=>/^11\./.test(s.title)).blocks.find(b=>b.type==='table');
+      const examples=table.rows.slice(1).filter(([,it,vi])=>it && vi && it.length>22).slice(0,2);
+      cards.unshift(entry('riepilogo','blocks',{title:'Tóm tắt 1 trang',blocks:[
+        {type:'text',text:extra.rule},...examples.map(([,text,translation])=>({type:'text',lang:'it',text,translation})),
+        {type:'text',text:'Lỗi hay gặp · '+extra.mistake}]}));
+    }
     return cards;
   }
 

@@ -1,0 +1,59 @@
+{
+ "4": {
+  "examples": {},
+  "rule": "Dùng si può với động từ nguyên mẫu khi nói về điều được phép. Khi nhắc giờ khởi hành của cả đoàn, dùng dobbiamo + nguyên mẫu.",
+  "mistake": "Sau potete, dùng fare: Qui potete fare fotografie.",
+  "dialogue": [
+   [
+    "Cliente",
+    "D’accordo, sarò qui alle quattordici e trenta.",
+    "Vâng, tôi sẽ có mặt ở đây lúc 14 giờ 30."
+   ]
+  ]
+ },
+ "13": {
+  "examples": {},
+  "rule": "Để báo trước hành trình, chia động từ ở futuro theo chủ ngữ. Với đoàn có cả người nói, dùng ngôi noi: partiremo, visiteremo, rientreremo.",
+  "mistake": "Entro le cinque nghĩa là chậm nhất lúc năm giờ. Verso le cinque chỉ thời gian gần đúng.",
+  "dialogue": [
+   [
+    "Cliente",
+    "Va bene, allora aspettiamo la sua conferma prima di cambiare programma.",
+    "Vâng, vậy chúng tôi sẽ đợi quý vị xác nhận trước khi đổi chương trình."
+   ]
+  ]
+ },
+ "26": {
+  "examples": {
+   "La cucina locale racconta le abitudini quotidiane.": "La cucina locale racconta come si mangia in famiglia.",
+   "Secondo me...": "Secondo me, questa porzione è sufficiente per due.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare quali ingredienti usa la cucina?",
+   "Per esempio...": "Possiamo ordinare, per esempio, un piatto senza carne."
+  },
+  "rule": "Dùng C’è…? để hỏi một món hoặc một lựa chọn có sẵn hay không. Khi khách nói về dị ứng, nhắc lại thành phần và hỏi bếp trước khi xác nhận.",
+  "mistake": "Senza carne chỉ có nghĩa là không có thịt. Nếu khách hỏi về dị ứng, cần hỏi riêng về thành phần và cách chế biến.",
+  "dialogue": []
+ },
+ "31": {
+  "examples": {
+   "Possiamo proporre un orario alternativo, previa conferma.": "Possiamo proporre le nove, previa conferma dell’autista.",
+   "Secondo me...": "Secondo me, è meglio mantenere l’orario iniziale.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare dove dobbiamo aspettare?",
+   "Per esempio...": "Possiamo incontrarci, per esempio, all’entrata laterale."
+  },
+  "rule": "Khi đổi giờ đón, phân biệt đề xuất (possiamo…) với xác nhận (le confermerò…). Đọc lại cả giờ lẫn lối vào để khách biết chính xác nơi chờ.",
+  "mistake": "In anticipo là sớm hơn giờ hẹn. Dùng in ritardo khi xe đến muộn.",
+  "dialogue": []
+ },
+ "32": {
+  "examples": {
+   "Il preventivo specifica i servizi inclusi ed esclusi.": "Il preventivo indica il costo dei biglietti.",
+   "Secondo me...": "Secondo me, il totale va scritto in fondo.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare che cosa comprende il prezzo?",
+   "Per esempio...": "Il trasferimento, per esempio, si paga a parte."
+  },
+  "rule": "Khi báo giá, phân biệt la quota per persona với il totale per il gruppo. Nêu riêng tiền cọc, số còn lại và dịch vụ phải trả thêm.",
+  "mistake": "Un acconto là khoản trả trước. Il saldo là phần tiền còn lại, vì vậy hãy ghi số tiền bên cạnh từng mục.",
+  "dialogue": []
+ }
+}

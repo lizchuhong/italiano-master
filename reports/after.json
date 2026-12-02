@@ -1,12 +1,12 @@
 {
-  "meanSteps": 29.28,
+  "meanSteps": 29.38,
   "medianSteps": 28,
-  "medianCharacters": 586,
-  "referenced": 380,
-  "auto": 70,
-  "questions": 854,
+  "medianCharacters": 587,
+  "referenced": 404,
+  "auto": 94,
+  "questions": 878,
   "vocabulary": 504,
-  "passing": 8,
+  "passing": 13,
   "pos": {
     "adj": 12,
     "phrase": 295,

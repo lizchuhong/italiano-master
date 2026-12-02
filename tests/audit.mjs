@@ -493,6 +493,32 @@ try {
     return old.length+' bookmark';
   });
 
+  await check('P3 các bài đã bổ sung đạt ngưỡng, ví dụ và đáp án thật', async () => {
+    const result=await page.evaluate(()=>{
+      const added=window.ItalianDepth['depth-extras'];
+      for(const n of Object.keys(added).map(Number)) {
+        const l=lessons.find(l=>l.number===n), plan=LessonSteps.make(l);
+        const words=plan.steps.filter(s=>s.kind==='vocab');
+        const dialogue=l.sections.find(s=>/^11\./.test(s.title)).blocks.find(b=>b.type==='table').rows;
+        if(words.length<12 || dialogue.length<8 || !words.every(s=>s.row.length===4&&s.row[3]?.trim()&&VocabMeta.get(n,s.row[0]))) throw Error('Thiếu từ/ví dụ/hội thoại ở bài '+n);
+        const summary=plan.steps.find(s=>s.key==='riepilogo');
+        if(summary?.blocks.filter(b=>b.lang==='it'&&b.translation).length!==2) throw Error('Tóm tắt bài '+n);
+        const drills=plan.steps.filter(s=>s.kind==='question'&&s.key.startsWith('depth-'));
+        if(n>18 && drills.length<8) throw Error('Thiếu câu tự chấm ở bài '+n);
+        for(const s of drills) if(!s.reference.accepted.every(a=>LessonSteps.matchesAnswer(a,s)) || LessonSteps.matchesAnswer('xyz',s))
+          throw Error('Đáp án bài '+n+' '+s.key);
+      }
+      return Object.keys(added).length;
+    });
+    const rows=readFileSync(join(root,'reports/depth-after.txt'),'utf8').trim().split('\n').slice(1);
+    const added=JSON.parse(readFileSync(join(root,'data/depth-extras.json')));
+    for(const row of rows) {
+      const [id,v,d,c]=row.split(' | ').map(Number);
+      if(added[id]) assert(v>=12&&d>=7&&c>=6,'Bài chưa đạt '+id);
+    }
+    return result+' bài';
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);
