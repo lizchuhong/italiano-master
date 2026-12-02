@@ -1,0 +1,103 @@
+{
+ "38": {
+  "examples": [
+   "Presento il percorso e rispondo alle domande alla fine.",
+   "Secondo me, le informazioni sul ritorno vanno date prima dei saluti.",
+   "Potrebbe spiegare quali soste sono comprese nella visita?",
+   "Posso citare, per esempio, la scheda del museo."
+  ],
+  "targets": [
+   "tema",
+   "soste|tappe",
+   "compreso|incluso",
+   "fonte",
+   "ipotesi",
+   "filo",
+   "ritorno",
+   "durata"
+  ],
+  "rule": "Ở bài thi 45 phút, mở bằng chủ đề và các điểm dừng. Khi khách hỏi khó, xác định nguồn rồi dùng riprendere il filo để quay về phần thuyết minh.",
+  "mistake": "Un’ipotesi là giả thuyết. Khi thông tin mới là giả thuyết, đừng giới thiệu bằng è un fatto."
+ },
+ "48": {
+  "examples": [
+   "La visita collega il mercato alla storia del quartiere.",
+   "Secondo me, basta una frase per passare alla seconda tappa.",
+   "Potrebbe spiegare come si torna al punto di ritrovo?",
+   "Per esempio, possiamo osservare la facciata prima di entrare."
+  ],
+  "targets": [
+   "successiva",
+   "dettaglio",
+   "tema",
+   "osservazione",
+   "secondario",
+   "margine",
+   "sosta",
+   "copione"
+  ],
+  "rule": "Để nối các điểm dừng trong tour dài, lấy một chi tiết nhìn thấy ở điểm hiện tại và gợi chủ đề kế tiếp. Chuẩn bị trước một giai thoại có thể rút ngắn.",
+  "mistake": "Khoảng dự phòng là minuti di margine. Đừng phân hết thời gian cho phần nói rồi mới cộng thời gian đi bộ."
+ },
+ "49": {
+  "examples": [
+   "Rispondo con un esempio quando la domanda è imprevista.",
+   "Secondo me, questa risposta contiene troppe informazioni.",
+   "Potrebbe spiegare quale parte della domanda devo chiarire?",
+   "Posso riascoltare, per esempio, il minuto in cui ho esitato."
+  ],
+  "targets": [
+   "domanda",
+   "concreto",
+   "minuto",
+   "risposte",
+   "linguistici",
+   "verificata",
+   "valutazione",
+   "debole"
+  ],
+  "rule": "Sau phần hỏi đáp, ghi lại phút bạn ngập ngừng. Nghe lại để phân biệt chỗ thiếu từ tiếng Ý với chỗ cần kiểm chứng dữ kiện, rồi tập lại đúng đoạn đó.",
+  "mistake": "Với la data, nói dopo averla verificata. Đại từ la đứng trước phân từ nên verificata hòa hợp với data."
+ },
+ "55": {
+  "examples": [
+   "Mantengo un ritmo regolare anche durante la salita.",
+   "Secondo me, qui serve una pausa più lunga.",
+   "Potrebbe spiegare dove ci ritroviamo dopo la pausa?",
+   "Per esempio, ci possiamo ritrovare davanti all’uscita."
+  ],
+  "targets": [
+   "tempi",
+   "pausa",
+   "affollato",
+   "partecipanti",
+   "passo",
+   "copione",
+   "uscita",
+   "breve|corta"
+  ],
+  "rule": "Trong tour 60 phút, kiểm tra thời gian ở giữa hành trình. Trước giờ nghỉ, báo điểm tập trung và giờ hẹn. Khi đoàn quay lại, đếm khách rồi mới tiếp tục.",
+  "mistake": "Il passo của đoàn là tốc độ bước chân. Trong adattare il passo al gruppo, dùng al trước gruppo."
+ },
+ "56": {
+  "examples": [
+   "Simulo il saluto iniziale senza leggere gli appunti.",
+   "Secondo me, devo rendere più chiara la risposta finale.",
+   "Potrebbe spiegare quale passaggio della prova devo ripetere?",
+   "Posso simulare, per esempio, un ritardo di dieci minuti."
+  ],
+  "targets": [
+   "ritardo",
+   "appunti",
+   "saluto",
+   "ospite",
+   "fine",
+   "chiara",
+   "errori",
+   "cronometro"
+  ],
+  "rule": "Giữ trải nghiệm thi thử giống tour thật: mở lời, xử lý một sự cố và một câu hỏi khó, rồi kết thúc đúng giờ. Nghe lại toàn bộ và chọn hai lỗi cụ thể để sửa.",
+  "mistake": "Alla fine chỉ phần cuối. Dall’inizio alla fine diễn tả toàn bộ khoảng thời gian bạn cần ghi âm."
+ }
+}
+

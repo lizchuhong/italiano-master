@@ -136,6 +136,17 @@
   "mistake": "Un acconto là khoản trả trước. Il saldo là phần tiền còn lại, vì vậy hãy ghi số tiền bên cạnh từng mục.",
   "dialogue": []
  },
+ "38": {
+  "examples": {
+   "Presento un tour completo con spiegazioni e domande.": "Presento il percorso e rispondo alle domande alla fine.",
+   "Secondo me...": "Secondo me, le informazioni sul ritorno vanno date prima dei saluti.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare quali soste sono comprese nella visita?",
+   "Per esempio...": "Posso citare, per esempio, la scheda del museo."
+  },
+  "rule": "Ở bài thi 45 phút, mở bằng chủ đề và các điểm dừng. Khi khách hỏi khó, xác định nguồn rồi dùng riprendere il filo để quay về phần thuyết minh.",
+  "mistake": "Un’ipotesi là giả thuyết. Khi thông tin mới là giả thuyết, đừng giới thiệu bằng è un fatto.",
+  "dialogue": []
+ },
  "43": {
   "examples": {
    "Capisco il problema e cerco una soluzione praticabile.": "Capisco il problema: controlliamo insieme l’orario comunicato.",
@@ -156,6 +167,50 @@
   },
   "rule": "Để trả lời về giờ mở cửa, xác định đúng ngày, kiểm nguồn chính thức rồi phân biệt giờ đóng cửa với giờ nhận khách cuối. Báo lại cho khách qua kênh đã hẹn.",
   "mistake": "L’ultimo ingresso là thời điểm khách được vào lần cuối. La chiusura là khi điểm tham quan đóng cửa.",
+  "dialogue": []
+ },
+ "48": {
+  "examples": {
+   "La visita collega luoghi, storie e vita quotidiana.": "La visita collega il mercato alla storia del quartiere.",
+   "Secondo me...": "Secondo me, basta una frase per passare alla seconda tappa.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare come si torna al punto di ritrovo?",
+   "Per esempio...": "Per esempio, possiamo osservare la facciata prima di entrare."
+  },
+  "rule": "Để nối các điểm dừng trong tour dài, lấy một chi tiết nhìn thấy ở điểm hiện tại và gợi chủ đề kế tiếp. Chuẩn bị trước một giai thoại có thể rút ngắn.",
+  "mistake": "Khoảng dự phòng là minuti di margine. Đừng phân hết thời gian cho phần nói rồi mới cộng thời gian đi bộ.",
+  "dialogue": []
+ },
+ "49": {
+  "examples": {
+   "Rispondo con chiarezza anche alle domande impreviste.": "Rispondo con un esempio quando la domanda è imprevista.",
+   "Secondo me...": "Secondo me, questa risposta contiene troppe informazioni.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare quale parte della domanda devo chiarire?",
+   "Per esempio...": "Posso riascoltare, per esempio, il minuto in cui ho esitato."
+  },
+  "rule": "Sau phần hỏi đáp, ghi lại phút bạn ngập ngừng. Nghe lại để phân biệt chỗ thiếu từ tiếng Ý với chỗ cần kiểm chứng dữ kiện, rồi tập lại đúng đoạn đó.",
+  "mistake": "Với la data, nói dopo averla verificata. Đại từ la đứng trước phân từ nên verificata hòa hợp với data.",
+  "dialogue": []
+ },
+ "55": {
+  "examples": {
+   "Mantengo un ritmo chiaro e lascio spazio alle domande.": "Mantengo un ritmo regolare anche durante la salita.",
+   "Secondo me...": "Secondo me, qui serve una pausa più lunga.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare dove ci ritroviamo dopo la pausa?",
+   "Per esempio...": "Per esempio, ci possiamo ritrovare davanti all’uscita."
+  },
+  "rule": "Trong tour 60 phút, kiểm tra thời gian ở giữa hành trình. Trước giờ nghỉ, báo điểm tập trung và giờ hẹn. Khi đoàn quay lại, đếm khách rồi mới tiếp tục.",
+  "mistake": "Il passo của đoàn là tốc độ bước chân. Trong adattare il passo al gruppo, dùng al trước gruppo.",
+  "dialogue": []
+ },
+ "56": {
+  "examples": {
+   "Simulo la prova finale in condizioni realistiche.": "Simulo il saluto iniziale senza leggere gli appunti.",
+   "Secondo me...": "Secondo me, devo rendere più chiara la risposta finale.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare quale passaggio della prova devo ripetere?",
+   "Per esempio...": "Posso simulare, per esempio, un ritardo di dieci minuti."
+  },
+  "rule": "Giữ trải nghiệm thi thử giống tour thật: mở lời, xử lý một sự cố và một câu hỏi khó, rồi kết thúc đúng giờ. Nghe lại toàn bộ và chọn hai lỗi cụ thể để sửa.",
+  "mistake": "Alla fine chỉ phần cuối. Dall’inizio alla fine diễn tả toàn bộ khoảng thời gian bạn cần ghi âm.",
   "dialogue": []
  }
 }

@@ -489,5 +489,251 @@
   "answer": "link",
   "alternatives": [],
   "meaning": "gửi liên kết tới trang giờ mở cửa"
+ },
+ "L38:depth-1": {
+  "prompt": "Introdurrò il ___ della visita al punto di partenza.",
+  "answer": "tema",
+  "alternatives": [],
+  "meaning": "giới thiệu chủ đề chuyến tham quan"
+ },
+ "L38:depth-2": {
+  "prompt": "Vi annuncerò le ___ prima di partire.",
+  "answer": "soste",
+  "alternatives": [
+   "tappe"
+  ],
+  "meaning": "thông báo các điểm dừng cho đoàn"
+ },
+ "L38:depth-3": {
+  "prompt": "Verificherò ciò che è ___ nel prezzo.",
+  "answer": "compreso",
+  "alternatives": [
+   "incluso"
+  ],
+  "meaning": "xác minh những gì đã bao gồm"
+ },
+ "L38:depth-4": {
+  "prompt": "Posso citare la ___ di un dato se il riferimento è chiaro.",
+  "answer": "fonte",
+  "alternatives": [],
+  "meaning": "nêu nguồn của một dữ kiện"
+ },
+ "L38:depth-5": {
+  "prompt": "È importante distinguere un fatto da un’___.",
+  "answer": "ipotesi",
+  "alternatives": [],
+  "meaning": "phân biệt sự thật với giả thuyết"
+ },
+ "L38:depth-6": {
+  "prompt": "Dopo la domanda riprenderò il ___ del racconto.",
+  "answer": "filo",
+  "alternatives": [],
+  "meaning": "quay lại mạch kể chuyện"
+ },
+ "L38:depth-7": {
+  "prompt": "Concluderò con le informazioni pratiche per il ___.",
+  "answer": "ritorno",
+  "alternatives": [],
+  "meaning": "kết thúc bằng thông tin thiết thực"
+ },
+ "L38:depth-8": {
+  "prompt": "Controllerò la ___ della prova con un timer.",
+  "answer": "durata",
+  "alternatives": [],
+  "meaning": "kiểm tra thời lượng buổi thi"
+ },
+ "L48:depth-1": {
+  "prompt": "Collegherò una tappa alla ___ con una frase breve.",
+  "answer": "successiva",
+  "alternatives": [],
+  "meaning": "nối nội dung điểm dừng này với điểm tiếp theo"
+ },
+ "L48:depth-2": {
+  "prompt": "Partirò da un ___ visibile sulla facciata.",
+  "answer": "dettaglio",
+  "alternatives": [],
+  "meaning": "bắt đầu từ một chi tiết có thể nhìn thấy"
+ },
+ "L48:depth-3": {
+  "prompt": "Svilupperò il ___ della vita quotidiana in tre tappe.",
+  "answer": "tema",
+  "alternatives": [],
+  "meaning": "triển khai một chủ đề qua ba điểm dừng"
+ },
+ "L48:depth-4": {
+  "prompt": "Alternerò racconto e ___ per coinvolgere il gruppo.",
+  "answer": "osservazione",
+  "alternatives": [],
+  "meaning": "xen kẽ lời kể với quan sát thực tế"
+ },
+ "L48:depth-5": {
+  "prompt": "Se siamo in ritardo, taglierò un aneddoto ___.",
+  "answer": "secondario",
+  "alternatives": [],
+  "meaning": "bỏ bớt một mẩu chuyện phụ"
+ },
+ "L48:depth-6": {
+  "prompt": "Terrò cinque minuti di ___ per gli imprevisti.",
+  "answer": "margine",
+  "alternatives": [],
+  "meaning": "để dư năm phút"
+ },
+ "L48:depth-7": {
+  "prompt": "Dove ritroverò il gruppo dopo la ___?",
+  "answer": "sosta",
+  "alternatives": [],
+  "meaning": "gặp lại đoàn sau khi dừng nghỉ"
+ },
+ "L48:depth-8": {
+  "prompt": "Proverò il ___ a voce alta prima di registrare il tour.",
+  "answer": "copione",
+  "alternatives": [],
+  "meaning": "tập đọc kịch bản thành tiếng"
+ },
+ "L49:depth-1": {
+  "prompt": "Riformulerò la ___ imprevista per capire se ho capito bene.",
+  "answer": "domanda",
+  "alternatives": [],
+  "meaning": "diễn đạt lại một câu hỏi bất ngờ"
+ },
+ "L49:depth-2": {
+  "prompt": "Risponderò con un esempio ___ tratto dalla visita.",
+  "answer": "concreto",
+  "alternatives": [],
+  "meaning": "trả lời bằng một ví dụ cụ thể"
+ },
+ "L49:depth-3": {
+  "prompt": "Segnerò il ___ in cui ho esitato nella registrazione.",
+  "answer": "minuto",
+  "alternatives": [],
+  "meaning": "ghi mốc phút lúc bị ngập ngừng"
+ },
+ "L49:depth-4": {
+  "prompt": "Misurerò il tempo delle ___ durante la prova.",
+  "answer": "risposte",
+  "alternatives": [],
+  "meaning": "đo thời lượng trả lời"
+ },
+ "L49:depth-5": {
+  "prompt": "Durante l’ascolto separerò i dubbi ___ dai dubbi sui fatti.",
+  "answer": "linguistici",
+  "alternatives": [],
+  "meaning": "tách chỗ chưa chắc về cách diễn đạt khỏi chỗ chưa chắc về dữ kiện"
+ },
+ "L49:depth-6": {
+  "prompt": "Se la data non è certa, risponderò dopo averla ___.",
+  "answer": "verificata",
+  "alternatives": [],
+  "meaning": "hẹn trả lời sau khi xác minh"
+ },
+ "L49:depth-7": {
+  "prompt": "Rileggerò la scheda di ___ dopo aver ascoltato la registrazione.",
+  "answer": "valutazione",
+  "alternatives": [],
+  "meaning": "đọc lại phiếu đánh giá"
+ },
+ "L49:depth-8": {
+  "prompt": "Proverò di nuovo il passaggio più ___ prima del prossimo tour.",
+  "answer": "debole",
+  "alternatives": [],
+  "meaning": "luyện lại đoạn yếu nhất"
+ },
+ "L55:depth-1": {
+  "prompt": "A metà percorso controllerò se abbiamo rispettato i ___.",
+  "answer": "tempi",
+  "alternatives": [],
+  "meaning": "kiểm tra nhịp của tour khi đi được nửa tuyến"
+ },
+ "L55:depth-2": {
+  "prompt": "Fisserò un’ora per la ___ prima di partire.",
+  "answer": "pausa",
+  "alternatives": [],
+  "meaning": "ấn định giờ nghỉ"
+ },
+ "L55:depth-3": {
+  "prompt": "Se il cortile è ___, resteremo lì meno a lungo.",
+  "answer": "affollato",
+  "alternatives": [],
+  "meaning": "giảm thời gian ở điểm dừng đông người"
+ },
+ "L55:depth-4": {
+  "prompt": "Conterò i ___ dopo la pausa.",
+  "answer": "partecipanti",
+  "alternatives": [],
+  "meaning": "đếm số khách sau giờ nghỉ"
+ },
+ "L55:depth-5": {
+  "prompt": "Adatterò il ___ al gruppo durante la salita.",
+  "answer": "passo",
+  "alternatives": [],
+  "meaning": "điều chỉnh tốc độ đi bộ theo đoàn"
+ },
+ "L55:depth-6": {
+  "prompt": "Descriverò l’oggetto senza ___ durante la seconda tappa.",
+  "answer": "copione",
+  "alternatives": [],
+  "meaning": "mô tả một hiện vật mà không đọc kịch bản"
+ },
+ "L55:depth-7": {
+  "prompt": "Riunirò tutti davanti all’___ dopo la visita.",
+  "answer": "uscita",
+  "alternatives": [],
+  "meaning": "tập hợp mọi người trước lối ra"
+ },
+ "L55:depth-8": {
+  "prompt": "Se siete d’accordo, la sosta sarà più ___.",
+  "answer": "breve",
+  "alternatives": [
+   "corta"
+  ],
+  "meaning": "thống nhất nghỉ ngắn hơn"
+ },
+ "L56:depth-1": {
+  "prompt": "Simulerò un ___ alla partenza durante la prova.",
+  "answer": "ritardo",
+  "alternatives": [],
+  "meaning": "mô phỏng việc khởi hành trễ"
+ },
+ "L56:depth-2": {
+  "prompt": "Farò l’apertura senza leggere gli ___.",
+  "answer": "appunti",
+  "alternatives": [],
+  "meaning": "mở đầu buổi tour mà không đọc kịch bản"
+ },
+ "L56:depth-3": {
+  "prompt": "Proverò il ___ finale prima della simulazione.",
+  "answer": "saluto",
+  "alternatives": [],
+  "meaning": "tập lời chào kết thúc"
+ },
+ "L56:depth-4": {
+  "prompt": "Durante la prova un collega farà la parte di un ___.",
+  "answer": "ospite",
+  "alternatives": [],
+  "meaning": "đóng vai khách tham quan"
+ },
+ "L56:depth-5": {
+  "prompt": "Registrerò la prova dall’inizio alla ___.",
+  "answer": "fine",
+  "alternatives": [],
+  "meaning": "ghi âm buổi thi thử từ đầu tới cuối"
+ },
+ "L56:depth-6": {
+  "prompt": "Valuterò se la risposta alla domanda difficile è stata ___.",
+  "answer": "chiara",
+  "alternatives": [],
+  "meaning": "đánh giá độ rõ ràng của câu trả lời cho câu hỏi khó"
+ },
+ "L56:depth-7": {
+  "prompt": "Riascolterò l’audio e annoterò due ___ da correggere per primi.",
+  "answer": "errori",
+  "alternatives": [],
+  "meaning": "ghi hai lỗi cần sửa trước"
+ },
+ "L56:depth-8": {
+  "prompt": "Ripeterò la simulazione con il ___.",
+  "answer": "cronometro",
+  "alternatives": [],
+  "meaning": "làm lại bài thi thử có bấm giờ"
  }
 }
