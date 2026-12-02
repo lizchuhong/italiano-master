@@ -255,7 +255,7 @@
   }
 
   function sourceList(sources) {
-    const box = details('Nguồn tham khảo');
+    const box = node('div', 'focus-source-list');
     const list = node('ul');
     for (const [name, url] of sources) {
       const li = node('li'), a = link(name, url);
@@ -281,7 +281,7 @@
     return el;
   }
   function notesFor(item, section, plan) {
-    const box = details('Ghi chú theo mục');
+    const box = node('div', 'focus-notes-form');
     const select = node('select');
     const selectLabel = node('label', '', 'Mục đang ghi chú');
     selectLabel.append(select);
@@ -405,12 +405,13 @@
   }
 
   function contents(item, plan, step) {
-    const box = details('Mục lục bài và tài liệu', 'focus-disclosure focus-toc');
+    const box = node('div', 'focus-toc');
     const all = [...plan.steps, ...plan.extras];
     [...stages, 'Tài liệu và bài luyện thêm'].forEach((name, i) => {
       const stage = i === stages.length ? -1 : i, links = all.filter(s => s.stage === stage);
       if (!links.length) return;
       const group = details(name, 'focus-toc-group');
+      group.open = stage === step.stage;
       const seen = new Set();
       for (const s of links) {
         const separate = ['quiz', 'tour', 'pronunciation', 'recorder', 'rehearsal', 'checklist'].includes(s.kind);
@@ -600,6 +601,81 @@
     root.append(card);
   }
 
+  function lessonTools(item, plan, step, source) {
+    if (['quiz', 'question', 'recorder', 'pronunciation', 'tour', 'rehearsal'].includes(step.kind)) return;
+    const tools = node('aside', 'focus-lesson-tools');
+    tools.setAttribute('aria-label', 'Công cụ phụ của bài học');
+    const chips = node('div', 'focus-tool-chips');
+    tools.append(node('p', 'focus-tools-label', 'Tùy chọn · không bắt buộc để học'), chips);
+    const panel = node('dialog', 'focus-more-sheet focus-tool-sheet');
+    panel.id = 'focus-lesson-tool-sheet';
+    panel.setAttribute('role', 'dialog');
+    const heading = node('h2');
+    const close = button('✕', () => panel.close(), 'secondary focus-tool-close');
+    close.setAttribute('aria-label', 'Đóng công cụ phụ');
+    const top = node('div', 'focus-sheet-header');
+    top.append(heading, close);
+    const body = node('div', 'focus-tool-panel-body');
+    panel.append(top, body);
+    let opener;
+    panel.addEventListener('close', () => {
+      opener?.setAttribute('aria-expanded', 'false');
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    });
+    panel.addEventListener('click', event => {
+      if (event.target !== panel) return;
+      const bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
+    });
+    function chipFor(symbol, label, title, render) {
+      const chip = button('', () => {
+        opener = chip;
+        heading.textContent = title;
+        panel.setAttribute('aria-label', title);
+        body.replaceChildren(render());
+        panel.showModal();
+        panel.scrollTop = 0;
+        chip.setAttribute('aria-expanded', 'true');
+        close.focus();
+      }, 'secondary focus-tool-chip');
+      const icon = node('span', '', symbol);
+      icon.setAttribute('aria-hidden', 'true');
+      chip.append(icon, node('span', '', label));
+      chip.setAttribute('aria-haspopup', 'dialog');
+      chip.setAttribute('aria-controls', panel.id);
+      chip.setAttribute('aria-expanded', 'false');
+      chips.append(chip);
+      return chip;
+    }
+    chipFor('📑', 'Mục lục', 'Mục lục bài và tài liệu', () => contents(item, plan, step));
+    const note = chipFor('✏️', 'Ghi chú', 'Ghi chú theo mục', () => notesFor(item, step.section, plan));
+    const key = 'lesson-' + item.number + '-' + step.section;
+    const updateNote = () => {
+      const hasNote = Boolean(String(state.notes[key] ?? '').trim());
+      note.toggleAttribute('data-has-note', hasNote);
+      note.setAttribute('aria-label', hasNote ? 'Ghi chú, mục này đã có ghi chú' : 'Ghi chú');
+    };
+    updateNote();
+    body.addEventListener('input', event => {
+      if (event.target.id === 'study-note') updateNote();
+    });
+    if (source.sources?.length) chipFor('🔗', 'Nguồn', 'Nguồn tham khảo', () => sourceList(source.sources));
+    if (!state.ui?.hintDismissed) {
+      const hint = node('div', 'focus-tools-tip');
+      hint.append(node('span', '', 'Chỉ cần đọc thẻ và bấm Tiếp tục. Mục lục, ghi chú, nguồn là công cụ phụ.'),
+        button('Đã hiểu', () => {
+          (state.ui ||= {}).hintDismissed = true;
+          persist();
+          hint.remove();
+          chips.firstElementChild.focus();
+        }));
+      tools.append(hint);
+    }
+    tools.append(panel);
+    return tools;
+  }
+
   function reader(item, plan, step, focus) {
     const n = item.number, supplementary = step.stage < 0;
     const words = plan.steps.filter(candidate => candidate.kind === 'vocab');
@@ -678,10 +754,10 @@
     if (!saved) msg.textContent = 'Chưa lưu được vị trí học trên thiết bị này.';
     footer.append(next);
     article.append(body, msg);
-    const tools = node('div', 'focus-lesson-tools');
-    tools.append(contents(item, plan, step), notesFor(item, step.section, plan));
-    if (source.sources?.length) tools.append(sourceList(source.sources));
-    shell.append(info, article, tools, footer);
+    shell.append(info, article);
+    const tools = lessonTools(item, plan, step, source);
+    if (tools) shell.append(tools);
+    shell.append(footer);
     root.append(shell);
     if (focus) title.focus({ preventScroll: true });
   }

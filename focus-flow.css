@@ -66,7 +66,6 @@ body[data-academy] .focus-disclosure, body[data-academy] .focus-toc-group {
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
 }
 :is(.focus-disclosure,.focus-toc-group)[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
-.focus-lesson-tools { display: grid; gap: 8px; }
 .focus-reader { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; min-height: calc(100svh - 104px); }
 .focus-mini-title { margin-bottom: 12px; font-size: .86rem; line-height: 1.35; color: var(--muted-ink); }
 .focus-mini-title strong { color: var(--ink); white-space: nowrap; }
@@ -90,7 +89,6 @@ body[data-academy] .focus-disclosure, body[data-academy] .focus-toc-group {
 .focus-vocab dt { margin-top: 10px; color: var(--muted-ink); font-size: .88rem; font-weight: 620; }
 .focus-vocab dd { margin: 0; }
 .focus-vocab dt:first-child { margin-top: 0; }
-.focus-lesson-tools { align-content: start; }
 .focus-disclosure[open] > :not(summary) { margin: 5px 14px 12px; }
 .focus-toc-group[open] > .focus-toc-link { display: block; padding: 9px 14px; min-height: 44px; }
 .focus-toc-link[aria-current] { font-weight: 700; background: var(--tint); }
@@ -232,7 +230,7 @@ body[data-academy] .focus-sheet-link {
   background: var(--tint); color: var(--ink); font-size: .88rem; font-weight: 680; text-decoration: none;
 }
 body[data-academy] .focus-sheet-link:hover { background: #d9ebdc; }
-.focus-footer { bottom: var(--focus-nav-height); padding-bottom: 10px; }
+.focus-footer { grid-row: 4; bottom: var(--focus-nav-height); padding-bottom: 10px; }
 .focus-reader { min-height: calc(100svh - var(--focus-nav-height) - 86px); }
 
 /* Lesson stages and active learning */
@@ -280,3 +278,31 @@ body[data-academy] .focus-vocab-flags [aria-pressed="true"] { background: #dcefe
 @media (prefers-reduced-motion: no-preference) {
   .focus-feedback[data-result="right"] { animation: focus-correct 210ms ease-out; }
 }
+
+/* Optional actions stay separate from the current step. */
+.focus-lesson-tools {
+  align-self: start; display: grid; gap: 5px; padding: 8px 10px;
+  border: 1px solid #e0e8df; border-radius: 11px; background: #f0f4ef;
+}
+.focus-tools-label { margin: 0; color: var(--muted-ink); font-size: .78rem; font-weight: 680; }
+.focus-tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+body[data-academy] .focus-tool-chip {
+  min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 675;
+}
+.focus-tool-chip[data-has-note]::after {
+  content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: #176344;
+}
+.focus-tools-tip {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  margin-top: 2px; padding-top: 5px; border-top: 1px solid #d9e5db; color: var(--muted-ink);
+  font-size: .79rem; line-height: 1.38;
+}
+body[data-academy] .focus-tools-tip button { flex: none; min-height: 44px; padding: 5px 9px; font-size: .78rem; }
+.focus-tool-sheet { overscroll-behavior: contain; }
+body[data-academy] .focus-tool-close { min-width: 44px; min-height: 44px; padding: 4px; }
+.focus-tool-panel-body { overflow-wrap: anywhere; }
+.focus-tool-panel-body :is(.focus-toc, .focus-notes-form) { display: grid; gap: 8px; }
+.focus-tool-panel-body select, .focus-tool-panel-body textarea { width: 100%; min-height: 44px; }
+.focus-source-list ul { padding-left: 1.35em; }
+.focus-source-list a { display: inline-flex; min-height: 44px; align-items: center; }

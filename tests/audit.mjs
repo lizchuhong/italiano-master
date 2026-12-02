@@ -318,6 +318,82 @@ try {
     assert.deepEqual(errors, []);
   });
 
+  if (through >= 5) await check('Công cụ phụ ở 390×844 và 1280×800', async () => {
+    const { content, vocab, key } = await page.evaluate(() => {
+      const item = lessons[0], steps = LessonSteps.make(item).steps;
+      const target = steps.find(s => s.kind === 'blocks' && s.stage === 0 && item.sections[s.section].sources?.length);
+      const first = steps.find(s => s.kind === 'vocab');
+      const hash = s => '#bai/I' + item.number + '/' + s.section + '/' + s.key;
+      return { content: hash(target), vocab: hash(first), key: 'lesson-1-' + target.section };
+    });
+    const tools = page.locator('.focus-lesson-tools');
+    const table = tools.getByRole('button', { name: 'Mục lục', exact: true });
+    const notes = tools.getByRole('button', { name: /^Ghi chú/ });
+    const source = tools.getByRole('button', { name: 'Nguồn', exact: true });
+    const noteText = 'Ôn căn cứ của ví dụ này.';
+    for (const [width, height] of [[390, 844], [1280, 800]]) {
+      await page.setViewportSize({ width, height });
+      await go(content);
+      assert.equal(await tools.count(), 1);
+      assert.match(await tools.locator('.focus-tools-label').innerText(), /không bắt buộc để học/);
+      assert.equal(await tools.locator('details').count(), 0);
+      const chips = tools.locator('.focus-tool-chip');
+      assert.equal(await chips.count(), 3);
+      assert(await chips.evaluateAll(buttons => buttons.every(button =>
+        button.tagName === 'BUTTON' && button.getAttribute('aria-haspopup') === 'dialog' &&
+        button.offsetHeight >= 44 && button.offsetWidth >= 44)), 'Chip chưa đủ 44px hoặc thiếu aria-haspopup');
+      const hint = tools.getByRole('button', { name: 'Đã hiểu', exact: true });
+      if (width === 390) {
+        assert(await hint.isVisible(), 'Thiếu gợi ý lần đầu');
+        await hint.click();
+        assert.equal(await page.evaluate(() => state.ui.hintDismissed), true);
+      }
+      const articleBefore = await card.boundingBox();
+      await table.click();
+      const toc = page.getByRole('dialog', { name: 'Mục lục bài và tài liệu' });
+      await toc.waitFor({ state: 'visible' });
+      assert.equal((await card.boundingBox()).height, articleBefore.height);
+      await page.keyboard.press('Escape');
+      await toc.waitFor({ state: 'hidden' });
+      assert.equal(await table.evaluate(button => document.activeElement === button), true);
+      await table.click();
+      await toc.locator('a[href="' + vocab + '"]').click();
+      assert(page.url().endsWith(vocab), 'Mục lục không mở đúng mục từ vựng');
+      await go(content);
+      await notes.click();
+      const form = page.getByRole('dialog', { name: 'Ghi chú theo mục' });
+      const field = form.locator('#study-note');
+      if (width === 390) await field.fill(noteText);
+      assert.equal(await field.inputValue(), noteText);
+      assert.equal(await page.evaluate(key => state.notes[key], key), noteText);
+      await form.getByRole('button', { name: 'Đóng công cụ phụ' }).click();
+      assert.equal(await notes.getAttribute('data-has-note'), '');
+      await page.reload();
+      assert.equal(await hint.count(), 0);
+      await notes.click();
+      assert.equal(await field.inputValue(), noteText);
+      await page.mouse.click(7, 7);
+      await form.waitFor({ state: 'hidden' });
+      assert.equal(await notes.evaluate(button => document.activeElement === button), true);
+      await source.click();
+      const sources = page.getByRole('dialog', { name: 'Nguồn tham khảo' });
+      await sources.waitFor({ state: 'visible' });
+      assert(await sources.getByRole('link').count(), 'Panel nguồn thiếu liên kết');
+      await page.keyboard.press('Escape');
+      await go('#bai/I1/0/b0');
+      assert.equal(await source.count(), 0);
+      await go('#quiz/I1');
+      assert.equal(await tools.count(), 0);
+      const next = page.locator('.focus-footer .study-primary');
+      await next.scrollIntoViewIfNeeded();
+      const [actionBox, navBox] = await Promise.all([next.boundingBox(), page.locator('.focus-bottom-nav').boundingBox()]);
+      assert(actionBox && actionBox.y + actionBox.height <= navBox.y + 1, 'Nút quiz bị thanh đáy che ở ' + width + 'px');
+    }
+    await renderLessons([1, 8, 28, 58]);
+    assert.deepEqual(errors, []);
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);
