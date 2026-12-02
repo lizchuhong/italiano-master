@@ -340,7 +340,15 @@
       word.textContent = flipped ? meaning : italian;
       word.lang = flipped ? 'vi' : 'it';
     }
-    face.append(language, word, hint);
+    face.append(language, word);
+    const meta = window.VocabMeta?.get(item.number, italian);
+    if (meta) {
+      face.append(chip('◆ ' + VocabMeta.label(meta)));
+      const detail = [meta.plural && 'Số nhiều: ' + meta.plural, meta.participle && 'Phân từ quá khứ: ' + meta.participle,
+        meta.forms && 'Giống và số: ' + meta.forms, meta.note].filter(Boolean);
+      if (detail.length) face.append(node('small', 'focus-hint', detail.join(' · ')));
+    }
+    face.append(hint);
     draw();
     const voiceStatus = statusLine();
     const voice = button('🔊 Nghe tiếng Ý', () => say(italian, .9, () => {
@@ -561,6 +569,7 @@
     const speech = window.ItalianPronunciation.progress(n);
     const tour = window.ItalianTourDay.progress(n);
     card.append(scores);
+    if (terms.length && window.VocabMeta) card.append(node('p', 'focus-hint', 'Bài này có ' + VocabMeta.summary(n, terms) + '.'));
     if (terms.length) {
       const review = node('div', 'focus-review-vocab');
       review.append(node('p', '', 'Còn ' + unremembered.length + ' từ chưa nhớ'));

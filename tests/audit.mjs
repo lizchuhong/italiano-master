@@ -404,6 +404,32 @@ try {
     assert.equal(await page.evaluate(() => !!window.AnswerAlternatives), true);
   });
 
+  await check('P1 từ loại, quiz mạo từ và bảng bài 2', async () => {
+    const results = await page.evaluate(() => {
+      const found = [];
+      for (const l of lessons) for (const s of LessonSteps.make(l).steps.filter(s=>s.kind==='vocab')) {
+        const m = VocabMeta.get(l.number,s.row[0]);
+        if (!m || !VocabMeta.label(m).trim() || (m.pos==='noun' && !['m','f','mf'].includes(m.gender))) throw Error('Thiếu nhãn '+s.row[0]);
+        if (['la guida','iniziare','fare'].includes(s.row[0]) || s.row[0].includes('benvenuto/a')) {
+          history.replaceState(null,'','#bai/I'+l.number+'/'+s.section+'/'+s.key);
+          dispatchEvent(new HashChangeEvent('hashchange'));
+          found.push(document.querySelector('.focus-vocab-flip').innerText);
+        }
+      }
+      return [found.join(' '), lessons.some(l=>LearningPlus.quizQuestions(l).some(q=>/Il hay la/i.test(q.q)))];
+    });
+    assert.match(results[0],/Danh từ · giống cái/);
+    assert.match(results[0],/Động từ · -are · dùng avere/);
+    assert.match(results[0],/Tính từ/);
+    assert.match(results[0],/Phân từ quá khứ: fatto/);
+    assert(results[1]);
+    assert.equal(await page.evaluate(() => VocabMeta.get(2,'il museo').plural),'i musei');
+    const text = await renderLessons([2]);
+    assert.match(text[2],/il museo → i musei/);
+    assert.match(text[2],/Mạo từ & mẹo nhận giống/);
+    assert.deepEqual(errors, []);
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);

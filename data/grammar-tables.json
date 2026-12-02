@@ -1,0 +1,78 @@
+{
+ "2": [
+  {
+   "type": "subheading",
+   "text": "Mạo từ & mẹo nhận giống"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Giống và âm đầu",
+     "Xác định số ít",
+     "Xác định số nhiều",
+     "Bất định số ít",
+     "Ví dụ"
+    ],
+    [
+     "Đực · phụ âm thường",
+     "il",
+     "i",
+     "un",
+     "il museo → i musei"
+    ],
+    [
+     "Đực · s + phụ âm, z, gn, ps",
+     "lo",
+     "gli",
+     "uno",
+     "lo zaino → gli zaini"
+    ],
+    [
+     "Đực · nguyên âm",
+     "l’",
+     "gli",
+     "un",
+     "l’hotel → gli hotel"
+    ],
+    [
+     "Cái · phụ âm",
+     "la",
+     "le",
+     "una",
+     "la guida → le guide"
+    ],
+    [
+     "Cái · nguyên âm",
+     "l’",
+     "le",
+     "un’",
+     "l’isola → le isole"
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Đuôi -o thường là giống đực, -a thường là giống cái. Với -e, hãy học cả mạo từ. Đuôi -ore thường là giống đực; -zione và -sione thường là giống cái. Danh từ chỉ người kết thúc bằng -ista dùng được với cả hai giống: il turista / la turista. Ghi nhớ các ngoại lệ cùng dạng số nhiều: la mano → le mani, il problema → i problemi, il programma → i programmi."
+  },
+  {
+   "type": "text",
+   "lang": "it",
+   "text": "Il museo è aperto.",
+   "translation": "Bảo tàng đang mở cửa."
+  },
+  {
+   "type": "text",
+   "lang": "it",
+   "text": "Ho una mappa.",
+   "translation": "Tôi có một tấm bản đồ."
+  },
+  {
+   "type": "text",
+   "lang": "it",
+   "text": "C’è un’isola nel lago.",
+   "translation": "Có một hòn đảo trong hồ."
+  }
+ ]
+}
+

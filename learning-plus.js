@@ -79,7 +79,7 @@ function vocabularyRows(item) {
       const exampleColumn = header.findIndex(cell => /esempio|ví dụ/i.test(cell));
       for (const cells of entries) {
         const [italian, meaning] = cells.map(cell => cell.trim());
-        if (italian && meaning) rows.push({ italian, meaning, example: cells[exampleColumn]?.trim() });
+        if (italian && meaning) rows.push({ italian, meaning, example: cells[exampleColumn]?.trim(), pos:window.VocabMeta?.get(item.number, italian)?.pos });
       }
     }
   }
@@ -140,18 +140,32 @@ function italianQuiz(item) {
         choices.push(option);
       }
     }
-    addDistractors(seededShuffle(rows.filter(candidate => candidate !== row), seed));
-    if (choices.length < 4) addDistractors(nearby.flatMap(number => vocabulary.get(number)));
+    const pool = [...seededShuffle(rows.filter(candidate => candidate !== row), seed),
+      ...nearby.flatMap(number => vocabulary.get(number))];
+    if (row.pos) {
+      addDistractors(pool.filter(other => other.pos === row.pos));
+      if (choices.length < 4) addDistractors([...vocabulary.values()].flat().filter(other => other.pos === row.pos));
+    }
+    if (choices.length < 4) addDistractors(pool);
     const options = seededShuffle(choices, seed);
     return { q, options, correct: options.indexOf(answer), explain, id };
   }
 
   const meaning = row => row.meaning;
   const italian = row => row.italian;
+  const noun = rows.find(row => row.pos === 'noun' && /^(il|la) /i.test(row.italian));
+  function reverseQuestion() {
+    if (!noun || item.number % 2) return question(1, 'Cụm tiếng Ý nào tương ứng với «' + second.meaning + '»?', second, italian,
+      'Trong bài, «' + second.meaning + '» tương ứng với «' + second.italian + '».');
+    const bare = noun.italian.replace(/^(il|la) /i, '');
+    const answer = noun.italian.toLowerCase().startsWith('il ') ? 'il' : 'la';
+    const options = seededShuffle([answer,...['il','la','lo','l’'].filter(x=>x!==answer)], item.number+1);
+    return {id:1,q:'Il hay la? Chọn mạo từ xác định số ít cho «' + bare + '».',options,correct:options.indexOf(answer),
+      explain:'Dạng đúng là «' + noun.italian + '» (' + VocabMeta.label(VocabMeta.get(item.number,noun.italian)) + ').'};
+  }
   return [
     question(0, '«' + first.italian + '» nghĩa là gì?', first, meaning, first.italian + ' nghĩa là «' + first.meaning + '».'),
-    question(1, 'Cụm tiếng Ý nào tương ứng với «' + second.meaning + '»?', second, italian,
-      'Trong bài, «' + second.meaning + '» tương ứng với «' + second.italian + '».'),
+    reverseQuestion(),
     question(2, 'Điền từ theo câu mẫu: ' + cloze.fill, first, row => clozeRow(row).answer,
       'Câu mẫu đầy đủ: «' + cloze.example + '»')
   ];
