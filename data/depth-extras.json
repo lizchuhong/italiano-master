@@ -11,6 +11,30 @@
    ]
   ]
  },
+ "7": {
+  "examples": {},
+  "rule": "Với partire, arrivare và tornare, dùng essere trong passato prossimo. Phân từ hòa hợp với người thực hiện: la guida è arrivata, i clienti sono arrivati.",
+  "mistake": "Đừng chọn trợ động từ chỉ vì câu có chuyển động. Visitare dùng avere trong abbiamo visitato il museo.",
+  "dialogue": [
+   [
+    "Cliente",
+    "Grazie, aspettiamo qui. Ci avvisa quando ha l’orario?",
+    "Cảm ơn, chúng tôi sẽ đợi ở đây. Khi có lịch, quý vị báo cho chúng tôi nhé?"
+   ]
+  ]
+ },
+ "8": {
+  "examples": {},
+  "rule": "Dùng imperfetto để dựng bối cảnh hoặc nói thói quen. Chuyển sang passato prossimo khi kể sự kiện đã hoàn tất. Tách dữ kiện có nguồn khỏi lời kể dân gian.",
+  "mistake": "Đừng dùng imperfetto chỉ vì sự việc diễn ra đã lâu. Trong Ieri abbiamo visitato il museo, chuyến tham quan là một sự kiện đã hoàn tất.",
+  "dialogue": [
+   [
+    "Cliente",
+    "Capisco. Allora è meglio presentarla come una leggenda.",
+    "Tôi hiểu. Vậy nên giới thiệu câu chuyện này như một truyền thuyết."
+   ]
+  ]
+ },
  "13": {
   "examples": {},
   "rule": "Để báo trước hành trình, chia động từ ở futuro theo chủ ngữ. Với đoàn có cả người nói, dùng ngôi noi: partiremo, visiteremo, rientreremo.",
@@ -22,6 +46,29 @@
     "Vâng, vậy chúng tôi sẽ đợi quý vị xác nhận trước khi đổi chương trình."
    ]
   ]
+ },
+ "14": {
+  "examples": {},
+  "rule": "Khi khách phàn nàn, dùng condizionale để xin thông tin hoặc đề xuất một lựa chọn. Dùng câu khẳng định có thời điểm cụ thể cho hành động bạn có thể thực hiện.",
+  "mistake": "Vorrei diễn tả mong muốn của người nói. Khi lịch sự hỏi khách, dùng vorrebbe hoặc potrebbe tùy ý định.",
+  "dialogue": []
+ },
+ "16": {
+  "examples": {},
+  "rule": "Mở một điểm dừng bằng chi tiết khách đang nhìn thấy. Gắn dữ kiện với nguồn, đánh dấu lời kể dân gian bằng secondo la leggenda, rồi chuyển sang điểm tiếp theo.",
+  "mistake": "Một giai thoại hấp dẫn vẫn cần giới thiệu đúng là lời kể. Trước khi khẳng định một mốc thời gian, hãy kiểm tra nguồn.",
+  "dialogue": []
+ },
+ "22": {
+  "examples": {
+   "Il lago Hoan Kiem è un punto di riferimento nel centro della città.": "Il lago è un punto di riferimento per ritrovare il gruppo.",
+   "Secondo me...": "Secondo me, da qui si vede bene il ponte.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare il ruolo della spada nella leggenda?",
+   "Per esempio...": "Possiamo fermarci, per esempio, vicino al ponte."
+  },
+  "rule": "Khi hướng dẫn quanh hồ, cho khách một mốc nhìn thấy được và một điểm hẹn. Dùng secondo la leggenda trước phần truyền thuyết.",
+  "mistake": "Riva là bờ hồ. Ponte là cây cầu. Dùng vicino al ponte khi hẹn gặp ở gần cầu.",
+  "dialogue": []
  },
  "26": {
   "examples": {

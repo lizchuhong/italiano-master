@@ -142,5 +142,102 @@
   "answer": "finale",
   "alternatives": [],
   "meaning": "hỏi tổng giá phải trả"
+ },
+ "L14:depth-1": {
+  "prompt": "___ spiegarmi che cosa è successo? (Lei, potere, condizionale)",
+  "answer": "Potrebbe",
+  "alternatives": []
+ },
+ "L14:depth-2": {
+  "prompt": "___ verificare la prenotazione. (io, volere, condizionale)",
+  "answer": "Vorrei",
+  "alternatives": []
+ },
+ "L14:depth-3": {
+  "prompt": "___ aspettare qui. (noi, potere, condizionale)",
+  "answer": "Potremmo",
+  "alternatives": []
+ },
+ "L16:depth-1": {
+  "prompt": "Secondo la ___, il re deve restituire la spada. (truyền thuyết)",
+  "answer": "leggenda",
+  "alternatives": []
+ },
+ "L16:depth-2": {
+  "prompt": "Qual è la ___ di questa informazione? (nguồn)",
+  "answer": "fonte",
+  "alternatives": []
+ },
+ "L16:depth-3": {
+  "prompt": "Osservate questo ___ sulla facciata. (chi tiết)",
+  "answer": "dettaglio",
+  "alternatives": []
+ },
+ "L16:depth-4": {
+  "prompt": "Adesso passiamo alla prossima ___. (điểm dừng)",
+  "answer": "tappa",
+  "alternatives": [
+   "sosta"
+  ]
+ },
+ "L16:depth-5": {
+  "prompt": "Scrivo tre parole ___ sulla scheda. (từ khóa)",
+  "answer": "chiave",
+  "alternatives": []
+ },
+ "L16:depth-6": {
+  "prompt": "Prima di citare la data, devo ___ la fonte. (xác minh)",
+  "answer": "verificare",
+  "alternatives": [
+   "controllare"
+  ]
+ },
+ "L22:depth-1": {
+  "prompt": "Qui la ___ del lago è tranquilla.",
+  "answer": "riva",
+  "alternatives": [],
+  "meaning": "bờ hồ"
+ },
+ "L22:depth-2": {
+  "prompt": "La Torre della Tartaruga è ___ da qui.",
+  "answer": "visibile",
+  "alternatives": [],
+  "meaning": "Tháp Rùa"
+ },
+ "L22:depth-3": {
+  "prompt": "Il ponte ___ è davanti a noi.",
+  "answer": "rosso",
+  "alternatives": [],
+  "meaning": "cây cầu màu đỏ"
+ },
+ "L22:depth-4": {
+  "prompt": "Secondo la ___, quella spada è magica.",
+  "answer": "leggenda",
+  "alternatives": [],
+  "meaning": "theo truyền thuyết"
+ },
+ "L22:depth-5": {
+  "prompt": "Perché il re deve restituire la ___?",
+  "answer": "spada",
+  "alternatives": [],
+  "meaning": "trả lại thanh kiếm"
+ },
+ "L22:depth-6": {
+  "prompt": "Si può fare il ___ del lago a piedi.",
+  "answer": "giro",
+  "alternatives": [],
+  "meaning": "đi một vòng quanh hồ"
+ },
+ "L22:depth-7": {
+  "prompt": "Il punto di ___ è qui, vicino al ponte.",
+  "answer": "ritrovo",
+  "alternatives": [],
+  "meaning": "điểm tập trung"
+ },
+ "L22:depth-8": {
+  "prompt": "Si può scattare una ___ da qui?",
+  "answer": "foto",
+  "alternatives": [],
+  "meaning": "chụp một bức ảnh"
  }
 }
