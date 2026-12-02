@@ -73,6 +73,360 @@
    "text": "C’è un’isola nel lago.",
    "translation": "Có một hòn đảo trong hồ."
   }
+ ],
+ "1": [
+  {
+   "type": "subheading",
+   "text": "Presente · giới thiệu bản thân"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Động từ",
+     "io",
+     "tu",
+     "lui/lei/Lei",
+     "noi",
+     "voi",
+     "loro"
+    ],
+    [
+     "essere",
+     "sono",
+     "sei",
+     "è",
+     "siamo",
+     "siete",
+     "sono"
+    ],
+    [
+     "avere",
+     "ho",
+     "hai",
+     "ha",
+     "abbiamo",
+     "avete",
+     "hanno"
+    ],
+    [
+     "chiamarsi",
+     "mi chiamo",
+     "ti chiami",
+     "si chiama",
+     "ci chiamiamo",
+     "vi chiamate",
+     "si chiamano"
+    ],
+    [
+     "stare",
+     "sto",
+     "stai",
+     "sta",
+     "stiamo",
+     "state",
+     "stanno"
+    ]
+   ]
+  }
+ ],
+ "5": [
+  {
+   "type": "subheading",
+   "text": "Giới từ kết hợp với mạo từ"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "",
+     "il",
+     "lo",
+     "la",
+     "l’",
+     "i",
+     "gli",
+     "le"
+    ],
+    [
+     "a",
+     "al",
+     "allo",
+     "alla",
+     "all’",
+     "ai",
+     "agli",
+     "alle"
+    ],
+    [
+     "di",
+     "del",
+     "dello",
+     "della",
+     "dell’",
+     "dei",
+     "degli",
+     "delle"
+    ],
+    [
+     "da",
+     "dal",
+     "dallo",
+     "dalla",
+     "dall’",
+     "dai",
+     "dagli",
+     "dalle"
+    ],
+    [
+     "in",
+     "nel",
+     "nello",
+     "nella",
+     "nell’",
+     "nei",
+     "negli",
+     "nelle"
+    ],
+    [
+     "su",
+     "sul",
+     "sullo",
+     "sulla",
+     "sull’",
+     "sui",
+     "sugli",
+     "sulle"
+    ]
+   ]
+  }
+ ],
+ "6": [
+  {
+   "type": "subheading",
+   "text": "Participio passato · dạng bất quy tắc"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Nguyên mẫu",
+     "Phân từ",
+     "Ví dụ"
+    ],
+    [
+     "fare",
+     "fatto",
+     "Abbiamo fatto una pausa."
+    ],
+    [
+     "vedere",
+     "visto",
+     "Ho visto la torre."
+    ],
+    [
+     "prendere",
+     "preso",
+     "Avete preso il treno."
+    ],
+    [
+     "leggere",
+     "letto",
+     "Ho letto la guida."
+    ],
+    [
+     "scrivere",
+     "scritto",
+     "Abbiamo scritto al museo."
+    ]
+   ]
+  }
+ ],
+ "8": [
+  {
+   "type": "subheading",
+   "text": "Imperfetto · bảng đuôi theo ngôi"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Động từ",
+     "io",
+     "tu",
+     "lui/lei/Lei",
+     "noi",
+     "voi",
+     "loro"
+    ],
+    [
+     "-are",
+     "-avo",
+     "-avi",
+     "-ava",
+     "-avamo",
+     "-avate",
+     "-avano"
+    ],
+    [
+     "-ere",
+     "-evo",
+     "-evi",
+     "-eva",
+     "-evamo",
+     "-evate",
+     "-evano"
+    ],
+    [
+     "-ire",
+     "-ivo",
+     "-ivi",
+     "-iva",
+     "-ivamo",
+     "-ivate",
+     "-ivano"
+    ],
+    [
+     "essere",
+     "ero",
+     "eri",
+     "era",
+     "eravamo",
+     "eravate",
+     "erano"
+    ]
+   ]
+  }
+ ],
+ "9": [
+  {
+   "type": "subheading",
+   "text": "So sánh với di và che"
+  },
+  {
+   "type": "text",
+   "text": "Dùng di khi so sánh hai đối tượng theo cùng một đặc điểm. Dùng che khi so hai tính chất, hai hành động hoặc hai cụm giới từ trong cùng một cấu trúc."
+  },
+  {
+   "type": "text",
+   "lang": "it",
+   "text": "La torre è più alta del museo.",
+   "translation": "Tòa tháp cao hơn bảo tàng."
+  },
+  {
+   "type": "text",
+   "lang": "it",
+   "text": "È più facile camminare che guidare in centro.",
+   "translation": "Đi bộ ở trung tâm dễ hơn lái xe."
+  }
+ ],
+ "11": [
+  {
+   "type": "subheading",
+   "text": "Imperativo formale · mời và hướng dẫn khách"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Nguyên mẫu",
+     "Lei",
+     "Phủ định",
+     "Ví dụ"
+    ],
+    [
+     "parlare",
+     "parli",
+     "non parli",
+     "Parli pure."
+    ],
+    [
+     "prendere",
+     "prenda",
+     "non prenda",
+     "Prenda la mappa."
+    ],
+    [
+     "seguire",
+     "segua",
+     "non segua",
+     "Mi segua, per favore."
+    ],
+    [
+     "fare",
+     "faccia",
+     "non faccia",
+     "Faccia attenzione al gradino."
+    ],
+    [
+     "dire",
+     "dica",
+     "non dica",
+     "Mi dica pure."
+    ],
+    [
+     "andare",
+     "vada",
+     "non vada",
+     "Vada a destra."
+    ]
+   ]
+  }
+ ],
+ "13": [
+  {
+   "type": "subheading",
+   "text": "Futuro semplice · thông báo lịch tour"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Động từ",
+     "io",
+     "tu",
+     "lui/lei/Lei",
+     "noi",
+     "voi",
+     "loro"
+    ],
+    [
+     "parlare",
+     "parlerò",
+     "parlerai",
+     "parlerà",
+     "parleremo",
+     "parlerete",
+     "parleranno"
+    ],
+    [
+     "vedere",
+     "vedrò",
+     "vedrai",
+     "vedrà",
+     "vedremo",
+     "vedrete",
+     "vedranno"
+    ],
+    [
+     "partire",
+     "partirò",
+     "partirai",
+     "partirà",
+     "partiremo",
+     "partirete",
+     "partiranno"
+    ],
+    [
+     "essere",
+     "sarò",
+     "sarai",
+     "sarà",
+     "saremo",
+     "sarete",
+     "saranno"
+    ]
+   ]
+  }
  ]
 }
-

@@ -1,0 +1,19 @@
+{
+  "meanSteps": 29.28,
+  "medianSteps": 28,
+  "medianCharacters": 586,
+  "referenced": 380,
+  "auto": 70,
+  "questions": 854,
+  "vocabulary": 504,
+  "passing": 8,
+  "pos": {
+    "adj": 12,
+    "phrase": 295,
+    "noun-f": 62,
+    "noun-m": 54,
+    "verb": 57,
+    "prep": 8,
+    "adv": 16
+  }
+}

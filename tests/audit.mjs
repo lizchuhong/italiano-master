@@ -430,6 +430,69 @@ try {
     assert.deepEqual(errors, []);
   });
 
+  await check('P2 trang gộp, mọi bookmark cũ và chấm độc lập', async () => {
+    const old = JSON.parse(readFileSync(join(root,'tests/old-hashes.json')));
+    const maps=await page.evaluate(()=>{
+      const maps={},counts=[],lengths=[];
+      for(const item of lessons) {
+        const plan=LessonSteps.make(item); counts.push(plan.screens.length);
+        for(const pg of [...plan.screens,...plan.extraScreens]) {
+          const kind=pg[0].kind;
+          if(kind!=='blocks'&&pg.length>6)throw Error('Vượt sáu tương tác');
+          if(['tour','recorder','rehearsal','pronunciation','checklist'].includes(kind)&&pg.length!==1)
+            throw Error('Bước phải đứng riêng: '+kind);
+          if(kind==='question'&&pg.length>1 && (pg[0].section!==8 || !pg.every(s=>s.title===pg[0].title)))
+            throw Error('Gộp sai nhóm bài tập');
+          if(kind==='blocks'&&pg[0].stage>=0){
+            const size=pg.reduce((n,s)=>n+DepthPages.size(s),0); lengths.push(size);
+            if(size>1500 || (size<200&&![12,13].includes(pg[0].section))) throw Error('Độ dài bài '+item.number+' mục '+pg[0].section+': '+size);
+          }
+          for(const s of pg) maps['#bai/I'+item.number+'/'+s.section+'/'+s.key]=[s.kind,pg.length];
+        }
+      }
+      const middle=a=>{a.sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.length>>1])/2;};
+      if(middle(counts)>30 || middle(lengths)<500) throw Error('Trung vị trang hoặc ký tự ngoài ngưỡng');
+      return maps;
+    });
+    for(let i=0;i<old.length;i+=80) {
+      const batch=old.slice(i,i+80).map(hash=>[hash,maps[hash]]);
+      await page.evaluate(batch=>{
+        for(const [hash,entry] of batch) {
+          if(!entry)throw Error('Mất bookmark '+hash);
+          history.replaceState(null,'',hash); dispatchEvent(new HashChangeEvent('hashchange'));
+          const card=document.querySelector('.focus-card'), key=hash.split('/').at(-1);
+          if(card?.dataset.kind!==entry[0] || card.id!=='muc-'+hash.split('/')[2]) throw Error('Sai đích '+hash);
+          if(entry[1]>1 && (!card.querySelector('[data-hash-target="'+key+'"]') ||
+            document.activeElement?.dataset.hashTarget!==key)) throw Error('Sai focus '+hash);
+        }
+      },batch);
+    }
+    await go('#bai/I11/8/b3-q1');
+    const parts=card.locator('.focus-exercise-part');
+    assert(await parts.count()>=2);
+    await card.locator('textarea').fill('Dica pure');
+    await parts.first().getByRole('button',{name:'Kiểm tra',exact:true}).click();
+    assert.match(await parts.first().locator('[data-result]').innerText(),/^Đúng/);
+    const originalAnswer=await card.locator('textarea').inputValue();
+    await parts.nth(1).locator('summary').click();
+    const fields=card.locator('textarea');
+    await parts.nth(1).locator('textarea').waitFor({state:'visible'});
+    assert.equal(await fields.count(),2,'Hai câu cần hai ô trả lời riêng');
+    await fields.nth(1).fill('Prova indipendente');
+    await parts.nth(1).getByRole('button',{name:'Kiểm tra',exact:true}).click();
+    await page.reload();
+    await parts.nth(1).locator('summary').click();
+    assert.equal(await card.locator('textarea').nth(1).inputValue(),'Prova indipendente','Mất câu thứ hai qua reload');
+    assert.equal(await card.locator('textarea').first().inputValue(),originalAnswer,'Ghi đè câu thứ nhất');
+    for(const n of [1,8,11,13]){
+      const hash=await page.evaluate(n=>{const s=LessonSteps.make(lessons[n-1]).steps.find(s=>s.section===1 && s.blocks?.some(b=>b.type==='table'));return '#bai/I'+n+'/'+s.section+'/'+s.key;},n);
+      await go(hash);assert(await card.locator('table').count());
+    }
+    await renderLessons([1,2,8,28,58]);
+    assert.deepEqual(errors,[]);
+    return old.length+' bookmark';
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);

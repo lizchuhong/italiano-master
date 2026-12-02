@@ -22,6 +22,19 @@
   };
   for (const item of lessons) {
     const grammar=data.grammar[item.number];
-    if (grammar) item.sections.find(s=>/^2\.\s/.test(s.title)).blocks.push(...grammar);
+    if (grammar) {
+      const section=item.sections.find(s=>/^2\.\s/.test(s.title));
+      if(item.number===1 || item.number===13) for(const block of section.blocks) {
+        if(!block.text) continue;
+        block.text=block.text.replace(/Bảng cơ bản:\s*sono, sei, è, siamo, siete, sono\./g,'Đối chiếu các ngôi trong bảng Presente.')
+          .replace(/Avere: ho, hai, ha, abbiamo, avete, hanno\./g,'Avere thay đổi theo chủ ngữ.')
+          .replace(/: mi chiamo, ti chiami, si chiama, ci chiamiamo, vi chiamate, si chiamano\./g,'. Đại từ phản thân thay đổi theo chủ ngữ.')
+          .replace(/ \((?:sono, sei, è|ho, hai, ha|mi chiamo, ti chiami)[^)]*\)/g,'')
+          .replace(/parlare → parlerò, parlerai, parlerà, parleremo, parlerete, parleranno; vedere → vedrò…; partire → partirò…/g,'Quan sát đuôi tương lai trong bảng. Với parlare, nguyên âm a của gốc chuyển thành e: parlerò.');
+      }
+      const existing=item.number===8 && section.blocks.find(b=>b.type==='table'&&b.rows[0].includes('essere'));
+      if(existing) existing.rows=grammar.find(b=>b.type==='table').rows;
+      else section.blocks.push(...grammar);
+    }
   }
 })();

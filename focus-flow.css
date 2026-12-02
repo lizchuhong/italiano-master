@@ -306,3 +306,10 @@ body[data-academy] .focus-tool-close { min-width: 44px; min-height: 44px; paddin
 .focus-tool-panel-body select, .focus-tool-panel-body textarea { width: 100%; min-height: 44px; }
 .focus-source-list ul { padding-left: 1.35em; }
 .focus-source-list a { display: inline-flex; min-height: 44px; align-items: center; }
+.focus-deck,.focus-part-actions,.focus-audio-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.65rem 0}
+.focus-deck a,.focus-exercise-part summary,.focus-audio-controls button {min-height:44px;align-content:center}
+.focus-deck a[aria-current=true] {background:#174735;color:white}
+.focus-exercise-part {margin:.6rem 0;padding:.7rem;border:1px solid #ced9cf;border-radius:.7rem}
+.focus-exercise-part summary {cursor:pointer;font-weight:650}
+.focus-reading-part h2 {font-size:1.12rem;margin:1rem 0 .4rem}
+.focus-reading-part,.focus-exercise-part textarea,.focus-quiz {scroll-margin-block:1rem 8rem}

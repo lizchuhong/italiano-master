@@ -174,7 +174,7 @@
     item.sections.forEach((_, section) => {
       if (!main.has(section)) extras.push(...sectionSteps(item, section, -1));
     });
-    return { steps, extras, pages };
+    return { steps, extras, pages, screens:DepthPages.group(item,steps), extraScreens:DepthPages.group(item,extras) };
   }
 
   window.LessonSteps = { sprint, stages, label, hasExercises, make, matchesAnswer };

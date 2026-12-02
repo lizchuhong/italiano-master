@@ -1,10 +1,10 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v46';
+const CACHE = PREFIX + 'v47';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
   './', './index.html', './curriculum.js?v=2', './italian-deep-practice.js?v=1',
   './study-style.css', './manifest.webmanifest', './icon.svg', './travel-atlas.js',
-  './depth-data.js?v=1', './depth-runtime.js?v=1', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=26', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=3', './answer-alternatives.js?v=1', './lesson-steps.js?v=2', './guided-flow.js?v=33',
+  './depth-data.js?v=2', './depth-runtime.js?v=2', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=26', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=4', './answer-alternatives.js?v=1', './depth-pages.js?v=1', './lesson-steps.js?v=3', './guided-flow.js?v=34',
   './daily-review.js?v=4',
   './italian-tour-day.js?v=23', './italian-pronunciation.js?v=25',
   './italian-study-lessons.js?v=23',

@@ -144,7 +144,8 @@
     let percent = isDone(n) ? 100 : 0;
     if (status === 'Đang học') {
       const plan = planFor(item);
-      percent = Math.min(99, Math.round(100 * (plan.steps.indexOf(resume(item, plan)) + 1) / plan.steps.length));
+      const mark=resume(item,plan);
+      percent=Math.min(99,Math.round(100*(plan.screens.findIndex(page=>page.includes(mark))+1)/plan.screens.length));
     }
     const stateText = isDone(n) ? 'Xong ✓' : status === 'Đang học' ? 'Đang học · ' + percent + '%' : status;
     const row = link('', hashFor(n), 'focus-row');
@@ -271,8 +272,25 @@
     const el = node('div', 'study-prose');
     el.innerHTML = renderBlocks(blocks);
     el.querySelectorAll('[data-block-index]').forEach(child => {
-      const lang = blocks[Number(child.dataset.blockIndex)]?.lang;
-      if (lang) child.lang = lang;
+      const block = blocks[Number(child.dataset.blockIndex)];
+      if (block?.lang) child.lang = block.lang;
+      if(block?.lang==='it') {
+        const controls=node('div','focus-audio-controls');
+        const play=button('🔊 Nghe',()=>say(block.text,.9));
+        play.setAttribute('aria-label','Nghe tiếng Ý: '+block.text);
+        controls.append(play);
+        if(block.translation) {
+          const meaning=node('p','',block.translation); meaning.hidden=true;
+          const toggle=button('Hiện nghĩa',()=>{
+            meaning.hidden=!meaning.hidden;
+            toggle.textContent=meaning.hidden?'Hiện nghĩa':'Ẩn nghĩa';
+            toggle.setAttribute('aria-expanded',String(!meaning.hidden));
+          });
+          toggle.setAttribute('aria-expanded','false');
+          controls.append(toggle,meaning);
+        }
+        child.after(controls);
+      }
     });
     el.querySelectorAll('.tablewrap').forEach(table => {
       table.tabIndex = 0;
@@ -359,7 +377,8 @@
     step.row.slice(2).forEach((text, i) => {
       const value = node('dd', '', text);
       value.lang = 'it';
-      examples.append(node('dt', '', step.headers[i + 2] || 'Ví dụ'), value);
+      if (!text?.trim()) return;
+      examples.append(node('dt', '', step.headers[i + 2] || 'Ví dụ'), value,button('🔊 Nghe',()=>say(text,.9)));
     });
     if (examples.childElementCount) box.append(examples);
 
@@ -562,7 +581,7 @@
     };
     const terms = plan.steps.filter(step => step.kind === 'vocab');
     const unremembered = terms.filter((_, i) => state.vocabFlags?.[n]?.[i] !== true);
-    stat('Số bước trong bài', String(plan.steps.length));
+    stat('Số trang trong bài', String(plan.screens.length));
     if (terms.length) stat('Từ đã nhớ', meterLabel(terms.length - unremembered.length, terms.length));
     if (keys.length) stat('Câu đã nộp', meterLabel(submitted, keys.length));
     stat('Quiz kiến thức nền', quiz ? meterLabel(quiz.score, quiz.total) + ' đúng' : 'Chưa có kết quả');
@@ -690,9 +709,11 @@
     const words = plan.steps.filter(candidate => candidate.kind === 'vocab');
     const reviewState = history.state?.vocabReview;
     const reviewing = step.kind === 'vocab' && Array.isArray(reviewState) && reviewState.includes(hashFor(n, step));
-    const list = reviewing ? words.filter(candidate => reviewState.includes(hashFor(n, candidate))) :
-      supplementary ? plan.extras.filter(candidate => candidate.section === step.section) : plan.steps;
-    const index = list.indexOf(step), nextStep = list[index + 1];
+    const screens = reviewing ? words.filter(s=>reviewState.includes(hashFor(n,s))).map(s=>[s]) :
+      supplementary ? plan.extraScreens.filter(page=>page[0].section===step.section) : plan.screens;
+    const index = screens.findIndex(page=>page.includes(step)), members = screens[index];
+    const part = members.indexOf(step);
+    const nextStep = (['quiz','vocab'].includes(step.kind) && members[part+1]) || screens[index+1]?.[0];
     const saved = reviewing || remember(item, step);
     markStudyDay();
     const shell = node('div', 'focus-reader');
@@ -708,8 +729,8 @@
       if (stage === step.stage) entry.setAttribute('aria-current', 'step');
       track.append(entry);
     });
-    const phase = supplementary || reviewing ? list : plan.steps.filter(candidate => candidate.stage === step.stage);
-    const at = phase.indexOf(step) + 1;
+    const phase = supplementary || reviewing ? screens : screens.filter(page=>page[0].stage===step.stage);
+    const at = phase.indexOf(members) + 1;
     const counter = node('div', 'focus-counter');
     const phaseName = reviewing ? 'Ôn từ chưa nhớ' : supplementary ? 'Tài liệu bổ sung' : stages[step.stage];
     counter.append(node('span', '', phaseName), node('span', '', at + '/' + phase.length + ' bước'));
@@ -717,7 +738,7 @@
     const article = node('article', 'focus-card');
     article.dataset.kind = step.kind;
     article.id = 'muc-' + step.section;
-    const title = node('h1', '', step.title);
+    const title = node('h1', '', members.length>1 && step.kind==='blocks' ? label(item.sections[step.section]) : step.title);
     title.tabIndex = -1;
     article.append(title);
     const body = node('div', 'focus-body'), footer = node('div', 'focus-footer'), msg = statusLine();
@@ -728,12 +749,24 @@
       else complete(item, msg);
     };
     const next = button(nextStep ? 'Tiếp tục' : reviewing ? 'Về tổng kết' : supplementary ? 'Về bước đang học' : 'Hoàn thành bài', goNext, 'study-primary focus-cta');
-    const back = list[index - 1];
+    const back = screens[index-1]?.[0];
     if (reviewing) footer.append(button(back ? 'Quay lại' : 'Tổng kết',
       () => navigate(back ? hashFor(n, back) : summaryHash(n), back ? { vocabReview: reviewState } : null), 'focus-back'));
     else footer.append(link(back ? 'Quay lại' : supplementary ? 'Về bài học' : 'Lộ trình',
       back ? hashFor(n, back) : supplementary ? hashFor(n, resume(item, plan)) : '#lo-trinh', 'focus-back'));
     const source = item.sections[step.section];
+    if (members.length>1 && ['vocab','quiz'].includes(step.kind)) {
+      const selector=node('nav','focus-deck');
+      selector.setAttribute('aria-label',step.kind==='vocab'?'Thẻ từ trên trang':'Câu trên trang');
+      members.forEach((member,i)=>{
+        const name=step.kind==='vocab'?'Thẻ '+member.ordinal:'Câu '+(member.number || i+1);
+        const move=link(step.kind==='question'?name+' · '+member.entry.text:name,hashFor(n,member),'secondary');
+        if(member===step) move.setAttribute('aria-current','true');
+        if(member.entry && state.answers?.[member.entry.key]?.status==='submitted') move.append(' ✓');
+        selector.append(move);
+      });
+      body.append(selector);
+    }
     switch (step.kind) {
       case 'vocab': body.append(node('p', 'focus-hint', 'Từ ' + step.ordinal + ' / ' + step.total), vocab(item, step, words.indexOf(step))); break;
       case 'sample': body.append(listening(source)); break;
@@ -744,7 +777,32 @@
         body.append(window.ItalianTourDay.practicePanel(n, { index: step.index, surprise: history.state?.surprise === true,
           choose: i => navigate(hashFor(n, plan.steps.find(s => s.kind === 'tour' && s.index === i)), { surprise: true }) }));
         break;
-      case 'question': exerciseStep(step, body, footer, next); break;
+      case 'question':
+        if(members.length===1) exerciseStep(step,body,footer,next);
+        else for(const member of members) {
+          const label='Câu '+member.number+' · '+member.entry.text;
+          const box=details(label,'focus-exercise-part');
+          const summary=box.querySelector('summary');
+          const checked=()=>summary.textContent=label+(state.answers?.[member.entry.key]?.status==='submitted'?' ✓':'');
+          function openQuestion() {
+            if(box.querySelector('textarea')) return;
+            const content=node('div'), actions=node('div','focus-part-actions');
+            const advance=button('Sang câu tiếp',()=>{
+              const following=members[members.indexOf(member)+1];
+              if(following) navigate(hashFor(n,following)); else goNext();
+            },'secondary');
+            exerciseStep(member,content,actions,advance);
+            actions.append(advance);
+            box.append(content,actions);
+            box.addEventListener('click',checked);
+            box.addEventListener('input',checked);
+          }
+          box.addEventListener('toggle',()=>{if(box.open)openQuestion();});
+          if(member===step) {box.open=true;openQuestion();}
+          checked();
+          body.append(box);
+        }
+        break;
       case 'quiz': quizStep(item, step, body, next); break;
       case 'checklist': {
         const bullets = node('ul', 'focus-checklist');
@@ -753,7 +811,15 @@
         body.append(bullets);
         break;
       }
-      default: body.append(step.section === 0 ? goalView(step.blocks) : prose(step.blocks));
+      default:
+        for(const member of members) {
+          const section=node('section','focus-reading-part');
+          section.dataset.memberKey=member.key;
+          section.tabIndex=-1;
+          if(members.length>1 && member.title!==title.textContent) section.append(node('h2','',member.title));
+          section.append(member.section===0?goalView(member.blocks):prose(member.blocks));
+          body.append(section);
+        }
     }
     if ((n === 18 && step.section === 0) || /tháng 10\b|\bOctober\b/i.test(body.textContent)) {
       const notice = node('p', 'focus-hint', 'Lịch gốc, chỉ tham khảo. Lộ trình cấp tốc xem ');
@@ -768,7 +834,16 @@
     if (tools) shell.append(tools);
     shell.append(footer);
     root.append(shell);
-    if (focus) title.focus({ preventScroll: true });
+    // Direct links and older saved addresses land on the exact part within their page.
+    if(location.hash.endsWith('/'+step.key) && members.length>1) {
+      const target=step.kind==='blocks'?body.querySelector('[data-member-key="'+step.key+'"]'):
+        step.kind==='question'?body.querySelector('textarea'):step.kind==='quiz'?body.querySelector('fieldset'):body.querySelector('.focus-vocab-flip');
+      if(target) {
+        if(step.kind==='quiz') target.tabIndex=-1;
+        target.dataset.hashTarget=step.key;
+        target.focus({preventScroll:true});
+      }
+    } else if (focus) title.focus({ preventScroll: true });
   }
 
   const routes = {
@@ -818,7 +893,8 @@
         reader(item, plan, step, focus);
       }
     } else (routes[hash] || showHome)();
-    window.scrollTo(0, 0);
+    const target=root.querySelector('[data-hash-target]');
+    if(target) target.scrollIntoView({block:'nearest'}); else window.scrollTo(0, 0);
     if (hash === '#danh-muc') root.querySelector('.focus-catalog')?.scrollIntoView({ block: 'start' });
     if (focus && !root.querySelector('.focus-card h1')) {
       const heading = hash === '#danh-muc' ? root.querySelector('[role="tab"][aria-selected="true"]') : root.querySelector('h1, h2');

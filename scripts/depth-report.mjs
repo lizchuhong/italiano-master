@@ -25,9 +25,10 @@ export async function inspect(fn, arg) {
 
 export function measure() {
   return lessons.map(item => {
-    const {steps,extras} = LessonSteps.make(item);
+    const {steps,extras,screens = steps.map(s=>[s])} = LessonSteps.make(item);
     const questions = steps.filter(s=>s.kind==='question');
-    const singleModel = s=>s.reference?.blocks?.length && /_{2,}|dịch sang tiếng ý|completa|scegli|accordo/i.test(s.entry.text+' '+s.title);
+    const singleModel = s=>s.reference?.blocks?.some(b=>b.text?.trim()) &&
+      (/_{2,}|^dịch sang tiếng ý/i.test(s.entry.text) || /\b(traduci|traduzione|completa|scegli|accordo|coniuga|sostituisci|formalizza)\b/i.test(s.title));
     const vocab = steps.filter(s=>s.kind==='vocab');
     const dialogue = item.sections.find(s=>/^11\.\s/.test(s.title));
     const turns = dialogue?.blocks.find(b=>b.type==='table')?.rows?.slice(1).length ??
@@ -36,9 +37,9 @@ export function measure() {
     const textLength = b => (b.text || b.rows?.flat().join(' ') || '').trim().length;
     const closed = questions.filter(s=>s.reference?.accepted || singleModel(s)).length;
     return {n:item.number,vocab:vocab.length,dialogue:turns,closed,grammar:grammar.filter(b=>b.type==='table').length,
-      steps:steps.length, auto:questions.filter(s=>s.reference?.accepted?.length).length,
+      steps:screens.length, auto:questions.filter(s=>s.reference?.accepted?.length).length,
       referenced:questions.filter(s=>s.reference?.blocks?.length).length, questions:questions.length,
-      lengths:steps.filter(s=>s.kind==='blocks').map(s=>s.blocks.reduce((n,b)=>n+textLength(b),0)),
+      lengths:screens.filter(page=>page[0].kind==='blocks').map(page=>page.reduce((n,s)=>n+s.blocks.reduce((n,b)=>n+textLength(b)+(b.translation?.length || 0),0),0)),
       hashes:[...steps,...extras].map(s=>'#bai/I'+item.number+'/'+s.section+'/'+s.key),
       pos:vocab.map(s=>window.VocabMeta?.get(item.number,s.row[0]) || null)};
   });
