@@ -70,6 +70,28 @@
   "mistake": "Riva là bờ hồ. Ponte là cây cầu. Dùng vicino al ponte khi hẹn gặp ở gần cầu.",
   "dialogue": []
  },
+ "23": {
+  "examples": {
+   "È una domanda interessante; distinguiamo i fatti dalle interpretazioni.": "È una domanda interessante: parliamo della data o della funzione?",
+   "Secondo me...": "Secondo me, qui servono due risposte distinte.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare a quale edificio si riferisce?",
+   "Per esempio...": "Posso controllare, per esempio, la scheda del monumento."
+  },
+  "rule": "Khi nhận câu hỏi bất ngờ, hỏi lại chi tiết còn mơ hồ. Nếu cần kiểm chứng, dùng verificherò và nói khi nào bạn sẽ trả lời.",
+  "mistake": "Chọn sicuro hoặc sicura theo người đang nói. Non ne sono sicura diễn đạt mức độ chắc chắn của chính hướng dẫn viên.",
+  "dialogue": []
+ },
+ "24": {
+  "examples": {
+   "Il Tempio della Letteratura è legato alla tradizione degli studi.": "Il tempio è legato alla storia degli studi.",
+   "Secondo me...": "Secondo me, conviene leggere prima il pannello.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare che cosa indica questa iscrizione?",
+   "Per esempio...": "Possiamo osservare, per esempio, la forma delle lettere."
+  },
+  "rule": "Ở Văn Miếu, bắt đầu bằng vật khách có thể nhìn thấy: una stele, un’iscrizione. Dùng sul pannello hoặc secondo il pannello để nói rõ thông tin đến từ đâu.",
+  "mistake": "Una stele là một tấm bia. Un’iscrizione là phần chữ khắc trên bia. Khi chỉ vào dòng chữ, dùng questa iscrizione.",
+  "dialogue": []
+ },
  "26": {
   "examples": {
    "La cucina locale racconta le abitudini quotidiane.": "La cucina locale racconta come si mangia in famiglia.",
@@ -79,6 +101,17 @@
   },
   "rule": "Dùng C’è…? để hỏi một món hoặc một lựa chọn có sẵn hay không. Khi khách nói về dị ứng, nhắc lại thành phần và hỏi bếp trước khi xác nhận.",
   "mistake": "Senza carne chỉ có nghĩa là không có thịt. Nếu khách hỏi về dị ứng, cần hỏi riêng về thành phần và cách chế biến.",
+  "dialogue": []
+ },
+ "28": {
+  "examples": {
+   "Oggi presento un itinerario completo e rispondo alle domande.": "Oggi presento tre tappe e lascio spazio alle domande.",
+   "Secondo me...": "Secondo me, dobbiamo accorciare la seconda sosta.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare quanto tempo resta per le domande?",
+   "Per esempio...": "Per esempio, possiamo dedicare gli ultimi minuti al riepilogo."
+  },
+  "rule": "Cho tour 30 phút, báo số điểm dừng lúc mở đầu. Tính cả thời gian đi bộ, dành phút cuối cho câu hỏi và kết bằng một câu tóm tắt lộ trình.",
+  "mistake": "La durata di una tappa chỉ tính một chặng. Khi lập lịch cả tour, cộng cả i tempi degli spostamenti.",
   "dialogue": []
  },
  "31": {
@@ -101,6 +134,28 @@
   },
   "rule": "Khi báo giá, phân biệt la quota per persona với il totale per il gruppo. Nêu riêng tiền cọc, số còn lại và dịch vụ phải trả thêm.",
   "mistake": "Un acconto là khoản trả trước. Il saldo là phần tiền còn lại, vì vậy hãy ghi số tiền bên cạnh từng mục.",
+  "dialogue": []
+ },
+ "43": {
+  "examples": {
+   "Capisco il problema e cerco una soluzione praticabile.": "Capisco il problema: controlliamo insieme l’orario comunicato.",
+   "Secondo me...": "Secondo me, la prima cosa da verificare è il messaggio.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare dove ha aspettato il gruppo?",
+   "Per esempio...": "Possiamo proporre, per esempio, una nuova ora di partenza."
+  },
+  "rule": "Khi khách không hài lòng, xác nhận điều khách đã trải qua, hỏi một dữ kiện rồi cam kết thời điểm cập nhật. Dùng entro với thời hạn cụ thể.",
+  "mistake": "Đừng hứa đã giải quyết khi mới chuyển khiếu nại. Phân biệt trasmetterò il reclamo với abbiamo risolto il problema.",
+  "dialogue": []
+ },
+ "45": {
+  "examples": {
+   "Preferisco verificare questa informazione per darle una risposta corretta.": "Preferisco verificare l’orario prima di risponderle.",
+   "Secondo me...": "Secondo me, oggi serve una conferma dalla biglietteria.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare se intende l’apertura o l’ultimo ingresso?",
+   "Per esempio...": "Posso consultare, per esempio, la pagina degli orari festivi."
+  },
+  "rule": "Để trả lời về giờ mở cửa, xác định đúng ngày, kiểm nguồn chính thức rồi phân biệt giờ đóng cửa với giờ nhận khách cuối. Báo lại cho khách qua kênh đã hẹn.",
+  "mistake": "L’ultimo ingresso là thời điểm khách được vào lần cuối. La chiusura là khi điểm tham quan đóng cửa.",
   "dialogue": []
  }
 }

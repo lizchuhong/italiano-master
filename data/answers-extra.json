@@ -239,5 +239,255 @@
   "answer": "foto",
   "alternatives": [],
   "meaning": "chụp một bức ảnh"
+ },
+ "L23:depth-1": {
+  "prompt": "Può ___ la domanda, per favore?",
+  "answer": "ripetere",
+  "alternatives": [],
+  "meaning": "nhắc lại câu hỏi"
+ },
+ "L23:depth-2": {
+  "prompt": "Può chiarire un ___ prima di continuare?",
+  "answer": "dettaglio",
+  "alternatives": [],
+  "meaning": "làm rõ một chi tiết"
+ },
+ "L23:depth-3": {
+  "prompt": "Qual è la data esatta del ___?",
+  "answer": "restauro",
+  "alternatives": [],
+  "meaning": "ngày tháng chính xác"
+ },
+ "L23:depth-4": {
+  "prompt": "Qui c’è una fonte ___ da consultare.",
+  "answer": "attendibile",
+  "alternatives": [],
+  "meaning": "một nguồn đáng tin cậy"
+ },
+ "L23:depth-5": {
+  "prompt": "Non ne sono ___, ma verificherò.",
+  "answer": "sicura",
+  "alternatives": [
+   "sicuro"
+  ],
+  "meaning": "tôi không chắc về điều đó"
+ },
+ "L23:depth-6": {
+  "prompt": "Potrò ___ l’informazione dopo la visita.",
+  "answer": "verificare",
+  "alternatives": [
+   "controllare"
+  ],
+  "meaning": "xác minh thông tin"
+ },
+ "L23:depth-7": {
+  "prompt": "Potrò rispondere con ___ dopo aver letto la scheda.",
+  "answer": "precisione",
+  "alternatives": [],
+  "meaning": "trả lời chính xác"
+ },
+ "L23:depth-8": {
+  "prompt": "Potremo ___ la domanda più tardi.",
+  "answer": "riprendere",
+  "alternatives": [],
+  "meaning": "quay lại câu hỏi"
+ },
+ "L24:depth-1": {
+  "prompt": "Questa è una ___ di pietra.",
+  "answer": "stele",
+  "alternatives": [],
+  "meaning": "một tấm bia đá"
+ },
+ "L24:depth-2": {
+  "prompt": "Qui c’è un’___ sulla pietra.",
+  "answer": "iscrizione",
+  "alternatives": [],
+  "meaning": "một đoạn chữ khắc"
+ },
+ "L24:depth-3": {
+  "prompt": "Perché si incideva sulla ___?",
+  "answer": "pietra",
+  "alternatives": [],
+  "meaning": "khắc lên đá"
+ },
+ "L24:depth-4": {
+  "prompt": "Per molti studenti, sostenere un ___ è una sfida.",
+  "answer": "esame",
+  "alternatives": [],
+  "meaning": "dự một kỳ thi"
+ },
+ "L24:depth-5": {
+  "prompt": "Dedicarsi allo ___ è importante per prepararsi agli esami.",
+  "answer": "studio",
+  "alternatives": [],
+  "meaning": "chuyên tâm học tập"
+ },
+ "L24:depth-6": {
+  "prompt": "Per i ___, l’esame è una tappa importante.",
+  "answer": "candidati",
+  "alternatives": [],
+  "meaning": "các thí sinh"
+ },
+ "L24:depth-7": {
+  "prompt": "Ci fermeremo nel ___, dove c’è un pannello informativo.",
+  "answer": "cortile",
+  "alternatives": [],
+  "meaning": "dừng lại ở sân trong"
+ },
+ "L24:depth-8": {
+  "prompt": "Sul ___ informativo c’è una breve spiegazione.",
+  "answer": "pannello",
+  "alternatives": [],
+  "meaning": "bảng thông tin"
+ },
+ "L28:depth-1": {
+  "prompt": "Vi presenterò il percorso in un ___.",
+  "answer": "minuto",
+  "alternatives": [],
+  "meaning": "giới thiệu tuyến tham quan trong một phút"
+ },
+ "L28:depth-2": {
+  "prompt": "La ___ di ogni tappa è scritta nel programma.",
+  "answer": "durata",
+  "alternatives": [],
+  "meaning": "thời lượng của mỗi điểm dừng"
+ },
+ "L28:depth-3": {
+  "prompt": "Calcolerò i tempi degli ___ prima della prova.",
+  "answer": "spostamenti",
+  "alternatives": [],
+  "meaning": "tính thời gian di chuyển"
+ },
+ "L28:depth-4": {
+  "prompt": "Tra poco passeremo alla tappa ___. È qui vicino.",
+  "answer": "successiva",
+  "alternatives": [],
+  "meaning": "chuyển sang điểm dừng tiếp theo"
+ },
+ "L28:depth-5": {
+  "prompt": "Se il gruppo è in ritardo, posso ___ una spiegazione.",
+  "answer": "accorciare",
+  "alternatives": [
+   "abbreviare"
+  ],
+  "meaning": "rút ngắn một phần thuyết minh"
+ },
+ "L28:depth-6": {
+  "prompt": "Prenderò ___ della domanda difficile per verificare la risposta.",
+  "answer": "nota",
+  "alternatives": [],
+  "meaning": "ghi lại một câu hỏi khó"
+ },
+ "L28:depth-7": {
+  "prompt": "Riserverò gli ___ minuti alle domande.",
+  "answer": "ultimi",
+  "alternatives": [],
+  "meaning": "dành những phút cuối cho hỏi đáp"
+ },
+ "L28:depth-8": {
+  "prompt": "Chiuderò con un ___ delle tappe.",
+  "answer": "riepilogo",
+  "alternatives": [],
+  "meaning": "kết thúc bằng phần tóm tắt"
+ },
+ "L43:depth-1": {
+  "prompt": "Capisco che l’attesa è stata lunga e ha creato un ___.",
+  "answer": "disagio",
+  "alternatives": [],
+  "meaning": "ghi nhận sự bất tiện của khách"
+ },
+ "L43:depth-2": {
+  "prompt": "Può dirmi a che ora è ___ al punto d’incontro?",
+  "answer": "arrivato",
+  "alternatives": [
+   "arrivata"
+  ],
+  "meaning": "hỏi khách đã đến lúc mấy giờ"
+ },
+ "L43:depth-3": {
+  "prompt": "Controllerò l’___ inviato questa mattina.",
+  "answer": "avviso",
+  "alternatives": [],
+  "meaning": "kiểm tra thông báo đã gửi"
+ },
+ "L43:depth-4": {
+  "prompt": "Vi proporrò un ___ concreto dopo aver parlato con l’ufficio.",
+  "answer": "rimedio",
+  "alternatives": [],
+  "meaning": "đề xuất cách khắc phục cụ thể"
+ },
+ "L43:depth-5": {
+  "prompt": "Vediamo se è possibile recuperare il tempo ___.",
+  "answer": "perso",
+  "alternatives": [
+   "perduto"
+  ],
+  "meaning": "bù lại thời gian đã mất"
+ },
+ "L43:depth-6": {
+  "prompt": "Trasmetterò il ___ all’ufficio.",
+  "answer": "reclamo",
+  "alternatives": [],
+  "meaning": "chuyển khiếu nại cho văn phòng"
+ },
+ "L43:depth-7": {
+  "prompt": "Vi darò un ___ entro dieci minuti.",
+  "answer": "aggiornamento",
+  "alternatives": [],
+  "meaning": "cập nhật tình hình trong vòng mười phút"
+ },
+ "L43:depth-8": {
+  "prompt": "Può dirmi se questa ___ le va bene?",
+  "answer": "soluzione",
+  "alternatives": [],
+  "meaning": "kiểm tra xem cách xử lý có phù hợp với khách"
+ },
+ "L45:depth-1": {
+  "prompt": "Consulterò il sito ___ del museo.",
+  "answer": "ufficiale",
+  "alternatives": [],
+  "meaning": "xem trang chính thức của bảo tàng"
+ },
+ "L45:depth-2": {
+  "prompt": "Sul sito c’è una pagina con gli orari ___.",
+  "answer": "festivi",
+  "alternatives": [],
+  "meaning": "giờ mở cửa vào ngày lễ"
+ },
+ "L45:depth-3": {
+  "prompt": "C’è un avviso di ___ straordinaria per domani?",
+  "answer": "chiusura",
+  "alternatives": [],
+  "meaning": "thông báo đóng cửa đột xuất"
+ },
+ "L45:depth-4": {
+  "prompt": "Qual è l’orario dell’ultimo ___?",
+  "answer": "ingresso",
+  "alternatives": [],
+  "meaning": "giờ vào cửa muộn nhất"
+ },
+ "L45:depth-5": {
+  "prompt": "Aspetterò una conferma dalla ___.",
+  "answer": "biglietteria",
+  "alternatives": [],
+  "meaning": "xác nhận từ quầy vé"
+ },
+ "L45:depth-6": {
+  "prompt": "Controllerò il ___ delle aperture prima di risponderle.",
+  "answer": "calendario",
+  "alternatives": [],
+  "meaning": "lịch các ngày mở cửa"
+ },
+ "L45:depth-7": {
+  "prompt": "Se il museo sarà chiuso, cercherò un’___.",
+  "answer": "alternativa",
+  "alternatives": [],
+  "meaning": "phương án khác nếu địa điểm đóng cửa"
+ },
+ "L45:depth-8": {
+  "prompt": "Le invierò il ___ alla pagina degli orari appena lo trovo.",
+  "answer": "link",
+  "alternatives": [],
+  "meaning": "gửi liên kết tới trang giờ mở cửa"
  }
 }

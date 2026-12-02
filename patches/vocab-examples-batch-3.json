@@ -1,0 +1,103 @@
+{
+ "23": {
+  "examples": [
+   "È una domanda interessante: parliamo della data o della funzione?",
+   "Secondo me, qui servono due risposte distinte.",
+   "Potrebbe spiegare a quale edificio si riferisce?",
+   "Posso controllare, per esempio, la scheda del monumento."
+  ],
+  "targets": [
+   "ripetere",
+   "dettaglio",
+   "restauro",
+   "attendibile",
+   "sicura|sicuro",
+   "verificare|controllare",
+   "precisione",
+   "riprendere"
+  ],
+  "rule": "Khi nhận câu hỏi bất ngờ, hỏi lại chi tiết còn mơ hồ. Nếu cần kiểm chứng, dùng verificherò và nói khi nào bạn sẽ trả lời.",
+  "mistake": "Chọn sicuro hoặc sicura theo người đang nói. Non ne sono sicura diễn đạt mức độ chắc chắn của chính hướng dẫn viên."
+ },
+ "24": {
+  "examples": [
+   "Il tempio è legato alla storia degli studi.",
+   "Secondo me, conviene leggere prima il pannello.",
+   "Potrebbe spiegare che cosa indica questa iscrizione?",
+   "Possiamo osservare, per esempio, la forma delle lettere."
+  ],
+  "targets": [
+   "stele",
+   "iscrizione",
+   "pietra",
+   "esame",
+   "studio",
+   "candidati",
+   "cortile",
+   "pannello"
+  ],
+  "rule": "Ở Văn Miếu, bắt đầu bằng vật khách có thể nhìn thấy: una stele, un’iscrizione. Dùng sul pannello hoặc secondo il pannello để nói rõ thông tin đến từ đâu.",
+  "mistake": "Una stele là một tấm bia. Un’iscrizione là phần chữ khắc trên bia. Khi chỉ vào dòng chữ, dùng questa iscrizione."
+ },
+ "28": {
+  "examples": [
+   "Oggi presento tre tappe e lascio spazio alle domande.",
+   "Secondo me, dobbiamo accorciare la seconda sosta.",
+   "Potrebbe spiegare quanto tempo resta per le domande?",
+   "Per esempio, possiamo dedicare gli ultimi minuti al riepilogo."
+  ],
+  "targets": [
+   "minuto",
+   "durata",
+   "spostamenti",
+   "successiva",
+   "accorciare|abbreviare",
+   "nota",
+   "ultimi",
+   "riepilogo"
+  ],
+  "rule": "Cho tour 30 phút, báo số điểm dừng lúc mở đầu. Tính cả thời gian đi bộ, dành phút cuối cho câu hỏi và kết bằng một câu tóm tắt lộ trình.",
+  "mistake": "La durata di una tappa chỉ tính một chặng. Khi lập lịch cả tour, cộng cả i tempi degli spostamenti."
+ },
+ "43": {
+  "examples": [
+   "Capisco il problema: controlliamo insieme l’orario comunicato.",
+   "Secondo me, la prima cosa da verificare è il messaggio.",
+   "Potrebbe spiegare dove ha aspettato il gruppo?",
+   "Possiamo proporre, per esempio, una nuova ora di partenza."
+  ],
+  "targets": [
+   "disagio",
+   "arrivato|arrivata",
+   "avviso",
+   "rimedio",
+   "perso|perduto",
+   "reclamo",
+   "aggiornamento",
+   "soluzione"
+  ],
+  "rule": "Khi khách không hài lòng, xác nhận điều khách đã trải qua, hỏi một dữ kiện rồi cam kết thời điểm cập nhật. Dùng entro với thời hạn cụ thể.",
+  "mistake": "Đừng hứa đã giải quyết khi mới chuyển khiếu nại. Phân biệt trasmetterò il reclamo với abbiamo risolto il problema."
+ },
+ "45": {
+  "examples": [
+   "Preferisco verificare l’orario prima di risponderle.",
+   "Secondo me, oggi serve una conferma dalla biglietteria.",
+   "Potrebbe spiegare se intende l’apertura o l’ultimo ingresso?",
+   "Posso consultare, per esempio, la pagina degli orari festivi."
+  ],
+  "targets": [
+   "ufficiale",
+   "festivi",
+   "chiusura",
+   "ingresso",
+   "biglietteria",
+   "calendario",
+   "alternativa",
+   "link"
+  ],
+  "rule": "Để trả lời về giờ mở cửa, xác định đúng ngày, kiểm nguồn chính thức rồi phân biệt giờ đóng cửa với giờ nhận khách cuối. Báo lại cho khách qua kênh đã hẹn.",
+  "mistake": "L’ultimo ingresso là thời điểm khách được vào lần cuối. La chiusura là khi điểm tham quan đóng cửa."
+ }
+}
+
