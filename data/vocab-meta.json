@@ -96,7 +96,8 @@
  "L3:iniziare": {
   "pos": "verb",
   "group": "are",
-  "aux": "avere"
+  "aux": "avere",
+  "note": "Có tân ngữ: abbiamo iniziato il tour. Khi chính sự việc bắt đầu: il tour è iniziato."
  },
  "L3:incontrare": {
   "pos": "verb",
@@ -167,7 +168,7 @@
  "L4:bisogna": {
   "pos": "verb",
   "group": "are",
-  "aux": "avere",
+  "aux": "essere",
   "note": "Nguyên mẫu: bisognare"
  },
  "L4:consigliare": {
@@ -548,6 +549,7 @@
   "pos": "verb",
   "group": "ere",
   "aux": "avere",
+  "participle": "atteso",
   "note": "Nguyên mẫu: attendere"
  },
  "L12:si tratta di": {
@@ -607,7 +609,7 @@
  "L13:ripartiremo": {
   "pos": "verb",
   "group": "ire",
-  "aux": "avere",
+  "aux": "essere",
   "note": "Nguyên mẫu: ripartire"
  },
  "L13:entro": {
@@ -684,7 +686,7 @@
  },
  "L14:dispiacersi": {
   "pos": "verb",
-  "group": "arsi",
+  "group": "ere",
   "aux": "essere",
   "participle": "dispiaciuto"
  },
@@ -994,8 +996,7 @@
   "gender": "f"
  },
  "L23:non ne sono sicuro/a": {
-  "pos": "adj",
-  "forms": "non ne sono sicuro/a/i/e"
+  "pos": "phrase"
  },
  "L23:verificare l’informazione": {
   "pos": "phrase"

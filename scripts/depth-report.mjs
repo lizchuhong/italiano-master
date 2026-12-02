@@ -36,7 +36,8 @@ export function measure() {
     const grammar = item.sections.filter(s=>/Grammatica|Ngữ pháp/i.test(s.title)).flatMap(s=>s.blocks);
     const textLength = b => (b.text || b.rows?.flat().join(' ') || '').trim().length;
     const closed = questions.filter(s=>s.reference?.accepted || singleModel(s)).length;
-    return {n:item.number,vocab:vocab.length,dialogue:turns,closed,grammar:grammar.filter(b=>b.type==='table').length,
+    return {n:item.number,sprint:LessonSteps.sprint.some(group=>group.lessons.includes(item.number)),
+      vocab:vocab.length,dialogue:turns,closed,grammar:grammar.filter(b=>b.type==='table').length,
       steps:screens.length, auto:questions.filter(s=>s.reference?.accepted?.length).length,
       referenced:questions.filter(s=>s.reference?.blocks?.length).length, questions:questions.length,
       lengths:screens.filter(page=>page[0].kind==='blocks').map(page=>page.reduce((n,s)=>n+s.blocks.reduce((n,b)=>n+textLength(b)+(b.translation?.length || 0),0),0)),
@@ -70,5 +71,15 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
   const metrics=aggregate(rows);
   writeFileSync(join(root,'reports',name+'.json'),JSON.stringify(metrics,null,2)+'\n');
   if(process.argv.includes('--snapshot')) writeFileSync(join(root,'tests','old-hashes.json'),JSON.stringify(rows.flatMap(r=>r.hashes),null,1)+'\n',{flag:'wx'});
+  if(name==='after') {
+    const sprint=rows.filter(r=>r.sprint);
+    const lines=['# Bảng độ sâu · 29 bài cấp tốc','',
+      '| Bài | Từ vựng | Lượt hội thoại | Câu đóng có đáp án | Câu tự chấm | Bảng ngữ pháp | Trang |',
+      '|---:|---:|---:|---:|---:|---:|---:|',
+      ...sprint.map(r=>'| '+[r.n,r.vocab,r.dialogue,r.closed,r.auto,r.grammar,r.steps].join(' | ')+' |'),
+      '','Câu tự chấm đếm các câu trả lời nhập được chấm trực tiếp. Bộ quiz trắc nghiệm được kiểm riêng.',
+      '','[Đối chiếu toàn bộ 58 bài](depth-after.txt) · [Số liệu trước khi nâng cấp](depth-before.txt)'];
+    writeFileSync(join(root,'reports','tier-1.md'),lines.join('\n')+'\n');
+  }
   console.log(JSON.stringify(metrics));
 }

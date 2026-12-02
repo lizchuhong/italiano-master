@@ -519,6 +519,26 @@ try {
     return result+' bài';
   });
 
+  await check('Tier 1 hoàn tất và bản dịch theo câu', async () => {
+    const ready=await page.evaluate(()=>LessonSteps.sprint.flatMap(group=>group.lessons));
+    assert.equal(ready.length,29);
+    const report=readFileSync(join(root,'reports/depth-after.txt'),'utf8').split('\n').slice(1);
+    assert.equal(report.filter(row=>ready.includes(Number(row.split(' | ')[0])) && row.endsWith('Đạt')).length,29);
+    const sample=await page.evaluate(()=>{const s=LessonSteps.make(lessons[0]).steps.find(s=>s.kind==='sample');return '#bai/I1/'+s.section+'/'+s.key;});
+    for(const [width,height] of [[390,844],[1280,800]]) {
+      await page.setViewportSize({width,height}); await go(sample);
+      await card.locator('.focus-listen details summary').click();
+      const controls=card.locator('.focus-listen .focus-audio-controls').first();
+      assert(await controls.getByRole('button',{name:/Nghe tiếng Ý/}).count()>0);
+      await controls.getByRole('button',{name:'Hiện nghĩa'}).click();
+      assert(await controls.getByRole('button',{name:'Ẩn nghĩa'}).isVisible());
+      await controls.getByRole('button',{name:'Ẩn nghĩa'}).click();
+      await renderLessons([1,2,8,28,58]);
+    }
+    await page.setViewportSize({width:390,height:844});
+    assert.deepEqual(errors,[]);
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);
@@ -528,6 +548,12 @@ try {
     for (const file of assets) assert(sw.includes("'./" + file + "'"), 'Precache thiếu ' + file);
     await page.waitForFunction(async version => (await caches.keys()).includes('italiano-master:v' + version), cacheVersion);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    const offline=await page.evaluate(async version=>{
+      const cache=await caches.open('italiano-master:v'+version);
+      return await Promise.all(['data/vocab-meta.json','data/grammar-tables.json','data/answers-extra.json','data/depth-extras.json']
+        .map(path=>cache.match(new URL(path,location.href)).then(response=>!!response?.ok)));
+    },cacheVersion);
+    assert(offline.every(Boolean),'Thiếu dữ liệu bài học ngoại tuyến');
   });
 
   if (!process.exitCode) console.log('PASS audit T1–T' + through);

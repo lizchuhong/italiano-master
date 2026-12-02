@@ -212,5 +212,27 @@
   "rule": "Giữ trải nghiệm thi thử giống tour thật: mở lời, xử lý một sự cố và một câu hỏi khó, rồi kết thúc đúng giờ. Nghe lại toàn bộ và chọn hai lỗi cụ thể để sửa.",
   "mistake": "Alla fine chỉ phần cuối. Dall’inizio alla fine diễn tả toàn bộ khoảng thời gian bạn cần ghi âm.",
   "dialogue": []
+ },
+ "57": {
+  "examples": {
+   "Rivedo gli errori ricorrenti e ripeto i passaggi difficili.": "Rivedo gli errori segnati durante l’ultima visita.",
+   "Secondo me...": "Secondo me, devo ripetere le frasi con le preposizioni.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare dove ho sbagliato l’accordo?",
+   "Per esempio...": "Posso cambiare, per esempio, una piazza in due piazze."
+  },
+  "rule": "Từ mỗi lỗi lặp lại, ghi câu gốc, tự sửa rồi thử quy tắc trong một câu mới. Ngày hôm sau, nói lại câu mới và kiểm tra giống, số và giới từ.",
+  "mistake": "Dùng c’è trước danh từ số ít và ci sono trước danh từ số nhiều: c’è un museo, ci sono due musei.",
+  "dialogue": []
+ },
+ "58": {
+  "examples": {
+   "Presento un tour di sessanta minuti e rispondo alle domande.": "Presento il tour e indico quando risponderò alle domande.",
+   "Secondo me...": "Secondo me, il saluto finale deve ricordare il punto di ritrovo.",
+   "Potrebbe spiegare...?": "Potrebbe spiegare dove termina la visita?",
+   "Per esempio...": "Posso inviarle, per esempio, la fonte della data dopo il tour."
+  },
+  "rule": "Ở bài thi cuối, mở bằng lộ trình và giờ về. Trả lời điều đã biết, hẹn kiểm chứng phần còn thiếu. Kết thúc bằng lời cảm ơn và tự đánh giá một chỗ cần cải thiện trong bản ghi.",
+  "mistake": "Phân biệt vi darò un orario (tôi sẽ báo giờ cho cả đoàn) và le invierò la fonte (tôi sẽ gửi nguồn cho một vị khách).",
+  "dialogue": []
  }
 }

@@ -735,5 +735,101 @@
   "answer": "cronometro",
   "alternatives": [],
   "meaning": "làm lại bài thi thử có bấm giờ"
+ },
+ "L57:depth-1": {
+  "prompt": "Controllerò l’___ tra nome e aggettivo: una piazza grande, due piazze grandi.",
+  "answer": "accordo",
+  "alternatives": [],
+  "meaning": "kiểm tra sự hòa hợp giữa danh từ và tính từ"
+ },
+ "L57:depth-2": {
+  "prompt": "Per un solo museo dirò «c’è», per due ___ dirò «ci sono».",
+  "answer": "musei",
+  "alternatives": [],
+  "meaning": "chọn giữa c’è và ci sono"
+ },
+ "L57:depth-3": {
+  "prompt": "Farò un esercizio per distinguere il singolare dal ___.",
+  "answer": "plurale",
+  "alternatives": [],
+  "meaning": "phân biệt số ít và số nhiều"
+ },
+ "L57:depth-4": {
+  "prompt": "Rivedrò le preposizioni di ___: si dice «a Roma» e «in Italia».",
+  "answer": "luogo",
+  "alternatives": [],
+  "meaning": "ôn lại giới từ chỉ nơi chốn"
+ },
+ "L57:depth-5": {
+  "prompt": "Segnerò gli ___ che si ripetono nelle registrazioni.",
+  "answer": "errori",
+  "alternatives": [],
+  "meaning": "đánh dấu lỗi xuất hiện lặp lại"
+ },
+ "L57:depth-6": {
+  "prompt": "Userò la frase in un nuovo ___: dal mercato al museo.",
+  "answer": "contesto",
+  "alternatives": [],
+  "meaning": "dùng câu trong một ngữ cảnh mới"
+ },
+ "L57:depth-7": {
+  "prompt": "Rileggerò la versione ___ ad alta voce.",
+  "answer": "corretta",
+  "alternatives": [],
+  "meaning": "đọc thành tiếng bản đã sửa"
+ },
+ "L57:depth-8": {
+  "prompt": "Domani ripeterò la frase senza ___ per verificare la correzione.",
+  "answer": "appunti",
+  "alternatives": [],
+  "meaning": "kiểm tra lại cách sửa khi không nhìn ghi chú"
+ },
+ "L58:depth-1": {
+  "prompt": "Aprirò il tour con una breve ___ della città.",
+  "answer": "presentazione",
+  "alternatives": [],
+  "meaning": "mở đầu tour bằng phần giới thiệu ngắn"
+ },
+ "L58:depth-2": {
+  "prompt": "Vi darò un orario di ___ realistico dopo aver controllato il traffico.",
+  "answer": "rientro",
+  "alternatives": [],
+  "meaning": "thông báo giờ quay về phù hợp thực tế"
+ },
+ "L58:depth-3": {
+  "prompt": "Prima di partire preciserò dove termina il ___.",
+  "answer": "percorso",
+  "alternatives": [],
+  "meaning": "nói rõ tuyến tham quan kết thúc ở đâu"
+ },
+ "L58:depth-4": {
+  "prompt": "Non sono sicura di questa ___: la verificherò.",
+  "answer": "data",
+  "alternatives": [],
+  "meaning": "thừa nhận rằng một dữ kiện cần kiểm tra"
+ },
+ "L58:depth-5": {
+  "prompt": "Le invierò una risposta ___ dopo la visita.",
+  "answer": "verificata",
+  "alternatives": [],
+  "meaning": "gửi câu trả lời đã xác minh sau buổi tham quan"
+ },
+ "L58:depth-6": {
+  "prompt": "Ringrazierò il gruppo per aver ___ al tour.",
+  "answer": "partecipato",
+  "alternatives": [],
+  "meaning": "cảm ơn cả đoàn trước khi chào tạm biệt"
+ },
+ "L58:depth-7": {
+  "prompt": "Dopo l’esame valuterò il rispetto dei tempi e la ___.",
+  "answer": "chiarezza",
+  "alternatives": [],
+  "meaning": "đánh giá việc bám thời lượng và độ rõ ràng"
+ },
+ "L58:depth-8": {
+  "prompt": "Individuerò un punto da migliorare ascoltando la ___ dell’esame.",
+  "answer": "registrazione",
+  "alternatives": [],
+  "meaning": "xác định một điểm cần cải thiện sau kỳ thi"
  }
 }

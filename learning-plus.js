@@ -117,7 +117,9 @@ function italianQuiz(item) {
   const rows = vocabulary.get(item.number);
   const first = rows[0];
   // Short two-column tables already use the Italian sentence as the example.
-  const second = rows.find(row => row !== first && row.example && optionKey(row.meaning) !== optionKey(first.meaning)) || first;
+  // The first four rows in later units include recurring conversation starters.
+  const candidates = item.number > 18 && rows.length > 4 ? [...rows.slice(4), ...rows.slice(1,4)] : rows.slice(1);
+  const second = candidates.find(row => row.example && optionKey(row.meaning) !== optionKey(first.meaning)) || first;
   const cloze = clozeRow(first);
   const group = window.LessonSteps.sprint.find(stage => stage.lessons.includes(item.number))?.lessons;
   const end = [14, 28, 38, 58].find(number => item.number <= number);

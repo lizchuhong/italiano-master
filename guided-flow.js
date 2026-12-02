@@ -268,6 +268,27 @@
     box.append(list);
     return box;
   }
+  function sentenceTools(text, meaning) {
+    const controls=node('div','focus-audio-controls');
+    const segments=typeof Intl.Segmenter==='function'
+      ? [...new Intl.Segmenter('it',{granularity:'sentence'}).segment(text)].map(s=>s.segment.trim())
+      : text.match(/[^.!?]+[.!?]*/g) || [text];
+    segments.forEach((sentence,index)=>{
+      const play=button(segments.length===1?'🔊 Nghe':'🔊 Câu '+(index+1),()=>say(sentence,.9));
+      play.setAttribute('aria-label','Nghe tiếng Ý: '+sentence);
+      controls.append(play);
+    });
+    if(meaning) {
+      const toggle=button(meaning.hidden?'Hiện nghĩa':'Ẩn nghĩa',()=>{
+        meaning.hidden=!meaning.hidden;
+        toggle.textContent=meaning.hidden?'Hiện nghĩa':'Ẩn nghĩa';
+        toggle.setAttribute('aria-expanded',String(!meaning.hidden));
+      });
+      toggle.setAttribute('aria-expanded',String(!meaning.hidden));
+      controls.append(toggle);
+    }
+    return controls;
+  }
   function prose(blocks) {
     const el = node('div', 'study-prose');
     el.innerHTML = renderBlocks(blocks);
@@ -275,26 +296,26 @@
       const block = blocks[Number(child.dataset.blockIndex)];
       if (block?.lang) child.lang = block.lang;
       if(block?.lang==='it') {
-        const controls=node('div','focus-audio-controls');
-        const play=button('🔊 Nghe',()=>say(block.text,.9));
-        play.setAttribute('aria-label','Nghe tiếng Ý: '+block.text);
-        controls.append(play);
-        if(block.translation) {
-          const meaning=node('p','',block.translation); meaning.hidden=true;
-          const toggle=button('Hiện nghĩa',()=>{
-            meaning.hidden=!meaning.hidden;
-            toggle.textContent=meaning.hidden?'Hiện nghĩa':'Ẩn nghĩa';
-            toggle.setAttribute('aria-expanded',String(!meaning.hidden));
-          });
-          toggle.setAttribute('aria-expanded','false');
-          controls.append(toggle,meaning);
-        }
+        const meaning=block.translation ? node('p','',block.translation) : null;
+        if(meaning) meaning.hidden=true;
+        const controls=sentenceTools(block.text,meaning);
         child.after(controls);
+        if(meaning) controls.after(meaning);
       }
     });
     el.querySelectorAll('.tablewrap').forEach(table => {
       table.tabIndex = 0;
       table.setAttribute('aria-label', 'Bảng trong bài học');
+      const rows=[...table.querySelectorAll('tr')], headers=[...(rows[0]?.cells || [])].map(c=>c.textContent);
+      const it=headers.indexOf('Italiano'), vi=headers.findIndex(h=>/^(Tiếng Việt|Nghĩa)$/i.test(h));
+      if(it>=0 && vi>=0) for(const row of rows.slice(1)) {
+        const cell=row.cells[it], translation=row.cells[vi];
+        if(!cell?.textContent || !translation) continue;
+        const line=node('span','',cell.textContent), meaning=node('span','',translation.textContent);
+        line.lang='it'; meaning.lang='vi';
+        translation.replaceChildren(meaning);
+        cell.replaceChildren(line,sentenceTools(line.textContent,meaning));
+      }
     });
     return el;
   }
@@ -337,7 +358,16 @@
     });
     actions.append(button('Nghe mẫu', () => play(.9)), button('Nghe chậm', () => play(.68)));
     const transcript = details('Xem lời thoại và giải thích');
-    transcript.append(prose(source.blocks));
+    const blocks=source.blocks.map(b=>({...b}));
+    const index=blocks.findIndex(b=>b.text===source.sampleText);
+    if(index>=0) {
+      const sample=blocks[index], translation=blocks[index+1];
+      sample.lang='it';
+      if(translation?.type==='text' && /[ăâđêôơưạ-ỹ]/iu.test(translation.text)) {
+        sample.translation=translation.text; blocks.splice(index+1,1);
+      }
+    }
+    transcript.append(prose(blocks));
     box.append(actions, status, transcript);
     return box;
   }
