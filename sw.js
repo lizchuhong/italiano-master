@@ -1,5 +1,5 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v44';
+const CACHE = PREFIX + 'v45';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
   './', './index.html', './curriculum.js?v=2', './italian-deep-practice.js?v=1',

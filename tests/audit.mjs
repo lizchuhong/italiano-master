@@ -394,6 +394,16 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
   });
 
+  await check('P0 bộ bookmark và số liệu gốc 58 bài', async () => {
+    const hashes = JSON.parse(readFileSync(join(root, 'tests/old-hashes.json')));
+    assert.equal(new Set(hashes).size, hashes.length);
+    assert.equal(new Set(hashes.map(hash => hash.split('/')[1])).size, 58);
+    const baseline = JSON.parse(readFileSync(join(root, 'reports/before.json')));
+    assert(baseline.vocabulary > 400 && baseline.referenced >= baseline.auto && baseline.medianCharacters > 0);
+    assert.equal(await page.evaluate(() => typeof LearningPlus.quizQuestions), 'function');
+    assert.equal(await page.evaluate(() => !!window.AnswerAlternatives), true);
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);

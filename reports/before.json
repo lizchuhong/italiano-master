@@ -1,0 +1,13 @@
+{
+  "meanSteps": 49.36,
+  "medianSteps": 47,
+  "medianCharacters": 163.5,
+  "referenced": 380,
+  "auto": 70,
+  "questions": 854,
+  "vocabulary": 504,
+  "passing": 1,
+  "pos": {
+    "unlabelled": 504
+  }
+}
