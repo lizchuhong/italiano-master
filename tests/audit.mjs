@@ -539,6 +539,106 @@ try {
     assert.deepEqual(errors,[]);
   });
 
+  if(through>=5) await check('Chấm bài viết, áp dụng gợi ý và giữ bản lưu cũ', async () => {
+    const target=await page.evaluate(()=>{
+      const step=LessonSteps.make(lessons[0]).steps.find(s=>s.section===8 && s.kind==='question' && /Produzione/i.test(s.title));
+      const key=step.entry.key;
+      state.answers[key]={text:'Bản nháp cũ',status:'draft',updated:'2026-01-01',legacyMarker:17};
+      save();return {hash:'#bai/I1/'+step.section+'/'+step.key,key};
+    });
+    await go(target.hash);
+    const field=card.locator('textarea').first(), box=field.locator('..'), region=box.locator('.italian-review');
+    const check=box.getByRole('button',{name:'Kiểm tra bài',exact:true});
+    assert.equal(await field.inputValue(),'Bản nháp cũ');
+    assert.equal(await region.isVisible(),false);
+    const original='Il museo e aperto perche e domenica';
+    await field.fill(original);await check.click();
+    const saved=()=>page.evaluate(key=>state.answers[key],target.key);
+    const answer=await saved();
+    assert.equal(answer.legacyMarker,17);
+    assert.deepEqual(answer.review.issues.filter(i=>i.type==='accent').map(i=>i.fix),['è','perché','è']);
+    assert.equal(await region.getAttribute('aria-live'),'polite');
+    assert.equal(await region.locator('mark').count(),3);
+    await region.getByRole('button',{name:'Thêm vào sổ lỗi',exact:true}).nth(1).click();
+    assert(await page.evaluate(()=>state.errors.some(e=>e.wrong==='perche'&&e.right==='perché'&&e.rule&&e.date===localISO())));
+    await region.getByRole('button',{name:'Giữ nguyên'}).click();
+    assert.equal(await field.inputValue(),original);
+    await page.reload();
+    assert.equal(await field.inputValue(),original);assert(await region.isVisible());
+    await region.getByRole('button',{name:'Áp dụng gợi ý'}).click();
+    assert.equal(await field.inputValue(),'Il museo è aperto perché è domenica.');
+    assert.equal((await saved()).text,await field.inputValue());
+    assert.equal((await saved()).status,'submitted');
+    await field.fill('Sono qui. Il museo e aperto.');
+    assert.equal((await saved()).review,undefined);
+    await check.click();
+    assert(await region.getByRole('button',{name:'Xem toàn đoạn'}).isVisible());
+    await region.getByRole('button',{name:/«e».*«è»/}).click();
+    assert.equal(await field.evaluate(f=>f.value.slice(f.selectionStart,f.selectionEnd)),'e');
+    await region.getByRole('button',{name:'Xem toàn đoạn'}).click();
+    assert(await region.getByRole('button',{name:'Xem theo từng câu'}).isVisible());
+    await field.fill('Il museo e aperto. <img src=x onerror="throw 1">');await check.click();
+    assert.equal(await region.locator('img').count(),0);
+    assert.deepEqual(errors,[]);
+  });
+
+  if(through>=5) await check('Câu mẫu chỉ hiện sau khi kiểm và phản hồi cũ không ghi đè bản nháp', async () => {
+    const target=await page.evaluate(()=>{
+      const s=LessonSteps.make(lessons[0]).steps.find(s=>s.kind==='question'&&/^C\. Traduci/.test(s.title));
+      delete state.answers[s.entry.key];save();
+      return {hash:'#bai/I1/'+s.section+'/'+s.key,key:s.entry.key};
+    });
+    await go(target.hash);
+    const field=card.locator('textarea').first(),box=field.locator('..');
+    assert.equal(await box.locator('.italian-review details').count(),0);
+    const check=box.getByRole('button',{name:'Kiểm tra bài',exact:true});
+    await field.fill('Vorrei vedere la città.');await check.click();
+    const model=box.locator('.italian-review details');
+    assert.equal(await model.count(),1);
+    assert.equal(await model.evaluate(d=>d.open),false);
+    await model.locator('summary').click();
+    assert((await model.locator('blockquote').innerText()).trim());
+    await page.evaluate(()=>{
+      window.auditOriginalFetch=window.fetch;
+      window.fetch=(url,init)=>String(url).endsWith('/fake-check')
+        ? new Promise(resolve=>{window.auditReply=()=>resolve(new Response(JSON.stringify({
+          issues:[{type:'style',severity:'tip',start:0,end:4,found:'Oggi',fix:'Ora',explainVi:'Có thể dùng ora.'}],
+          suggestion:'Ora partiamo.'
+        }),{headers:{'Content-Type':'application/json'}}));}) : window.auditOriginalFetch(url,init);
+      Object.assign(ItalianChecker.remote,{enabled:true,endpoint:location.origin+'/fake-check'});
+    });
+    try{
+      await field.fill('Oggi partiamo.');await check.click();
+      await page.waitForFunction(()=>typeof window.auditReply==='function');
+      await field.fill('Nuova risposta.');await page.evaluate(()=>window.auditReply());
+      assert.equal(await field.inputValue(),'Nuova risposta.');
+      assert.equal(await page.evaluate(k=>state.answers[k].review,target.key),undefined);
+    } finally {
+      await page.evaluate(()=>{window.fetch=window.auditOriginalFetch;ItalianChecker.remote.enabled=false;ItalianChecker.remote.endpoint='';});
+    }
+  });
+
+  if(through>=5) await check('Chấm ngoại tuyến sau tải lại và lưu đúng từng câu', async () => {
+    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+    await page.reload();
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    await page.context().setOffline(true);
+    try{
+      await page.reload();
+      const target=await page.evaluate(()=>{
+        const s=LessonSteps.make(lessons[0]).steps.find(s=>s.kind==='question'&&s.section===8&&s.reference?.accepted?.length);
+        return '#bai/I1/'+s.section+'/'+s.key;
+      });
+      await go(target);
+      const field=card.locator('textarea').first(),box=field.locator('..');
+      await field.fill('Il museo e aperto perche e domenica');
+      await box.getByRole('button',{name:'Kiểm tra bài',exact:true}).click();
+      assert.match(await box.locator('.review-proposal').innerText(),/Il museo è aperto perché è domenica\./);
+      await page.reload();assert(await box.locator('.italian-review').isVisible());
+      assert.deepEqual(errors,[]);
+    } finally {await page.context().setOffline(false);}
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);

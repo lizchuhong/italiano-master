@@ -313,3 +313,13 @@ body[data-academy] .focus-tool-close { min-width: 44px; min-height: 44px; paddin
 .focus-exercise-part summary {cursor:pointer;font-weight:650}
 .focus-reading-part h2 {font-size:1.12rem;margin:1rem 0 .4rem}
 .focus-reading-part,.focus-exercise-part textarea,.focus-quiz {scroll-margin-block:1rem 8rem}
+.italian-review:not([hidden]) {margin-block:1rem; padding:1rem; background:#f1f6f1; color:#162e23; border:1px solid #c7d8ca; border-radius:.7rem; overflow-wrap:anywhere}
+.italian-review h3,.italian-review strong {color:#214432}
+.italian-review .review-original,.italian-review .review-proposal p {white-space:pre-wrap}
+.italian-review mark {background:#ffe5a6; color:#382906; text-decoration:underline}
+.italian-review ul {padding-inline-start:1.2rem}
+.italian-review li {margin-block:.55rem}
+.italian-review li span {display:block}
+.italian-review button,.check-italian {min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.italian-review details,.review-proposal {margin-top:.75rem}
+.italian-review blockquote {margin:.5rem 0; padding-inline-start:.8rem; border-inline-start:3px solid #718e77}
