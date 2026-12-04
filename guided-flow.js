@@ -251,7 +251,7 @@
     copy.append(node('p', 'focus-tags', 'Bài ' + n + ' · ' + (isDone(n) ? 'Ôn lại' :
       state.started[n] ? stages[start.stage] : 'Bài hiện tại')), lessonTitle);
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
-    shell.append(course, card, catalog(n));
+    shell.append(course, card, link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'), catalog(n));
     root.append(shell);
   }
 
@@ -877,6 +877,13 @@
 
   const routes = {
     '#lo-trinh': showHome,
+    '#luyen-viet': () => {
+      const panel = node('section', 'focus-home');
+      panel.append(node('h1', '', 'Luyện viết đoạn'),
+        node('p', '', 'Viết một đoạn tự do hoặc thử giới thiệu mình với đoàn khách Ý. Khi bạn dừng gõ, góp ý cho từng câu sẽ hiện bên dưới.'),
+        window.StudyAnswers.freeWriting());
+      root.append(panel);
+    },
     '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
     '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
@@ -965,6 +972,7 @@
     top.append(title, button('Đóng', () => moreSheet.close(), 'secondary'));
     const menu = node('div', 'focus-sheet-links');
     for (const [name, href] of [
+      ['Luyện viết đoạn', '#luyen-viet'],
       ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
       ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],
       ['Sao lưu và khôi phục', '#sao-luu'], ['Kế hoạch và phương pháp', '#ke-hoach'],

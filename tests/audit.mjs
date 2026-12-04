@@ -639,6 +639,55 @@ try {
     } finally {await page.context().setOffline(false);}
   });
 
+  if(through>=5) await check('Đoạn viết tự chấm, sửa từng chỗ và giữ đúng bản nháp',async()=>{
+    await go('#lo-trinh');
+    await page.getByRole('link',{name:'Luyện viết đoạn',exact:true}).click();
+    const field=page.getByRole('textbox',{name:'Đoạn tiếng Ý của bạn'});
+    const review=page.locator('.italian-review');
+    const draft=()=>page.evaluate(()=>state.answers['writing:it:free']);
+    const text='Buongiorno a tutti!\nIo va al museo con il gruppo. La citta è bella.';
+    await field.fill(text);
+    await review.getByText('Câu 3 · 1 góp ý').waitFor();
+    assert.equal((await draft()).status,'draft');
+    assert.equal((await draft()).review,undefined);
+    await review.locator('.review-sentence').nth(1).getByRole('button',{name:'Sửa chỗ này'}).click();
+    assert.equal(await field.inputValue(),text.replace('Io va','Io vado'));
+    assert.equal((await draft()).status,'draft');
+    await page.reload();
+    await review.getByText('Câu 3 · 1 góp ý').waitFor();
+    await review.getByRole('button',{name:'Áp dụng gợi ý'}).click();
+    assert.equal(await field.inputValue(),'Buongiorno a tutti!\nIo vado al museo con il gruppo. La città è bella.');
+    await review.getByRole('heading',{name:/Chưa phát hiện lỗi/}).waitFor();
+    assert.equal((await draft()).status,'draft');
+    await field.fill('');
+    assert.equal(await review.isVisible(),false);
+    await go('#lo-trinh');
+    await page.getByRole('button',{name:'Thêm',exact:true}).click();
+    await page.getByRole('dialog').getByRole('link',{name:'Luyện viết đoạn'}).click();
+    assert.equal(await field.inputValue(),'');
+    assert.deepEqual(errors,[]);
+  });
+
+  if(through>=5) await check('Góp ý tại bài học không tự nộp và chạy ngoại tuyến',async()=>{
+    const target=await page.evaluate(()=>{
+      const s=LessonSteps.make(lessons[0]).steps.find(s=>s.section===8 && s.kind==='question' && /Produzione/i.test(s.title));
+      return {hash:'#bai/I1/'+s.section+'/'+s.key,key:s.entry.key};
+    });
+    await go(target.hash);
+    const field=card.locator('textarea').first(), review=field.locator('..').locator('.italian-review');
+    await page.context().setOffline(true);
+    try {
+      const original='Buongiorno a tutti. '.repeat(45)+'Noi va al museo.';
+      await field.fill(original);
+      await review.getByText('Câu 46 · 1 góp ý').waitFor();
+      assert.equal(await field.inputValue(),original);
+      assert.equal(await page.evaluate(k=>state.answers[k].status,target.key),'draft');
+      await field.locator('..').getByRole('button',{name:'Kiểm tra bài'}).click();
+      assert.equal(await page.evaluate(k=>state.answers[k].status,target.key),'submitted');
+    } finally {await page.context().setOffline(false);}
+    assert.deepEqual(errors,[]);
+  });
+
   await check('phiên bản script và precache', async () => {
     const sw = readFileSync(join(root, 'sw.js'), 'utf8');
     const cacheVersion = Number(/const CACHE = PREFIX \+ 'v(\d+)'/.exec(sw)?.[1]);

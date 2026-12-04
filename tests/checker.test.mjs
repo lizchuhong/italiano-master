@@ -116,6 +116,11 @@ test('Vị trí UTF-16 vẫn đúng sau emoji và nguyên âm tổ hợp',()=>{
 test('Đoạn hai câu và hai dòng',()=>{
   assert.equal(checker.sentences('Sono qui.\nIl museo è aperto.').length,2);
 });
+test('Không ghép hai dòng để sửa động từ trong đoạn viết',()=>{
+  const result=review('Vieni anche tu\nVa bene.',{mode:'paragraph'});
+  assert(!result.issues.some(i=>i.type==='verb-person'));
+  assert.equal(result.checkedItalian,true);
+});
 test('So khớp từ khóa nguyên từ',()=>has('Ho visitato molti museologi.','keyword',undefined,{vocab:['museo']}));
 test('Điểm giảm theo bằng chứng; câu tự do không có điểm giả',()=>{
   assert(review('Io va al museo.').score<review('Io vado al museo',{model:['Io vado al museo.']}).score);

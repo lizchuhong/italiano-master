@@ -126,7 +126,7 @@
     if(!tokens.length) return {verdict:'unchecked',score:null,issues,suggestion:models[0] || ''};
     const norm=normalized(text), exact=models.find(m=>normalized(m)===norm);
     const lex=nouns();
-    const spaced=(a,b)=>a&&b&&/^\s+$/u.test(text.slice(a.end,b.start));
+    const spaced=(a,b)=>a&&b&&/^[^\S\r\n]+$/u.test(text.slice(a.end,b.start));
     function issue(type,severity,start,end,fix,explainVi){
       issues.push({type,severity,start,end,found:text.slice(start,end),fix,explainVi});
     }
@@ -272,7 +272,7 @@
     for(const {start} of [...sentences(suggestion)].reverse()) {
       if(hasItalian && /^\p{Ll}/u.test(suggestion.slice(start))) suggestion=suggestion.slice(0,start)+suggestion[start].toLocaleUpperCase('it')+suggestion.slice(start+1);
     }
-    return {verdict,score,issues:issues.sort((a,b)=>a.start-b.start || a.end-b.end),suggestion:verdict==='unchecked'?(best?.model || ''):suggestion};
+    return {verdict,score,checkedItalian:hasItalian,issues:issues.sort((a,b)=>a.start-b.start || a.end-b.end),suggestion:verdict==='unchecked'?(best?.model || ''):suggestion};
   }
   const remote={enabled:false,endpoint:'',timeoutMs:15000};
   async function supplement(text,ctx,local,signal){

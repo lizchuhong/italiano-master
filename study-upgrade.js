@@ -21,16 +21,23 @@
     }
   }
 
-  function buildAnswer(key, number, ctx, fixed) {
+  function buildAnswer(key, label, ctx, fixed) {
     const box = document.createElement('div');
     box.className = 'inline-answer';
     const fieldId = 'ans-' + key.replace(/[^a-zA-Z0-9]/g, '-');
-    box.innerHTML = '<label for="' + fieldId + '">Câu ' + number + ' <span class="answer-status"></span></label>' +
-      '<textarea id="' + fieldId + '" rows="3" placeholder="Viết câu trả lời của bạn" aria-label="Trả lời câu ' + number + '"></textarea>' +
+    box.innerHTML = '<label for="' + fieldId + '"><span class="answer-label"></span> <span class="answer-status"></span></label>' +
+      '<textarea id="' + fieldId + '" rows="3" placeholder="Viết câu trả lời của bạn"></textarea>' +
       '<div class="answer-actions"><button type="button" class="secondary submit-answer">Đánh dấu đã làm</button>' +
       '<small class="save-status" aria-live="polite"></small></div>';
 
     const field = box.querySelector('textarea');
+    box.querySelector('.answer-label').textContent = label;
+    field.setAttribute('aria-label', /^Câu /.test(label) ? 'Trả lời câu ' + label.slice(4) : label);
+    if (ctx?.mode === 'paragraph') {
+      field.rows = 7;
+      field.placeholder = 'Viết hoặc dán đoạn tiếng Ý của bạn…';
+    }
+    if (ctx) field.lang = 'it';
     field.spellcheck = !codeApp;
     const badge = box.querySelector('.answer-status');
     const hint = box.querySelector('.save-status');
@@ -125,7 +132,7 @@
     prompt.className = 'question-prompt';
     prompt.textContent = entry.text;
     const ctx=!codeApp && window.ItalianCheckerUI?.context(entry,step,lesson ?? Number(/^q:I(\d+)/.exec(entry.key)?.[1]));
-    const answer=buildAnswer(entry.key,number,ctx,!!step?.reference?.accepted?.length);
+    const answer=buildAnswer(entry.key,'Câu ' + number,ctx,!!step?.reference?.accepted?.length);
     const field = answer.querySelector('textarea');
     prompt.id = field.id + '-prompt';
     field.setAttribute('aria-describedby', prompt.id);
@@ -162,7 +169,11 @@
     archive(card, item, section, keys);
   }
 
-  window.StudyAnswers = { render: addQuestions, describe, question, archive, numberedParts };
+  function freeWriting() {
+    return buildAnswer('writing:it:free', 'Đoạn tiếng Ý của bạn', {mode:'paragraph', model:[], vocab:[]}, false);
+  }
+
+  window.StudyAnswers = { render: addQuestions, describe, question, archive, numberedParts, freeWriting };
 
   if (!codeApp) {
     const originalNotes = notes;
