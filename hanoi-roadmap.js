@@ -17,11 +17,79 @@
   function read() {
     try { const x=JSON.parse(localStorage.getItem(KEY)||'{}'); return x && typeof x==='object' && !Array.isArray(x) ? x : {}; } catch { return {}; }
   }
+  function entryTest(root) {
+    const testKey = KEY + '-entry-test';
+    const speech = 'Buongiorno, sono la vostra guida. Ci incontriamo alle otto e trenta davanti alla reception. Portate una bottiglia d’acqua. Se arrivate in ritardo, chiamatemi prima di partire.';
+    const questions = [
+      ['Đoàn gặp nhau lúc nào?', ['08:00','08:30','09:30'], 1, 'alle otto e trenta = lúc 8 giờ 30'],
+      ['Điểm hẹn ở đâu?', ['Trước quầy lễ tân','Trước cửa bảo tàng','Trên xe'], 0, 'davanti alla reception = trước quầy lễ tân'],
+      ['Nếu đến muộn, khách cần làm gì?', ['Tự đi đến điểm tham quan','Đợi đến trưa','Gọi hướng dẫn viên trước khi khởi hành'], 2, 'chiamatemi prima di partire = gọi cho tôi trước khi khởi hành'],
+      ['Khách nói “Non ho capito. Può ripetere più lentamente?” Bạn nên làm gì?', ['Nói lại chậm hơn','Đổi điểm tham quan','Yêu cầu khách thanh toán'], 0, 'Khách chưa hiểu và muốn bạn nhắc lại chậm hơn.'],
+      ['Cách nào xác nhận số khách lịch sự?', ['Dovete essere cinque!','Mi conferma che siete in cinque?','Siete sempre in ritardo.'], 1, 'Mi conferma che…? = Anh/chị xác nhận giúp tôi…?'],
+      ['Chưa biết câu trả lời về lịch sử, chọn cách phản hồi phù hợp.', ['Invento una data.','È sicuramente così.','Non ne sono sicura. Verifico e vi aggiorno.'], 2, 'Thừa nhận chưa chắc, kiểm tra rồi cập nhật; không đoán dữ kiện.']
+    ];
+    const tasks = [
+      {title:'Chào khách · 60–90 giây', prompt:'Bạn là hướng dẫn viên duy nhất nói tiếng Ý. Chào đoàn, giới thiệu bản thân và vai trò, mời khách hỏi khi cần.', criteria:['Chào lịch sự và giới thiệu tên / vai trò','Nói thành câu để khách hiểu, không chỉ liệt kê từ','Nói lại được khi không nhìn bài mẫu'], stage:'welcome'},
+      {title:'Thuyết minh · 2 phút', prompt:'Chọn Văn Miếu, Hoàn Kiếm hoặc một điểm bạn đã biết. Giới thiệu điều khách có thể quan sát, giải thích một ý có căn cứ rồi hỏi khách một câu. Đánh dấu điều chưa biết, không bịa lịch sử.', criteria:['Có mở ý, giải thích và câu kết / chuyển ý','Phân biệt điều đã biết với điều cần kiểm tra','Trả lời được một câu hỏi tiếp theo về phần vừa nói'], stage:'literature'},
+      {title:'Phản xạ xử lý tình huống · 2 phút', prompt:'Khách nói: “Mi sono perso. Non vedo il gruppo. Dove devo andare?” Hỏi vị trí, mô tả điểm hẹn giả định, nhờ khách xác nhận lại. Sau đó luyện câu xin nhắc lại khi nghe chưa rõ.', criteria:['Hỏi khách đang ở đâu trước khi chỉ đường','Nêu điểm hẹn rõ và kiểm tra khách đã hiểu','Biết xin nói chậm / nhắc lại mà không đoán ý'], stage:'logistics'}
+    ];
+    let draft = {};
+    try { const x=JSON.parse(localStorage.getItem(testKey)||'{}'); if(x && typeof x==='object' && !Array.isArray(x))draft=x; } catch {}
+    if(!Array.isArray(draft.answers))draft.answers=[];
+    if(!Array.isArray(draft.ratings))draft.ratings=[];
+    if(!Array.isArray(draft.notes))draft.notes=[];
+    const panel=el('details',null,'card');panel.open=!draft.submitted;panel.id='hanoi-entry-test';
+    panel.append(el('summary','Bắt đầu tại đây · Kiểm tra đầu vào 20 phút'));
+    panel.append(el('p','0–2 phút chuẩn bị; 2–7 phút nghe / đọc và chọn đáp án; 7–16 phút nói; 16–20 phút tự đối chiếu và xem ưu tiên. Bài chẩn đoán tự soạn theo tình huống tour, không phải chứng chỉ CEFR hay xác nhận đủ năng lực dẫn tour. Không tra cứu / đọc mẫu trước lần thử đầu.'));
+    const status=el('p');status.setAttribute('role','status');panel.append(status);
+    const result=el('div');result.setAttribute('aria-live','polite');
+    const saveDraft=()=>{try{localStorage.setItem(testKey,JSON.stringify(draft));status.textContent='Đã lưu riêng trên thiết bị.';return true;}catch{status.textContent='Không lưu được. Sao chép câu trả lời / kết quả trước khi rời trang.';return false;}};
+    const changed=()=>{draft.submitted=false;result.replaceChildren();saveDraft();};
+    panel.append(el('h2','1. Nghe hiểu và phản hồi'));
+    panel.append(el('p','Nghe tối đa hai lượt trước khi trả lời 3 câu đầu. Giọng đọc tổng hợp phụ thuộc thiết bị; không dùng để chấm phát âm. Nếu không nghe được, mở bản chữ và chọn chế độ đọc hiểu.'));
+    const play=el('button','▶ Nghe tình huống tiếng Ý');play.type='button';
+    play.addEventListener('click',()=>{
+      if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){status.textContent='Thiết bị không hỗ trợ đọc. Hãy chọn đọc hiểu và mở bản chữ.';return;}
+      const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^it[-_]/i.test(v.lang));
+      if(!voice){status.textContent='Chưa có giọng tiếng Ý trên thiết bị. Hãy chọn đọc hiểu hoặc thử lại sau khi giọng tải xong.';return;}
+      const utterance=new window.SpeechSynthesisUtterance(speech);utterance.lang='it-IT';utterance.voice=voice;utterance.rate=0.9;
+      utterance.onerror=()=>{status.textContent='Không phát được âm thanh. Chuyển sang đọc hiểu; chưa đánh giá nghe.';};window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
+    });panel.append(play);
+    const transcript=el('details');transcript.append(el('summary','Bản chữ — mở khi chuyển sang đọc hiểu hoặc sau khi tự làm'),el('p',speech));
+    transcript.addEventListener('toggle',()=>{if(transcript.open && !draft.submitted){draft.mode='reading';mode.value='reading';changed();}});panel.append(transcript);
+    const modeLabel=el('label','Bạn thực hiện 3 câu đầu bằng cách nào?');modeLabel.htmlFor='entry-mode';const mode=el('select');mode.id='entry-mode';
+    [['','Chọn cách làm'],['listening','Nghe, chưa xem bản chữ'],['reading','Đọc bản chữ / vừa nghe vừa đọc']].forEach(([value,text])=>{const o=el('option',text);o.value=value;mode.append(o);});mode.value=draft.mode||'';mode.addEventListener('change',()=>{draft.mode=mode.value;changed();});panel.append(modeLabel,mode);
+    questions.forEach(([q,choices],i)=>{const label=el('label',(i+1)+'. '+q);label.htmlFor='entry-q-'+i;const select=el('select');select.id=label.htmlFor;select.style.cssText='width:100%;padding:10px;white-space:normal';const empty=el('option','Chọn câu trả lời');empty.value='';select.append(empty);choices.forEach((c,j)=>{const o=el('option',c);o.value=String(j);select.append(o);});select.value=Number.isInteger(draft.answers[i])?String(draft.answers[i]):'';select.addEventListener('change',()=>{draft.answers[i]=select.value===''?null:Number(select.value);changed();});panel.append(label,select);});
+    panel.append(el('h2','2. Nói và xử lý tình huống'));
+    panel.append(el('p','Nói thành tiếng; dùng ứng dụng Ghi âm của điện thoại nếu muốn nghe lại. App không thu âm hoặc tự chấm giọng nói ở bài kiểm tra này. Mỗi tiêu chí: 0 = chưa làm được; 1 = cần mẫu / ngập ngừng nhiều; 2 = tự làm được, người nghe hiểu ý. Nếu chưa thử, để “Chưa đánh giá”.'));
+    tasks.forEach((task,t)=>{panel.append(el('h3',task.title),el('p',task.prompt));task.criteria.forEach((criterion,c)=>{const i=t*3+c,label=el('label',criterion),select=el('select');label.htmlFor=select.id='entry-rating-'+i;[['','Chưa đánh giá'],['0','0 · Chưa làm được'],['1','1 · Cần hỗ trợ'],['2','2 · Tự làm được']].forEach(([v,text])=>{const o=el('option',text);o.value=v;select.append(o);});select.value=Number.isInteger(draft.ratings[i])?String(draft.ratings[i]):'';select.addEventListener('change',()=>{draft.ratings[i]=select.value===''?null:Number(select.value);changed();});panel.append(label,select);});const label=el('label','Ghi câu đã nói / tên bản ghi, lỗi và phần chưa biết');const note=el('textarea');label.htmlFor=note.id='entry-note-'+t;note.value=draft.notes[t]||'';note.addEventListener('input',()=>{draft.notes[t]=note.value;changed();});panel.append(label,note);});
+    const report=()=>{
+      result.replaceChildren();
+      const correct=questions.reduce((n,q,i)=>n+(draft.answers[i]===q[2]?1:0),0);
+      result.append(el('h2','Kết quả chẩn đoán'),el('p','Hiểu tình huống: '+correct+'/6 câu đúng. Ba câu đầu: '+(draft.mode==='listening'?'tự xác nhận làm bằng nghe.':'làm bằng đọc; chưa đánh giá nghe.')));
+      questions.forEach((q,i)=>result.append(el('p',(draft.answers[i]===q[2]?'✓ ':'✗ ')+(i+1)+'. '+q[1][q[2]]+' — '+q[3])));
+      const priorities=[];
+      if(draft.mode!=='listening' || questions.slice(0,3).some((q,i)=>draft.answers[i]!==q[2]))priorities.push('Ưu tiên nghe: chặng Đón khách, điểm hẹn và di chuyển; nghe–nhắc lại số giờ, vị trí và yêu cầu của khách.');
+      if(questions.slice(3).some((q,i)=>draft.answers[i+3]!==q[2]))priorities.push('Ôn cách xác nhận thông tin, xin nhắc lại và phản hồi khi chưa biết; bắt đầu ở chặng Chào khách và Đón khách.');
+      tasks.forEach((task,t)=>{const score=draft.ratings.slice(t*3,t*3+3).reduce((a,b)=>a+b,0);result.append(el('p',task.title+': '+score+'/6, tự đánh giá.'));if(score<5)priorities.push('Luyện lại '+task.title.toLowerCase()+': chọn tiêu chí 0–1 làm mục tiêu buổi tới.');});
+      if(!priorities.length)priorities.push('Tiếp tục các chặng điểm đến chưa đạt rồi chạy thử toàn tuyến. Nhờ người nghe tiếng Ý kiểm tra trước khi tự dẫn đoàn.');
+      priorities.forEach(p=>result.append(el('p','→ '+p)));
+      result.append(el('p','Đây là gợi ý ưu tiên, không tự đổi bài hay đánh dấu chặng đã xong. Điểm nói là tự báo cáo; chưa xác minh độ đúng lịch sử, phát âm hoặc khả năng nghe khách thật. Làm lại sau khi đã luyện, không học thuộc đáp án để coi là tiến bộ.'));
+    };
+    const submit=el('button','Xem kết quả và phần cần ưu tiên');submit.type='button';submit.addEventListener('click',()=>{
+      if(!['listening','reading'].includes(draft.mode)||questions.some((q,i)=>!Number.isInteger(draft.answers[i])||draft.answers[i]<0||draft.answers[i]>=q[1].length)||Array.from({length:9},(_,i)=>draft.ratings[i]).some(v=>!Number.isInteger(v)||v<0||v>2)) {status.textContent='Hãy chọn cách nghe / đọc, trả lời đủ 6 câu và thử nói rồi tự đánh giá 9 tiêu chí. Chưa thử thì lưu nháp, không cần đoán điểm.';return;}
+      draft.submitted=true;draft.date=new Date().toISOString();saveDraft();report();
+    });panel.append(submit,result);
+    if(draft.submitted && draft.answers.length===6 && draft.ratings.length===9)report();
+    root.append(panel);
+  }
+
   function show() {
     const root=document.getElementById('root'), data=read();
     const back=el('a','← Lộ trình đang học','btn secondary'); back.href='#lo-trinh'; root.append(back);
     root.append(el('h1','Cấp tốc · City tour Hà Nội 30/12/2026'));
     root.append(el('p','Lộ trình riêng theo chương trình bạn gửi. Checklist và ghi chú lưu riêng trên thiết bị này; không đổi tiến độ, bài hiện tại hay chuỗi học của khóa cũ. Không tự chuyển chặng theo ngày.'));
+    entryTest(root);
     const status=el('p','', 'muted'); status.setAttribute('role','status'); root.append(status);
     const count=el('p'); root.append(count);
     const schedule=el('details'); schedule.append(el('summary','Giờ học và cách dùng lộ trình'));
