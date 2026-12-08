@@ -251,7 +251,11 @@
     copy.append(node('p', 'focus-tags', 'Bài ' + n + ' · ' + (isDone(n) ? 'Ôn lại' :
       state.started[n] ? stages[start.stage] : 'Bài hiện tại')), lessonTitle);
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
-    shell.append(course, card, catalog(n));
+    const tourCard = node('section', 'card');
+    tourCard.append(node('h2', '', 'Lộ trình riêng · City tour Hà Nội 30/12'),
+      node('p', '', 'Luyện theo tuyến tour, có checklist và ghi chú riêng. Không đổi tiến độ khóa đang học.'),
+      link('Mở lộ trình tour', '#tour-ha-noi-3012', 'study-primary'));
+    shell.append(course, card, tourCard, catalog(n));
     root.append(shell);
   }
 
@@ -878,6 +882,7 @@
 
   const routes = {
     '#lo-trinh': showHome,
+    '#tour-ha-noi-3012': window.HanoiRoadmap.show,
     '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
     '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
