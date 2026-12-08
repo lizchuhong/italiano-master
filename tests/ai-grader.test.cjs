@@ -29,6 +29,11 @@ function fixture() {
   return {dom,w,root,box,task,pick,change,connect,text,consent,request,wait,close};
 }
 function grade(kind='text') {return {status:'graded',kind,transcript:kind==='audio'?'Buongiorno, sono la vostra guida.':'',criteria:['c1','c2','c3'].map(id=>({id,score:3,evidence:'Buongiorno',feedback:'Có lời chào phù hợp.'})),corrections:[],next_steps:['Luyện nói lời mời khách hỏi.'],limitations:['Chưa kiểm tra kiến thức lịch sử.']};}
+function audioGrade(){
+  const base=grade('audio');
+  return {...base,transcript:[{words:'Buongiorno.',supports:['c1','c3']},{words:'Sono la vostra guida.',supports:['c2']}],
+    criteria:base.criteria.map(({id,score,feedback})=>({id,score,feedback}))};
+}
 function response(result=grade()) {return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(result)}]}}]})};}
 test('No request without personal key and per-submission consent; no stored key',async()=>{
   const f=fixture();let calls=0;f.w.fetch=async()=>{calls++;return response();};f.text();f.request();await f.wait();assert.equal(calls,0);
@@ -49,7 +54,7 @@ test('429, auth errors, incomplete output and forged evidence never fabricate sc
 });
 test('Audio sends actual bytes and no draft text; no audio means no call; silence stays ungraded',async()=>{
   const f=fixture();let calls=0;
-  f.w.fetch=async(url,o)=>{calls++;const body=JSON.parse(o.body);assert.equal(JSON.parse(body.contents[0].parts[0].text).learner_text,'');assert.equal(body.contents[0].parts[1].inlineData.mimeType,'audio/wav');assert.equal(body.contents[0].parts[1].inlineData.data,'UklGRg==');return response({...grade('audio'),status:'insufficient_evidence',transcript:'',criteria:grade().criteria.map(c=>({...c,score:null,evidence:'',feedback:'Không nghe được lời nói.'}))});};
+  f.w.fetch=async(url,o)=>{calls++;const body=JSON.parse(o.body);assert.equal(JSON.parse(body.contents[0].parts[0].text).learner_text,'');assert.equal(body.contents[0].parts[1].inlineData.mimeType,'audio/wav');assert.equal(body.contents[0].parts[1].inlineData.data,'UklGRg==');return response({...audioGrade(),status:'insufficient_evidence',transcript:[],criteria:audioGrade().criteria.map(c=>({...c,score:null,feedback:'Không nghe được lời nói.'}))});};
   f.connect();f.consent();f.request();await f.wait();assert.equal(calls,0);
   const file=f.box.querySelector('input[type=file]');Object.defineProperty(file,'files',{value:[new f.w.File(['RIFF'],'test.wav',{type:'audio/wav'})]});file.dispatchEvent(new f.w.Event('change'));f.request();await f.wait();assert.equal(calls,1);assert.equal(f.w.ItalianAIGrader.outcome('test').status,'insufficient_evidence');assert(f.box.textContent.includes('Chưa đủ bằng chứng'));assert(!f.box.querySelector('h4').textContent.includes('/12'));f.close();
 });
@@ -121,7 +126,7 @@ test('WebM files and recorder blobs send only decoded mono WAV, unsupported or o
     const payloads=[];
     f.w.fetch=async(url,options)=>{
       payloads.push(JSON.parse(options.body).contents[0].parts[1].inlineData);
-      return response(grade('audio'));
+      return response(audioGrade());
     };
     f.connect();f.consent();
     for(const [name,type] of [['Mic.WeBm','video/webm'],['Mic.weba',''],['mic.webm','application/octet-stream'],['','audio/webm;codecs=opus']]){
@@ -139,4 +144,63 @@ test('WebM files and recorder blobs send only decoded mono WAV, unsupported or o
     assert.match(f.box.querySelector('[role=status]').textContent,/dài hơn 3 phút/);
     assert.equal(payloads.length,4);
   } finally {f.close();}
+});
+
+test('Audio quotes come from tagged speech. A bad optional correction cannot erase verified scores.', async()=>{
+  const f=fixture();
+  try {
+    const result=audioGrade();
+    const suggestions=[
+      {original:'Salve, signori!',corrected:'Buongiorno.',reason:'Unverified, omit.'},
+      {original:'vostra guida',corrected:'la vostra guida',reason:'Una correzione.'}
+    ];
+    result.corrections=suggestions;
+    let calls=0;
+    f.w.fetch=async(url,options)=>{
+      calls++;
+      const schema=JSON.parse(options.body).generationConfig.responseSchema;
+      assert.equal(schema.properties.transcript.type,'ARRAY');
+      assert.equal(schema.properties.criteria.items.properties.evidence,undefined);
+      return response(result);
+    };
+    f.connect();f.consent();
+    const input=f.box.querySelector('input[type=file]');
+    Object.defineProperty(input,'files',{value:[new f.w.File(['RIFF'],'test.wav',{type:'audio/wav'})]});
+    input.dispatchEvent(new f.w.Event('change'));
+    f.request();await f.wait();
+    const completed=f.w.ItalianAIGrader.outcome('test');
+    assert.equal(completed.status,'graded');assert.equal(completed.criteria[1].evidence,'Sono la vostra guida.');
+    assert.deepEqual(Array.from(completed.corrections,c=>c.original),['vostra guida']);
+    assert.match(f.box.querySelector('h4').textContent,/9\/12/);
+
+    result.transcript[1].supports=[];
+    f.request();await f.wait();
+    const partial=f.w.ItalianAIGrader.outcome('test');
+    assert.equal(partial.status,'partial');
+    assert.deepEqual(Array.from(partial.criteria,c=>c.score),[3,null,3]);
+    assert.equal(partial.transcript,'Buongiorno. Sono la vostra guida.');
+    assert.match(f.box.querySelector('h4').textContent,/2\/3 tiêu chí/);
+    assert.doesNotMatch(f.box.textContent,/9\/12|6\/12|Unverified/);
+    assert.equal(f.box.querySelector('[aria-live] details').open,true);
+    f.w.ItalianAIGrader.dispose();f.root.replaceChildren();f.w.ItalianAIGrader.mountTask(f.root,f.task);
+    assert.match(f.root.textContent,/2\/3 tiêu chí/);
+    assert.equal(calls,2);
+  }finally{f.close();}
+});
+
+test('Roadmap distinguishes partial evidence, silence and full audio grades saved by the prior version',()=>{
+  const f=fixture();
+  try{
+    const prior=grade('audio'),partial={...prior,status:'partial',criteria:prior.criteria.map((c,i)=>i===0?{...c,score:null,evidence:''}:c)};
+    const silent={...prior,status:'insufficient_evidence',transcript:'',criteria:prior.criteria.map(c=>({...c,score:null,evidence:''}))};
+    for(const [i,result] of [partial,silent,prior].entries()){
+      f.w.localStorage.setItem('italiano-tour-ai-v1:entry-'+i,JSON.stringify({version:'tour-rubric-1',mode:'audio',result}));
+    }
+    f.w.localStorage.setItem('italiano-hanoi-tour-20261230-v1-entry-test',JSON.stringify({mode:'reading',answers:[1,0,2,0,1,2],submitted:true}));
+    f.root.replaceChildren();f.w.CURRICULUM={lessons:[]};f.w.renderBlocks=()=>'';
+    f.w.eval(fs.readFileSync(path.join(base,'hanoi-roadmap.js'),'utf8'));f.w.HanoiRoadmap.show();
+    const report=f.root.textContent.split('Kết quả chẩn đoán')[1];
+    assert.match(report,/đã chấm 2\/3 tiêu chí/);assert.match(report,/AI đã phản hồi nhưng chưa đủ/);
+    assert.match(report,/AI chấm 9\/12 cho bản âm thanh/);assert.doesNotMatch(report,/Chờ AI chấm, chưa có điểm/);
+  }finally{f.close();}
 });

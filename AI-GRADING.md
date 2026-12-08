@@ -21,7 +21,7 @@ The app cannot infer a project's billing tier from an API key. This is a persona
 
 ## Assessment boundaries
 
-The rubric version is `tour-rubric-1`: three criteria, each 0–4; the UI calculates the sum. The model must provide actual evidence and Vietnamese feedback. Text is never given a speaking/pronunciation score. Audio needs a transcript; silent/unintelligible/insufficient submissions must receive null scores. The app rejects malformed scores, mismatched evidence and incomplete responses. AI can still be wrong; no CEFR certification, tour-readiness guarantee or verification of historical facts is inferred. The old course and roadmap checklists are not automatically completed from a grade.
+The rubric version is `tour-rubric-1`: three criteria, each 0–4; the UI calculates the sum. The model must provide actual evidence and Vietnamese feedback. Text is never given a speaking/pronunciation score. For audio, Gemini transcribes short phrases and tags the phrases supporting each criterion. The app displays those phrases directly. If a positive score lacks a tagged phrase, the learner can still review the transcript and the other criteria. The app shows a total only when all three scores are available. It omits suggested audio corrections whose original wording cannot be found in the transcript. Silent or unintelligible submissions receive no score. AI can still be wrong; no CEFR certification, tour-readiness guarantee or verification of historical facts is inferred. The old course and roadmap checklists are not automatically completed from a grade.
 
 ## Official references checked 2026-12-08
 

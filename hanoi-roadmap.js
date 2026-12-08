@@ -75,6 +75,12 @@
       if(questions.slice(3).some((q,i)=>draft.answers[i+3]!==q[2]))priorities.push('Ôn cách xác nhận thông tin, xin nhắc lại và phản hồi khi chưa biết; bắt đầu ở chặng Chào khách và Đón khách.');
       tasks.forEach((task,t)=>{
         const grade=window.ItalianAIGrader.outcome('entry-'+t);
+        if(grade?.status==='partial'){
+          const count=grade.criteria.filter(c=>c.score!==null).length;
+          result.append(el('p',task.title+': đã chấm '+count+'/3 tiêu chí. Xem bản chép lời và nhận xét trong bài.'));
+          return;
+        }
+        if(grade?.status==='insufficient_evidence'){result.append(el('p',task.title+': AI đã phản hồi nhưng chưa đủ dẫn chứng để chấm.'));return;}
         if(!grade||grade.status!=='graded') {result.append(el('p',task.title+': Chờ AI chấm, chưa có điểm.'));return;}
         if(grade.kind!=='audio') {result.append(el('p',task.title+': đã chấm bản viết; chưa đánh giá bài nói.'));return;}
         const score=grade.criteria.reduce((n,c)=>n+c.score,0);
