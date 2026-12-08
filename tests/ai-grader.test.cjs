@@ -204,3 +204,46 @@ test('Roadmap distinguishes partial evidence, silence and full audio grades save
     assert.match(report,/AI chấm 9\/12 cho bản âm thanh/);assert.doesNotMatch(report,/Chờ AI chấm, chưa có điểm/);
   }finally{f.close();}
 });
+
+test('HTTP 503 keeps the selected recording and retries only when the learner submits again',async()=>{
+  const f=fixture();
+  try{
+    const sent=[];
+    f.w.fetch=async(url,options)=>{
+      sent.push(JSON.parse(options.body).contents[0].parts[1].inlineData);
+      if(sent.length===1)return {ok:false,status:503,headers:new Headers({'Retry-After':'45'})};
+      return response(audioGrade());
+    };
+    const input=f.box.querySelector('input[type=file]');
+    Object.defineProperty(input,'files',{value:[new f.w.File(['RIFF'],'test.wav',{type:'audio/wav'})]});
+    input.dispatchEvent(new f.w.Event('change'));f.connect();f.consent();f.request();await f.wait();
+    const status=f.box.querySelector('[role=status]');
+    assert.match(status.textContent,/HTTP 503.*Bản ghi vẫn ở tab này.*45 giây/);
+    assert.equal(f.box.querySelector('audio').hidden,false);
+    assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
+    f.box.querySelector('input[type=checkbox]').checked=false;
+    f.pick('Gửi AI chấm lại').click();await f.wait();assert.equal(sent.length,1);
+    f.consent();f.pick('Gửi AI chấm lại').click();await f.wait();
+    assert.deepEqual(sent,[{mimeType:'audio/wav',data:'UklGRg=='},{mimeType:'audio/wav',data:'UklGRg=='}]);
+    assert.match(f.box.textContent,/9\/12/);assert.equal(f.pick('Gửi AI').textContent,'Gửi AI chấm');
+  }finally{f.close();}
+});
+
+test('HTTP 503 preserves written work and clears retry instructions when the learner edits it',async()=>{
+  const f=fixture();
+  try{
+    let header=null;
+    f.w.fetch=async()=>({ok:false,status:503,headers:{get:()=>header}});
+    f.connect();f.text();f.consent();
+    for(const value of [null,'garbage',new Date(Date.now()+90000).toUTCString()]){
+      header=value;f.request();await f.wait();
+      const status=f.box.querySelector('[role=status]').textContent;
+      assert.match(status,/Bài viết vẫn ở ô nhập/);
+      assert.match(status,value?.endsWith('GMT')?/Chờ \d+ giây/:/Chờ một lúc/);
+    }
+    assert.match(f.box.querySelector('textarea').value,/Buongiorno/);
+    f.change('#ai-text-test','Buonasera!','input');
+    assert.equal(f.pick('Gửi AI').textContent,'Gửi AI chấm');
+    assert.doesNotMatch(f.box.querySelector('[role=status]').textContent,/503/);
+  }finally{f.close();}
+});

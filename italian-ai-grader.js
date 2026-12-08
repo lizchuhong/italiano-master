@@ -194,6 +194,17 @@ Do not fact-check history using memory. Mark historical claims as needing source
     if(!formats[type])throw Error('Dùng tệp WAV, MP3, M4A, AAC, OGG, FLAC hoặc WebM có kiểu âm thanh hợp lệ.');
     return {mimeType:formats[type],data:bytesBase64(new Uint8Array(await blobBuffer(blob)))};
   }
+  function unavailableError(response,kind) {
+    const header=response.headers?.get('Retry-After')?.trim() || '';
+    let seconds=0;
+    if(/^\d+$/.test(header))seconds=Number(header);
+    else if(header)seconds=Math.ceil((Date.parse(header)-Date.now())/1000);
+    const wait=Number.isSafeInteger(seconds) && seconds>0?'Chờ '+seconds+' giây':'Chờ một lúc';
+    const kept=kind==='audio'?'Bản ghi vẫn ở tab này.':'Bài viết vẫn ở ô nhập.';
+    const error=new Error('Gemini tạm thời chưa chấm được (HTTP 503). '+kept+' '+wait+' rồi bấm “Gửi AI chấm lại”.');
+    error.status=503;
+    return error;
+  }
   async function request(task,kind,text,audio,signal) {
     if(!apiKey)throw Error('Mở “Kết nối AI miễn phí” và nhập khóa Free Tier trước.');
     if(navigator.onLine===false)throw Error('Đang offline. Đã giữ bài nháp; kết nối mạng để chấm AI.');
@@ -201,6 +212,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     if(kind==='audio')parts.push({inlineData:audio});
     const response=await fetch(ENDPOINT,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents:[{role:'user',parts}],generationConfig:{temperature:0,maxOutputTokens:8192,responseMimeType:'application/json',responseSchema:kind==='audio'?audioSchema:schema}})});
     if(!response.ok){
+      if(response.status===503)throw unavailableError(response,kind);
       if(response.status===429)throw Error('Hết hạn mức hoặc quá nhiều yêu cầu. Đợi rồi thử lại; app không tự thử lại, nâng gói hay đổi model.');
       if([401,403].includes(response.status))throw Error('Khóa không được phép hoặc Free Tier chưa khả dụng. Kiểm tra dự án / khóa trong AI Studio; không bật Billing để tiếp tục.');
       if(response.status===404)throw Error('Model chưa khả dụng với tài khoản. Đã dừng; không tự đổi sang model khác.');
@@ -234,7 +246,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     form.append(modeLabel,mode,textLabel,text,audioBox,consentLabel,submit);box.append(form,status,result);parent.append(box);
     const persist=()=>{if(!write(id,record))status.textContent='Không lưu được trên thiết bị. Sao chép kết quả trước khi rời trang.';};
     const draw=()=>{text.hidden=textLabel.hidden=record.mode!=='text';audioBox.hidden=record.mode!=='audio';render(result,record,task);};
-    const invalidate=()=>{revision++;record.result=null;record.version=VERSION;persist();draw();onUpdate();};
+    const invalidate=()=>{submit.textContent='Gửi AI chấm';status.textContent='';revision++;record.result=null;record.version=VERSION;persist();draw();onUpdate();};
     function clearPreview() { preview.pause();preview.removeAttribute('src');preview.hidden=true;download.hidden=true;if(previewURL)URL.revokeObjectURL(previewURL);previewURL=''; }
     async function chooseAudio(blob) {
       if(busy||disposed)return;
@@ -276,6 +288,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
       if(!consent.checked){status.textContent='Đọc và xác nhận việc gửi bài tới Google trước khi chấm.';return;}
       if(record.mode==='text'&&(!record.text.trim()||record.text.length>6000)){status.textContent='Nhập bài viết, tối đa 6.000 ký tự.';return;}
       if(record.mode==='audio'&&!audio){status.textContent='Chọn hoặc ghi âm bài nói. Không dùng ghi chú thay cho âm thanh.';return;}
+      submit.textContent='Gửi AI chấm';
       const currentRevision=revision,controller=new AbortController();activeRequest=controller;busy=true;form.disabled=true;
       const timeout=setTimeout(()=>controller.abort(),90000);status.textContent='Đang gửi bài đã chọn và chờ AI chấm…';
       try{
@@ -287,7 +300,11 @@ Do not fact-check history using memory. Mark historical claims as needing source
         status.textContent=graded.status==='graded'?'Đã nhận điểm AI. Đọc dẫn chứng và phần cần sửa.':'Chờ chấm lại: chưa đủ bằng chứng, chưa có điểm.';
         if(graded.status==='partial')status.textContent='Đã nhận bản chép lời. Xem điểm từng tiêu chí bên dưới.';
         persist();draw();onUpdate();
-      }catch(error){if(!disposed)status.textContent=controller.signal.aborted?'Đã dừng hoặc quá thời gian chờ. Chưa có điểm mới; không tự thử lại.':error instanceof TypeError?'Không kết nối được Google. Kiểm tra mạng / trình duyệt; bài nháp vẫn giữ nguyên.':error.message;}
+      }catch(error){
+        if(disposed)return;
+        if(error.status===503 && !controller.signal.aborted)submit.textContent='Gửi AI chấm lại';
+        status.textContent=controller.signal.aborted?'Đã dừng hoặc quá thời gian chờ. Chưa có điểm mới; không tự thử lại.':error instanceof TypeError?'Không kết nối được Google. Kiểm tra mạng / trình duyệt; bài nháp vẫn giữ nguyên.':error.message;
+      }
       finally{clearTimeout(timeout);if(activeRequest===controller)activeRequest=null;busy=false;if(!disposed)form.disabled=false;}
     });
     const cleanup=()=>{disposed=true;stopRecording();clearPreview();};cleanups.add(cleanup);
