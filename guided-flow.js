@@ -901,6 +901,7 @@
     const lesson = lessonRoute.exec(hash), quiz = quizRoute.exec(hash);
     const tour = hash === '#tour-ca-ngay', item = byNumber.get(Number(tour ? 58 : lesson?.[1] ?? quiz?.[1]));
     window.ItalianPronunciation.dispose();
+    window.ItalianAIGrader?.dispose();
     window.speechSynthesis?.cancel();
     if (moreSheet.open) moreSheet.close();
     const selectedTab = item || !Object.hasOwn(routes, hash) || ['#lo-trinh', '#danh-muc'].includes(hash) ? 0 :
