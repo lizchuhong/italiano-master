@@ -1,0 +1,11 @@
+/* Scope AI controls to keep the original lesson presentation unchanged. */
+.ai-settings, .ai-task {overflow-wrap:anywhere; min-width:0}
+.ai-task {border-top:1px solid var(--line);margin:18px 0;padding-top:14px}
+.ai-task select {width:100%;max-width:100%;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.ai-task input[type=file] {max-width:100%}
+.ai-consent {display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.ai-consent input {width:20px;min-width:20px;margin-top:5px}
+.ai-task button, .ai-settings button {margin:4px 6px 4px 0}
+.ai-task [hidden] {display:none!important}
+.ai-task button:disabled {opacity:.6;cursor:wait}
+.ai-task audio {max-width:100%}

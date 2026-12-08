@@ -1,0 +1,81 @@
+// Run: NODE_PATH=/path/to/jsdom/node_modules node --test tests/ai-grader.test.cjs
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {JSDOM}=require('jsdom');
+const base=path.join(__dirname,'..');
+function fixture() {
+  const dom=new JSDOM('<main id="root"></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window;
+  w.HTMLMediaElement.prototype.pause=()=>{};
+  w.URL.createObjectURL=()=> 'blob:local';w.URL.revokeObjectURL=()=>{};
+  w.eval(fs.readFileSync(path.join(base,'italian-ai-grader.js'),'utf8'));
+  const root=w.document.getElementById('root');
+  const original={'italiano-intensive-2026-v1':'{"done":{"2":true},"notes":"keep"}','italiano-hanoi-tour-20261230-v1':'{"welcome":{"checks":[true]}}'};
+  for(const [k,v] of Object.entries(original))w.localStorage.setItem(k,v);
+  w.ItalianAIGrader.settings(root);
+  const task={id:'test',title:'Test',prompt:'Introduce yourself to guests.',criteria:['Role','Italian','Courtesy']};
+  w.ItalianAIGrader.mountTask(root,task);
+  const box=root.querySelector('[data-ai-task]');
+  const pick=text=>[...root.querySelectorAll('button')].find(e=>e.textContent.includes(text));
+  const change=(selector,value,event='change')=>{const e=root.querySelector(selector);e.value=value;e.dispatchEvent(new w.Event(event));};
+  const connect=()=>{root.querySelector('#tour-gemini-key').value='fake-test-credential-not-real-12345';root.querySelector('#tour-free-tier').checked=true;pick('Dùng khóa').click();};
+  const text=()=>{change('#ai-mode-test','text');change('#ai-text-test','Buongiorno, sono la vostra guida.','input');};
+  const consent=()=>box.querySelector('input[type=checkbox]').checked=true;
+  const request=()=>pick('Gửi AI').click();
+  const wait=()=>new Promise(r=>setTimeout(r,20));
+  const preserved=()=>{for(const [k,v] of Object.entries(original))assert.equal(w.localStorage.getItem(k),v);};
+  const close=()=>{preserved();w.ItalianAIGrader.dispose();dom.window.close();};
+  return {dom,w,root,box,task,pick,change,connect,text,consent,request,wait,close};
+}
+function grade(kind='text') {return {status:'graded',kind,transcript:kind==='audio'?'Buongiorno, sono la vostra guida.':'',criteria:['c1','c2','c3'].map(id=>({id,score:3,evidence:'Buongiorno',feedback:'Có lời chào phù hợp.'})),corrections:[],next_steps:['Luyện nói lời mời khách hỏi.'],limitations:['Chưa kiểm tra kiến thức lịch sử.']};}
+function response(result=grade()) {return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(result)}]}}]})};}
+test('No request without personal key and per-submission consent; no stored key',async()=>{
+  const f=fixture();let calls=0;f.w.fetch=async()=>{calls++;return response();};f.text();f.request();await f.wait();assert.equal(calls,0);
+  f.root.querySelector('#tour-gemini-key').value='fake-test-credential-not-real-12345';f.pick('Dùng khóa').click();f.request();await f.wait();assert.equal(calls,0);
+  f.connect();f.request();await f.wait();assert.equal(calls,0);f.consent();f.request();await f.wait();assert.equal(calls,1);
+  assert(!JSON.stringify({...f.w.localStorage}).includes('fake-test-credential'));assert.equal(f.root.querySelector('#tour-gemini-key').value,'');f.close();
+});
+test('Fixed model, header auth, structured response, one request, text-only score persists and editing invalidates',async()=>{
+  const f=fixture();let calls=0;
+  f.w.fetch=async(url,options)=>{calls++;assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');assert(!url.includes('key='));assert(options.headers['x-goog-api-key']);assert.equal(options.credentials,'omit');assert.equal(options.cache,'no-store');assert.equal(options.redirect,'error');const body=JSON.parse(options.body);assert.equal(body.generationConfig.temperature,0);assert.equal(body.contents[0].parts.length,1);assert.equal(body.tools,undefined);assert(!options.body.includes('fake-test-credential'));return response();};
+  f.connect();f.text();f.consent();f.request();f.request();await f.wait();assert.equal(calls,1);assert(f.box.textContent.includes('Bài viết · AI chấm 9/12'));
+  f.w.ItalianAIGrader.dispose();f.root.replaceChildren();f.w.ItalianAIGrader.mountTask(f.root,f.task);assert(f.root.textContent.includes('9/12'));assert(f.root.textContent.includes('chưa đánh giá nói'));
+  f.change('#ai-text-test','Buonasera, sono la guida.','input');assert(!f.root.textContent.includes('9/12'));assert(f.root.textContent.includes('Chờ chấm'));f.close();
+});
+test('429, auth errors, incomplete output and forged evidence never fabricate scores or retry',async()=>{
+  for(const status of [429,403,404,500]){const f=fixture();let calls=0;f.w.fetch=async()=>{calls++;return {ok:false,status};};f.connect();f.text();f.consent();f.request();await f.wait();assert.equal(calls,1);assert(!f.box.textContent.includes('AI chấm 9/12'));assert.equal(f.w.ItalianAIGrader.outcome('test'),null);f.close();}
+  for(const result of [{...grade(),criteria:[]},{...grade(),transcript:'guessed speech'}, {...grade(),criteria:grade().criteria.map(c=>({...c,score:99}))},{...grade(),criteria:grade().criteria.map(c=>({...c,evidence:'not in answer'}))}]){const f=fixture();f.w.fetch=async()=>response(result);f.connect();f.text();f.consent();f.request();await f.wait();assert.equal(f.w.ItalianAIGrader.outcome('test'),null);f.close();}
+});
+test('Audio sends actual bytes and no draft text; no audio means no call; silence stays ungraded',async()=>{
+  const f=fixture();let calls=0;
+  f.w.fetch=async(url,o)=>{calls++;const body=JSON.parse(o.body);assert.equal(JSON.parse(body.contents[0].parts[0].text).learner_text,'');assert.equal(body.contents[0].parts[1].inlineData.mimeType,'audio/wav');assert.equal(body.contents[0].parts[1].inlineData.data,'UklGRg==');return response({...grade('audio'),status:'insufficient_evidence',transcript:'',criteria:grade().criteria.map(c=>({...c,score:null,evidence:'',feedback:'Không nghe được lời nói.'}))});};
+  f.connect();f.consent();f.request();await f.wait();assert.equal(calls,0);
+  const file=f.box.querySelector('input[type=file]');Object.defineProperty(file,'files',{value:[new f.w.File(['RIFF'],'test.wav',{type:'audio/wav'})]});file.dispatchEvent(new f.w.Event('change'));f.request();await f.wait();assert.equal(calls,1);assert.equal(f.w.ItalianAIGrader.outcome('test').status,'insufficient_evidence');assert(f.box.textContent.includes('Chưa đủ bằng chứng'));assert(!f.box.querySelector('h4').textContent.includes('/12'));f.close();
+});
+test('Disconnect aborts inflight calls and disposed views do not save late results',async()=>{
+  const f=fixture();let resolve,signal;f.w.fetch=async(u,o)=>{signal=o.signal;return new Promise(r=>resolve=r);};f.connect();f.text();f.consent();f.request();await f.wait();f.pick('Ngắt AI').click();assert(signal.aborted);resolve(response());await f.wait();assert.equal(f.w.ItalianAIGrader.outcome('test'),null);f.close();
+});
+test('Remote HTML is rendered as text, not executed; microphone denial is actionable',async()=>{
+  const f=fixture();const r=grade();r.next_steps=['<img src=x onerror=alert(1)>'];f.w.fetch=async()=>response(r);f.connect();f.text();f.consent();f.request();await f.wait();assert(!f.box.querySelector('img'));assert(f.box.textContent.includes('<img'));f.change('#ai-mode-test','audio');f.pick('Ghi âm').click();assert(f.box.textContent.includes('chưa hỗ trợ ghi âm'));f.close();
+});
+test('Existing entry self-ratings are ignored and no longer editable; roadmap progress stays isolated',()=>{
+  const f=fixture();f.root.replaceChildren();f.w.CURRICULUM={lessons:[]};f.w.renderBlocks=()=>'';
+  const key='italiano-hanoi-tour-20261230-v1-entry-test';const old=JSON.stringify({mode:'reading',answers:[1,0,2,0,1,2],ratings:Array(9).fill(2),notes:['Ghi chú cũ'],submitted:true});f.w.localStorage.setItem(key,old);
+  f.w.eval(fs.readFileSync(path.join(base,'hanoi-roadmap.js'),'utf8'));f.w.HanoiRoadmap.show();assert(!f.root.querySelector('[id^=entry-rating-]'));assert(f.root.textContent.includes('6/6 câu đúng'));assert(f.root.textContent.includes('Chờ AI chấm'));assert.equal(f.root.querySelectorAll('[data-ai-task]').length,12);assert.equal(f.w.localStorage.getItem(key),old);f.close();
+});
+test('Complete app script order, home to tour to old course, and PWA asset references',async()=>{
+  const {VirtualConsole}=require('jsdom');const errors=[];
+  const server=require('node:http').createServer((req,res)=>{try{res.end(fs.readFileSync(path.join(base,new URL(req.url,'http://localhost').pathname.replace(/^\//,''))));}catch{res.statusCode=404;res.end();}});
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+
+  const vc=new VirtualConsole();vc.on('jsdomError',e=>{if(e.type!=='not-implemented')errors.push(e.message);});
+  const dom=new JSDOM(fs.readFileSync(path.join(base,'index.html'),'utf8'),{url:origin+'/',runScripts:'dangerously',resources:'usable',virtualConsole:vc,pretendToBeVisual:true,beforeParse(w){w.matchMedia=()=>({matches:false,addEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.HTMLMediaElement.prototype.pause=()=>{};w.fetch=async(url)=>{const u=new URL(url,origin);if(u.origin!==origin)throw Error('Unexpected external request');const data=fs.readFileSync(path.join(base,u.pathname));return {ok:true,json:async()=>JSON.parse(data),text:async()=>data.toString()};};w.localStorage.setItem('italiano-intensive-2026-v1',JSON.stringify({done:{2:true},started:{2:'2026-12-01'},notes:{general:'KEEP'},errors:[]}));}});
+  try { await new Promise(r=>dom.window.addEventListener('load',()=>setTimeout(r,80)));
+  const w=dom.window,d=w.document,original=w.localStorage.getItem('italiano-intensive-2026-v1');d.querySelector('a[href="#tour-ha-noi-3012"]').click();
+  assert(d.querySelector('#tour-gemini-key'));assert.equal(d.querySelectorAll('[data-ai-task]').length,12);assert(!d.querySelector('[id^=entry-rating-]'));assert.equal(w.localStorage.getItem('italiano-intensive-2026-v1'),original);
+  d.querySelector('a[href="#lo-trinh"]').click();assert(d.querySelector('a[href="#tour-ha-noi-3012"]'));assert.equal(w.localStorage.getItem('italiano-intensive-2026-v1'),original);assert.deepEqual(errors,[]);
+  const assets=fs.readFileSync(path.join(base,'sw.js'),'utf8').split('const ASSETS = [')[1].split('];')[0];for(const [,asset]of assets.matchAll(/'([^']+)'/g))assert(fs.existsSync(path.join(base,asset.split('?')[0])),asset);
+  w.ItalianAIGrader.dispose();
+  } finally {dom.window.close();await new Promise(r=>server.close(r));}
+});
