@@ -79,3 +79,64 @@ test('Complete app script order, home to tour to old course, and PWA asset refer
   w.ItalianAIGrader.dispose();
   } finally {dom.window.close();await new Promise(r=>server.close(r));}
 });
+
+test('Evidence matches contiguous Italian words across punctuation, apostrophe styles and spacing', async()=>{
+  const f=fixture();
+  try {
+    const original="L’albergo è qui. Seguitemi, per favore.";
+    f.connect();f.text();f.change('#ai-text-test',original,'input');f.consent();
+    const result=grade();
+    result.criteria.forEach(c=>c.evidence="«L'albergo   è qui!»".normalize('NFD'));
+    result.corrections=[{original:'«SEGUITEMI per favore»',corrected:'Seguitemi, per favore.',reason:'Punteggiatura'}];
+    f.w.fetch=async()=>response(result);
+    f.request();await f.wait();
+    assert.equal(f.w.ItalianAIGrader.outcome('test').status,'graded');
+    for(const evidence of ['bergo','albergo e qui','albergo … qui','qui è','«…»']){
+      f.change('#ai-text-test',original,'input');
+      result.criteria[0].evidence=evidence;
+      f.request();await f.wait();
+      assert.equal(f.w.ItalianAIGrader.outcome('test'),null,evidence);
+    }
+    result.criteria[0].evidence='Seguitemi';
+    result.corrections[0].original='Venite con me';
+    f.request();await f.wait();
+    assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
+  } finally {f.close();}
+});
+
+test('WebM files and recorder blobs send only decoded mono WAV, unsupported or overlong audio stays local',async()=>{
+  const f=fixture();
+  try {
+    const header=Uint8Array.from([0x1a,0x45,0xdf,0xa3]);
+    const fileInput=f.box.querySelector('input[type=file]');
+    const choose=(name,type,bytes=header)=>{
+      Object.defineProperty(fileInput,'files',{configurable:true,value:[new f.w.File([bytes],name,{type})]});
+      fileInput.dispatchEvent(new f.w.Event('change'));
+    };
+    let duration=0.000125;
+    f.w.OfflineAudioContext=class {
+      constructor(channels,length,rate){assert.equal(rate,16000);}
+      async decodeAudioData(){return {numberOfChannels:2,length:2,sampleRate:16000,duration,getChannelData:i=>i===0?[1,-1]:[1,0]};}
+    };
+    const payloads=[];
+    f.w.fetch=async(url,options)=>{
+      payloads.push(JSON.parse(options.body).contents[0].parts[1].inlineData);
+      return response(grade('audio'));
+    };
+    f.connect();f.consent();
+    for(const [name,type] of [['Mic.WeBm','video/webm'],['Mic.weba',''],['mic.webm','application/octet-stream'],['','audio/webm;codecs=opus']]){
+      choose(name,type);f.request();await f.wait();
+      assert.equal(f.w.ItalianAIGrader.outcome('test')?.status,'graded',type);
+      const payload=payloads.at(-1),wav=Buffer.from(payload.data,'base64');
+      assert.equal(payload.mimeType,'audio/wav');assert.equal(wav.toString('ascii',0,4),'RIFF');
+      assert.equal(wav.toString('ascii',8,12),'WAVE');assert.equal(wav.readUInt16LE(22),1);
+      assert.equal(wav.readUInt32LE(24),16000);assert.equal(wav.readUInt32LE(40),4);
+      assert.equal(wav.readInt16LE(44),32767);assert.equal(wav.readInt16LE(46),-16384);
+    }
+    choose('fake.webm','video/webm',Uint8Array.from([1,2]));f.request();await f.wait();
+    assert.match(f.box.querySelector('[role=status]').textContent,/WebM hợp lệ/);
+    duration=185;choose('long.webm','video/webm');f.request();await f.wait();
+    assert.match(f.box.querySelector('[role=status]').textContent,/dài hơn 3 phút/);
+    assert.equal(payloads.length,4);
+  } finally {f.close();}
+});
