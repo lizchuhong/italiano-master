@@ -6,9 +6,13 @@
   const listTypes = new Set(['number', 'List Number', 'bullet', 'List Bullet']);
   const textTypes = new Set(['text', 'Normal', 'Paragraph']);
 
-  function store(key, text, status) {
+  function store(key, text, status, review) {
     state.answers ||= {};
-    state.answers[key] = { text, status, updated: new Date().toISOString() };
+    const previous=state.answers[key];
+    const answer={...previous,text,status,updated:new Date().toISOString()};
+    if(previous?.text!==text) delete answer.review;
+    if(review) answer.review=review;
+    state.answers[key]=answer;
     try {
       save();
       return true;
@@ -17,16 +21,23 @@
     }
   }
 
-  function buildAnswer(key, number) {
+  function buildAnswer(key, label, ctx, fixed) {
     const box = document.createElement('div');
     box.className = 'inline-answer';
     const fieldId = 'ans-' + key.replace(/[^a-zA-Z0-9]/g, '-');
-    box.innerHTML = '<label for="' + fieldId + '">Câu ' + number + ' <span class="answer-status"></span></label>' +
-      '<textarea id="' + fieldId + '" rows="3" placeholder="Viết câu trả lời của bạn" aria-label="Trả lời câu ' + number + '"></textarea>' +
+    box.innerHTML = '<label for="' + fieldId + '"><span class="answer-label"></span> <span class="answer-status"></span></label>' +
+      '<textarea id="' + fieldId + '" rows="3" placeholder="Viết câu trả lời của bạn"></textarea>' +
       '<div class="answer-actions"><button type="button" class="secondary submit-answer">Đánh dấu đã làm</button>' +
       '<small class="save-status" aria-live="polite"></small></div>';
 
     const field = box.querySelector('textarea');
+    box.querySelector('.answer-label').textContent = label;
+    field.setAttribute('aria-label', /^Câu /.test(label) ? 'Trả lời câu ' + label.slice(4) : label);
+    if (ctx?.mode === 'paragraph') {
+      field.rows = 7;
+      field.placeholder = 'Viết hoặc dán đoạn tiếng Ý của bạn…';
+    }
+    if (ctx) field.lang = 'it';
     field.spellcheck = !codeApp;
     const badge = box.querySelector('.answer-status');
     const hint = box.querySelector('.save-status');
@@ -41,7 +52,8 @@
         'Đã lưu bản nháp' : 'Không lưu được bản nháp trên thiết bị này.';
       update();
     });
-    box.querySelector('button').addEventListener('click', () => {
+    const submit=box.querySelector('.submit-answer');
+    if(codeApp || !ctx || fixed) submit.addEventListener('click', () => {
       if (!field.value.trim()) {
         hint.textContent = 'Hãy nhập câu trả lời trước.';
         field.focus();
@@ -51,6 +63,16 @@
         'Đã lưu trên thiết bị này' : 'Không lưu được trên thiết bị này.';
       update();
     });
+    if(ctx && !codeApp){
+      const check=fixed?document.createElement('button'):submit;
+      check.type='button';check.textContent='Kiểm tra bài';check.classList.add('secondary','check-italian');
+      if(fixed)submit.after(check);
+      window.ItalianCheckerUI.attach(box,field,check,key,ctx,review=>{
+        const saved=store(key,field.value,'submitted',review);update();
+        hint.textContent=saved?'Đã lưu bài và nhận xét.':'Chưa lưu được bài trên thiết bị này.';
+        return saved;
+      });
+    }
     return box;
   }
 
@@ -103,13 +125,14 @@
     }
   }
 
-  function question(entry, number) {
+  function question(entry, number, step, lesson) {
     const wrap = document.createElement('div');
     wrap.className = 'study-question';
     const prompt = document.createElement('p');
     prompt.className = 'question-prompt';
     prompt.textContent = entry.text;
-    const answer = buildAnswer(entry.key, number);
+    const ctx=!codeApp && window.ItalianCheckerUI?.context(entry,step,lesson ?? Number(/^q:I(\d+)/.exec(entry.key)?.[1]));
+    const answer=buildAnswer(entry.key,'Câu ' + number,ctx,!!step?.reference?.accepted?.length);
     const field = answer.querySelector('textarea');
     prompt.id = field.id + '-prompt';
     field.setAttribute('aria-describedby', prompt.id);
@@ -125,6 +148,8 @@
   function addQuestions(card, item, section) {
     const keys = new Set();
     if (window.GuidedStudy.hasExercises(item, section)) {
+      const plan=!codeApp && window.LessonSteps?.make(item);
+      const byKey=new Map((plan?[...plan.steps,...plan.extras]:[]).filter(s=>s.entry).map(s=>[s.entry.key,s]));
       for (const node of card.querySelectorAll(':scope > [data-block-index]')) {
         const group = describe(item, section, Number(node.dataset.blockIndex));
         if (!group) continue;
@@ -136,7 +161,7 @@
         }
         group.entries.forEach(entry => {
           keys.add(entry.key);
-          replacement.append(question(entry, keys.size));
+          replacement.append(question(entry,keys.size,byKey.get(entry.key),item.number));
         });
         node.replaceWith(replacement);
       }
@@ -144,7 +169,11 @@
     archive(card, item, section, keys);
   }
 
-  window.StudyAnswers = { render: addQuestions, describe, question, archive, numberedParts };
+  function freeWriting() {
+    return buildAnswer('writing:it:free', 'Đoạn tiếng Ý của bạn', {mode:'paragraph', model:[], vocab:[]}, false);
+  }
+
+  window.StudyAnswers = { render: addQuestions, describe, question, archive, numberedParts, freeWriting };
 
   if (!codeApp) {
     const originalNotes = notes;

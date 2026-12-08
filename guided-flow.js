@@ -251,11 +251,10 @@
     copy.append(node('p', 'focus-tags', 'Bài ' + n + ' · ' + (isDone(n) ? 'Ôn lại' :
       state.started[n] ? stages[start.stage] : 'Bài hiện tại')), lessonTitle);
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
-    const tourCard = node('section', 'card');
-    tourCard.append(node('h2', '', 'Lộ trình riêng · City tour Hà Nội 30/12'),
-      node('p', '', 'Luyện theo tuyến tour, có checklist và ghi chú riêng. Không đổi tiến độ khóa đang học.'),
-      link('Mở lộ trình tour', '#tour-ha-noi-3012', 'study-primary'));
-    shell.append(course, card, tourCard, catalog(n));
+    const practiceLinks = node('div', 'focus-sheet-links');
+    practiceLinks.append(link('City tour Hà Nội 30/12', '#tour-ha-noi-3012', 'focus-sheet-link'),
+      link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'));
+    shell.append(course, card, practiceLinks, catalog(n));
     root.append(shell);
   }
 
@@ -539,18 +538,18 @@
       context.append(prose(step.context));
       body.append(context);
     }
-    const widget = window.StudyAnswers.question(step.entry, step.number);
+    const widget = window.StudyAnswers.question(step.entry, step.number, step);
     const field = widget.querySelector('textarea');
     const check = widget.querySelector('.submit-answer');
     const status = statusLine(), reference = step.reference;
     const ref = node('div', 'focus-model');
-    const checkLabel = reference?.accepted ? 'Kiểm tra' : reference ? 'Đối chiếu' : 'Lưu câu trả lời';
+    const fixed=!!reference?.accepted?.length;
     const skip = button('Để sau', () => next.click(), 'focus-text-button');
-    check.textContent = checkLabel;
-    check.className = 'study-primary focus-cta submit-answer';
-    footer.append(skip, check);
+    check.classList.add('study-primary','focus-cta');
+    footer.append(skip);
+    if(fixed){check.textContent='Kiểm tra';footer.append(check);}
     function show(graded) {
-      check.hidden = graded;
+      check.hidden = fixed && graded;
       next.hidden = !graded;
       skip.hidden = graded;
       ref.replaceChildren();
@@ -562,15 +561,14 @@
         status.dataset.result = right ? 'right' : 'wrong';
         status.textContent = right ? 'Đúng.' : 'Khác đáp án mẫu «' + reference.blocks[0].text +
           '». Nếu bạn nghĩ câu của mình cũng đúng, hãy so với ngữ cảnh rồi tự đánh giá.';
-      } else if (reference?.blocks?.length) {
-        status.textContent = 'Hãy so câu trả lời của bạn với mẫu trong bài.';
-        ref.append(prose(reference.blocks));
-      } else {
-        status.textContent = 'Đã ghi nhận câu trả lời. Tự kiểm tra cách diễn đạt và mức độ phù hợp với tình huống.';
+      } else if (state.answers?.[step.entry.key]?.review && reference?.blocks?.length && !widget.querySelector('.italian-review details, .italian-review blockquote')) {
+        const model=details('Mở nội dung mẫu / đáp án — chỉ xem sau khi tự làm');
+        model.append(prose(reference.blocks));ref.append(model);
       }
     }
+    widget.addEventListener('italian-reviewed',()=>show(true));
     check.addEventListener('click', () => {
-      if (field.value.trim() && state.answers?.[step.entry.key]?.status === 'submitted') {
+      if (fixed && field.value.trim() && state.answers?.[step.entry.key]?.status === 'submitted') {
         show(true);
         next.focus({ preventScroll: true });
       }
@@ -883,6 +881,13 @@
   const routes = {
     '#lo-trinh': showHome,
     '#tour-ha-noi-3012': window.HanoiRoadmap.show,
+    '#luyen-viet': () => {
+      const panel = node('section', 'focus-home');
+      panel.append(node('h1', '', 'Luyện viết đoạn'),
+        node('p', '', 'Viết một đoạn tự do hoặc thử giới thiệu mình với đoàn khách Ý. Khi bạn dừng gõ, góp ý cho từng câu sẽ hiện bên dưới.'),
+        window.StudyAnswers.freeWriting());
+      root.append(panel);
+    },
     '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
     '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
@@ -972,6 +977,7 @@
     top.append(title, button('Đóng', () => moreSheet.close(), 'secondary'));
     const menu = node('div', 'focus-sheet-links');
     for (const [name, href] of [
+      ['Luyện viết đoạn', '#luyen-viet'],
       ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
       ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],
       ['Sao lưu và khôi phục', '#sao-luu'], ['Kế hoạch và phương pháp', '#ke-hoach'],
