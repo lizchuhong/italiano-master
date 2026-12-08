@@ -6,7 +6,7 @@
     { id: 'welcome', title: 'Chào khách và giới thiệu vai trò', refs: [1], goal: 'Chào đoàn, giới thiệu bản thân và vai trò hướng dẫn viên.', checks: ['Tự nói 5 cụm chào / giới thiệu không nhìn mẫu', 'Ghi âm 60–90 giây giới thiệu và nghe lại', 'Ghi 1–3 lỗi cần sửa và nói lại'], prompt: 'Bài luyện thêm: khách hỏi bạn có phải hướng dẫn viên của đoàn không. Chào khách và giới thiệu vai trò, không tự đoán tên đoàn.' },
     { id: 'logistics', title: 'Đón khách, điểm hẹn và di chuyển', refs: [5,13], goal: 'Xác nhận thông tin và giải thích chặng tiếp theo rõ ràng.', checks: ['Nói rõ điểm hẹn, giờ hẹn và nhờ khách nhắc lại', 'Luyện 3 lượt hỏi–đáp về người đến muộn / hành lý / điểm đón', 'Ghi âm 2 phút giới thiệu lịch trình, ghi thông tin cần xác nhận'], prompt: 'Bài luyện thêm: khách đứng nhầm cửa. Hỏi vị trí và mô tả cách gặp nhau; dùng giờ và địa điểm giả định được ghi rõ, không coi là lịch vận hành thật.' },
     { id: 'literature', title: 'Văn Miếu — giáo dục và văn hóa', refs: [24,9], goal: 'Thuyết minh theo điểm dừng, giải thích ý nghĩa thay vì chỉ đọc niên đại.', checks: ['Soạn 3 điểm dừng: quan sát → giải thích → câu hỏi cho khách', 'Nói 3–5 phút từ dàn ý, đánh dấu dữ kiện cần đối chiếu nguồn', 'Trả lời 3 câu hỏi rồi ghi lỗi / điều chưa biết'], prompt: 'Bài luyện thêm: khách hỏi công trình này có ý nghĩa gì với việc học. Dùng phần đã học, phân biệt dữ kiện đã kiểm tra và điều chưa chắc.' },
-    { id: 'hochiminh', title: 'Lăng Bác — nhà sàn — Một Cột', refs: [9,4,16], goal: 'Luyện mô tả công trình, quy tắc tham quan và chuyển giữa ba điểm.', checks: ['Có dàn ý riêng cho cả ba điểm, kèm nguồn cho dữ kiện lịch sử', 'Nói 3–5 phút và 3 câu hướng dẫn lịch sự', 'Luyện giải thích phương án khi một điểm không mở; ghi lịch cần xác nhận'], prompt: 'Bài luyện thêm theo tour của bạn; tài liệu bên dưới hỗ trợ ngôn ngữ, không phải bài lịch sử riêng cho cụm Lăng Bác. Chưa có dữ kiện kiểm chứng thì đánh dấu cần bổ sung, không tự suy diễn.' },
+    { id: 'hochiminh', title: 'Lăng Bác — nhà sàn — Một Cột', refs: [9,4,16], goal: 'Luyện mô tả công trình, quy tắc tham quan và chuyển giữa ba điểm.', checks: ['Có dàn ý riêng cho cả ba điểm, kèm nguồn cho dữ kiện lịch sử', 'Nói 3–5 phút và 3 câu hướng dẫn lịch sự', 'Luyện giải thích phương án khi một điểm không mở; ghi lịch cần xác nhận'], prompt: 'Luyện chuyển lời từ quảng trường sang nhà sàn, rồi mô tả hình hoa sen ở chùa Một Cột. Mở thẻ lịch sử tại điểm này để kiểm tra dữ kiện.' },
     { id: 'tranquoc', title: 'Trấn Quốc', refs: [9,4,23], goal: 'Giới thiệu không gian, ý nghĩa văn hóa và ứng xử khi tham quan.', checks: ['Chuẩn bị 3 điểm quan sát và dữ kiện có nguồn', 'Nói 3 phút, phân biệt lịch sử và diễn giải cá nhân', 'Luyện 3 lượt hỏi–đáp về tham quan và ứng xử, ghi câu chưa trả lời được'], prompt: 'Bài luyện thêm theo tour: giới thiệu một điểm quan sát cho khách. Các bài liên quan chỉ hỗ trợ ngôn ngữ; không dùng nhận định “cổ nhất / linh thiêng nhất” nếu chưa có nguồn phù hợp.' },
     { id: 'oldquarter', title: 'Phố cổ và đời sống địa phương', refs: [25,5], goal: 'Dẫn đi bộ, kể về nghề và kết nối với điều khách đang thấy.', checks: ['Soạn 3 điểm dừng và lời nối giữa các điểm', 'Nói 3–5 phút, hỏi khách 2 câu mở', 'Luyện tình huống lạc đoàn và nhắc điểm hẹn'], prompt: 'Bài luyện thêm: khách hỏi phố ngày nay còn làm nghề cũ không. Chỉ mô tả điều đã kiểm tra hoặc quan sát; không khẳng định mọi phố đều giữ nghề cũ.' },
     { id: 'lake', title: 'Hoàn Kiếm và Ngọc Sơn', refs: [22,9,23], goal: 'Kể chuyện có cấu trúc, phân biệt truyền thuyết và lịch sử.', checks: ['Chuẩn bị dàn ý hồ và đền riêng, ghi nguồn cho dữ kiện', 'Kể 3–5 phút, gọi rõ truyền thuyết là truyền thuyết', 'Luyện 3 câu hỏi bất ngờ, ghi câu cần tìm hiểu thêm'], prompt: 'Bài luyện thêm: khách hỏi câu chuyện trả kiếm có phải sự kiện lịch sử không. Phân biệt rõ truyền thuyết với bằng chứng lịch sử; bài I22 hỗ trợ phần hồ, không mặc định bao quát hết Ngọc Sơn.' },
@@ -17,22 +17,23 @@
   function read() {
     try { const x=JSON.parse(localStorage.getItem(KEY)||'{}'); return x && typeof x==='object' && !Array.isArray(x) ? x : {}; } catch { return {}; }
   }
-  function entryTest(root) {
+  const questions = [
+    ['Đoàn gặp nhau lúc nào?', ['08:00','08:30','09:30'], 1, 'alle otto e trenta = lúc 8 giờ 30'],
+    ['Điểm hẹn ở đâu?', ['Trước quầy lễ tân','Trước cửa bảo tàng','Trên xe'], 0, 'davanti alla reception = trước quầy lễ tân'],
+    ['Nếu đến muộn, khách cần làm gì?', ['Tự đi đến điểm tham quan','Đợi đến trưa','Gọi hướng dẫn viên trước khi khởi hành'], 2, 'chiamatemi prima di partire = gọi cho tôi trước khi khởi hành'],
+    ['Khách nói “Non ho capito. Può ripetere più lentamente?” Bạn nên làm gì?', ['Nói lại chậm hơn','Đổi điểm tham quan','Yêu cầu khách thanh toán'], 0, 'Khách chưa hiểu và muốn bạn nhắc lại chậm hơn.'],
+    ['Cách nào xác nhận số khách lịch sự?', ['Dovete essere cinque!','Mi conferma che siete in cinque?','Siete sempre in ritardo.'], 1, 'Mi conferma che…? = Anh/chị xác nhận giúp tôi…?'],
+    ['Chưa biết câu trả lời về lịch sử, chọn cách phản hồi phù hợp.', ['Invento una data.','È sicuramente così.','Non ne sono sicura. Verifico e vi aggiorno.'], 2, 'Thừa nhận chưa chắc, kiểm tra rồi cập nhật; không đoán dữ kiện.']
+  ];
+  const entryTasks = [
+    {title:'Chào khách · 60–90 giây', prompt:'Bạn là hướng dẫn viên duy nhất nói tiếng Ý. Chào đoàn, giới thiệu bản thân và vai trò, mời khách hỏi khi cần.', criteria:['Chào lịch sự và giới thiệu rõ tên / vai trò','Dùng câu tiếng Ý có nghĩa, ngữ pháp và từ vựng phù hợp','Mời khách hỏi / đề nghị hỗ trợ bằng cách nói lịch sự'], stage:'welcome'},
+    {title:'Thuyết minh · 2 phút', prompt:'Chọn Văn Miếu, Hoàn Kiếm hoặc một điểm bạn đã biết. Giới thiệu điều khách có thể quan sát, giải thích một ý có căn cứ rồi hỏi khách một câu. Đánh dấu điều chưa biết, không bịa lịch sử.', criteria:['Có mở ý, giải thích và câu kết / chuyển ý','Phân biệt điều đã biết với điều cần kiểm tra','Đặt một câu hỏi liên quan cho khách và dùng tiếng Ý dễ hiểu'], stage:'literature'},
+    {title:'Phản xạ xử lý tình huống · 2 phút', prompt:'Khách nói: “Mi sono perso. Non vedo il gruppo. Dove devo andare?” Hỏi vị trí, mô tả điểm hẹn giả định, nhờ khách xác nhận lại. Sau đó luyện câu xin nhắc lại khi nghe chưa rõ.', criteria:['Hỏi khách đang ở đâu trước khi chỉ đường','Nêu điểm hẹn rõ và kiểm tra khách đã hiểu','Biết xin nói chậm / nhắc lại mà không đoán ý'], stage:'logistics'}
+  ];
+  const stageCriteria=['Đáp ứng mục tiêu giao tiếp trong đề bài','Ngữ pháp, từ vựng tiếng Ý truyền đạt được ý','Cấu trúc rõ ràng và cách nói phù hợp khi dẫn khách'];
+  function entryTest(root,refreshStudy) {
     const testKey = KEY + '-entry-test';
     const speech = 'Buongiorno, sono la vostra guida. Ci incontriamo alle otto e trenta davanti alla reception. Portate una bottiglia d’acqua. Se arrivate in ritardo, chiamatemi prima di partire.';
-    const questions = [
-      ['Đoàn gặp nhau lúc nào?', ['08:00','08:30','09:30'], 1, 'alle otto e trenta = lúc 8 giờ 30'],
-      ['Điểm hẹn ở đâu?', ['Trước quầy lễ tân','Trước cửa bảo tàng','Trên xe'], 0, 'davanti alla reception = trước quầy lễ tân'],
-      ['Nếu đến muộn, khách cần làm gì?', ['Tự đi đến điểm tham quan','Đợi đến trưa','Gọi hướng dẫn viên trước khi khởi hành'], 2, 'chiamatemi prima di partire = gọi cho tôi trước khi khởi hành'],
-      ['Khách nói “Non ho capito. Può ripetere più lentamente?” Bạn nên làm gì?', ['Nói lại chậm hơn','Đổi điểm tham quan','Yêu cầu khách thanh toán'], 0, 'Khách chưa hiểu và muốn bạn nhắc lại chậm hơn.'],
-      ['Cách nào xác nhận số khách lịch sự?', ['Dovete essere cinque!','Mi conferma che siete in cinque?','Siete sempre in ritardo.'], 1, 'Mi conferma che…? = Anh/chị xác nhận giúp tôi…?'],
-      ['Chưa biết câu trả lời về lịch sử, chọn cách phản hồi phù hợp.', ['Invento una data.','È sicuramente così.','Non ne sono sicura. Verifico e vi aggiorno.'], 2, 'Thừa nhận chưa chắc, kiểm tra rồi cập nhật; không đoán dữ kiện.']
-    ];
-    const tasks = [
-      {title:'Chào khách · 60–90 giây', prompt:'Bạn là hướng dẫn viên duy nhất nói tiếng Ý. Chào đoàn, giới thiệu bản thân và vai trò, mời khách hỏi khi cần.', criteria:['Chào lịch sự và giới thiệu rõ tên / vai trò','Dùng câu tiếng Ý có nghĩa, ngữ pháp và từ vựng phù hợp','Mời khách hỏi / đề nghị hỗ trợ bằng cách nói lịch sự'], stage:'welcome'},
-      {title:'Thuyết minh · 2 phút', prompt:'Chọn Văn Miếu, Hoàn Kiếm hoặc một điểm bạn đã biết. Giới thiệu điều khách có thể quan sát, giải thích một ý có căn cứ rồi hỏi khách một câu. Đánh dấu điều chưa biết, không bịa lịch sử.', criteria:['Có mở ý, giải thích và câu kết / chuyển ý','Phân biệt điều đã biết với điều cần kiểm tra','Đặt một câu hỏi liên quan cho khách và dùng tiếng Ý dễ hiểu'], stage:'literature'},
-      {title:'Phản xạ xử lý tình huống · 2 phút', prompt:'Khách nói: “Mi sono perso. Non vedo il gruppo. Dove devo andare?” Hỏi vị trí, mô tả điểm hẹn giả định, nhờ khách xác nhận lại. Sau đó luyện câu xin nhắc lại khi nghe chưa rõ.', criteria:['Hỏi khách đang ở đâu trước khi chỉ đường','Nêu điểm hẹn rõ và kiểm tra khách đã hiểu','Biết xin nói chậm / nhắc lại mà không đoán ý'], stage:'logistics'}
-    ];
     let draft = {};
     try { const x=JSON.parse(localStorage.getItem(testKey)||'{}'); if(x && typeof x==='object' && !Array.isArray(x))draft=x; } catch {}
     if(!Array.isArray(draft.answers))draft.answers=[];
@@ -43,7 +44,7 @@
     const status=el('p');status.setAttribute('role','status');panel.append(status);
     const result=el('div');result.setAttribute('aria-live','polite');
     const saveDraft=()=>{try{localStorage.setItem(testKey,JSON.stringify(draft));status.textContent='Đã lưu riêng trên thiết bị.';return true;}catch{status.textContent='Không lưu được. Sao chép câu trả lời / kết quả trước khi rời trang.';return false;}};
-    const changed=()=>{draft.submitted=false;result.replaceChildren();saveDraft();};
+    const changed=()=>{draft.submitted=false;result.replaceChildren();saveDraft();refreshStudy();};
     panel.append(el('h2','1. Nghe hiểu và phản hồi'));
     panel.append(el('p','Nghe tối đa hai lượt trước khi trả lời 3 câu đầu. Giọng đọc tổng hợp phụ thuộc thiết bị; không dùng để chấm phát âm. Nếu không nghe được, mở bản chữ và chọn chế độ đọc hiểu.'));
     const play=el('button','▶ Nghe tình huống tiếng Ý');play.type='button';
@@ -61,8 +62,8 @@
     questions.forEach(([q,choices],i)=>{const label=el('label',(i+1)+'. '+q);label.htmlFor='entry-q-'+i;const select=el('select');select.id=label.htmlFor;select.style.cssText='width:100%;padding:10px;white-space:normal';const empty=el('option','Chọn câu trả lời');empty.value='';select.append(empty);choices.forEach((c,j)=>{const o=el('option',c);o.value=String(j);select.append(o);});select.value=Number.isInteger(draft.answers[i])?String(draft.answers[i]):'';select.addEventListener('change',()=>{draft.answers[i]=select.value===''?null:Number(select.value);changed();});panel.append(label,select);});
     panel.append(el('h2','2. Nói và xử lý tình huống — AI chấm'));
     panel.append(el('p','Nộp âm thanh để đánh giá bài nói, hoặc chọn bài viết để luyện viết riêng. Không tự cho điểm. Kết quả tự đánh giá cũ không dùng để kết luận trình độ; ghi chú cũ vẫn giữ trên thiết bị.'));
-    tasks.forEach((task,t)=>{
-      window.ItalianAIGrader.mountTask(panel,{...task,id:'entry-'+t},()=>{if(draft.submitted)report();});
+    entryTasks.forEach((task,t)=>{
+      window.ItalianAIGrader.mountTask(panel,{...task,id:'entry-'+t},()=>{if(draft.submitted)report();refreshStudy();});
       if(draft.notes[t]) {const old=el('details');old.append(el('summary','Ghi chú cũ (không phải điểm)'),el('p',String(draft.notes[t])));panel.append(old);}
     });
     const report=()=>{
@@ -73,7 +74,7 @@
       const priorities=[];
       if(draft.mode!=='listening' || questions.slice(0,3).some((q,i)=>draft.answers[i]!==q[2]))priorities.push('Ưu tiên nghe: chặng Đón khách, điểm hẹn và di chuyển; nghe–nhắc lại số giờ, vị trí và yêu cầu của khách.');
       if(questions.slice(3).some((q,i)=>draft.answers[i+3]!==q[2]))priorities.push('Ôn cách xác nhận thông tin, xin nhắc lại và phản hồi khi chưa biết; bắt đầu ở chặng Chào khách và Đón khách.');
-      tasks.forEach((task,t)=>{
+      entryTasks.forEach((task,t)=>{
         const grade=window.ItalianAIGrader.outcome('entry-'+t);
         if(grade?.status==='partial'){
           const count=grade.criteria.filter(c=>c.score!==null).length;
@@ -93,7 +94,7 @@
     };
     const submit=el('button','Xem kết quả và phần cần ưu tiên');submit.type='button';submit.addEventListener('click',()=>{
       if(!['listening','reading'].includes(draft.mode)||questions.some((q,i)=>!Number.isInteger(draft.answers[i])||draft.answers[i]<0||draft.answers[i]>=q[1].length)) {status.textContent='Hãy chọn cách nghe / đọc và trả lời đủ 6 câu. Phần nói được AI chấm riêng sau khi nộp âm thanh.';return;}
-      draft.submitted=true;draft.date=new Date().toISOString();saveDraft();report();
+      draft.submitted=true;draft.date=new Date().toISOString();saveDraft();report();refreshStudy();
     });panel.append(submit,result);
     if(draft.submitted && draft.answers.length===6)report();
     root.append(panel);
@@ -104,8 +105,13 @@
     const back=el('a','← Lộ trình đang học','btn secondary'); back.href='#lo-trinh'; root.append(back);
     root.append(el('h1','Cấp tốc · City tour Hà Nội 30/12/2026'));
     root.append(el('p','Lộ trình riêng theo chương trình bạn gửi. Checklist và ghi chú lưu riêng trên thiết bị này; không đổi tiến độ, bài hiện tại hay chuỗi học của khóa cũ. Không tự chuyển chặng theo ngày.'));
+    const tasks=[
+      ...entryTasks.map((t,i)=>({...t,id:'entry-'+i})),
+      ...stages.map(s=>({id:'stage-'+s.id,title:s.title,criteria:stageCriteria,stage:s.id}))
+    ];
+    const study=window.HanoiStudy.mount(root,tasks,questions,KEY+'-entry-test');
     window.ItalianAIGrader.settings(root);
-    entryTest(root);
+    entryTest(root,study.refresh);
     const status=el('p','', 'muted'); status.setAttribute('role','status'); root.append(status);
     const count=el('p'); root.append(count);
     const schedule=el('details'); schedule.append(el('summary','Giờ học và cách dùng lộ trình'));
@@ -133,6 +139,10 @@
         }
         reference.append(group);
       }
+      if(window.HanoiHistory.some(item=>item.stage===s.id)){
+        const historyButton=el('button','Học lịch sử tại điểm này','secondary');historyButton.type='button';
+        historyButton.addEventListener('click',()=>study.openHistory(s.id));card.append(historyButton);
+      }
       card.append(reference, el('p','Tự kiểm: che mẫu → nói → nghe lại → đối chiếu tài liệu → sửa. Chỉ tích khi đã làm thật.'));
       s.checks.forEach((text,i)=>{
         const label=el('label'); label.style.cssText='display:flex;gap:10px;align-items:flex-start;font-weight:400';
@@ -146,7 +156,7 @@
       note.addEventListener('input',()=>{entry.note=note.value;persist();});
       card.append(label,note);
       const grading=el('details');grading.append(el('summary','Nộp bài chặng này để AI chấm'));
-      window.ItalianAIGrader.mountTask(grading,{id:'stage-'+s.id,title:'AI chấm · '+s.title,prompt:s.goal+' '+s.prompt,criteria:['Đáp ứng mục tiêu giao tiếp trong đề bài','Ngữ pháp, từ vựng tiếng Ý truyền đạt được ý','Cấu trúc rõ ràng và cách nói phù hợp khi dẫn khách']});
+      window.ItalianAIGrader.mountTask(grading,{id:'stage-'+s.id,title:'AI chấm · '+s.title,prompt:s.goal+' '+s.prompt,criteria:stageCriteria},study.refresh);
       card.append(grading);root.append(card);
     }
     updateCount();

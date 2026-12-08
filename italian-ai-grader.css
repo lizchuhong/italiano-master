@@ -9,3 +9,12 @@
 .ai-task [hidden] {display:none!important}
 .ai-task button:disabled {opacity:.6;cursor:wait}
 .ai-task audio {max-width:100%}
+
+.hanoi-study {min-width:0;overflow-wrap:anywhere}
+.hanoi-study select,.hanoi-study textarea {display:block;width:100%;max-width:100%;margin:6px 0 12px;font:inherit}
+.hanoi-study button {margin:6px 8px 6px 0}
+.hanoi-study [hidden] {display:none!important}
+.hanoi-study details {margin:10px 0}
+.hanoi-study li {margin:12px 0}
+.hanoi-study blockquote {margin:10px 0;padding:4px 14px;border-inline-start:3px solid var(--line)}
+.hanoi-study .history-sources {font-size:.9em}

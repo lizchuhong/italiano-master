@@ -1,0 +1,84 @@
+/* Short tour lessons. Each source supports the facts on its own card. */
+window.HanoiHistory = [
+  {
+    stage:'welcome', title:'Thăng Long · vì sao Hà Nội là đất kinh đô?',
+    fact:'Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư đến thành Đại La và đặt tên kinh đô mới là Thăng Long. Hãy hình dung một hành trình có điểm đi, điểm đến và một tên mới.',
+    italian:'Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La e la chiamò Thăng Long.',
+    gloss:'la capitale = thủ đô, kinh đô · da … a … = từ … đến …',
+    question:'Năm 1010, ai dời đô, đi từ đâu và đặt tên kinh đô mới là gì?',
+    answer:'Lý Thái Tổ dời đô từ Hoa Lư đến Đại La, đặt tên là Thăng Long.',
+    sources:[['Cổng Thông tin Chính phủ · lịch sử Thăng Long','https://thanglong.chinhphu.vn/english/historical-stages-of-thang-long-ha-noi-110136.htm']]
+  },
+  {
+    stage:'literature', title:'Văn Miếu và Quốc Tử Giám · nơi thờ và nơi học',
+    fact:'Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc hiền triết. Sáu năm sau, năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám để đào tạo nhân tài. Nhớ theo thứ tự “đền trước, trường sau”.',
+    italian:'Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.',
+    gloss:'il tempio = đền · sei anni dopo = sáu năm sau · l’accademia = học viện',
+    question:'Khách hỏi “Il tempio e l’accademia furono fondati nello stesso anno?”. Bạn trả lời thế nào?',
+    answer:'No. Prima il tempio, nel 1070. Poi l’accademia, nel 1076. Văn Miếu có trước Quốc Tử Giám sáu năm.',
+    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Nội tự','https://vanmieu.gov.vn/vi/inner-temple']]
+  },
+  {
+    stage:'literature', title:'Bia tiến sĩ · đọc lịch sử từ hiện vật',
+    fact:'Tại Văn Miếu còn 82 bia ghi danh người đỗ các khoa thi từ 1442 đến 1779. Những bia đầu tiên được dựng năm 1484. Vì thế khi nhìn bia, hãy tách năm thi và năm dựng bia.',
+    italian:'Su queste stele sono incisi i nomi di chi superò gli esami. Le prime furono erette nel 1484.',
+    gloss:'la stele = tấm bia · i nomi incisi = những tên được khắc',
+    question:'1442 và 1484 chỉ hai việc khác nhau thế nào? Bạn sẽ chỉ cho khách thấy điều gì trên bia?',
+    answer:'1442 là năm của khoa thi sớm nhất được ghi trên các bia còn lại. 1484 là năm bắt đầu dựng bia. Trên bia có tên và quê quán người đỗ.',
+    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Vườn bia','https://vanmieu.gov.vn/vi/doctoral-stelae-garden']]
+  },
+  {
+    stage:'hochiminh', title:'Ba Đình · quảng trường và bản Tuyên ngôn',
+    fact:'Ngày 2 tháng 9 năm 1945, tại Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Hãy ghép ba ý khi kể cho khách: địa điểm, người đọc, sự kiện.',
+    italian:'Il 2 settembre 1945, in piazza Ba Đình, Hồ Chí Minh lesse la Dichiarazione d’indipendenza.',
+    gloss:'la piazza = quảng trường · lesse = đã đọc · l’indipendenza = độc lập',
+    question:'Nếu đứng ở quảng trường, bạn có thể nói một câu có đủ ngày, tên người và sự kiện không?',
+    answer:'Ngày 2/9/1945, Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình.',
+    sources:[['Bảo tàng Hồ Chí Minh · biên niên ngày 2/9/1945','https://baotanghochiminh.vn/chu-tich-ho-chi-minh-doc-ban-tuyen-ngon-doc-lap-khai-sinh-nuoc-viet-nam-dan-chu-cong-hoa.htm']]
+  },
+  {
+    stage:'hochiminh', title:'Nhà sàn và Lăng · hai nơi kể hai câu chuyện',
+    fact:'Hồ Chí Minh từng sống và làm việc tại nhà sàn từ 1958 đến 1969. Lăng Chủ tịch Hồ Chí Minh được khánh thành ngày 29/8/1975. Khi chuyển điểm, hãy bắt đầu bằng công dụng của mỗi nơi.',
+    italian:'Questa è la casa su palafitte dove Hồ Chí Minh visse e lavorò. Il mausoleo fu inaugurato nel 1975.',
+    gloss:'la casa su palafitte = nhà sàn · il mausoleo = lăng',
+    question:'Khách hỏi “Dove abitava Hồ Chí Minh?”. Bạn chọn giới thiệu nhà sàn hay Lăng, và vì sao?',
+    answer:'Abitava nella casa su palafitte. Nhà sàn từng là nơi ở và làm việc. Lăng được khánh thành sau này, năm 1975.',
+    sources:[['Bảo tàng Hồ Chí Minh · nhà sàn','https://baotanghochiminh.vn/ky-vat-ve-cu-pho-bang-nguyen-sinh-sac-duoc-bac-ho-cat-giu-tai-nha-san.htm'],['Cổng Thông tin Chính phủ · lễ khánh thành Lăng','https://chinhphu.vn/giai-doan-1955-1975-xay-dung-cnxh-va-dau-tranh-thong-nhat-dat-nuoc/5-khoi-phuc-va-phat-trien-kinh-te-don-suc-chi-vien-cho-mien-nam-2871']]
+  },
+  {
+    stage:'hochiminh', title:'Chùa Một Cột · nhận ra hình hoa sen',
+    fact:'Chùa có nguồn gốc từ thời vua Lý Thái Tông. Khi quan sát, hãy tìm phần kiến trúc bằng gỗ đặt trên một trụ đá. Hình dáng gợi một đóa sen, biểu tượng của sự thanh khiết trong Phật giáo.',
+    italian:'Guardate il pilastro di pietra. La struttura ricorda un fiore di loto.',
+    gloss:'il pilastro = trụ · la pietra = đá · il fiore di loto = hoa sen',
+    question:'Bạn sẽ chỉ cho khách xem chi tiết nào trước khi giải thích biểu tượng hoa sen?',
+    answer:'Chỉ trụ đá đỡ phần kiến trúc phía trên, rồi mời khách hình dung đóa sen.',
+    sources:[['Báo Điện tử Chính phủ · kiến trúc chùa Một Cột','https://en.baochinhphu.vn/hns-one-pillar-pagoda-set-for-renovations-11110906.htm']]
+  },
+  {
+    stage:'tranquoc', title:'Trấn Quốc · ngôi chùa bên Hồ Tây',
+    fact:'Chùa Trấn Quốc có lịch sử từ thế kỷ VI. Ngày nay chùa nằm trên một đảo nhỏ ở Hồ Tây. “Thế kỷ VI” nói về nguồn gốc ngôi chùa; muốn xác định tuổi của từng công trình phải xét lịch sử riêng của công trình đó.',
+    italian:'La pagoda Trấn Quốc ha origini nel VI secolo. Oggi si trova su un isolotto del Lago dell’Ovest.',
+    gloss:'il sesto secolo = thế kỷ thứ sáu · un isolotto = một đảo nhỏ',
+    question:'Khách hỏi chùa ở hồ nào và có nguồn gốc từ khi nào. Bạn nhớ được cả hai ý không?',
+    answer:'Hồ Tây và thế kỷ VI. Có thể nói ngắn: “Sul Lago dell’Ovest. Le sue origini risalgono al sesto secolo”.',
+    sources:[['Cục Du lịch Quốc gia Việt Nam · chùa Trấn Quốc','https://vietnamtourism.gov.vn/en/post/13010']]
+  },
+  {
+    stage:'oldquarter', title:'Phố cổ · nghe tên phố để nhớ nghề',
+    fact:'Nhiều phố cổ Hà Nội mang tên nghề hoặc mặt hàng từng tập trung ở đó. Hàng Bạc là ví dụ về nghề chế tác bạc. Khi dẫn khách, hãy nối tên phố với nghề, rồi mời khách quan sát cửa hàng ngày nay.',
+    italian:'Il nome Hàng Bạc ricorda gli artigiani che lavoravano l’argento. Che cosa vedete oggi nelle vetrine?',
+    gloss:'gli artigiani = thợ thủ công · l’argento = bạc · le vetrine = tủ kính cửa hàng',
+    question:'Hãy dùng một tên phố để giải thích mối liên hệ giữa nghề thủ công và phố cổ.',
+    answer:'Hàng Bạc gắn với nghề chế tác bạc. Ta có thể kể về tên phố rồi hỏi khách nhìn thấy mặt hàng gì hôm nay.',
+    sources:[['Cục Du lịch Quốc gia Việt Nam · nghề ở phố cổ','https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/']]
+  },
+  {
+    stage:'lake', title:'Hoàn Kiếm và Ngọc Sơn · cách kể truyền thuyết',
+    fact:'Theo truyền thuyết, vua Lê Lợi trả gươm cho Rùa Vàng trên hồ. Câu chuyện giải thích tên Hoàn Kiếm, nghĩa là trả gươm. Khi dẫn khách hôm nay, bạn có thể chỉ cây cầu Thê Húc dẫn ra đảo có đền Ngọc Sơn.',
+    italian:'Secondo la leggenda, il re Lê Lợi restituì la spada alla Tartaruga d’Oro. Il ponte Thê Húc conduce al tempio Ngọc Sơn.',
+    gloss:'secondo la leggenda = theo truyền thuyết · la spada = thanh gươm · il ponte = cây cầu',
+    question:'Mở chuyện trả gươm bằng cụm tiếng Ý nào? Sau chuyện kể, bạn chỉ cho khách thấy gì?',
+    answer:'“Secondo la leggenda…” để giới thiệu truyền thuyết. Sau đó chỉ cây cầu Thê Húc dẫn ra đền Ngọc Sơn.',
+    sources:[['Cổng du lịch Hà Nội · hồ Hoàn Kiếm và đền Ngọc Sơn','https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq']]
+  }
+];

@@ -224,6 +224,25 @@ Do not fact-check history using memory. Mark historical claims as needing source
     let parsed;try{parsed=JSON.parse(output);}catch{throw Error('AI trả kết quả không đọc được. Chưa ghi điểm.');}
     return validate(kind==='audio'?audioResult(parsed):parsed,kind,text);
   }
+  function currentReview(record) {
+    if(record.version!==VERSION || !['graded','partial'].includes(record.result?.status))return null;
+    return {version:VERSION, result:record.result, text:record.mode==='text'?record.text:''};
+  }
+  function studyReviews(id) {
+    const record=read(id), snapshots={...record.previousReviews};
+    const current=currentReview(record);
+    if(current)snapshots[record.mode]=current;
+    const reviews=[];
+    for(const kind of ['audio','text']){
+      const saved=snapshots[kind];
+      if(saved?.version!==VERSION)continue;
+      try {
+        const result=validate(saved.result,kind,saved.text||'',true);
+        if(result.status!=='insufficient_evidence')reviews.push(result);
+      } catch { /* Skip an unreadable local review independently of the other mode. */ }
+    }
+    return reviews;
+  }
   function mountTask(parent,task,onUpdate=()=>{}) {
     const id=task.id,record=read(id);record.mode=record.mode==='text'?'text':'audio';record.text=typeof record.text==='string'?record.text:'';
     if(record.version!==VERSION)record.result=null;
@@ -246,11 +265,19 @@ Do not fact-check history using memory. Mark historical claims as needing source
     form.append(modeLabel,mode,textLabel,text,audioBox,consentLabel,submit);box.append(form,status,result);parent.append(box);
     const persist=()=>{if(!write(id,record))status.textContent='Không lưu được trên thiết bị. Sao chép kết quả trước khi rời trang.';};
     const draw=()=>{text.hidden=textLabel.hidden=record.mode!=='text';audioBox.hidden=record.mode!=='audio';render(result,record,task);};
-    const invalidate=()=>{submit.textContent='Gửi AI chấm';status.textContent='';revision++;record.result=null;record.version=VERSION;persist();draw();onUpdate();};
+    const keepForStudy=()=>{
+      const snapshot=currentReview(record);
+      if(snapshot)record.previousReviews={...record.previousReviews,[record.mode]:snapshot};
+    };
+    const invalidate=()=>{
+      const hadResult=Boolean(record.result);
+      submit.textContent='Gửi AI chấm';status.textContent='';revision++;record.result=null;record.version=VERSION;
+      persist();draw();if(hadResult)onUpdate();
+    };
     function clearPreview() { preview.pause();preview.removeAttribute('src');preview.hidden=true;download.hidden=true;if(previewURL)URL.revokeObjectURL(previewURL);previewURL=''; }
     async function chooseAudio(blob) {
       if(busy||disposed)return;
-      invalidate();audio=null;clearPreview();
+      keepForStudy();invalidate();audio=null;clearPreview();
       if(!blob)return;
       if(!blob.size||blob.size>MAX_AUDIO){status.textContent='Bản ghi phải không rỗng và không quá 8 MB. Hãy ghi tối đa 3 phút.';return;}
       audio=blob;previewURL=URL.createObjectURL(blob);preview.src=previewURL;preview.hidden=false;download.href=previewURL;download.download=blob.name||('italiano-'+id+(blob.type.includes('mp4')?'.m4a':blob.type.includes('webm')?'.webm':blob.type.includes('ogg')?'.ogg':'.wav'));download.hidden=false;
@@ -279,8 +306,8 @@ Do not fact-check history using memory. Mark historical claims as needing source
     stop.addEventListener('click',stopRecording);
     upload.addEventListener('change',()=>chooseAudio(upload.files?.[0]));
     preview.addEventListener('loadedmetadata',()=>{if(Number.isFinite(preview.duration)&&preview.duration>181){audio=null;clearPreview();status.textContent='Bản ghi dài hơn 3 phút. Cắt ngắn hoặc ghi lại trước khi chấm.';}});
-    mode.addEventListener('change',()=>{record.mode=mode.value;invalidate();});
-    text.addEventListener('input',()=>{record.text=text.value;invalidate();});
+    mode.addEventListener('change',()=>{keepForStudy();record.mode=mode.value;invalidate();});
+    text.addEventListener('input',()=>{keepForStudy();record.text=text.value;invalidate();});
     submit.addEventListener('click',async()=>{
       if(busy||recording||micPending)return;
       if(activeRequest){status.textContent='Một bài đang được chấm. Chờ kết quả trước khi gửi bài khác.';return;}
@@ -296,6 +323,8 @@ Do not fact-check history using memory. Mark historical claims as needing source
         if(controller.signal.aborted)throw Error('Đã hủy chấm.');
         const graded=await request(task,record.mode,record.text,payload,controller.signal);
         if(disposed||controller.signal.aborted||revision!==currentRevision)return;
+        if(graded.status==='insufficient_evidence')keepForStudy();
+        else if(record.previousReviews)delete record.previousReviews[record.mode];
         record.result=graded;record.model=MODEL;record.version=VERSION;record.date=new Date().toISOString();
         status.textContent=graded.status==='graded'?'Đã nhận điểm AI. Đọc dẫn chứng và phần cần sửa.':'Chờ chấm lại: chưa đủ bằng chứng, chưa có điểm.';
         if(graded.status==='partial')status.textContent='Đã nhận bản chép lời. Xem điểm từng tiêu chí bên dưới.';
@@ -311,5 +340,5 @@ Do not fact-check history using memory. Mark historical claims as needing source
     draw();
   }
   function outcome(id) {const r=read(id);if(r.version!==VERSION||!r.result)return null;try{return validate(r.result,r.mode,r.text||'',true);}catch{return null;}}
-  window.ItalianAIGrader={settings,mountTask,outcome,dispose};
+  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose};
 })();

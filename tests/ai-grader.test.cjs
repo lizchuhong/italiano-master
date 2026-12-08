@@ -9,7 +9,7 @@ function fixture() {
   const dom=new JSDOM('<main id="root"></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window;
   w.HTMLMediaElement.prototype.pause=()=>{};
   w.URL.createObjectURL=()=> 'blob:local';w.URL.revokeObjectURL=()=>{};
-  w.eval(fs.readFileSync(path.join(base,'italian-ai-grader.js'),'utf8'));
+  for(const file of ['italian-ai-grader.js','hanoi-history.js','hanoi-study.js'])w.eval(fs.readFileSync(path.join(base,file),'utf8'));
   const root=w.document.getElementById('root');
   const original={'italiano-intensive-2026-v1':'{"done":{"2":true},"notes":"keep"}','italiano-hanoi-tour-20261230-v1':'{"welcome":{"checks":[true]}}'};
   for(const [k,v] of Object.entries(original))w.localStorage.setItem(k,v);
@@ -245,5 +245,67 @@ test('HTTP 503 preserves written work and clears retry instructions when the lea
     f.change('#ai-text-test','Buonasera!','input');
     assert.equal(f.pick('Gửi AI').textContent,'Gửi AI chấm');
     assert.doesNotMatch(f.box.querySelector('[role=status]').textContent,/503/);
+  }finally{f.close();}
+});
+
+test('A new draft keeps the last assessed sample for practice while its own score stays pending',async()=>{
+  const f=fixture();
+  try{
+    f.connect();f.text();f.consent();f.w.fetch=async()=>response();f.request();await f.wait();
+    assert.equal(f.w.ItalianAIGrader.studyReviews('test')[0].criteria[0].score,3);
+    f.change('#ai-text-test','Sto ancora scrivendo.','input');
+    assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
+    assert.equal(f.w.ItalianAIGrader.studyReviews('test')[0].kind,'text');
+    f.change('#ai-mode-test','audio');
+    const input=f.box.querySelector('input[type=file]');
+    Object.defineProperty(input,'files',{value:[new f.w.File(['RIFF'],'test.wav',{type:'audio/wav'})]});
+    input.dispatchEvent(new f.w.Event('change'));
+    f.w.fetch=async()=>response(audioGrade());f.request();await f.wait();
+    assert.deepEqual(Array.from(f.w.ItalianAIGrader.studyReviews('test'),r=>r.kind),['audio','text']);
+    const silence=audioGrade();silence.status='insufficient_evidence';silence.transcript=[];
+    silence.criteria.forEach(c=>c.score=null);
+    f.w.fetch=async()=>response(silence);f.request();await f.wait();
+    assert.equal(f.w.ItalianAIGrader.outcome('test').status,'insufficient_evidence');
+    assert.equal(f.w.ItalianAIGrader.studyReviews('test').length,2);
+  }finally{f.close();}
+});
+
+test('Tour practice ranks real scores, excludes missing evidence, combines corrections and provides sourced recall',()=>{
+  const f=fixture();
+  try{
+    const courseKey='italiano-intensive-2026-v1', prior=f.w.localStorage.getItem(courseKey);
+    const sample=grade('audio');
+    sample.status='partial';sample.criteria[0].score=2;sample.criteria[1].score=null;sample.criteria[1].evidence='';sample.criteria[2].score=1;
+    sample.corrections=[{original:'vostra guida',corrected:'la vostra guida',reason:'Aggiungi l’articolo.'}];
+    f.w.localStorage.setItem('italiano-tour-ai-v1:entry-1',JSON.stringify({version:'tour-rubric-1',mode:'audio',result:sample}));
+    const course=JSON.parse(prior);course.errors=[{wrong:'vostra guida',right:'la vostra guida',rule:'Articolo'}];
+    course.answers={'writing:it:free':{status:'submitted',text:'io sono',review:{issues:[
+      {severity:'error',found:'sono',fix:'sto',start:3,end:7,explainVi:'Esempio'},
+      {severity:'error',found:'mismatch',fix:'fake',start:0,end:2}]}}};
+    f.w.localStorage.setItem(courseKey,JSON.stringify(course));
+    f.w.CURRICULUM={lessons:[]};f.w.eval(fs.readFileSync(path.join(base,'hanoi-roadmap.js'),'utf8'));f.w.HanoiRoadmap.show();
+    const plan=f.root.querySelector('#hanoi-personal-plan'),history=f.root.querySelector('#hanoi-history');
+    assert.match(plan.querySelector('ol li strong').textContent,/Đặt một câu hỏi.*1\/4/);
+    assert.doesNotMatch(plan.querySelector('ol').textContent,/chưa đủ dẫn chứng|0\/4/);
+    const drills=plan.querySelector('#hanoi-corrections');
+    assert.equal(drills.querySelectorAll('option').length,2);
+    assert.match(drills.textContent,/Sổ lỗi/);
+    const area=drills.querySelector('textarea');area.value='La vostra guida.';
+    drills.querySelector('button').click();assert.match(drills.querySelector('[role=status]').textContent,/đúng theo câu gợi ý/);
+    assert.equal(drills.querySelector('details').open,true);
+    const picker=history.querySelector('select');picker.value='1';picker.dispatchEvent(new f.w.Event('change'));
+    assert.match(history.textContent,/1070/);assert.match(history.textContent,/1076/);
+    assert.match(history.querySelector('a').href,/vanmieu.gov.vn/);
+    const hide=[...history.querySelectorAll('button')].find(b=>b.textContent==='Che bài và tự kể');hide.click();
+    assert(history.querySelector('blockquote').closest('[hidden]'));
+    const show=[...history.querySelectorAll('button')].find(b=>b.textContent==='Xem đáp án');show.click();
+    assert.equal(show.nextElementSibling.hidden,false);
+    for(const card of f.w.HanoiHistory){assert(card.sources.length);assert(card.italian&&card.question&&card.answer);}
+
+    f.w.localStorage.removeItem('italiano-tour-ai-v1:entry-1');
+    f.w.dispatchEvent(new f.w.StorageEvent('storage',{key:'italiano-tour-ai-v1:entry-1'}));
+    assert.match(plan.textContent,/Chưa thấy nhận xét AI/);assert.equal(plan.querySelector('ol'),null);
+    assert.equal(f.w.localStorage.getItem(courseKey),JSON.stringify(course));
+    f.w.localStorage.setItem(courseKey,prior);
   }finally{f.close();}
 });
