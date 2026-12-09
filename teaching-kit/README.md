@@ -21,6 +21,7 @@ File mẫu là một bài hoàn chỉnh về đón khách ở bảo tàng. Thay 
 | Phần cần sửa | Nơi sửa |
 | --- | --- |
 | Chín bài và bốn bước học | [hanoi-lessons.js](../hanoi-lessons.js), [hanoi-roadmap.js](../hanoi-roadmap.js) |
+| Năm đoạn nói tại từng điểm, đồng hồ và chuẩn 15 phút | [hanoi-talks.js](../hanoi-talks.js), [hanoi-roadmap.js](../hanoi-roadmap.js) |
 | Dữ kiện có nguồn và câu ôn lịch sử | [hanoi-history.js](../hanoi-history.js) |
 | Gợi ý từ bài đã chấm, bài sửa lỗi, tải nhận xét | [hanoi-study.js](../hanoi-study.js) |
 | Chấm âm thanh hoặc văn bản, xử lý 503 và kết quả từng phần | [italian-ai-grader.js](../italian-ai-grader.js), [AI-GRADING.md](../AI-GRADING.md) |
@@ -47,5 +48,8 @@ node tests/audit.mjs T5
 1. **Nội dung.** Theo từng bài từ mục tiêu đến ba tiêu chí đầu ra. Đối chiếu các tên riêng và mốc năm với nguồn trên thẻ. Bộ kiểm tra tự động bắt sai cấu trúc, ID trùng và đáp án ngoài phạm vi; người đọc vẫn cần duyệt bản dịch và tính hợp lý của tình huống.
 2. **Luồng người học.** Chạy cả 36 bước ở màn hình hẹp và rộng, thử chọn sai và đúng, tải lại giữa bài, Back, tiếp tục, giữ bản ghi, quay lại nhận xét, học ngoại tuyến. Dùng dữ liệu kiểm thử giả. Mỗi lượt chấm thật do người học chủ động gửi trong trình duyệt.
 3. **Hồi quy và bản công khai.** Chạy lại khóa chính, bản nháp, dữ liệu cũ, tuyến bài, cache. Sau khi Pages báo thành công, mở URL phát hành mới, kiểm tra HTML và phiên bản JS, rồi đi lại một bài trên chính bản đó. Có thể chạy `node tests/tour-reader.cjs https://<chu-repo>.github.io/<repo>/` từ máy truy cập được Pages.
+
+## Soạn một điểm thuyết minh dài
+Mỗi địa điểm có ID riêng. Viết năm đoạn theo thứ tự người dẫn thật có thể kể. Trong mỗi đoạn, chuẩn bị một lời dẫn tiếng Ý, một việc cụ thể để người học tự triển khai, một câu khách hỏi và một gợi ý trả lời. Mỗi đoạn dành ba phút cho người học nói. Đặt nguồn và gợi nhớ tiếng Việt trong `HanoiTalkSources`. Lượt tập đi từ 3 lên 9 rồi 15 phút tại cùng một điểm. Ghi thời gian tự luyện riêng ở `longStops`; điểm AI chỉ phản ánh trích đoạn đã nộp.
 
 Khi dùng ở website khác, sao chép **mẫu + bộ kiểm tra + quy trình duyệt** trước. Chép từng phần giao diện hoặc lưu tiến độ khi đã xác định đường dẫn, khóa lưu trữ và cách phát hành của website đích.

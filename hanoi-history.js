@@ -82,3 +82,22 @@ window.HanoiHistory = [
     sources:[['Cổng du lịch Hà Nội · hồ Hoàn Kiếm và đền Ngọc Sơn','https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq']]
   }
 ];
+
+// Vietnamese fact anchors for the longer stop-by-stop speaking exercises.
+window.HanoiTalkSources = {
+  temple: ['Văn Miếu · Nội tự', 'Văn Miếu lập năm 1070, Quốc Tử Giám năm 1076. Các sân của Nội tự nằm trên một trục.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple'],
+  pavilion: ['Văn Miếu · Khuê Văn Các', 'Khuê Văn Các xây năm 1805; đế vuông, cửa sổ tròn ở tầng trên.', 'https://vanmieu.gov.vn/en/visit/architecture/khue-van-pavilion'],
+  stelae: ['Văn Miếu · Vườn bia', 'Hai dãy bia ở hai bên giếng Thiên Quang. Có 82 bia ghi các khoa thi 1442–1779; đợt dựng bia đầu vào năm 1484.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple/doctoral-stelae-garden'],
+  academy: ['Văn Miếu · Khu Thái Học', 'Khu Thái Học hiện nay được dựng lại năm 2000 trên nền Quốc Tử Giám xưa, có tiền đường, hậu đường, nhà chuông và nhà trống.', 'https://www.vanmieu.gov.vn/en/introduction/areas/inner-temple/thai-hoc-area'],
+  badinh: ['Cổng Thông tin Chính phủ · Quần thể Ba Đình', 'Tại Ba Đình ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Buổi lễ có chào cờ và lễ tuyên thệ của Chính phủ lâm thời. Lăng nằm phía tây quảng trường. Nhà sàn có chỗ họp ở dưới, phòng ngủ và làm việc ở trên, gần ao cá.', 'https://hanoicapital.chinhphu.vn/english/historical-complex-of-ba-dinh-110242.htm'],
+  mausoleum: ['TTXVN · Lịch sử xây Lăng', 'Khởi công ngày 2/9/1973 và khánh thành ngày 29/8/1975.', 'https://en.vietnamplus.vn/ho-chi-minh-mausoleum-to-close-for-restoration-from-september-4-post349788.vnp'],
+  home: ['Bảo tàng Hồ Chí Minh · Nhà sàn', 'Chủ tịch Hồ Chí Minh ở và làm việc tại nhà sàn từ 1958 đến 1969.', 'https://baotanghochiminh.vn/ky-vat-ve-cu-pho-bang-nguyen-sinh-sac-duoc-bac-ho-cat-giu-tai-nha-san.htm'],
+  foundation: ['Cổng Thông tin Chính phủ · Lịch sử chùa Một Cột', 'Chùa được dựng năm 1049 theo lệnh vua Lý Thái Tông. Hình hoa sen gắn với ý nghĩa thanh khiết.', 'https://en.baochinhphu.vn/one-pillar-pagoda-sets-asian-architectural-record-11114942.htm'],
+  pillar: ['Cổng Thông tin Chính phủ · Chùa Một Cột', 'Khởi dựng thời Lý Thái Tông năm 1049, được tu sửa năm 1105. Phần gỗ trên trụ đá gợi hình hoa sen.', 'https://en.baochinhphu.vn/hns-one-pillar-pagoda-set-for-renovations-11110906.htm'],
+  westlake: ['Cục Du lịch Quốc gia Việt Nam · Trấn Quốc', 'Chùa có nguồn gốc từ thế kỷ VI. Vị trí ngày nay là một đảo nhỏ trong Hồ Tây.', 'https://vietnamtourism.gov.vn/en/post/13010'],
+  river: ['TTXVN · Địa điểm xưa của Trấn Quốc', 'Chùa ban đầu ở bên sông Hồng, sau dời đến Hồ Tây do bờ sông bị xói lở.', 'https://en.vietnamplus.vn/hanois-iconic-tourist-sites-sit-empty-post170913.vnp'],
+  silver: ['Đài Tiếng nói Việt Nam · Nghề bạc phố Hàng Bạc', 'Hàng Bạc gắn với việc chế tác bạc và nghề kim hoàn ở phố cổ Hà Nội.', 'https://english.vov.vn/en/culture/silver-craft-of-hang-bac-street-316333.vov'],
+  streets: ['TTXVN · Tên phố và nghề', 'Hàng Bạc gợi nghề bạc, Hàng Đồng gợi đồ đồng, Lò Rèn gợi nghề rèn.', 'https://en.vietnamplus.vn/hanois-craft-streets-attract-tourists-post287693.vnp'],
+  lake: ['Hanoi Go · Hồ Hoàn Kiếm và đền Ngọc Sơn', 'Theo truyền thuyết, vua Lê Lợi trả gươm cho Rùa Vàng. Cầu Thê Húc dẫn đến đền Ngọc Sơn; Tháp Rùa ở một vị trí khác trên hồ.', 'https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq'],
+  ngocson: ['Du lịch Hà Nội · Đền Ngọc Sơn', 'Cụm di tích có Tháp Bút, Đài Nghiên, cầu Thê Húc và đền. Đền thờ Văn Xương Đế Quân và Trần Hưng Đạo, tức Trần Quốc Tuấn.', 'https://visithanoi.hanoi.gov.vn/hanoi-heritage/ngoc-son-temple-renowned-religious-and-cultural-landmark']
+};

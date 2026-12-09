@@ -9,7 +9,7 @@ function fixture() {
   const dom=new JSDOM('<main id="root"></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window;
   w.HTMLMediaElement.prototype.pause=()=>{};
   w.URL.createObjectURL=()=> 'blob:local';w.URL.revokeObjectURL=()=>{};
-  for(const file of ['italian-ai-grader.js','hanoi-history.js','hanoi-study.js','hanoi-lessons.js'])w.eval(fs.readFileSync(path.join(base,file),'utf8'));
+  for(const file of ['italian-ai-grader.js','hanoi-history.js','hanoi-study.js','hanoi-lessons.js','hanoi-talks.js'])w.eval(fs.readFileSync(path.join(base,file),'utf8'));
   const root=w.document.getElementById('root');
   const original={'italiano-intensive-2026-v1':'{"done":{"2":true},"notes":"keep"}','italiano-hanoi-tour-20261230-v1':'{"welcome":{"checks":[true]}}'};
   for(const [k,v] of Object.entries(original))w.localStorage.setItem(k,v);

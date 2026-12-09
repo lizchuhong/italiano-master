@@ -6,12 +6,19 @@ const path=require('node:path');
 const runtime=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
 const {chromium}=require(runtime?path.join(runtime,'playwright'):'playwright');
 const data=require('../hanoi-lessons.js');
+const talks=require('../hanoi-talks.js');
 const check=require('../teaching-kit/check-lessons.cjs');
 const prefix='#tour-ha-noi-3012',key='italiano-hanoi-tour-20261230-v1';
 const hash=(id,n)=>prefix+'/hoc/'+id+'/'+n;
 
 async function run(){
   assert.equal(check(data),9);
+  assert.equal(new Set(talks.map(t=>t.id)).size,10);
+  for(const t of talks){
+    assert.equal(t.blocks.length,5);
+    assert(data.some(l=>l.id===t.stage));
+    for(const b of t.blocks)for(const k of ['title','model','develop','guest','reply'])assert(b[k].trim(),t.id+' missing '+k);
+  }
   const ids=data.map(l=>l.id);
   assert.deepEqual(ids,['welcome','logistics','literature','hochiminh','tranquoc','oldquarter','lake','closing','rehearsal']);
   let server,browser,base=process.argv[2];
@@ -60,7 +67,39 @@ async function run(){
           }
           if(step!==4){await reader.getByRole('link',{name:'Tiếp tục',exact:true}).click();continue;}
           assert.equal(await reader.locator('.hanoi-step-body > ul li').count(),3);
+          const localStops=talks.filter(t=>t.stage===lesson.id);
+          if(localStops.length){
+            const practice=reader.locator('.hanoi-speaking'),pick=practice.locator('select');
+            for(const [j,t] of localStops.entries()){
+              if(localStops.length>1)await pick.selectOption(t.id);
+              await practice.getByRole('heading',{name:t.title,exact:true}).waitFor();
+              const panels=practice.locator('.hanoi-speaking-block');assert.equal(await panels.count(),5);
+              assert.equal(await panels.locator('blockquote[lang=it]').count(),10);
+              assert.equal(await panels.last().locator('summary').first().textContent(),'12–15 phút · '+t.blocks[4].title);
+              assert.equal(await practice.locator('a').count(),t.sources.length);
+              const confirm=practice.getByRole('button',{name:'Xác nhận lượt vừa nói đủ 15 phút'});
+              assert(await confirm.isDisabled());
+              if(j===0 && lesson.id==='literature'){
+                await page.clock.install();
+                const begin=practice.getByRole('button',{name:'Bắt đầu nói',exact:true});
+                await begin.click();await page.clock.fastForward(12000);
+                await practice.getByRole('button',{name:'Tạm dừng',exact:true}).click();
+                await pick.selectOption(localStops[1].id);assert.equal(await practice.locator('output').textContent(),'0:00');
+                await pick.selectOption(t.id);assert.match(await practice.locator('output').textContent(),/^0:1/);
+                await practice.getByRole('button',{name:'Bấm giờ lượt mới'}).click();assert.equal(await practice.locator('output').textContent(),'0:00');
+                await begin.click();await page.clock.fastForward(898000);assert(await confirm.isDisabled());
+                await page.clock.fastForward(2500);assert(await confirm.isEnabled());await confirm.click();
+              }else{
+                await practice.getByText('Tôi dùng đồng hồ riêng',{exact:true}).click();
+                const minutes=practice.locator('[type=number]'),save=practice.getByRole('button',{name:'Lưu lượt tự bấm giờ'});
+                await minutes.fill('14');await save.click();assert(await practice.getByText('Cần ít nhất 15 phút bạn tự nói ở riêng điểm này.').isVisible());
+                await minutes.fill('15');await save.click();
+              }
+              assert(await practice.getByText('✓ Đã tự xác nhận ít nhất 15 phút tại '+t.title+'.',{exact:true}).isVisible());
+            }
+          }
           if(lesson.id==='rehearsal'){
+            assert.equal(await reader.locator('.hanoi-step-body a[href*="/4/"]').count(),10);
             const deck=reader.locator('details').filter({has:page.getByText('Luyện khi khách ngắt lời',{exact:true})}).first();
             await deck.locator('summary').first().click();await deck.getByRole('button',{name:'Rút hai câu hỏi'}).click();
             const guests=await deck.locator('blockquote').allTextContents();assert.equal(new Set(guests).size,2);
@@ -90,14 +129,14 @@ async function run(){
       await shell.getByRole('link',{name:'← Lộ trình siêu cấp tốc'}).click();await shell.getByRole('link',{name:'Kiểm tra đầu vào'}).click();
       assert(await page.locator('#entry-q-0').isVisible());assert.equal(await shell.locator('[data-ai-task]').count(),12);
       assert.deepEqual(errors,[]);assert.equal(providerCalls,0);
-      await ctx.close();console.log('PASS '+width+'px: all 9 lessons × 4 steps, quizzes, notes, grades, routing and recall');
+      await ctx.close();console.log('PASS '+width+'px: all 9 lessons × 4 steps, quizzes, ten 15-minute stop drills, notes, grades, routing and recall');
     }
     const ctx=await browser.newContext(),page=await ctx.newPage();
     await page.goto(base+prefix);await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     const snapshot=await page.evaluate(k=>{
       const course=localStorage.getItem('italiano-intensive-2026-v1');
-      localStorage.setItem(k,JSON.stringify({welcome:{checks:[true,true,true],note:'giữ ghi chú'}}));
+      localStorage.setItem(k,JSON.stringify({welcome:{checks:[true,true,true],note:'giữ ghi chú'},literature:{spoken:true,checks:[true,true,true],note:'bài cũ'}}));
       return course;
     },key);
     await ctx.setOffline(true);await page.reload();
@@ -105,6 +144,17 @@ async function run(){
     await page.waitForURL('**/logistics/1');await page.goto(base+hash('welcome',4));
     assert.equal(await page.locator('#hanoi-note-welcome').inputValue(),'giữ ghi chú');
     assert.equal(await page.evaluate(()=>localStorage.getItem('italiano-intensive-2026-v1')),snapshot);
+    await page.goto(base+hash('literature',4)+'/academy');
+    const offlinePractice=page.locator('.hanoi-speaking');await offlinePractice.getByRole('heading',{name:'Quốc Tử Giám và khu Thái Học',exact:true}).waitFor();
+    assert(await offlinePractice.getByText('Chưa xác nhận đủ 15 phút ở điểm này.').isVisible());
+    assert.equal(await page.locator('#hanoi-note-literature').inputValue(),'bài cũ');
+    await offlinePractice.locator('select').selectOption('temple');
+    await page.waitForURL('**/literature/4/temple');await page.reload();
+    await offlinePractice.getByRole('heading',{name:'Văn Miếu',exact:true}).waitFor();
+    await page.clock.install();await offlinePractice.getByRole('button',{name:'Bắt đầu nói',exact:true}).click();
+    await page.clock.fastForward(8000);await page.goto(base+hash('lake',4));
+    await page.clock.fastForward(80000);await page.goBack();
+    assert.match(await offlinePractice.locator('output').textContent(),/^0:0[89]$/);
     await ctx.close();console.log('PASS offline reload, legacy completion, course isolation and lesson deep link');
   }finally{await browser?.close();server?.kill();}
 }

@@ -43,3 +43,12 @@
 .hanoi-footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
 .hanoi-footer .focus-cta{flex:0 1 auto;text-align:center}
 @media(max-width:480px){.hanoi-course .focus-current{align-items:stretch;flex-direction:column}.hanoi-course .focus-current .focus-cta{align-self:start}.hanoi-steps a{font-size:.78rem}}
+
+.hanoi-speaking { margin:1rem 0; padding:1rem 0; border-block:1px solid #d1dcd4; }
+.hanoi-speaking h4 { margin:1rem 0 .4rem; }
+.hanoi-speaking select,.hanoi-speaking input { display:block; max-width:100%; margin:.35rem 0 .75rem; padding:.5rem; font:inherit; }
+.hanoi-speaking details { margin:.55rem 0; }
+.hanoi-speaking-block { padding:.6rem; border:1px solid #d1dcd4; border-radius:.5rem; }
+.hanoi-speaking-block summary { cursor:pointer; }
+.hanoi-clock { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.hanoi-clock output { font-size:1.35rem; font-variant-numeric:tabular-nums; }

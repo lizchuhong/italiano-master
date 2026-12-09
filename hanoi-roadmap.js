@@ -5,13 +5,13 @@
   const stages = [
     { id: 'welcome', title: 'Chào khách và giới thiệu vai trò', refs: [1], goal: 'Chào đoàn, giới thiệu bản thân và vai trò hướng dẫn viên.', checks: ['Tự nói 5 cụm chào / giới thiệu không nhìn mẫu', 'Ghi âm 60–90 giây giới thiệu và nghe lại', 'Ghi 1–3 lỗi cần sửa và nói lại'], prompt: 'Bài luyện thêm: khách hỏi bạn có phải hướng dẫn viên của đoàn không. Chào khách và giới thiệu vai trò, không tự đoán tên đoàn.' },
     { id: 'logistics', title: 'Đón khách, điểm hẹn và di chuyển', refs: [5,13], goal: 'Xác nhận thông tin và giải thích chặng tiếp theo rõ ràng.', checks: ['Nói rõ điểm hẹn, giờ hẹn và nhờ khách nhắc lại', 'Luyện 3 lượt hỏi–đáp về người đến muộn / hành lý / điểm đón', 'Ghi âm 2 phút giới thiệu lịch trình, ghi thông tin cần xác nhận'], prompt: 'Bài luyện thêm: khách đứng nhầm cửa. Hỏi vị trí và mô tả cách gặp nhau; dùng giờ và địa điểm giả định được ghi rõ, không coi là lịch vận hành thật.' },
-    { id: 'literature', title: 'Văn Miếu — giáo dục và văn hóa', refs: [24,9], goal: 'Thuyết minh theo điểm dừng, giải thích ý nghĩa thay vì chỉ đọc niên đại.', checks: ['Soạn 3 điểm dừng: quan sát → giải thích → câu hỏi cho khách', 'Nói 3–5 phút từ dàn ý, đánh dấu dữ kiện cần đối chiếu nguồn', 'Trả lời 3 câu hỏi rồi ghi lỗi / điều chưa biết'], prompt: 'Bài luyện thêm: khách hỏi công trình này có ý nghĩa gì với việc học. Dùng phần đã học, phân biệt dữ kiện đã kiểm tra và điều chưa chắc.' },
-    { id: 'hochiminh', title: 'Lăng Bác — nhà sàn — Một Cột', refs: [9,4,16], goal: 'Luyện mô tả công trình, quy tắc tham quan và chuyển giữa ba điểm.', checks: ['Có dàn ý riêng cho cả ba điểm, kèm nguồn cho dữ kiện lịch sử', 'Nói 3–5 phút và 3 câu hướng dẫn lịch sự', 'Luyện giải thích phương án khi một điểm không mở; ghi lịch cần xác nhận'], prompt: 'Luyện chuyển lời từ quảng trường sang nhà sàn, rồi mô tả hình hoa sen ở chùa Một Cột. Mở thẻ lịch sử tại điểm này để kiểm tra dữ kiện.' },
-    { id: 'tranquoc', title: 'Trấn Quốc', refs: [9,4,23], goal: 'Giới thiệu không gian, ý nghĩa văn hóa và ứng xử khi tham quan.', checks: ['Chuẩn bị 3 điểm quan sát và dữ kiện có nguồn', 'Nói 3 phút, phân biệt lịch sử và diễn giải cá nhân', 'Luyện 3 lượt hỏi–đáp về tham quan và ứng xử, ghi câu chưa trả lời được'], prompt: 'Bài luyện thêm theo tour: giới thiệu một điểm quan sát cho khách. Các bài liên quan chỉ hỗ trợ ngôn ngữ; không dùng nhận định “cổ nhất / linh thiêng nhất” nếu chưa có nguồn phù hợp.' },
-    { id: 'oldquarter', title: 'Phố cổ và đời sống địa phương', refs: [25,5], goal: 'Dẫn đi bộ, kể về nghề và kết nối với điều khách đang thấy.', checks: ['Soạn 3 điểm dừng và lời nối giữa các điểm', 'Nói 3–5 phút, hỏi khách 2 câu mở', 'Luyện tình huống lạc đoàn và nhắc điểm hẹn'], prompt: 'Bài luyện thêm: khách hỏi phố ngày nay còn làm nghề cũ không. Chỉ mô tả điều đã kiểm tra hoặc quan sát; không khẳng định mọi phố đều giữ nghề cũ.' },
-    { id: 'lake', title: 'Hoàn Kiếm và Ngọc Sơn', refs: [22,9,23], goal: 'Kể chuyện có cấu trúc, phân biệt truyền thuyết và lịch sử.', checks: ['Chuẩn bị dàn ý hồ và đền riêng, ghi nguồn cho dữ kiện', 'Kể 3–5 phút, gọi rõ truyền thuyết là truyền thuyết', 'Luyện 3 câu hỏi bất ngờ, ghi câu cần tìm hiểu thêm'], prompt: 'Bài luyện thêm: khách hỏi câu chuyện trả kiếm có phải sự kiện lịch sử không. Phân biệt rõ truyền thuyết với bằng chứng lịch sử; bài I22 hỗ trợ phần hồ, không mặc định bao quát hết Ngọc Sơn.' },
+    { id: 'literature', title: 'Văn Miếu — giáo dục và văn hóa', refs: [24,9], goal: 'Thuyết minh theo điểm dừng, giải thích ý nghĩa thay vì chỉ đọc niên đại.', checks: ['Soạn 3 điểm dừng: quan sát → giải thích → câu hỏi cho khách', 'Khởi động 3–5 phút từ dàn ý, đánh dấu dữ kiện cần đối chiếu nguồn', 'Trả lời 3 câu hỏi rồi ghi lỗi / điều chưa biết'], prompt: 'Bài luyện thêm: khách hỏi công trình này có ý nghĩa gì với việc học. Dùng phần đã học, phân biệt dữ kiện đã kiểm tra và điều chưa chắc.' },
+    { id: 'hochiminh', title: 'Quảng trường Ba Đình — Lăng Bác — nhà sàn — Một Cột', refs: [9,4,16], goal: 'Luyện mô tả công trình, quy tắc tham quan và chuyển giữa bốn điểm.', checks: ['Có dàn ý riêng cho cả bốn điểm, kèm nguồn cho dữ kiện lịch sử', 'Khởi động 3–5 phút và 3 câu hướng dẫn lịch sự', 'Luyện giải thích phương án khi một điểm không mở; ghi lịch cần xác nhận'], prompt: 'Luyện chuyển lời từ quảng trường sang nhà sàn, rồi mô tả hình hoa sen ở chùa Một Cột. Mở thẻ lịch sử tại điểm này để kiểm tra dữ kiện.' },
+    { id: 'tranquoc', title: 'Trấn Quốc', refs: [9,4,23], goal: 'Giới thiệu không gian, ý nghĩa văn hóa và ứng xử khi tham quan.', checks: ['Chuẩn bị 3 điểm quan sát và dữ kiện có nguồn', 'Khởi động 3 phút, phân biệt lịch sử và diễn giải cá nhân', 'Luyện 3 lượt hỏi–đáp về tham quan và ứng xử, ghi câu chưa trả lời được'], prompt: 'Bài luyện thêm theo tour: giới thiệu một điểm quan sát cho khách. Các bài liên quan chỉ hỗ trợ ngôn ngữ; không dùng nhận định “cổ nhất / linh thiêng nhất” nếu chưa có nguồn phù hợp.' },
+    { id: 'oldquarter', title: 'Phố cổ và đời sống địa phương', refs: [25,5], goal: 'Dẫn đi bộ, kể về nghề và kết nối với điều khách đang thấy.', checks: ['Soạn 3 điểm dừng và lời nối giữa các điểm', 'Khởi động 3–5 phút, hỏi khách 2 câu mở', 'Luyện tình huống lạc đoàn và nhắc điểm hẹn'], prompt: 'Bài luyện thêm: khách hỏi phố ngày nay còn làm nghề cũ không. Chỉ mô tả điều đã kiểm tra hoặc quan sát; không khẳng định mọi phố đều giữ nghề cũ.' },
+    { id: 'lake', title: 'Hoàn Kiếm và Ngọc Sơn', refs: [22,9,23], goal: 'Kể chuyện có cấu trúc, phân biệt truyền thuyết và lịch sử.', checks: ['Chuẩn bị dàn ý hồ và đền riêng, ghi nguồn cho dữ kiện', 'Khởi động 3–5 phút, gọi rõ truyền thuyết là truyền thuyết', 'Luyện 3 câu hỏi bất ngờ, ghi câu cần tìm hiểu thêm'], prompt: 'Bài luyện thêm: khách hỏi câu chuyện trả kiếm có phải sự kiện lịch sử không. Phân biệt rõ truyền thuyết với bằng chứng lịch sử; bài I22 hỗ trợ phần hồ, không mặc định bao quát hết Ngọc Sơn.' },
     { id: 'closing', title: 'Phố đường tàu có điều kiện — kết thúc tour', refs: [4,13,14], goal: 'Thông báo điều kiện tham quan, chi phí đồ uống và phương án thay thế.', checks: ['Nói rõ đồ uống khách tự trả theo chương trình', 'Luyện giải thích không vào khi không được phép / không đủ điều kiện', 'Ghi âm 90 giây chốt điểm hẹn, về khách sạn và chào đoàn'], prompt: 'Bài luyện thêm: khách muốn vào phố đường tàu nhưng không thể tham quan. Đề xuất phương án phù hợp sau khi xác nhận với điều hành; không hứa chắc giờ tàu hoặc quyền vào.' },
-    { id: 'rehearsal', title: 'Chạy thử toàn tuyến và hỏi–đáp', refs: [16,23], goal: 'Tự điều phối và thuyết minh bằng tiếng Ý theo tuyến đã nhận.', checks: ['Diễn tập 30–45 phút đủ các chặng, chuyển điểm và giờ hẹn', 'Trả lời 10 câu hỏi không chuẩn bị; ghi câu chưa hiểu / chưa trả lời được', 'Luyện 3 tình huống: lạc khách, đóng cửa, khách mệt', 'Nhờ người nghe tiếng Ý phản hồi; lưu nhận xét và kế hoạch sửa'], prompt: 'Bài luyện thêm: mô phỏng khách ngắt lời giữa phần thuyết minh. Bản chạy thử rút gọn không thay thế một ngày tour đầy đủ và không tự chứng nhận sẵn sàng dẫn tour.' }
+    { id: 'rehearsal', title: 'Chạy thử toàn tuyến và hỏi–đáp', refs: [16,23], goal: 'Tự điều phối và thuyết minh bằng tiếng Ý theo tuyến đã nhận.', checks: ['Diễn tập đủ 10 điểm, mỗi điểm ít nhất 15 phút nói; thêm chuyển điểm và giờ hẹn', 'Trả lời 10 câu hỏi không chuẩn bị; ghi câu chưa hiểu / chưa trả lời được', 'Luyện 3 tình huống: lạc khách, đóng cửa, khách mệt', 'Nhờ người nghe tiếng Ý phản hồi; lưu nhận xét và kế hoạch sửa'], prompt: 'Bài luyện thêm: mô phỏng khách ngắt lời giữa phần thuyết minh. Bản chạy thử rút gọn không thay thế một ngày tour đầy đủ và không tự chứng nhận sẵn sàng dẫn tour.' }
   ];
   const el = (tag, text, cls) => { const e = document.createElement(tag); if(text) e.textContent=text; if(cls)e.className=cls; return e; };
   function read() {
@@ -112,10 +112,14 @@
   const lessons=window.HanoiLessons;
   const legacy=new Map(stages.map(s=>[s.id,s]));
   function readCursor(){try{return JSON.parse(localStorage.getItem(cursorKey))||{};}catch{return {};}}
+  const stopsFor=id=>window.HanoiTalks.filter(s=>s.stage===id);
+  const completeStop=(data,s)=>data[s.stage]?.longStops?.[s.id]?.done===true;
   function finished(data,id){
+    const needed=id==='rehearsal'?window.HanoiTalks:stopsFor(id);
+    if(needed.length)return data[id]?.spokenLong===true && needed.every(s=>completeStop(data,s));
     return data[id]?.spoken===true || legacy.get(id).checks.every((_,i)=>data[id]?.checks?.[i]===true);
   }
-  let renderRoute;
+  let renderRoute,disposePractice;
   function show(hash=location.hash) {
     const root=document.getElementById('root'),shell=el('div',null,'focus-home hanoi-course');
     root.append(shell);
@@ -135,7 +139,8 @@
     for(const item of lessons){
       const grading=detail('Ghi âm, nộp bài hoặc đọc nhận xét');
       window.ItalianAIGrader.mountTask(grading,{id:'stage-'+item.id,title:item.title,
-        prompt:item.output+' Các điểm tự kiểm: '+item.rubric.join('. '),criteria:stageCriteria},study.refresh);
+        prompt:(stopsFor(item.id).length || item.id==='rehearsal'?
+          'Đánh giá riêng đoạn tiếng Ý được nộp (tối đa 3 phút nếu là bản ghi). Chấm cách mở ý, triển khai bằng chi tiết, trả lời hoặc chuyển ý trong đoạn mẫu. Không yêu cầu bao quát toàn bài dài và không chấm thời lượng cả điểm.':item.output)+(stopsFor(item.id).length || item.id==='rehearsal'?' Chủ đề: '+item.title:' Các điểm tự kiểm: '+item.rubric.join('. ')),criteria:stageCriteria},study.refresh);
       grades.set(item.id,grading);bank.append(grading);
     }
     function writeStage(id,changes){
@@ -155,7 +160,7 @@
       const data=read(),{item,step}=current(data),count=lessons.filter(l=>finished(data,l.id)).length;
       const header=el('div',null,'focus-path-header');header.append(el('h1','City tour Hà Nội · Siêu cấp tốc'));
       const card=el('section',null,'focus-current'),copy=el('div',null,'focus-current-copy');
-      copy.append(el('p','Bài '+(lessons.indexOf(item)+1)+' / '+lessons.length+' · '+item.minutes+' phút','focus-tags'),el('h2',item.title),el('p',item.goal));
+      copy.append(el('p','Bài '+(lessons.indexOf(item)+1)+' / '+lessons.length+' · '+item.minutes+' phút dự kiến','focus-tags'),el('h2',item.title),el('p',item.goal));
       card.append(copy,link(count===lessons.length?'Ôn lại':readCursor().id?'Tiếp tục':'Bắt đầu học',href(item.id,step),'study-primary focus-cta'));
       const menu=detail('Chọn bài · '+count+'/'+lessons.length+' bài đã luyện');menu.className='card hanoi-index';
       for(const group of new Set(lessons.map(l=>l.group))){
@@ -165,10 +170,14 @@
         }
         menu.append(list);
       }
+      const nextStop=window.HanoiTalks.find(s=>!completeStop(data,s))||window.HanoiTalks[0];
+      const stopCount=window.HanoiTalks.filter(s=>completeStop(data,s)).length;
+      menu.append(link('Luyện nói tại điểm · '+stopCount+'/'+window.HanoiTalks.length+' điểm đủ 15 phút · '+nextStop.title,
+        href(nextStop.stage,3)+'/'+nextStop.id,'hanoi-reference'));
       const links=el('nav',null,'hanoi-links');links.setAttribute('aria-label','Ôn tập và công cụ');
       links.append(link('Ôn lỗi của mình',base+'/on'),link('Thẻ lịch sử',base+'/lich-su'),link('Kiểm tra đầu vào',base+'/dau-vao'));
       const schedule=detail('Lịch luyện và sao lưu');
-      schedule.append(el('p','Sáng 06:35–06:55: nhớ lại bài trước, nhắc câu và trả lời một câu khách hỏi. Tối 20:00–20:40: học phần mới và tự thuyết minh. Sau giờ nghỉ, dành 20:50–21:15 nghe lại đoạn nói và sửa một lỗi.'),
+      schedule.append(el('p','Mỗi buổi tối có thể tập một điểm 15 phút và nghe lại. Sáng 06:35–06:55: nhớ lại bài trước, nhắc câu và trả lời một câu khách hỏi. Tối 20:00–20:40: học phần mới và tự thuyết minh. Sau giờ nghỉ, dành 20:50–21:15 nghe lại đoạn nói và sửa một lỗi.'),
         button('Xuất tiến độ lộ trình tour (.json)',()=>{
           const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
           const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -193,7 +202,102 @@
       box.append(el('p','Trả lời hai khách rồi tự nói một câu để quay về điểm dừng đang giới thiệu.'),
         button('Rút hai câu hỏi',draw),cards);return box;
     }
-    function readerView(item,step){
+    function speakingPractice(stops, initialId) {
+      const stage=stops[0].stage, saved=read()[stage]||{};
+      let stop=stops.find(s=>s.id===(initialId||saved.lastStop)) ||
+        stops.find(s=>!saved.longStops?.[s.id]?.done) || stops[0];
+      const box=el('section',null,'hanoi-speaking');
+      box.append(el('h3','Bài nói 15 phút tại từng điểm'));
+      const select=el('select'),label=el('label','Chọn điểm thuyết minh');
+      select.id='hanoi-speaking-stop';label.htmlFor=select.id;
+      for(const s of stops){const option=el('option',s.title);option.value=s.id;select.append(option);}
+      select.value=stop.id;
+      if(initialId===stop.id && saved.lastStop!==stop.id)writeStage(stage,{lastStop:stop.id});
+      if(stops.length>1)box.append(label,select);
+      const area=el('div');box.append(area);
+      let pauseCurrent=()=>{};
+      function display() {
+        area.replaceChildren();
+        const record=()=>read()[stage]?.longStops?.[stop.id]||{};
+        const save=changes=>{
+          const longStops=read()[stage]?.longStops||{};
+          return writeStage(stage,{longStops:{...longStops,[stop.id]:{...longStops[stop.id],...changes}}});
+        };
+        area.append(el('h4',stop.title),el('p','Tập một ý trong 3 phút. Khi đã quen, nối ba ý thành 9 phút. Lượt cuối tự dẫn cả năm ý từ đầu, đủ ít nhất 15 phút ở riêng điểm này.'));
+        const sources=detail('Gợi nhớ lịch sử và xem nguồn');
+        for(const key of stop.sources){
+          const [name,fact,url]=window.HanoiTalkSources[key];
+          const ref=link(name,url);ref.target='_blank';ref.rel='noopener noreferrer';
+          sources.append(el('p',fact),ref);
+        }
+        area.append(sources,el('p','Mỗi ý gồm ba lượt bạn nói khoảng một phút: kể lại bằng lời của mình, triển khai tình huống rồi trả lời khách và chuyển ý. Mở mẫu khi cần lấy từ hoặc ý.'));
+        stop.blocks.forEach((block,i)=>{
+          const panel=detail((i*3)+'–'+((i+1)*3)+' phút · '+block.title);
+          panel.className='hanoi-speaking-block';panel.open=i===0;
+          const sample=detail('Xem và nghe đoạn mẫu tiếng Ý');
+          const voiceStatus=el('p');voiceStatus.setAttribute('role','status');
+          sample.append(it('blockquote',block.model),listen(block.model,voiceStatus),voiceStatus);
+          const reply=detail('Gợi ý mở lời đáp');reply.append(it('p',block.reply));
+          panel.append(el('p','1. Tự giới thiệu ý “'+block.title+'” cho một khách mới đến.'),sample,
+            el('p','2. '+block.develop),el('p','3. Trả lời khách, thêm một ví dụ rồi nối sang ý tiếp theo.'),it('blockquote',block.guest),reply);
+          area.append(panel);
+        });
+        const clock=el('output'),clockLabel=el('span','Giờ bạn nói');
+        clock.setAttribute('aria-label','Thời gian tự bấm cho điểm này');clock.setAttribute('aria-live','off');
+        let elapsed=Number(record().ms)||0,start=null,tick;
+        const total=()=>elapsed+(start===null?0:Math.max(0,performance.now()-start));
+        const toggle=button('Bắt đầu nói',()=>{if(start!==null){pause();return;}start=performance.now();tick=setInterval(paint,250);paint();});
+        const certify=button('Xác nhận lượt vừa nói đủ 15 phút',()=>{if(total()<900000)return;pause();if(save({done:true}))showResult();});
+        const again=button('Bấm giờ lượt mới',()=>{pause();if(save({ms:0})){elapsed=0;paint();}});
+        const feedback=el('p');feedback.setAttribute('role','status');
+        function paint(){
+          const ms=total(),seconds=Math.floor(ms/1000);
+          clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+          toggle.textContent=start!==null?'Tạm dừng':elapsed>0?'Tiếp tục nói':'Bắt đầu nói';
+          certify.disabled=ms<900000;again.hidden=ms===0;
+        }
+        function pause(){
+          if(start===null)return;
+          elapsed=total();start=null;clearInterval(tick);save({ms:Math.floor(elapsed)});paint();
+        }
+        pauseCurrent=pause;
+        const offline=detail('Tôi dùng đồng hồ riêng');
+        const minutes=el('input'),minuteLabel=el('label','Số phút chính bạn đã nói trong một lượt tại '+stop.title);
+        minutes.id='hanoi-external-minutes';minuteLabel.htmlFor=minutes.id;minutes.type='number';minutes.min='15';minutes.step='any';minutes.inputMode='decimal';
+        const external=button('Lưu lượt tự bấm giờ',()=>{
+          const value=minutes.valueAsNumber;
+          if(!Number.isFinite(value)||value<15){feedback.textContent='Cần ít nhất 15 phút bạn tự nói ở riêng điểm này.';minutes.focus();return;}
+          pause();if(save({done:true,externalMinutes:value}))showResult();
+        });
+        offline.append(minuteLabel,minutes,external);
+        const result=el('p');
+        function showResult(){
+          result.textContent=record().done?'✓ Đã tự xác nhận ít nhất 15 phút tại '+stop.title+'.':'Chưa xác nhận đủ 15 phút ở điểm này.';
+          feedback.textContent='';
+          box.dispatchEvent(new Event('tour-speaking-updated',{bubbles:true}));
+        }
+
+        const bar=el('div',null,'hanoi-clock');bar.append(clockLabel,clock,toggle,certify,again);
+        area.append(el('h4','Lượt tự dẫn đủ 15 phút'),el('p','Bấm khi bắt đầu nói. Tạm dừng lúc đọc mẫu, nghe khách hoặc nghỉ. Bấm “Bấm giờ lượt mới” trước lượt cuối nếu đã dùng đồng hồ để tập từng ý.'),bar,offline,result,feedback,
+          el('p','Muốn nghe lại cả lượt, hãy dùng ứng dụng ghi âm trên thiết bị. Để nhận góp ý từ AI, gửi riêng một đoạn tối đa 3 phút ở mục ghi âm bên dưới.'));
+        paint();showResult();
+      }
+      select.addEventListener('change',()=>{
+        pauseCurrent();stop=stops.find(s=>s.id===select.value);
+        if(location.hash.startsWith(href(stage,3)+'/'))window.history.replaceState(window.history.state,'',href(stage,3)+'/'+stop.id);
+        writeStage(stage,{lastStop:stop.id});display();
+      });
+      const onHidden=()=>{if(document.hidden)pauseCurrent();};
+      document.addEventListener('visibilitychange',onHidden);
+      window.addEventListener('pagehide',pauseOnExit);
+      function pauseOnExit(){pauseCurrent();}
+      disposePractice=()=>{
+        pauseCurrent();document.removeEventListener('visibilitychange',onHidden);window.removeEventListener('pagehide',pauseOnExit);
+        disposePractice=null;
+      };
+      display();return box;
+    }
+    function readerView(item,step,stopId){
       reader.replaceChildren();const id=item.id,n=lessons.indexOf(item),old=legacy.get(id),data=read();
       try{localStorage.setItem(cursorKey,JSON.stringify({id,step}));}catch{status.textContent='Thiết bị chưa lưu được vị trí đang học.';}
       const card=el('article',null,'card hanoi-reader'),heading=el('h1',item.title);
@@ -217,6 +321,7 @@
           phrase.append(it('blockquote',line),listen(line,audioStatus),gloss);body.append(phrase);
         }
         body.append(audioStatus,el('p','Lời chuyển sau phần này'),it('blockquote',item.bridge));
+        if(stopsFor(id).length)body.append(link('Mở năm ý và bài nói 15 phút tại từng điểm',href(id,3)));
       }else if(step===2){
         body.append(el('h2','Khách hỏi'),it('blockquote',item.guest));
         const answer=el('p');answer.setAttribute('role','status');body.append(listen(item.guest,answer));
@@ -227,6 +332,15 @@
         body.append(answer,el('h3','Đổi tình huống'),el('p',item.variation));
       }else{
         body.append(el('h2','Tự nói bằng lời của bạn'),el('p',item.output),el('p','Dàn ý: '+item.cues));
+        const localStops=stopsFor(id);
+        if(localStops.length)body.append(speakingPractice(localStops,stopId));
+        if(id==='rehearsal'){
+          const recap=el('section');recap.append(el('h3','10 điểm · tối thiểu 150 phút nói'));
+          for(const stop of window.HanoiTalks){
+            recap.append(link((completeStop(data,stop)?'✓ ':'')+stop.title+' · 15 phút',href(stop.stage,3)+'/'+stop.id,'hanoi-reference'));
+          }
+          body.append(recap);
+        }
         const list=el('ul');item.rubric.forEach(c=>list.append(el('li',c)));body.append(el('h3','Nghe lại và tự kiểm'),list);
         if(id==='rehearsal')body.append(interruptions());
         const label=el('label','Ghi lại một lỗi và câu đã sửa'),note=el('textarea');note.id='hanoi-note-'+id;label.htmlFor=note.id;
@@ -244,19 +358,38 @@
       const footer=el('nav',null,'hanoi-footer');footer.setAttribute('aria-label','Điều hướng bài');
       footer.append(link(step?'← Bước trước':'← Danh sách bài',step?href(id,step-1):base));
       if(step<3)footer.append(link('Tiếp tục',href(id,step+1),'study-primary focus-cta'));
-      else footer.append(button(finished(data,id)?(n===lessons.length-1?'Về lộ trình':'Bài tiếp theo'):'Đã tự luyện · hoàn thành bài',()=>{
-        if(!finished(read(),id) && !writeStage(id,{spoken:true}))return;
-        const next=lessons[n+1];location.hash=next?href(next.id,0):base;
-      },'study-primary focus-cta'));
+      else {
+        const needed=id==='rehearsal'?window.HanoiTalks:stopsFor(id);
+        const label=()=>{
+          const current=read(),missing=needed.find(s=>!completeStop(current,s));
+          if(missing)return 'Luyện tiếp · '+missing.title;
+          return finished(current,id)?(n===lessons.length-1?'Về lộ trình':'Bài tiếp theo'):'Đã tự luyện · hoàn thành bài';
+        };
+        const action=button(label(),()=>{
+          const missing=needed.find(s=>!completeStop(read(),s));
+          if(missing){
+            const message='Còn '+missing.title+' chưa xác nhận đủ 15 phút. Bạn có thể tiếp tục tại điểm này.';
+            const target=href(missing.stage,3)+'/'+missing.id;
+            if(location.hash!==target)location.hash=target;
+            else {status.textContent=message;status.scrollIntoView?.({block:'center'});}
+            return;
+          }
+          if(!finished(read(),id) && !writeStage(id,needed.length?{spoken:true,spokenLong:true}:{spoken:true}))return;
+          const next=lessons[n+1];location.hash=next?href(next.id,0):base;
+        },'study-primary focus-cta');
+        body.addEventListener('tour-speaking-updated',()=>{action.textContent=label();});
+        footer.append(action);
+      }
       card.append(body,footer);reader.append(card);
     }
     renderRoute=(hash,focus=false)=>{
+      disposePractice?.();
       // Keep recordings and in-flight grades mounted while switching tour screens.
       for(const container of [reader,diagnostic])if(!container.hidden)
         container.querySelectorAll('[data-ai-task]').forEach(task=>task.dispatchEvent(new Event('tour-leave-task')));
       for(const grading of grades.values())if(grading.parentElement!==bank)bank.append(grading);
       bank.append(settingsHost);status.textContent='';
-      const [,view,arg,index]=hash.split('/');
+      const [,view,arg,index,stopId]=hash.split('/');
       const item=view==='hoc' && lessons.find(l=>l.id===arg);
       const step=/^[1-4]$/.test(index)?Number(index)-1:0;
       const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',atHome=!item&&!review&&!hist&&!test;
@@ -264,7 +397,7 @@
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
       if(atHome)homeView();
-      if(item)readerView(item,step);
+      if(item)readerView(item,step,stopId);
       if(hist && arg)study.openHistory(arg);
       if(test){diagnostic.prepend(settingsHost);diagnostic.querySelector('#hanoi-entry-test').open=true;}
       if(focus){
@@ -275,5 +408,5 @@
     };
     renderRoute(hash);
   }
-  window.HanoiRoadmap={show,route:(hash,focus)=>renderRoute?.(hash,focus),dispose:()=>{renderRoute=null;}};
+  window.HanoiRoadmap={show,route:(hash,focus)=>renderRoute?.(hash,focus),dispose:()=>{disposePractice?.();renderRoute=null;}};
 })();
