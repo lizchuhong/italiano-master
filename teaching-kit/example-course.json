@@ -1,0 +1,46 @@
+[
+  {
+    "id": "museum-welcome",
+    "group": "Accogliere i visitatori",
+    "title": "Đón khách tại bảo tàng",
+    "minutes": 8,
+    "goal": "Mời khách vào và nêu điểm hẹn bên trong.",
+    "recall": "Bạn còn nhớ cách chào một nhóm khách không?",
+    "phrases": [
+      [
+        "Benvenuti al museo!",
+        "Chào mừng quý khách đến bảo tàng!"
+      ],
+      [
+        "Ci ritroviamo qui.",
+        "Chúng ta gặp lại ở đây."
+      ]
+    ],
+    "model": [
+      [
+        "Benvenuti al museo! Ci ritroviamo qui dopo la visita.",
+        "Chào mừng quý khách. Chúng ta sẽ gặp lại ở đây sau chuyến tham quan."
+      ],
+      [
+        "Vedete il banco informazioni? È il nostro punto d’incontro.",
+        "Quý khách thấy quầy thông tin không? Đó là điểm hẹn của chúng ta."
+      ]
+    ],
+    "guest": "Dove ci ritroviamo?",
+    "choices": [
+      "Davanti al banco informazioni.",
+      "È un museo molto bello."
+    ],
+    "right": 0,
+    "why": "Dove hỏi về nơi chốn; câu trả lời cần một mốc dễ nhận ra.",
+    "variation": "Quầy thông tin đóng cửa. Thống nhất một điểm hẹn giả định khác.",
+    "cues": "chào · mốc dễ thấy · xác nhận",
+    "output": "Nói 30 giây chào một đoàn khách mới và thống nhất vị trí gặp lại.",
+    "rubric": [
+      "Chào cả đoàn",
+      "Nêu mốc dễ tìm",
+      "Xác nhận khách hiểu"
+    ],
+    "bridge": "Ora possiamo iniziare la visita."
+  }
+]

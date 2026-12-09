@@ -283,16 +283,22 @@ Do not fact-check history using memory. Mark historical claims as needing source
       audio=blob;previewURL=URL.createObjectURL(blob);preview.src=previewURL;preview.hidden=false;download.href=previewURL;download.download=blob.name||('italiano-'+id+(blob.type.includes('mp4')?'.m4a':blob.type.includes('webm')?'.webm':blob.type.includes('ogg')?'.ogg':'.wav'));download.hidden=false;
       status.textContent='Đã chọn âm thanh. Nghe lại trước khi gửi. Chưa tải lên Google.';
     }
+    let micSession=0;
+    box.addEventListener('tour-leave-task',()=>{
+      micSession++;
+      if(recording)stopRecording();
+      if(!preview.paused)preview.pause();
+    });
     function stopTracks() {stream?.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(timer);timer=null;}
     function stopRecording() {if(recorder?.state==='recording')recorder.stop();stopTracks();recording=false;stop.disabled=true;start.disabled=false;mode.disabled=false;upload.disabled=false;submit.disabled=false;}
     start.addEventListener('click',async()=>{
       if(recording||micPending||busy)return;
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Trình duyệt chưa hỗ trợ ghi âm. Dùng Ghi âm của điện thoại rồi chọn tệp.';return;}
       if([...document.querySelectorAll('[data-recording="true"]')].some(e=>e!==box)){status.textContent='Dừng bản ghi đang chạy trước.';return;}
-      micPending=true;start.disabled=true;mode.disabled=upload.disabled=submit.disabled=true;
+      const session=micSession;micPending=true;start.disabled=true;mode.disabled=upload.disabled=submit.disabled=true;
       try{
         const input=await navigator.mediaDevices.getUserMedia({audio:true});
-        if(disposed){input.getTracks().forEach(t=>t.stop());return;}stream=input;
+        if(disposed || session!==micSession){input.getTracks().forEach(t=>t.stop());return;}stream=input;
         const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
         recorder=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:64000}:undefined);
         recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
@@ -311,7 +317,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     submit.addEventListener('click',async()=>{
       if(busy||recording||micPending)return;
       if(activeRequest){status.textContent='Một bài đang được chấm. Chờ kết quả trước khi gửi bài khác.';return;}
-      if(!apiKey){status.textContent='Mở “Kết nối AI miễn phí” ở đầu lộ trình và nhập khóa Free Tier.';document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
+      if(!apiKey){status.textContent='Mở “Kết nối AI miễn phí” và nhập khóa Free Tier.';document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
       if(!consent.checked){status.textContent='Đọc và xác nhận việc gửi bài tới Google trước khi chấm.';return;}
       if(record.mode==='text'&&(!record.text.trim()||record.text.length>6000)){status.textContent='Nhập bài viết, tối đa 6.000 ký tự.';return;}
       if(record.mode==='audio'&&!audio){status.textContent='Chọn hoặc ghi âm bài nói. Không dùng ghi chú thay cho âm thanh.';return;}

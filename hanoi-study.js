@@ -118,9 +118,10 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 
-  function mount(root,tasks,questions,testKey){
+  function mount(root,tasks,questions,testKey,visitHistory){
     const plan=el('section');plan.className='card hanoi-study';plan.id='hanoi-personal-plan';root.append(plan);
     const openHistory=historyDeck(root);
+    const goToHistory=visitHistory||openHistory;
     let previous='';
     function refresh(){
       const reviews=tasks.flatMap(task=>window.ItalianAIGrader.studyReviews(task.id).map(grade=>({
@@ -150,7 +151,7 @@
         if(next)li.append(el('p','Gợi ý từ bài chấm: '+next));
         const drill=drills[task.id]?.[i];
         if(drill)li.append(el('p','Thử lại: '+drill));
-        if(window.HanoiHistory.some(c=>c.stage===task.stage))li.append(action('Mở thẻ lịch sử liên quan',()=>openHistory(task.stage)));
+        if(window.HanoiHistory.some(c=>c.stage===task.stage))li.append(action('Mở thẻ lịch sử liên quan',()=>goToHistory(task.stage)));
         priorities.append(li);
       }
       if(priorities.children.length)plan.append(priorities);
@@ -172,7 +173,7 @@
         }
         plan.append(all);
       }
-      plan.append(action('Học lịch sử từ đầu',()=>openHistory('welcome')));
+      plan.append(action('Học lịch sử từ đầu',()=>goToHistory('welcome')));
       if(reviews.length || mistakes.length || missed.length)
         plan.append(action('Tải nhận xét (.txt)',()=>downloadReviews(reviews,mistakes,missed)));
     }

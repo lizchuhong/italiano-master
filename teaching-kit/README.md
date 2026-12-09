@@ -1,0 +1,51 @@
+# Dùng lại cách soạn và sửa web học
+
+Bộ này dùng được cho một khóa nói khác. Để thử ngay, sao chép thư mục `teaching-kit` sang một repo trống và chạy:
+
+```sh
+node teaching-kit/check-lessons.cjs teaching-kit/example-course.json
+```
+
+File mẫu là một bài hoàn chỉnh về đón khách ở bảo tàng. Thay tình huống, từ vựng, câu khách hỏi và tiêu chí đầu ra cho đề tài mới. Website tự chọn cách hiển thị dữ liệu. Tập lệnh kiểm tra chỉ cần Node.js.
+
+## Khi thêm hoặc sửa một bài
+
+1. Viết đầu ra trước. Ví dụ, “đón một khách đến muộn, hỏi vị trí và nhờ họ nhắc lại điểm hẹn”. Dùng ba hành vi người nghe có thể nhận ra.
+2. Chọn một kỹ năng cũ để gọi lại và một việc mới cần dạy. Soạn ba cụm nói được ngay; viết câu mẫu, nghĩa tiếng Việt và một câu chuyển sang ý kế tiếp.
+3. Soạn câu khách hỏi, hai cách đáp và giải thích bằng ngữ cảnh. Đổi ít nhất một chi tiết ở lượt tự nói để học viên phải vận dụng. Thử che mẫu rồi tự làm bài chỉ bằng dàn ý.
+4. Với bài tại điểm, đi theo trình tự **quan sát → ý nghĩa → tương tác → chuyển điểm**. Gắn dữ kiện lịch sử với nguồn của đơn vị quản lý hoặc tư liệu gốc; gọi rõ truyền thuyết. Đánh dấu giờ, chi phí và địa điểm giả định dùng trong bài tập.
+5. Đi thử với vai một người mới. Đọc hết mỗi lượt thành tiếng, thử đáp sai rồi làm lại, nói mà không nhìn mẫu, sau đó đóng vai khách hỏi ngoài kịch bản. Nếu câu hỏi đòi dữ kiện chưa dạy, bổ sung nguồn và lời giải hoặc sửa yêu cầu.
+
+## Khi sửa website này
+
+| Phần cần sửa | Nơi sửa |
+| --- | --- |
+| Chín bài và bốn bước học | [hanoi-lessons.js](../hanoi-lessons.js), [hanoi-roadmap.js](../hanoi-roadmap.js) |
+| Dữ kiện có nguồn và câu ôn lịch sử | [hanoi-history.js](../hanoi-history.js) |
+| Gợi ý từ bài đã chấm, bài sửa lỗi, tải nhận xét | [hanoi-study.js](../hanoi-study.js) |
+| Chấm âm thanh hoặc văn bản, xử lý 503 và kết quả từng phần | [italian-ai-grader.js](../italian-ai-grader.js), [AI-GRADING.md](../AI-GRADING.md) |
+| Điều hướng chung và kiểu trình bày | [guided-flow.js](../guided-flow.js), [italian-ai-grader.css](../italian-ai-grader.css) |
+| Phiên bản tài nguyên trên web và ngoại tuyến | [index.html](../index.html), [sw.js](../sw.js) |
+
+Giữ ID bài ổn định khi sửa tiêu đề hoặc đổi thứ tự. Các khóa `italiano-hanoi-tour-20261230-v1` (ghi chú, tự luyện), hậu tố `-reader` (bước đang học), `-entry-test` (đầu vào) và `italiano-tour-ai-v1:<task-id>` (điểm, phản hồi) có nhiệm vụ riêng. Lộ trình chính dùng `italiano-intensive-2026-v1`. Khi chuyển màn hình trong tour, giữ nguyên phần tử ghi âm đang hoạt động. Khi sửa một tài nguyên đã có cache, cập nhật URL trong cả HTML và danh sách cache, rồi tăng phiên bản cache.
+
+## Ba vòng kiểm tra trước khi phát hành
+
+Từ thư mục gốc của repo này, cài công cụ kiểm thử bên ngoài cây mã nguồn. Ví dụ dùng Node.js 22 trở lên, Python 3 và Chromium của Playwright trên máy có các thư viện hệ thống tương ứng.
+
+```sh
+qa_dir="$(mktemp -d)"
+npm install --prefix "$qa_dir" --no-audit --no-fund jsdom@26 playwright
+"$qa_dir/node_modules/.bin/playwright" install chromium
+export NODE_PATH="$qa_dir/node_modules"
+node teaching-kit/check-lessons.cjs hanoi-lessons.js
+node --test tests/checker.test.mjs tests/ai-grader.test.cjs
+node tests/tour-reader.cjs
+node tests/audit.mjs T5
+```
+
+1. **Nội dung.** Theo từng bài từ mục tiêu đến ba tiêu chí đầu ra. Đối chiếu các tên riêng và mốc năm với nguồn trên thẻ. Bộ kiểm tra tự động bắt sai cấu trúc, ID trùng và đáp án ngoài phạm vi; người đọc vẫn cần duyệt bản dịch và tính hợp lý của tình huống.
+2. **Luồng người học.** Chạy cả 36 bước ở màn hình hẹp và rộng, thử chọn sai và đúng, tải lại giữa bài, Back, tiếp tục, giữ bản ghi, quay lại nhận xét, học ngoại tuyến. Dùng dữ liệu kiểm thử giả. Mỗi lượt chấm thật do người học chủ động gửi trong trình duyệt.
+3. **Hồi quy và bản công khai.** Chạy lại khóa chính, bản nháp, dữ liệu cũ, tuyến bài, cache. Sau khi Pages báo thành công, mở URL phát hành mới, kiểm tra HTML và phiên bản JS, rồi đi lại một bài trên chính bản đó. Có thể chạy `node tests/tour-reader.cjs https://<chu-repo>.github.io/<repo>/` từ máy truy cập được Pages.
+
+Khi dùng ở website khác, sao chép **mẫu + bộ kiểm tra + quy trình duyệt** trước. Chép từng phần giao diện hoặc lưu tiến độ khi đã xác định đường dẫn, khóa lưu trữ và cách phát hành của website đích.

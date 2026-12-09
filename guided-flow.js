@@ -903,13 +903,19 @@
   }
   function showRoute(focus) {
     const hash = location.hash;
+    const hanoi=hash==='#tour-ha-noi-3012' || hash.startsWith('#tour-ha-noi-3012/');
+    if(hanoi && root.querySelector('.hanoi-course')){
+      window.speechSynthesis?.cancel();
+      window.HanoiRoadmap.route(hash,focus);return;
+    }
+    window.HanoiRoadmap.dispose();
     const lesson = lessonRoute.exec(hash), quiz = quizRoute.exec(hash);
     const tour = hash === '#tour-ca-ngay', item = byNumber.get(Number(tour ? 58 : lesson?.[1] ?? quiz?.[1]));
     window.ItalianPronunciation.dispose();
     window.ItalianAIGrader?.dispose();
     window.speechSynthesis?.cancel();
     if (moreSheet.open) moreSheet.close();
-    const selectedTab = item || !Object.hasOwn(routes, hash) || ['#lo-trinh', '#danh-muc'].includes(hash) ? 0 :
+    const selectedTab = hanoi ? 3 : item || !Object.hasOwn(routes, hash) || ['#lo-trinh', '#danh-muc'].includes(hash) ? 0 :
       hash === '#on-tap' ? 1 : hash === '#so-loi' ? 2 : 3;
     bottomTabs.forEach((tab, i) => {
       if (i === selectedTab) tab.setAttribute('aria-current', 'page');
@@ -933,7 +939,8 @@
         step ||= isDone(item.number) ? plan.steps[0] : resume(item, plan);
         reader(item, plan, step, focus);
       }
-    } else (routes[hash] || showHome)();
+    } else if(hanoi)window.HanoiRoadmap.show(hash);
+    else (routes[hash] || showHome)();
     const target=root.querySelector('[data-hash-target]');
     if(target) target.scrollIntoView({block:'nearest'}); else window.scrollTo(0, 0);
     if (hash === '#danh-muc') root.querySelector('.focus-catalog')?.scrollIntoView({ block: 'start' });
@@ -995,7 +1002,7 @@
       const a = event.target.closest('a[href^="#"]');
       if (!a || event.defaultPrevented || !plainClick(event)) return;
       const h = a.getAttribute('href');
-      if (!Object.hasOwn(routes, h) && !lessonRoute.test(h) && !quizRoute.test(h) && h !== '#tour-ca-ngay') return;
+      if (!Object.hasOwn(routes, h) && !h.startsWith('#tour-ha-noi-3012/') && !lessonRoute.test(h) && !quizRoute.test(h) && h !== '#tour-ca-ngay') return;
       event.preventDefault();
       navigate(h);
     });

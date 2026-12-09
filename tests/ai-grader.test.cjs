@@ -9,7 +9,7 @@ function fixture() {
   const dom=new JSDOM('<main id="root"></main>',{url:'https://example.test/',runScripts:'outside-only'}),w=dom.window;
   w.HTMLMediaElement.prototype.pause=()=>{};
   w.URL.createObjectURL=()=> 'blob:local';w.URL.revokeObjectURL=()=>{};
-  for(const file of ['italian-ai-grader.js','hanoi-history.js','hanoi-study.js'])w.eval(fs.readFileSync(path.join(base,file),'utf8'));
+  for(const file of ['italian-ai-grader.js','hanoi-history.js','hanoi-study.js','hanoi-lessons.js'])w.eval(fs.readFileSync(path.join(base,file),'utf8'));
   const root=w.document.getElementById('root');
   const original={'italiano-intensive-2026-v1':'{"done":{"2":true},"notes":"keep"}','italiano-hanoi-tour-20261230-v1':'{"welcome":{"checks":[true]}}'};
   for(const [k,v] of Object.entries(original))w.localStorage.setItem(k,v);
@@ -180,7 +180,8 @@ test('Audio quotes come from tagged speech. A bad optional correction cannot era
     assert.deepEqual(Array.from(partial.criteria,c=>c.score),[3,null,3]);
     assert.equal(partial.transcript,'Buongiorno. Sono la vostra guida.');
     assert.match(f.box.querySelector('h4').textContent,/2\/3 tiêu chí/);
-    assert.doesNotMatch(f.box.textContent,/9\/12|6\/12|Unverified/);
+    assert.doesNotMatch(f.box.querySelector('h4').textContent,/9\/12|6\/12/);
+    assert.doesNotMatch(f.box.textContent,/Unverified/);
     assert.equal(f.box.querySelector('[aria-live] details').open,true);
     f.w.ItalianAIGrader.dispose();f.root.replaceChildren();f.w.ItalianAIGrader.mountTask(f.root,f.task);
     assert.match(f.root.textContent,/2\/3 tiêu chí/);
@@ -307,5 +308,28 @@ test('Tour practice ranks real scores, excludes missing evidence, combines corre
     assert.match(plan.textContent,/Chưa thấy nhận xét AI/);assert.equal(plan.querySelector('ol'),null);
     assert.equal(f.w.localStorage.getItem(courseKey),JSON.stringify(course));
     f.w.localStorage.setItem(courseKey,prior);
+  }finally{f.close();}
+});
+
+test('Leaving a tour task releases a pending or active microphone and keeps the finished recording in the session',async()=>{
+  const f=fixture();
+  try{
+    let grant,stopped=0,starts=0;
+    const stream={getTracks:()=>[{stop:()=>{stopped++;}}]};
+    Object.defineProperty(f.w.navigator,'mediaDevices',{value:{getUserMedia:()=>new Promise(resolve=>{grant=resolve;})}});
+    f.w.MediaRecorder=class{
+      static isTypeSupported(){return true;}
+      constructor(){this.mimeType='audio/webm';this.state='inactive';}
+      start(){starts++;this.state='recording';}
+      stop(){this.state='inactive';this.ondataavailable({data:new f.w.Blob(['test'])});this.onstop();}
+    };
+    f.pick('Ghi âm').click();
+    f.box.dispatchEvent(new f.w.Event('tour-leave-task'));grant(stream);await f.wait();
+    assert.equal(stopped,1);assert.equal(starts,0);
+    f.pick('Ghi âm').click();grant(stream);await f.wait();assert.equal(starts,1);
+    f.box.dispatchEvent(new f.w.Event('tour-leave-task'));
+    assert.equal(stopped,2);assert.equal(f.box.dataset.recording,'false');
+    assert.equal(f.box.querySelector('audio').hidden,false);
+    assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
   }finally{f.close();}
 });

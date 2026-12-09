@@ -18,3 +18,28 @@
 .hanoi-study li {margin:12px 0}
 .hanoi-study blockquote {margin:10px 0;padding:4px 14px;border-inline-start:3px solid var(--line)}
 .hanoi-study .history-sources {font-size:.9em}
+
+.hanoi-course [hidden]{display:none!important}
+.hanoi-back{margin:0 0 14px}
+.hanoi-course .focus-current p:last-child{color:inherit}
+.hanoi-course .focus-current{align-items:center;gap:15px}
+.hanoi-links,.hanoi-footer,.hanoi-steps{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.hanoi-links{margin:16px 0}
+.hanoi-index ul,.hanoi-step-body dl{padding-inline-start:1.2rem}
+.hanoi-index li,.hanoi-step-body dt{margin-top:8px}
+.hanoi-index h3{margin-bottom:0}
+.hanoi-step-body dd{margin-inline-start:0;color:var(--ux-muted)}
+.hanoi-step-body dt{font-weight:650}
+.hanoi-reader{min-width:0}
+.hanoi-reader h1{font-size:clamp(1.45rem,4vw,2rem);margin:4px 0}
+.hanoi-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0}
+.hanoi-steps a{font-size:.85rem;text-align:center;padding:6px 4px;border-bottom:2px solid var(--line);text-decoration:none}
+.hanoi-steps a[aria-current]{border-color:currentColor;font-weight:750}
+.hanoi-step-body blockquote{border-inline-start:3px solid var(--line);margin:12px 0;padding:5px 12px;font-size:1.05rem}
+.hanoi-model{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hanoi-reference,.hanoi-step-body details>a{display:block;margin-block:6px}
+.hanoi-check{display:flex;gap:8px;align-items:baseline}.hanoi-check input{width:auto}
+.hanoi-choice{display:block;text-align:start;margin:8px 0;white-space:normal}
+.hanoi-footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.hanoi-footer .focus-cta{flex:0 1 auto;text-align:center}
+@media(max-width:480px){.hanoi-course .focus-current{align-items:stretch;flex-direction:column}.hanoi-course .focus-current .focus-cta{align-self:start}.hanoi-steps a{font-size:.78rem}}

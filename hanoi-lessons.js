@@ -1,0 +1,122 @@
+/* The IDs also identify stored tour grades and notes. Dialogue times and meeting points are exercise fixtures. */
+const hanoiLessons = [
+  {
+    id:'welcome', group:'Đón và điều phối đoàn', title:'Chào đoàn và mở lời', minutes:8,
+    goal:'Tự chào khách, giới thiệu vai trò và mời khách hỏi.', recall:'Hãy thử tự giới thiệu bằng tiếng Ý trong một câu.',
+    phrases:[['Benvenuti ad Hanoi!','Chào mừng quý khách đến Hà Nội!'],['Sono la vostra guida.','Tôi là hướng dẫn viên của đoàn.'],['Se avete domande…','Nếu quý khách có câu hỏi…']],
+    model:[['Buongiorno a tutti e benvenuti ad Hanoi! Mi chiamo Linh e oggi sono la vostra guida.','Xin chào mọi người, chào mừng quý khách đến Hà Nội! Tôi là Linh, hôm nay tôi sẽ là hướng dẫn viên của đoàn.'],['Prima di partire, vi racconto come si svolgerà la visita. Se avete domande, chiedete pure.','Trước khi đi, tôi xin giới thiệu chương trình tham quan. Nếu có thắc mắc, quý khách cứ hỏi nhé.']],
+    guest:'Buongiorno! È Lei la nostra guida?', choices:['Sì, sono io. Benvenuti! Come vi chiamate?','Sì, siamo tutti guide.'], right:0,
+    why:'Khách hỏi danh tính của bạn bằng Lei. “Sono io” xác nhận đúng người; “siamo tutti guide” lại bảo cả đoàn là hướng dẫn viên.',
+    variation:'Một khách đến sau lúc cả đoàn đã chào xong. Hãy chào riêng người ấy rồi giới thiệu lại vai trò.',
+    cues:'lời chào · tên của bạn · vai trò · lời mời hỏi',
+    output:'Nói 30–45 giây bằng tên của bạn. Chào một khách trước, quay sang cả đoàn rồi mời mọi người hỏi.',
+    rubric:['Khách biết tên và vai trò của bạn','Chuyển được từ nói với một người sang cả đoàn','Có lời mời hỏi lịch sự'],
+    bridge:'Ora controlliamo insieme il punto d’incontro.'
+  },
+  {
+    id:'logistics', group:'Đón và điều phối đoàn', title:'Hẹn giờ và tìm khách lạc', minutes:10,
+    goal:'Thông báo điểm hẹn rồi xác nhận khách đã hiểu.', recall:'Chào riêng một khách như ở bài trước. Tiếp theo bạn cần biết khách đang ở đâu.',
+    phrases:[['Dove si trova adesso?','Bây giờ anh/chị đang ở đâu?'],['Ci ritroviamo davanti a…','Chúng ta gặp lại trước…'],['Può ripetere il luogo e l’orario?','Anh/chị nhắc lại giúp địa điểm và giờ hẹn được không?']],
+    model:[['Prendiamo un esempio: ci ritroviamo alle nove davanti alla reception. Se arrivate in ritardo, chiamatemi.','Lấy một ví dụ: chúng ta gặp lại lúc chín giờ trước quầy lễ tân. Nếu đến muộn, quý khách hãy gọi cho tôi.'],['Non vede il gruppo? Mi dica che cosa vede vicino a Lei. Può ripetere il punto d’incontro?','Anh/chị không thấy đoàn ạ? Xin cho tôi biết anh/chị nhìn thấy gì ở gần mình. Anh/chị nhắc lại giúp điểm hẹn được không?']],
+    guest:'Non vedo il gruppo. Dove devo andare?', choices:['Vada a destra, poi sempre dritto.','Mi dica prima dove si trova. Vede un’insegna?'], right:1,
+    why:'Hỏi vị trí hiện tại trước khi chỉ đường. Khi đã biết mốc, mới thống nhất điểm hẹn và nhờ khách nhắc lại.',
+    variation:'Khách nghe nhầm nove thành dieci. Sửa lại giờ thật chậm rồi đề nghị khách xác nhận.',
+    cues:'vị trí hiện tại · biển hiệu · nơi và giờ hẹn giả định · xác nhận',
+    output:'Đóng hai vai trong 45–60 giây. Dùng một mốc và giờ giả định khác bài mẫu; để khách nhắc lại cả hai.',
+    rubric:['Hỏi vị trí trước khi chỉ đường','Nêu rõ nơi và giờ giả định','Có lượt khách nhắc lại hoặc hỏi cho rõ'],
+    bridge:'Ora che ci siamo tutti, iniziamo la visita.'
+  },
+  {
+    id:'literature', group:'Thuyết minh tại điểm', title:'Văn Miếu · kể từ một tấm bia', minutes:12,
+    goal:'Dẫn mắt khách đến hiện vật, giải thích ý nghĩa rồi đặt câu hỏi.', recall:'Dùng một câu mời cả đoàn chú ý. Bạn sẽ cho khách nhìn thấy điều gì trước?',
+    phrases:[['Guardate queste stele.','Hãy nhìn những tấm bia này.'],['Su queste pietre sono incisi…','Trên những phiến đá này có khắc…'],['Sei anni dopo…','Sáu năm sau…']],
+    model:[['Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.','Văn Miếu được dựng năm 1070. Sáu năm sau, Quốc Tử Giám được thành lập.'],['Guardate queste stele. Vi sono incisi i nomi di chi superò gli esami. Perché, secondo voi, si sceglieva la pietra per conservare quei nomi?','Quý khách hãy nhìn những tấm bia này. Trên bia có khắc tên người đỗ. Theo quý khách, vì sao người ta chọn đá để lưu lại những cái tên ấy?']],
+    guest:'Il tempio e l’accademia nacquero nello stesso anno?', choices:['Sì, entrambi nel 1070.','No. Prima il tempio, nel 1070, e poi l’accademia, nel 1076.'], right:1,
+    why:'1070 là mốc dựng Văn Miếu. Quốc Tử Giám được lập sau đó sáu năm. Các bia ghi tên người đỗ là một ý riêng để chỉ cho khách.',
+    variation:'Khách chỉ có 30 giây ở vườn bia. Bỏ bớt niên đại và giải thích điều họ có thể nhìn thấy.',
+    cues:'đền trước · học viện sau · tên người trên bia · một câu hỏi mở',
+    output:'Thuyết minh 60–90 giây ở vườn bia. Chỉ một chi tiết, kể đúng một cặp mốc, nói vì sao bia đáng chú ý rồi hỏi khách một câu.',
+    rubric:['Chỉ được chi tiết trên bia','Gắn đúng hai mốc với hai nơi','Câu hỏi cuối bám vào hiện vật'],
+    bridge:'Lasciamo le stele e passiamo a un altro luogo della memoria di Hanoi.'
+  },
+  {
+    id:'hochiminh', group:'Thuyết minh tại điểm', title:'Ba Đình · nối ba điểm dừng', minutes:15,
+    goal:'Đổi điểm dừng mà khách vẫn theo được người, nơi và sự kiện.', recall:'Nhắc lại cách mời khách quan sát ở Văn Miếu, rồi dùng nó cho một quảng trường.',
+    phrases:[['In questa piazza…','Tại quảng trường này…'],['La casa su palafitte','Nhà sàn'],['La struttura ricorda…','Công trình gợi hình…']],
+    model:[['In piazza Ba Đình, il 2 settembre 1945, Hồ Chí Minh lesse la Dichiarazione d’indipendenza. Il mausoleo fu inaugurato nel 1975.','Tại quảng trường Ba Đình, ngày 2/9/1945, Hồ Chí Minh đọc Tuyên ngôn Độc lập. Lăng được khánh thành năm 1975.'],['Passiamo alla casa su palafitte, dove Hồ Chí Minh visse e lavorò. Alla Pagoda a Pilastro Unico, invece, guardate il pilastro di pietra: la struttura ricorda un fiore di loto.','Chúng ta chuyển sang nhà sàn, nơi Hồ Chí Minh từng sống và làm việc. Còn ở chùa Một Cột, hãy nhìn trụ đá: công trình gợi hình một đóa sen.']],
+    guest:'Hồ Chí Minh abitava nel mausoleo?', choices:['Abitava nella casa su palafitte. Il mausoleo fu inaugurato più tardi.','Sì, era la sua casa in piazza Ba Đình.'], right:0,
+    why:'Nhà sàn từng là nơi ở và làm việc. Lăng được khánh thành năm 1975. Nói công dụng trước sẽ dễ hiểu hơn đọc liên tiếp nhiều năm.',
+    variation:'Khách hỏi về đóa sen khi bạn vẫn đang nói về quảng trường. Trả lời ngắn, rồi báo lúc nào đoàn sẽ tìm chi tiết ấy.',
+    cues:'Ba Đình và Lăng · nhà sàn · chùa Một Cột · câu nối',
+    output:'Dẫn thử 90 giây qua ba điểm dừng. Nêu sự kiện ở quảng trường, giải thích công dụng nhà sàn, chỉ hình hoa sen ở chùa và mời khách quan sát.',
+    rubric:['Nêu đúng sự kiện 2/9/1945','Phân biệt được Lăng và nhà sàn','Có câu chuyển ý tới chùa và một chi tiết quan sát'],
+    bridge:'Dalla forma del loto passiamo a un altro luogo di culto, sul Lago dell’Ovest.'
+  },
+  {
+    id:'tranquoc', group:'Thuyết minh tại điểm', title:'Trấn Quốc · kể nguồn gốc của chùa', minutes:10,
+    goal:'Phân biệt tuổi của ngôi chùa với tuổi của một hạng mục.', recall:'Dùng lại “guardate” để hướng sự chú ý tới mặt nước trước khi nêu niên đại.',
+    phrases:[['Su un isolotto','Trên một đảo nhỏ'],['Le origini risalgono a…','Nguồn gốc có từ…'],['Per questo edificio devo verificare.','Riêng công trình này tôi cần kiểm tra.']],
+    model:[['Guardate l’acqua intorno a noi. La pagoda Trấn Quốc sorge su un isolotto del Lago dell’Ovest.','Hãy nhìn mặt nước quanh ta. Chùa Trấn Quốc nằm trên một đảo nhỏ ở Hồ Tây.'],['Le sue origini risalgono al sesto secolo. Per datare questa singola struttura, però, devo verificare. Che cosa notate intorno alla pagoda?','Chùa có nguồn gốc từ thế kỷ thứ sáu. Riêng niên đại công trình này tôi cần kiểm tra. Quý khách chú ý thấy gì quanh chùa?']],
+    guest:'Anche la torre che vediamo è del sesto secolo?', choices:['Sì, tutta la pagoda ha la stessa età.','Al sesto secolo risalgono le origini della pagoda. Per la torre devo verificare.'], right:1,
+    why:'Mốc thế kỷ VI dùng cho nguồn gốc ngôi chùa. Câu hỏi của khách nói riêng về tòa tháp nên cần kiểm tra riêng.',
+    variation:'Khách hỏi một niên đại bạn chưa nhớ. Thừa nhận điều cần kiểm tra và quay về một chi tiết đang thấy.',
+    cues:'mặt hồ · đảo nhỏ · thế kỷ VI · kiểm tra niên đại riêng',
+    output:'Giới thiệu chùa trong 60–90 giây, dùng một chi tiết cảnh quan và một dữ kiện; đáp lại một câu hỏi ngoài phần đã chuẩn bị.',
+    rubric:['Xác định đúng Hồ Tây','Dùng đúng phạm vi của mốc thế kỷ VI','Trả lời lịch sự khi chưa biết'],
+    bridge:'Dopo la visita alla pagoda, spostiamo lo sguardo sulla vita delle strade.'
+  },
+  {
+    id:'oldquarter', group:'Thuyết minh tại điểm', title:'Phố cổ · từ tên phố đến nghề', minutes:10,
+    goal:'Nối nghĩa tên phố với một nghề rồi mời khách tự quan sát.', recall:'Như ở Trấn Quốc, tách điều biết từ tư liệu và điều khách có thể thấy hôm nay.',
+    phrases:[['Il nome della strada ricorda…','Tên phố gợi nhớ…'],['Gli artigiani lavoravano l’argento.','Thợ thủ công từng chế tác bạc.'],['Che cosa vedete nelle vetrine?','Mọi người thấy gì trong tủ kính?']],
+    model:[['Siamo in via Hàng Bạc. Il nome della strada ricorda gli artigiani che lavoravano l’argento.','Đây là phố Hàng Bạc. Tên phố gợi nhớ những người thợ từng chế tác bạc.'],['Guardiamo insieme le vetrine di oggi. Riconoscete qualche oggetto d’argento?','Hãy cùng nhìn các tủ kính hôm nay. Quý khách có nhận ra món đồ nào bằng bạc không?']],
+    guest:'Qui tutti i negozi lavorano ancora l’argento?', choices:['Il nome ricorda quel mestiere. Guardiamo che cosa si vende oggi.','Certo, ogni negozio produce solo gioielli.'], right:0,
+    why:'Nguồn lịch sử giải thích tên phố. Muốn nói một cửa hàng hiện làm gì, hãy dựa vào quan sát hoặc thông tin đã kiểm tra.',
+    variation:'Trước mặt là một cửa hàng bán mặt hàng khác. Giữ câu chuyện về tên phố và thay câu hỏi cho đúng điều đang thấy.',
+    cues:'Hàng Bạc · nghề thủ công · quá khứ · một quan sát hôm nay',
+    output:'Dẫn đoàn đi bộ trong 60–90 giây. Giải thích một tên phố, đặt câu hỏi mở rồi nhắc một điểm hẹn giả định bằng mẫu bài 2.',
+    rubric:['Nối Hàng Bạc với nghề bạc','Phân biệt nghề xưa và quan sát hiện tại','Có tương tác và điểm hẹn rõ'],
+    bridge:'Ora passiamo dalle insegne delle strade al nome di un lago.'
+  },
+  {
+    id:'lake', group:'Thuyết minh tại điểm', title:'Hoàn Kiếm · kể một truyền thuyết', minutes:12,
+    goal:'Kể gọn một câu chuyện rồi trở lại cảnh thật trước mắt khách.', recall:'Ở Phố cổ, tên phố gợi nhớ nghề. Tên Hoàn Kiếm gợi câu chuyện nào?',
+    phrases:[['Secondo la leggenda…','Theo truyền thuyết…'],['Restituì la spada','Đã trả lại thanh gươm'],['Il ponte conduce al tempio.','Cây cầu dẫn tới đền.']],
+    model:[['Secondo la leggenda, il re Lê Lợi restituì la spada alla Tartaruga d’Oro. È da questo racconto che viene il nome del lago.','Theo truyền thuyết, vua Lê Lợi trả gươm cho Rùa Vàng. Tên hồ bắt nguồn từ câu chuyện này.'],['Davanti a noi vedete il ponte Thê Húc, che conduce al tempio Ngọc Sơn. Quale dettaglio del ponte vi colpisce?','Trước mặt quý khách là cầu Thê Húc dẫn tới đền Ngọc Sơn. Chi tiết nào của cây cầu khiến quý khách chú ý?']],
+    guest:'Possiamo dire che la tartaruga ricevette davvero la spada?', choices:['Sì, il ponte lo dimostra.','È una leggenda legata al nome del lago. Il ponte che vediamo conduce al tempio.'], right:1,
+    why:'“Secondo la leggenda” báo cho khách biết đây là chuyện kể. Cầu và đền là các chi tiết có thể chỉ trên thực địa.',
+    variation:'Khách nhầm Tháp Rùa với đền Ngọc Sơn. Chỉ lại hướng của cầu Thê Húc và nói cầu dẫn đến đâu.',
+    cues:'theo truyền thuyết · Lê Lợi trả gươm · cầu Thê Húc · hỏi khách',
+    output:'Kể 90 giây: mở bằng cảnh hồ, giới thiệu truyền thuyết, giải thích tên hồ rồi chuyển sang cây cầu và đền.',
+    rubric:['Gọi rõ đây là truyền thuyết','Có nhân vật và hành động trả gươm','Chuyển về đúng cầu và đền'],
+    bridge:'Prima di salutarci, confermiamo insieme il programma finale.'
+  },
+  {
+    id:'closing', group:'Dẫn trọn tuyến', title:'Đổi phương án và kết thúc tour', minutes:10,
+    goal:'Giải thích một thay đổi và chốt điểm hẹn cuối buổi.', recall:'Dùng lại cách xác nhận giờ ở bài 2 và cách nói cần kiểm tra ở bài Trấn Quốc.',
+    phrases:[['Verifico se la visita è consentita.','Tôi kiểm tra xem có được phép tham quan hay không.'],['Vi propongo un’alternativa.','Tôi xin đề xuất một phương án khác.'],['Le bevande sono a vostro carico.','Đồ uống do quý khách tự trả.']],
+    model:[['Prima di decidere se andare nella zona della ferrovia, verifico se la visita è consentita. Se non è possibile, vi propongo una passeggiata sul lago.','Trước khi quyết định đến khu đường tàu, tôi sẽ kiểm tra xem có được phép tham quan không. Nếu không được, tôi đề xuất đi dạo bên hồ.'],['Come previsto dal nostro programma, le bevande sono a vostro carico. Confermiamo il punto d’incontro prima del rientro. Grazie per questa giornata insieme!','Theo chương trình của chúng ta, quý khách tự trả tiền đồ uống. Mình cùng xác nhận điểm hẹn trước khi về nhé. Cảm ơn quý khách đã đồng hành hôm nay!']],
+    guest:'Ci garantisce che potremo entrare?', choices:['Prima devo verificare. Se non è possibile, possiamo scegliere un’altra tappa.','Sì, possiamo entrare a qualsiasi ora.'], right:0,
+    why:'Khả năng vào phụ thuộc điều kiện thực tế. Cho khách biết bước xác nhận và một phương án có thể thống nhất.',
+    variation:'Khách muốn nghỉ uống nước. Làm rõ chi phí theo đề bài và thống nhất nơi gặp lại.',
+    cues:'điều kiện · phương án khác · chi phí · điểm hẹn',
+    output:'Trong 60–90 giây, đóng vai hướng dẫn viên khi một điểm không thể vào. Giải thích, cho khách lựa chọn, xác nhận nơi gặp lại và chào đoàn.',
+    rubric:['Điều kiện tham quan được nói rõ','Phương án khác dễ hiểu','Kết buổi có xác nhận và lời cảm ơn'],
+    bridge:'Prima di concludere, avete altre domande sulla visita?'
+  },
+  {
+    id:'rehearsal', group:'Dẫn trọn tuyến', title:'Tự dẫn tour và xử lý câu hỏi', minutes:18,
+    goal:'Ghép phần đón khách, các điểm thuyết minh và phần kết thành một lượt nói liền mạch.', recall:'Tự kể tên các điểm theo thứ tự; chọn mỗi điểm một chi tiết có thể chỉ cho khách.',
+    phrases:[['Come abbiamo visto…','Như chúng ta đã thấy…'],['Per rispondere alla sua domanda…','Để trả lời câu hỏi của anh/chị…'],['Riprendiamo il filo della visita.','Chúng ta quay lại mạch tham quan.']],
+    model:[['Al Tempio della Letteratura abbiamo visto i nomi incisi nella pietra. Nel Quartiere Antico, invece, sono i nomi delle strade a ricordare i mestieri.','Ở Văn Miếu, chúng ta thấy tên người được khắc trên đá. Còn trong phố cổ, tên đường lại gợi nhớ đến các nghề.'],['Mi chiede se tutte le botteghe vendono argento? Il nome della via ricorda il mestiere. Guardiamo insieme le vetrine, poi riprendiamo il filo della visita.','Anh/chị hỏi có phải tất cả các cửa hàng đều bán bạc không ạ? Tên phố gợi nhớ nghề xưa. Ta cùng xem các tủ kính rồi quay lại phần tham quan nhé.']],
+    guest:'Mi sono perso. E poi, perché il lago si chiama Hoàn Kiếm?', choices:['Prima Le racconto la leggenda, poi riprendiamo la visita.','Dove si trova? Fissiamo un punto d’incontro. Una volta insieme, Le racconto la leggenda.'], right:1,
+    why:'Giải quyết việc lạc đoàn trước bằng mẫu bài 2. Khi đã xác nhận vị trí, dùng “Secondo la leggenda…” để trở lại phần hồ.',
+    variation:'Nhờ một người ngắt lời ở hai thời điểm bất kỳ. Sau mỗi câu trả lời, tự nối lại phần thuyết minh.',
+    cues:'chào và hẹn · Văn Miếu · Ba Đình · Trấn Quốc · phố cổ · hồ và đền · kết tour',
+    output:'Diễn tập 6–8 phút bằng lời của bạn. Ở mỗi điểm hãy chỉ một chi tiết, giải thích ý nghĩa và chuyển ý. Xử lý hai lượt hỏi bất ngờ; nếu nộp AI, chọn một đoạn tối đa 3 phút.',
+    rubric:['Có lời mở, các điểm trên tuyến và lời kết','Có chi tiết quan sát, dữ kiện có nguồn và câu chuyển','Xử lý được hai câu hỏi rồi nối lại mạch kể'],
+    bridge:'Grazie per aver visitato Hanoi con me. Quale tappa ricorderete di più?'
+  }
+];
+if(typeof window!=='undefined')window.HanoiLessons=hanoiLessons;
+if(typeof module!=='undefined')module.exports=hanoiLessons;

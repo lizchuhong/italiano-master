@@ -39,7 +39,7 @@
     if(!Array.isArray(draft.answers))draft.answers=[];
     if(!Array.isArray(draft.notes))draft.notes=[];
     const panel=el('details',null,'card');panel.open=!draft.submitted;panel.id='hanoi-entry-test';
-    panel.append(el('summary','Bắt đầu tại đây · Kiểm tra đầu vào 20 phút'));
+    panel.append(el('summary','Kiểm tra đầu vào · 20 phút'));
     panel.append(el('p','0–2 phút chuẩn bị; 2–7 phút nghe / đọc và chọn đáp án; 7–16 phút nói; 16–20 phút gửi bài cho AI và đọc nhận xét. Bài chẩn đoán tự soạn theo tình huống tour, không phải chứng chỉ CEFR hay xác nhận đủ năng lực dẫn tour. Không tra cứu / đọc mẫu trước lần thử đầu.'));
     const status=el('p');status.setAttribute('role','status');panel.append(status);
     const result=el('div');result.setAttribute('aria-live','polite');
@@ -100,70 +100,180 @@
     root.append(panel);
   }
 
-  function show() {
-    const root=document.getElementById('root'), data=read();
-    const back=el('a','← Lộ trình đang học','btn secondary'); back.href='#lo-trinh'; root.append(back);
-    root.append(el('h1','Cấp tốc · City tour Hà Nội 30/12/2026'));
-    root.append(el('p','Lộ trình riêng theo chương trình bạn gửi. Checklist và ghi chú lưu riêng trên thiết bị này; không đổi tiến độ, bài hiện tại hay chuỗi học của khóa cũ. Không tự chuyển chặng theo ngày.'));
-    const tasks=[
-      ...entryTasks.map((t,i)=>({...t,id:'entry-'+i})),
-      ...stages.map(s=>({id:'stage-'+s.id,title:s.title,criteria:stageCriteria,stage:s.id}))
-    ];
-    const study=window.HanoiStudy.mount(root,tasks,questions,KEY+'-entry-test');
-    window.ItalianAIGrader.settings(root);
-    entryTest(root,study.refresh);
-    const status=el('p','', 'muted'); status.setAttribute('role','status'); root.append(status);
-    const count=el('p'); root.append(count);
-    const schedule=el('details'); schedule.append(el('summary','Giờ học và cách dùng lộ trình'));
-    schedule.append(el('p','Sáng 06:35–06:55: 5 phút ôn phần thực sự đã học (chưa học thì đọc mẫu), 10 phút nghe–nhắc lại, 5 phút nói và ghi lỗi. Dừng để chuẩn bị, rời nhà chậm nhất 08:00.'));
-    schedule.append(el('p','Tối 20:00–20:40: ôn 5–10 phút, học một phần và làm bài tập. Nghỉ 20:40–20:50; 20:50–21:15 luyện hội thoại / ghi âm rồi tự sửa. Nghỉ 21:15–21:25. Thứ Hai/Tư/Sáu/Bảy: Code 21:25–21:55 nếu còn sức. Chủ nhật ưu tiên ôn và chạy thử tuyến.'));
-    schedule.append(el('p','Mệt: 20 phút gồm 5 phút ôn hoặc đọc mẫu lần đầu, 10 phút luyện một tình huống, 5 phút tự kiểm. Một chặng có thể học nhiều ngày; không thức khuya hay học bù dồn. Bắt đầu ở chặng chưa đạt, ưu tiên luyện nói thực tế.'));
-    root.append(schedule);
-    const updateCount=()=>{ count.textContent=stages.filter(s=>s.checks.every((_,i)=>data[s.id]?.checks?.[i]===true)).length+' / '+stages.length+' chặng đã ghi nhận hoạt động. Checklist không phải điểm đánh giá; xem phần AI chấm riêng.'; };
-    const persist=()=>{ try{localStorage.setItem(KEY,JSON.stringify(data)); status.textContent='Đã lưu tiến độ riêng trên thiết bị.'; return true;}catch{status.textContent='Không lưu được trên thiết bị. Hãy sao chép ghi chú trước khi rời trang.'; return false;} };
-    for (const [index,s] of stages.entries()) {
-      let entry=data[s.id];
-      if (!entry || typeof entry!=='object' || Array.isArray(entry)) entry=data[s.id]={};
-      if (!Array.isArray(entry.checks)) entry.checks=[];
-      const card=el('details',null,'card');
-      card.open=index===stages.findIndex(st=>!st.checks.every((_,i)=>data[st.id]?.checks?.[i]===true));
-      card.append(el('summary',(index+1)+'. '+s.title));
-      card.append(el('p','Mục tiêu: '+s.goal), el('p',s.prompt));
-      const reference=el('details'); reference.append(el('summary','Tài liệu liên quan — đọc tại đây, không ghi tiến độ khóa cũ'));
-      for (const n of s.refs) {
-        const lesson=window.CURRICULUM.lessons.find(l=>l.number===n); if(!lesson)continue;
-        const group=el('details'); group.append(el('summary','I'+n+' · '+lesson.title));
-        for (const part of lesson.sections) {
-          const block=el('details'); block.append(el('summary',part.title));
-          const content=el('div'); content.innerHTML=renderBlocks(part.blocks); block.append(content); group.append(block);
-        }
-        reference.append(group);
-      }
-      if(window.HanoiHistory.some(item=>item.stage===s.id)){
-        const historyButton=el('button','Học lịch sử tại điểm này','secondary');historyButton.type='button';
-        historyButton.addEventListener('click',()=>study.openHistory(s.id));card.append(historyButton);
-      }
-      card.append(reference, el('p','Tự kiểm: che mẫu → nói → nghe lại → đối chiếu tài liệu → sửa. Chỉ tích khi đã làm thật.'));
-      s.checks.forEach((text,i)=>{
-        const label=el('label'); label.style.cssText='display:flex;gap:10px;align-items:flex-start;font-weight:400';
-        const checkbox=el('input'); checkbox.type='checkbox'; checkbox.style.cssText='width:20px;min-width:20px;margin-top:5px'; checkbox.checked=entry.checks[i]===true;
-        checkbox.addEventListener('change',()=>{const old=entry.checks[i];entry.checks[i]=checkbox.checked;if(!persist()){entry.checks[i]=old;checkbox.checked=old===true;}updateCount();});
-        label.append(checkbox,el('span',text));card.append(label);
-      });
-      const label=el('label','Ghi đầu ra, 1–3 lỗi cần sửa và phần học tiếp');
-      const note=el('textarea'); note.id='hanoi-note-'+s.id; label.htmlFor=note.id; note.value=typeof entry.note==='string'?entry.note:'';
-      note.placeholder='Đã luyện phần nào? Lỗi gì? Nguồn cần kiểm tra? Buổi sau tiếp tục ở đâu?';
-      note.addEventListener('input',()=>{entry.note=note.value;persist();});
-      card.append(label,note);
-      const grading=el('details');grading.append(el('summary','Nộp bài chặng này để AI chấm'));
-      window.ItalianAIGrader.mountTask(grading,{id:'stage-'+s.id,title:'AI chấm · '+s.title,prompt:s.goal+' '+s.prompt,criteria:stageCriteria},study.refresh);
-      card.append(grading);root.append(card);
-    }
-    updateCount();
-    root.append(el('p','Tài liệu được đọc lại từ khóa hiện có; mục này không khẳng định đã kiểm định lại toàn bộ nguồn lịch sử. Các bài luyện thêm được ghi rõ. Giờ mở cửa, quyền tiếp cận và điều kiện tham quan cần xác nhận gần ngày đi với điểm đến / điều hành.'));
-    const exportButton=el('button','Xuất tiến độ lộ trình tour (.json)','secondary');
-    exportButton.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data},null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-    root.append(exportButton);
+  const base='#tour-ha-noi-3012', cursorKey=KEY+'-reader';
+  const steps=['Nắm ý','Nói theo mẫu','Đáp lời khách','Tự thuyết minh'];
+  const href=(id,step)=>base+'/hoc/'+id+'/'+(step+1);
+  function link(text,url,cls){const a=el('a',text,cls);a.href=url;return a;}
+  function button(text,fn,cls='secondary'){
+    const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;
   }
-  window.HanoiRoadmap={show};
+  function detail(title){const d=el('details');d.append(el('summary',title));return d;}
+  function it(tag,text){const e=el(tag,text);e.lang='it';return e;}
+  const lessons=window.HanoiLessons;
+  const legacy=new Map(stages.map(s=>[s.id,s]));
+  function readCursor(){try{return JSON.parse(localStorage.getItem(cursorKey))||{};}catch{return {};}}
+  function finished(data,id){
+    return data[id]?.spoken===true || legacy.get(id).checks.every((_,i)=>data[id]?.checks?.[i]===true);
+  }
+  let renderRoute;
+  function show(hash=location.hash) {
+    const root=document.getElementById('root'),shell=el('div',null,'focus-home hanoi-course');
+    root.append(shell);
+    const home=el('section'),reader=el('section'),tools=el('section'),diagnostic=el('section'),bank=el('div');
+    bank.hidden=true;
+    const top=el('nav',null,'hanoi-back');top.setAttribute('aria-label','Quay lại lộ trình');
+    const status=el('p',null,'muted');status.setAttribute('role','status');
+    shell.append(top,home,reader,tools,diagnostic,bank,status);
+    const tasks=[...entryTasks.map((t,i)=>({...t,id:'entry-'+i})),
+      ...stages.map(s=>({id:'stage-'+s.id,title:s.title,criteria:stageCriteria,stage:s.id}))];
+    const study=window.HanoiStudy.mount(tools,tasks,questions,KEY+'-entry-test',id=>{location.hash=base+'/lich-su/'+id;});
+    const history=tools.querySelector('#hanoi-history'),plan=tools.querySelector('#hanoi-personal-plan');
+    const settingsHost=el('div');window.ItalianAIGrader.settings(settingsHost);
+    settingsHost.querySelector('details').open=false;
+    bank.append(settingsHost);entryTest(diagnostic,study.refresh);
+    const grades=new Map();
+    for(const item of lessons){
+      const grading=detail('Ghi âm, nộp bài hoặc đọc nhận xét');
+      window.ItalianAIGrader.mountTask(grading,{id:'stage-'+item.id,title:item.title,
+        prompt:item.output+' Các điểm tự kiểm: '+item.rubric.join('. '),criteria:stageCriteria},study.refresh);
+      grades.set(item.id,grading);bank.append(grading);
+    }
+    function writeStage(id,changes){
+      const data=read();data[id]={...data[id],...changes};
+      try{localStorage.setItem(KEY,JSON.stringify(data));return true;}
+      catch{status.textContent='Thiết bị chưa lưu được. Hãy sao chép ghi chú trước khi rời trang.';return false;}
+    }
+    function current(data){
+      const cursor=readCursor(),saved=lessons.find(x=>x.id===cursor.id);
+      const pending=lessons.find(x=>!finished(data,x.id));
+      if(saved && (!pending || !finished(data,saved.id)) && Number.isInteger(cursor.step) && cursor.step>=0 && cursor.step<steps.length)
+        return {item:saved,step:cursor.step};
+      return {item:pending||lessons[lessons.length-1],step:0};
+    }
+    function homeView(){
+      home.replaceChildren();
+      const data=read(),{item,step}=current(data),count=lessons.filter(l=>finished(data,l.id)).length;
+      const header=el('div',null,'focus-path-header');header.append(el('h1','City tour Hà Nội · Siêu cấp tốc'));
+      const card=el('section',null,'focus-current'),copy=el('div',null,'focus-current-copy');
+      copy.append(el('p','Bài '+(lessons.indexOf(item)+1)+' / '+lessons.length+' · '+item.minutes+' phút','focus-tags'),el('h2',item.title),el('p',item.goal));
+      card.append(copy,link(count===lessons.length?'Ôn lại':readCursor().id?'Tiếp tục':'Bắt đầu học',href(item.id,step),'study-primary focus-cta'));
+      const menu=detail('Chọn bài · '+count+'/'+lessons.length+' bài đã luyện');menu.className='card hanoi-index';
+      for(const group of new Set(lessons.map(l=>l.group))){
+        menu.append(el('h3',group));const list=el('ul');
+        for(const l of lessons.filter(x=>x.group===group)){
+          const row=el('li');row.append(link((lessons.indexOf(l)+1)+'. '+l.title+(finished(data,l.id)?' ✓':''),href(l.id,0)));list.append(row);
+        }
+        menu.append(list);
+      }
+      const links=el('nav',null,'hanoi-links');links.setAttribute('aria-label','Ôn tập và công cụ');
+      links.append(link('Ôn lỗi của mình',base+'/on'),link('Thẻ lịch sử',base+'/lich-su'),link('Kiểm tra đầu vào',base+'/dau-vao'));
+      const schedule=detail('Lịch luyện và sao lưu');
+      schedule.append(el('p','Sáng 06:35–06:55: nhớ lại bài trước, nhắc câu và trả lời một câu khách hỏi. Tối 20:00–20:40: học phần mới và tự thuyết minh. Sau giờ nghỉ, dành 20:50–21:15 nghe lại đoạn nói và sửa một lỗi.'),
+        button('Xuất tiến độ lộ trình tour (.json)',()=>{
+          const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
+          const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }));
+      home.append(header,card,menu,links,schedule);
+    }
+    function listen(text,status){
+      return button('Nghe tiếng Ý',()=>window.say(text,.85,()=>{
+        status.textContent='Thiết bị chưa phát được giọng đọc. Bạn có thể đọc câu mẫu rồi tự nói lại.';
+      }));
+    }
+    function interruptions(){
+      const box=detail('Luyện khi khách ngắt lời'),cards=el('div');
+      const draw=()=>{
+        const pool=lessons.slice(0,-1);cards.replaceChildren();
+        for(let i=0;i<2;i++){
+          const [l]=pool.splice(Math.floor(Math.random()*pool.length),1);
+          const hint=detail('Đối chiếu sau khi trả lời');hint.append(it('p',l.choices[l.right]),el('p',l.why));
+          cards.append(it('blockquote',l.guest),hint);
+        }
+      };
+      box.append(el('p','Trả lời hai khách rồi tự nói một câu để quay về điểm dừng đang giới thiệu.'),
+        button('Rút hai câu hỏi',draw),cards);return box;
+    }
+    function readerView(item,step){
+      reader.replaceChildren();const id=item.id,n=lessons.indexOf(item),old=legacy.get(id),data=read();
+      try{localStorage.setItem(cursorKey,JSON.stringify({id,step}));}catch{status.textContent='Thiết bị chưa lưu được vị trí đang học.';}
+      const card=el('article',null,'card hanoi-reader'),heading=el('h1',item.title);
+      card.append(el('p','Bài '+(n+1)+' / '+lessons.length+' · '+item.group,'muted'),heading);
+      const track=el('nav',null,'hanoi-steps');track.setAttribute('aria-label','Các bước của bài');
+      steps.forEach((name,i)=>{const a=link((i+1)+'. '+name,href(id,i));if(i===step)a.setAttribute('aria-current','step');track.append(a);});
+      card.append(track);const body=el('section',null,'hanoi-step-body');body.dataset.step=String(step+1);
+      if(step===0){
+        body.append(el('h2',item.goal),el('p',item.recall));
+        const list=el('dl');item.phrases.forEach(([phrase,meaning])=>list.append(it('dt',phrase),el('dd',meaning)));body.append(list);
+        const facts=window.HanoiHistory.filter(c=>c.stage===id);
+        if(facts.length){
+          const box=detail('Dữ kiện và nguồn tại điểm này');
+          facts.forEach(c=>{box.append(el('h4',c.title),el('p',c.fact));c.sources.forEach(([name,url])=>{const a=link(name,url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);});});body.append(box);
+        }
+      }else if(step===1){
+        body.append(el('h2','Nói theo từng ý'));
+        const audioStatus=el('p');audioStatus.setAttribute('role','status');
+        for(const [line,meaning] of item.model){
+          const phrase=el('div',null,'hanoi-model'),gloss=detail('Xem ý tiếng Việt');gloss.append(el('p',meaning));
+          phrase.append(it('blockquote',line),listen(line,audioStatus),gloss);body.append(phrase);
+        }
+        body.append(audioStatus,el('p','Lời chuyển sau phần này'),it('blockquote',item.bridge));
+      }else if(step===2){
+        body.append(el('h2','Khách hỏi'),it('blockquote',item.guest));
+        const answer=el('p');answer.setAttribute('role','status');body.append(listen(item.guest,answer));
+        item.choices.forEach((choice,i)=>{
+          const b=button(choice,()=>{answer.textContent=(i===item.right?'Đúng. ':'Thử lại. ')+item.why;});
+          b.classList.add('hanoi-choice');b.lang='it';body.append(b);
+        });
+        body.append(answer,el('h3','Đổi tình huống'),el('p',item.variation));
+      }else{
+        body.append(el('h2','Tự nói bằng lời của bạn'),el('p',item.output),el('p','Dàn ý: '+item.cues));
+        const list=el('ul');item.rubric.forEach(c=>list.append(el('li',c)));body.append(el('h3','Nghe lại và tự kiểm'),list);
+        if(id==='rehearsal')body.append(interruptions());
+        const label=el('label','Ghi lại một lỗi và câu đã sửa'),note=el('textarea');note.id='hanoi-note-'+id;label.htmlFor=note.id;
+        note.value=typeof data[id]?.note==='string'?data[id].note:'';note.rows=2;
+        note.addEventListener('input',()=>writeStage(id,{note:note.value}));body.append(label,note);
+        const grading=grades.get(id);grading.querySelector('summary').after(settingsHost);body.append(grading);
+        const more=detail('Luyện mở rộng và bài chính liên quan');
+        old.checks.forEach((text,i)=>{
+          const row=el('label',null,'hanoi-check'),check=el('input');check.type='checkbox';check.checked=data[id]?.checks?.[i]===true;
+          check.addEventListener('change',()=>{const stored=read()[id]?.checks;const checks=Array.isArray(stored)?[...stored]:[];checks[i]=check.checked;if(!writeStage(id,{checks}))check.checked=!check.checked;});
+          row.append(check,' '+text);more.append(row);
+        });
+        old.refs.forEach(number=>{const l=window.CURRICULUM.lessons.find(x=>x.number===number);if(l)more.append(link('I'+number+' · '+l.title,'#bai/I'+number,'hanoi-reference'));});body.append(more);
+      }
+      const footer=el('nav',null,'hanoi-footer');footer.setAttribute('aria-label','Điều hướng bài');
+      footer.append(link(step?'← Bước trước':'← Danh sách bài',step?href(id,step-1):base));
+      if(step<3)footer.append(link('Tiếp tục',href(id,step+1),'study-primary focus-cta'));
+      else footer.append(button(finished(data,id)?(n===lessons.length-1?'Về lộ trình':'Bài tiếp theo'):'Đã tự luyện · hoàn thành bài',()=>{
+        if(!finished(read(),id) && !writeStage(id,{spoken:true}))return;
+        const next=lessons[n+1];location.hash=next?href(next.id,0):base;
+      },'study-primary focus-cta'));
+      card.append(body,footer);reader.append(card);
+    }
+    renderRoute=(hash,focus=false)=>{
+      // Keep recordings and in-flight grades mounted while switching tour screens.
+      for(const container of [reader,diagnostic])if(!container.hidden)
+        container.querySelectorAll('[data-ai-task]').forEach(task=>task.dispatchEvent(new Event('tour-leave-task')));
+      for(const grading of grades.values())if(grading.parentElement!==bank)bank.append(grading);
+      bank.append(settingsHost);status.textContent='';
+      const [,view,arg,index]=hash.split('/');
+      const item=view==='hoc' && lessons.find(l=>l.id===arg);
+      const step=/^[1-4]$/.test(index)?Number(index)-1:0;
+      const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',atHome=!item&&!review&&!hist&&!test;
+      home.hidden=!atHome;reader.hidden=!item;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
+      plan.hidden=!review;history.hidden=!hist;
+      top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
+      if(atHome)homeView();
+      if(item)readerView(item,step);
+      if(hist && arg)study.openHistory(arg);
+      if(test){diagnostic.prepend(settingsHost);diagnostic.querySelector('#hanoi-entry-test').open=true;}
+      if(focus){
+        const active=item?reader:review?plan:hist?history:test?diagnostic:home;
+        const heading=active.querySelector('h1,h2,summary');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+        window.scrollTo(0,0);
+      }
+    };
+    renderRoute(hash);
+  }
+  window.HanoiRoadmap={show,route:(hash,focus)=>renderRoute?.(hash,focus),dispose:()=>{renderRoute=null;}};
 })();
