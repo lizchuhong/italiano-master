@@ -1,7 +1,8 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v62';
+const CACHE = PREFIX + 'v66';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
+  './studio.css?v=3', './studio.js?v=4', './course-expansions.js?v=1', './firenze.webp', './mau.webm',
   './patches/vocab-examples-batch-5.json',
   './patches/vocab-examples-batch-4.json',
   './patches/vocab-examples-batch-3.json',
@@ -9,7 +10,7 @@ const ASSETS = [
   './data/depth-extras.json', './data/answers-extra.json', './patches/vocab-examples-batch-1.json',
   './', './index.html', './curriculum.js?v=2', './italian-deep-practice.js?v=1',
   './study-style.css', './manifest.webmanifest', './icon.svg', './travel-atlas.js',
-  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=27', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=4', './italian-ai-grader.js?v=6', './italian-ai-grader.css?v=4', './hanoi-history.js?v=2', './hanoi-study.js?v=2', './hanoi-lessons.js?v=2', './hanoi-talks.js?v=1', './hanoi-roadmap.js?v=7', './guided-flow.js?v=39',
+  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=28', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=4', './italian-ai-grader.js?v=7', './italian-ai-grader.css?v=4', './hanoi-history.js?v=2', './hanoi-study.js?v=2', './hanoi-lessons.js?v=2', './hanoi-talks.js?v=1', './hanoi-roadmap.js?v=7', './guided-flow.js?v=41',
   './daily-review.js?v=4',
   './italian-tour-day.js?v=23', './italian-pronunciation.js?v=25',
   './italian-study-lessons.js?v=23',

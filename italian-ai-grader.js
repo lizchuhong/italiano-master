@@ -7,6 +7,7 @@
   const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent';
   const MAX_AUDIO = 8 * 1024 * 1024;
   let apiKey = '', activeRequest = null;
+  const maxText = 100000;
   const cleanups = new Set();
   const el = (tag, text, cls) => { const e = document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; };
   const button = text => { const e=el('button',text,'secondary');e.type='button';return e; };
@@ -253,7 +254,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     task.criteria.forEach(c=>rubric.append(el('p',c)));rubric.append(el('p','0: chưa đáp ứng; 1: thiếu nhiều, khó hiểu; 2: đáp ứng một phần, còn lỗi lớn; 3: phần lớn đáp ứng, lỗi nhỏ; 4: đáp ứng rõ trong bài nộp. Không chấm khả năng chưa quan sát được.'));box.append(rubric);
     const modeLabel=el('label','Loại bài nộp'),mode=el('select');mode.id='ai-mode-'+id;modeLabel.htmlFor=mode.id;
     [['audio','Bài nói · ghi âm / tải âm thanh'],['text','Bài viết · chỉ chấm nội dung viết']].forEach(([v,t])=>{const o=el('option',t);o.value=v;mode.append(o);});mode.value=record.mode;
-    const textLabel=el('label','Bài viết tiếng Ý'),text=el('textarea');text.id='ai-text-'+id;textLabel.htmlFor=text.id;text.maxLength=6000;text.value=record.text;
+    const textLabel=el('label','Bài viết tiếng Ý'),text=el('textarea');text.id='ai-text-'+id;textLabel.htmlFor=text.id;text.maxLength=maxText;text.value=record.text;
     const audioBox=el('div'),uploadLabel=el('label','Chọn âm thanh · tối đa 8 MB / 3 phút'),upload=el('input');upload.type='file';upload.accept='audio/*,.webm,.weba';upload.id='ai-file-'+id;uploadLabel.htmlFor=upload.id;
     const start=button('Ghi âm'),stop=button('Dừng ghi âm');stop.disabled=true;
     const preview=el('audio');preview.controls=true;preview.preload='metadata';preview.hidden=true;
@@ -319,7 +320,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
       if(activeRequest){status.textContent='Một bài đang được chấm. Chờ kết quả trước khi gửi bài khác.';return;}
       if(!apiKey){status.textContent='Mở “Kết nối AI miễn phí” và nhập khóa Free Tier.';document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
       if(!consent.checked){status.textContent='Đọc và xác nhận việc gửi bài tới Google trước khi chấm.';return;}
-      if(record.mode==='text'&&(!record.text.trim()||record.text.length>6000)){status.textContent='Nhập bài viết, tối đa 6.000 ký tự.';return;}
+      if(record.mode==='text'&&(!record.text.trim()||record.text.length>maxText)){status.textContent='Nhập bài viết, tối đa 100.000 ký tự.';return;}
       if(record.mode==='audio'&&!audio){status.textContent='Chọn hoặc ghi âm bài nói. Không dùng ghi chú thay cho âm thanh.';return;}
       submit.textContent='Gửi AI chấm';
       const currentRevision=revision,controller=new AbortController();activeRequest=controller;busy=true;form.disabled=true;
@@ -346,5 +347,20 @@ Do not fact-check history using memory. Mark historical claims as needing source
     draw();
   }
   function outcome(id) {const r=read(id);if(r.version!==VERSION||!r.result)return null;try{return validate(r.result,r.mode,r.text||'',true);}catch{return null;}}
-  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose};
+  async function gradeStudio(task, kind, text, blob, consent) {
+    if (!consent || !apiKey) throw Error('Hãy nhập khóa Free Tier trong Hướng dẫn và xác nhận gửi bài.');
+    if (activeRequest) throw Error('Một bài đang được chấm. Hãy chờ kết quả.');
+    if (kind === 'text' && (!text.trim() || text.length > maxText)) throw Error('Nhập từ 1 đến 100.000 ký tự.');
+    const controller = new AbortController();
+    activeRequest = controller;
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    try {
+      const audio = kind === 'audio' ? await audioPayload(blob) : null;
+      return await request(task, kind, text, audio, controller.signal);
+    } finally {
+      clearTimeout(timeout);
+      if (activeRequest === controller) activeRequest = null;
+    }
+  }
+  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose,gradeStudio,hasKey:()=>Boolean(apiKey),audioPayload};
 })();

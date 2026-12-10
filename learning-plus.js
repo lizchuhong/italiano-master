@@ -410,7 +410,7 @@ function capstones() {
   }
 }
 function backup(){
- page('<h2>Trung tâm dữ liệu học & sao lưu</h2>'+panel('Dữ liệu hiện lưu trên thiết bị','<p>Bài làm từng câu, ghi chú cũ, trạng thái học, quiz, thẻ ôn và minh chứng dự án đều nằm trong dữ liệu JSON của app. Không có máy chủ đồng bộ hoặc chấm AI.</p><p><strong>Không xóa bộ nhớ trình duyệt hay gỡ PWA khi chưa có bản sao lưu.</strong></p><p>Để chuyển sang máy khác: Xuất JSON ở thiết bị cũ → chuyển file bằng kênh bạn tin cậy → nhập qua Tiến độ ở máy mới. File có thể chứa thông tin riêng tư.</p>'));
+ page('<h2>Trung tâm dữ liệu học & sao lưu</h2>'+panel('Dữ liệu hiện lưu trên thiết bị','<p>Bài làm từng câu, ghi chú cũ, trạng thái học, quiz, thẻ ôn và minh chứng dự án đều nằm trong dữ liệu JSON của app. Khóa chính lưu trên trình duyệt. Sổ thực hành mới, bản ghi và điểm City tour được lưu riêng trên thiết bị. Muốn chấm bằng AI, mở Luyện viết hoặc Luyện nói và chọn Gemini.</p><p><strong>Không xóa bộ nhớ trình duyệt hay gỡ PWA khi chưa có bản sao lưu.</strong></p><p>Để chuyển sang máy khác: Xuất JSON ở thiết bị cũ → chuyển file bằng kênh bạn tin cậy → nhập qua Tiến độ ở máy mới. File có thể chứa thông tin riêng tư.</p>'));
  const target=qs('.lp-page');target.append(button('Tải bản sao lưu JSON',()=>exportData()),button('Mở Tiến độ để nhập JSON',()=>progressView(),'secondary'));
  const date=state.lpBackupReminder||'';const p=document.createElement('p');p.className='lp-muted';p.textContent='Lần nhắc sao lưu gần nhất: '+(date||'chưa có');target.append(p);target.append(button('Đánh dấu đã sao lưu hôm nay',()=>{state.lpBackupReminder=today();sync();p.textContent='Đã ghi nhận hôm nay: '+today()},'secondary'));
 }

@@ -253,7 +253,8 @@
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
     const practiceLinks = node('div', 'focus-sheet-links');
     practiceLinks.append(link('City tour Hà Nội 30/12', '#tour-ha-noi-3012', 'focus-sheet-link'),
-      link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'));
+      link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'),
+      link('Sổ luyện viết cá nhân', '#viet', 'focus-sheet-link'));
     shell.append(course, card, practiceLinks, catalog(n));
     root.append(shell);
   }
@@ -885,7 +886,7 @@
       const panel = node('section', 'focus-home');
       panel.append(node('h1', '', 'Luyện viết đoạn'),
         node('p', '', 'Viết một đoạn tự do hoặc thử giới thiệu mình với đoàn khách Ý. Khi bạn dừng gõ, góp ý cho từng câu sẽ hiện bên dưới.'),
-        window.StudyAnswers.freeWriting());
+        window.StudyAnswers.freeWriting(), link('Mở sổ viết ngắn và dài', '#viet', 'focus-sheet-link'));
       root.append(panel);
     },
     '#danh-muc': showHome,
@@ -903,6 +904,23 @@
   }
   function showRoute(focus) {
     const hash = location.hash;
+    const studio = !hash || window.Studio.matches(hash);
+    document.body.classList.toggle('in-studio', studio);
+    window.Studio.leave();
+    window.Studio.markNav(hash);
+    if(studio){
+      window.HanoiRoadmap.dispose();
+      window.ItalianPronunciation.dispose();
+      window.ItalianAIGrader.dispose();
+      window.speechSynthesis?.cancel();
+      if(moreSheet.open) moreSheet.close();
+      root.className='';
+      root.replaceChildren();
+      window.Studio.show(hash);
+      window.scrollTo(0,0);
+      if(focus){const h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+      return;
+    }
     const hanoi=hash==='#tour-ha-noi-3012' || hash.startsWith('#tour-ha-noi-3012/');
     if(hanoi && root.querySelector('.hanoi-course')){
       window.speechSynthesis?.cancel();
@@ -954,7 +972,7 @@
   }
   function header() {
     const bar = node('div', 'study-header-inner focus-header');
-    const brand = link('', '#lo-trinh', 'study-brand');
+    const brand = link('', '#studio', 'study-brand');
     const mark = node('span', 'study-brand-mark', 'it');
     mark.setAttribute('aria-hidden', 'true');
     brand.append(mark, node('strong', '', 'Italiano Master'));
@@ -984,7 +1002,7 @@
     top.append(title, button('Đóng', () => moreSheet.close(), 'secondary'));
     const menu = node('div', 'focus-sheet-links');
     for (const [name, href] of [
-      ['Luyện viết đoạn', '#luyen-viet'],
+      ['Góc học tập', '#studio'], ['Sổ bài đã nộp', '#nhat-ky'], ['Luyện viết đoạn', '#luyen-viet'], ['Sổ luyện viết cá nhân', '#viet'],
       ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
       ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],
       ['Sao lưu và khôi phục', '#sao-luu'], ['Kế hoạch và phương pháp', '#ke-hoach'],
@@ -1029,6 +1047,7 @@
     } catch { /* Device storage can be disabled. */ }
   });
   header();
+  window.Studio.navigation();
   window.addEventListener('hashchange', () => showRoute(true));
   showRoute(false);
 })();

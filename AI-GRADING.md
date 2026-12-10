@@ -2,6 +2,8 @@
 
 Open `#tour-ha-noi-3012`. The entry test and all nine tour stages now accept Italian text or an audio recording. The original course state is unchanged. Multiple-choice questions remain locally scored against their answer key; the removed self-ratings are never used as AI scores.
 
+The personal studio uses the same validated Gemini transport for writing and speech. Its submission history is independent of the Hanoi roadmap. Studio audio is saved in IndexedDB on this device.
+
 ## Personal setup (free-tier account required)
 
 1. Open https://aistudio.google.com/apikey and create a key in a project with the **Free Tier** available and **no linked billing account**. Some accounts may need provider verification. If the free tier is unavailable, stop; do not enable paid billing for this feature.
