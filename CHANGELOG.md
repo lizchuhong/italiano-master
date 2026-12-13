@@ -1,5 +1,11 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-13 · Học kiến thức trước khi dẫn tour · v70
+
+- Người học cần đủ lời để tự thuyết minh 15 phút tại mỗi điểm. Bản cũ chỉ có khoảng 580–648 từ mẫu mỗi điểm. [Bài học mới và hướng dẫn kiểm tra](docs/BAN-GIAO.md) đặt kiến thức tiếng Việt trước lời dẫn Ý và lượt tự nói. Bổ sung 50 phần, 10 chuyện mở rộng, câu tự ôn và nguồn tra cứu theo phần.
+- Bài chính có ít nhất 1.500 từ tại từng điểm, có chuyện bổ sung để đạt ít nhất 1.800 từ. Người học chỉnh tốc độ để ước lượng, đánh dấu phần đã học riêng với thời gian tự nói. Ngày 13 học trước rồi mới nói. Giữ nguyên giờ, ngày và mốc tổng duyệt.
+- Bản đầu của trình đọc đã qua 158 ca Node, kiểm tra 9 chặng, lịch 18 ngày ở 390 và 1280 px, tour-reader, audit T1–T5, pages-smoke và gemini-device. Môi trường ngắt trước khi phát hành. Sau khi dựng lại và bổ sung chuyện mở rộng, đã kiểm tra cú pháp, nội dung, tham chiếu nguồn, phiên bản cache và mô phỏng 18 ngày cùng 50 phần trên JavaScript. Cần chạy lại bộ Chromium đầy đủ cho bản cuối.
+
 ## 2026-12-13 · Liên kết lịch khi mất mạng
 
 Trên Pages v68, cả 11 tệp đã đối chiếu trùng với bản kiểm thử. Các bài thử ẩn danh và lịch 18 ngày đạt ở URL gốc. Với dấu phiên bản trong URL, việc tải lại ngoại tuyến có thể thất bại khi liên kết chưa được lưu trước đó. Cache v69 dùng bản HTML của trang gốc cho các điều hướng của app và giữ nguyên tham số phiên bản của tài nguyên. Ca hồi quy kiểm tra thẻ 30/12 với hai URL mới ngay khi đã ngắt mạng.

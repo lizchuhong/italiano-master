@@ -25,9 +25,9 @@
       phase:'Tại điểm '+(day-13)+'/10', title:stop.title, duration:'85 phút', stop, stage:stop.stage,
       goal:window.HanoiWorkshops[stop.id].title.split(' · ')[1]+'.',
       sessions:[
-        ['06:35–06:55','5 phút nhớ lại buổi trước, 5 phút học ba cụm từ, 10 phút nghe và nói lại lời mở.'],
-        ['20:00–20:40','12 phút đọc ba câu chuyện, 3 phút kể ý đầu, 9 phút nối ba ý, 16 phút đáp khách và luyện câu chuyển.'],
-        ['20:50–21:15','Tự dẫn đủ 15 phút không đọc mẫu. Nghe lại 2 phút, dành 8 phút ghi một lỗi, sửa và nói lại.']
+        ['06:35–06:55','Đọc 5 phần kiến thức tiếng Việt, mỗi phần 3 phút. Dành 5 phút nghe và nhắc lại 5 câu tiếng Ý.'],
+        ['20:00–20:40','20 phút đọc và nghe lời dẫn theo phần. Dành 10 phút tự nhớ 5 ý, 10 phút tập đáp khách và nối ý.'],
+        ['20:50–21:15','Tự dẫn 15 phút từ dàn ý. Nghe lại 2 phút, dành 8 phút ghi một lỗi, sửa và nói lại.']
       ]
     };
     if(day>=24 && day<=26){
@@ -40,11 +40,11 @@
         ]};
     }
     return {
-      13:{phase:'Khởi động', title:'Thử nói tại Văn Miếu',duration:'20 phút tối nay',stage:'literature',
-        goal:'Bấm giờ và nói 3 phút không nhìn mẫu. Dẫn khách từ cổng vào sân, giải thích một chi tiết rồi hỏi khách.',
-        sessions:[['3 phút','Tự nói bằng ba từ khóa “cổng · sân · người thầy”. Chưa cần xem lời mẫu.'],
-          ['10 phút','Mở phần đối chiếu bên dưới. Nghe câu mở, chọn một chi tiết còn thiếu rồi thử đáp khách.'],
-          ['7 phút','Nói lại 3 phút, nghe lại một đoạn ngắn rồi lưu câu muốn sửa cho ngày mai.']]},
+      13:{phase:'Khởi động', title:'Học Văn Miếu từ đầu',duration:'20 phút',stage:'literature',
+        goal:'Hôm nay chỉ cần học phần 1. Hiểu vì sao có Văn Miếu, nghe lời dẫn rồi kể lại trong 3 phút.',
+        sessions:[['8 phút','Đọc phần 1 bằng tiếng Việt. Nhớ người lập đền, người được thờ và sự khác nhau giữa đền với trường.'],
+          ['9 phút','Nghe câu dễ nhớ, mở “Lời dẫn Ý”, đọc theo từng đoạn rồi chọn “Tự nhớ” để thử trả lời.'],
+          ['3 phút','Gấp mẫu và tự kể từ cổng vào sân. Ghi lại điều còn vấp để sửa ngày mai.']]},
       27:{phase:'Tổng duyệt',title:'Dẫn thử đủ 10 điểm',duration:'150 phút nói + nghỉ và hỏi đáp',stage:'rehearsal',
         goal:'Dành thêm ít nhất 65 phút ngoài lịch học thường ngày. Bấm giờ riêng từng điểm, tạm dừng khi khách nói hoặc khi nghỉ.',
         sessions:[['Lượt 1 · 45 phút','Mở tour rồi dẫn Văn Miếu, Quốc Tử Giám và Ba Đình.'],
@@ -159,8 +159,13 @@
       label.append(input,copy);tasks.append(label);
     });
     tasks.append(progress);
-    if(stop || item.group)tasks.append(el('small','Mục tiêu 70% nghe nói · 20% từ và ý · 10% sửa câu. Nếu chỉ có 20 phút, thử một ý, đáp một khách rồi nói lại.'));
-    page.append(nav,all,headline,tasks);
+    if(item.group)tasks.append(el('small','Mục tiêu 70% nghe nói · 20% từ và ý · 10% sửa câu. Nếu chỉ có 20 phút, thử một ý, đáp một khách rồi nói lại.'));
+    page.append(nav,all,headline);
+    if(day===13||stop){
+      page.append(window.HanoiReader(stop||stops[0],api,day===13));
+      tasks.prepend(el('h2','Lịch buổi học'));
+    }
+    page.append(tasks);
     if(!arg)all.open=true;
     const shortcuts=el('div',null,'hn-shortcuts');
     function jump(label,selector){
@@ -174,13 +179,13 @@
         section.scrollIntoView({block:'start'});
       }));
     }
-    if(stop)jump('Ba câu chuyện','.hn-panel');
+    if(day===13||stop)jump('Học trước','.hn-learn');
     if(day===13)jump('Thử nói 3 phút','.hanoi-clock');
     if(stop||day===27)jump('Bấm giờ','.hanoi-clock');
     if(day===30)jump('Tra 10 điểm','.hn-stops');
     if(item.group||day===27)jump('Khách hỏi','.hn-deck');
     if(day!==30)jump('Ghi âm và sửa câu','.hn-notes');
-    if(day===13)jump('Đối chiếu','details.hn-panel');
+    if(stop)jump('Lịch buổi học','.hn-sessions');
     headline.append(shortcuts);
     const panel=(title,cls='')=>{
       const box=el('section',null,'hn-panel '+cls);
@@ -234,7 +239,7 @@
       response(guest,g.guest,g.hint,g.short,g.full);box.append(guest);
       const bridge=detail(s===stops.at(-1)?'Khép lại hành trình':'Chuyển sang điểm tiếp theo');
       audio(bridge,g.bridge);box.append(bridge);
-      if(compact)box.append(link('Ôn đủ 5 ý · '+s.title,path(stopDay(s.id)),'hn-more'));
+      if(compact)box.append(link('Học 5 phần và đọc lời dẫn · '+s.title,path(stopDay(s.id)),'hn-more'));
     }
     function deck(group) {
       const box=panel('Khi khách ngắt lời','hn-deck');
@@ -271,7 +276,7 @@
       const match=detail('Sau lượt thử · đối chiếu Văn Miếu');
       match.className='hn-panel';guide(stops[0],match,true);page.append(match);
     }else if(stop){
-      guide(stop,panel('Mở lời và kể chuyện tại điểm'));
+      guide(stop,panel('Ôn thêm · từ vựng và chuyện kể ngắn'));
       page.append(speakingPractice([stop],null,'daily'));
     }else if(item.group){
       routeCards(item.group);deck(item.group);

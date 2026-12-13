@@ -64,3 +64,44 @@ body[data-academy] .hn-shortcuts button.secondary {font-size:.89rem;min-height:4
 body[data-academy] .hn-shortcuts button.secondary:first-child {background:#ffdfa1;color:#1b3c2e;border-color:#ffdfa1}
 body[data-academy] .hn-shortcuts button.secondary:hover {background:#fff3d9;color:#143925}
 .hn-day .hn-panel,.hn-day .hanoi-clock {scroll-margin-top:20px}
+
+/* Reading before rehearsal */
+.hn-day .hn-learn {background:#fff;border:1px solid #d6e0d8;padding:18px 22px;border-radius:0 0 16px 16px;scroll-margin-top:12px;min-width:0}
+.hn-day .hn-learn+.hn-sessions {border-radius:14px;margin-top:16px;padding-top:10px}
+.hn-learn-top,.hn-turn,.hn-pace {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hn-day .hn-learn-top h2 {margin:0;color:#184934;font-size:1.2rem}
+.hn-learn-top span {font-size:.9rem;font-weight:650;color:#28654b}
+body[data-academy] .hn-learn select {display:block;border-radius:9px;background:#fff;color:#17452f;border:1px solid #abc3b6;padding:9px 8px;font:inherit;font-weight:600;max-width:100%;width:100%;min-height:44px;text-overflow:ellipsis}
+.hn-learn>select {margin:12px 0}
+.hn-modes {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#edf3ec;border-radius:12px;padding:4px}
+body[data-academy] .hn-modes button.secondary {margin:0;background:transparent;color:#28563f;border:none;box-shadow:none;min-height:42px;padding:5px 2px;border-radius:9px;font-size:.94rem;font-weight:650}
+body[data-academy] .hn-modes button[aria-pressed="true"],body[data-academy] .hn-learn .hn-next {background:#18553e;color:white}
+.hn-content {font-size:1.04rem;line-height:1.7;color:#213d31}
+.hn-day .hn-learn .hn-anchor {padding:14px 16px;background:#f6f6ed;border-radius:12px}
+.hn-anchor b {color:#856321;font-size:.9rem}
+.hn-day .hn-anchor blockquote {margin:4px 0 7px;padding:0;border:0;font-size:1.15rem;font-weight:650}
+.hn-day .hn-anchor p {margin:4px 0 0}
+.hn-day .hn-learn .secondary {margin:6px 7px 6px 0;padding:7px 12px;min-height:42px;font-size:.94rem}
+.hn-day .hn-learn .hn-cite {margin-bottom:2px}
+.hn-day .hn-learn details p {margin:0 0 12px}
+.hn-day .hn-learn details {background:#f6f8f4;padding:2px 12px}
+.hn-para {border-bottom:1px solid #dcded5;padding:12px 0}
+.hn-day .hn-para p {margin:0 0 6px}
+.hn-turn {margin:16px 0}
+.hn-day .hn-pace {padding-top:15px;border-top:1px solid #d6e0d8;color:#30513e;font-size:.95rem}
+body[data-academy] .hn-pace select {width:auto}
+.hn-day .hn-pace p {font-size:.91rem;line-height:1.5;margin:0}
+.hn-day .hn-sessions h2 {padding:6px 0 0;margin-bottom:2px}
+.hn-day .hn-learn .hn-bonus {background:#fff4da;scroll-margin-top:12px}
+.hn-day .hn-learn .hn-bonus-para {margin:9px 0;padding-top:13px;border-top:1px solid #e6d6b5}
+.hn-day .hn-learn .hn-bonus-para p {margin:0}
+.hn-day .hn-pace b,.hn-day .hn-pace span {width:100%}
+body[data-academy] .hn-day .hn-pace .secondary {max-width:100%;white-space:normal;margin:3px 0;text-align:left}
+@media(max-width:540px){
+  .hn-day .hn-learn {padding:14px}
+  body[data-academy] .hn-modes button.secondary {font-size:.86rem}
+  .hn-day .hn-learn-top h2 {font-size:1.07rem}
+  .hn-learn-top span {font-size:.84rem}
+  .hn-day .hn-content {font-size:1rem}
+  .hn-day .hn-turn button {width:100%;margin:0}
+}

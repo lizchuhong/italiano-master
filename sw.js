@@ -1,8 +1,8 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v69';
+const CACHE = PREFIX + 'v70';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
-  './hanoi-calendar.css?v=1', './hanoi-workshops.js?v=2', './hanoi-calendar.js?v=1',
+  './hanoi-calendar.css?v=2', './hanoi-workshops.js?v=2', './hanoi-guides.js?v=1', './hanoi-reader.js?v=1', './hanoi-calendar.js?v=2',
   './studio.css?v=3', './studio.js?v=6', './course-expansions.js?v=1', './firenze.webp', './mau.webm',
   './patches/vocab-examples-batch-5.json',
   './patches/vocab-examples-batch-4.json',
@@ -11,7 +11,7 @@ const ASSETS = [
   './data/depth-extras.json', './data/answers-extra.json', './patches/vocab-examples-batch-1.json',
   './', './index.html', './curriculum.js?v=2', './italian-deep-practice.js?v=1',
   './study-style.css', './manifest.webmanifest', './icon.svg', './travel-atlas.js',
-  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=28', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=5', './italian-ai-grader.js?v=8', './italian-ai-grader.css?v=5', './hanoi-history.js?v=4', './hanoi-study.js?v=2', './hanoi-lessons.js?v=2', './hanoi-talks.js?v=2', './hanoi-roadmap.js?v=9', './guided-flow.js?v=42',
+  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=28', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=5', './italian-ai-grader.js?v=8', './italian-ai-grader.css?v=5', './hanoi-history.js?v=5', './hanoi-study.js?v=2', './hanoi-lessons.js?v=2', './hanoi-talks.js?v=2', './hanoi-roadmap.js?v=10', './guided-flow.js?v=42',
   './daily-review.js?v=4',
   './italian-tour-day.js?v=23', './italian-pronunciation.js?v=25',
   './italian-study-lessons.js?v=23',

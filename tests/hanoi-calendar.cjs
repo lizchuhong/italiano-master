@@ -2,6 +2,9 @@
 const assert = require('node:assert/strict');
 const {chromium}=require('playwright');
 const talks=require('../hanoi-talks.js');
+const guides=require('../hanoi-guides.js');
+const sources=require('../hanoi-history.js');
+const wordCount=parts=>parts.flatMap(p=>p.paras).join(' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
 const workshops=require('../hanoi-workshops.js');
 const root=process.argv[2] || 'http://127.0.0.1:8000/';
 const tour='italiano-hanoi-tour-20261230-v1';
@@ -9,6 +12,19 @@ const url=day=>root+'#tour-ha-noi-3012/lich/'+day;
 
 async function run(){
   for(const s of talks){
+    const parts=guides[s.id];
+    assert.equal(parts.length,5);
+    assert(wordCount(parts)>=1500,s.id+' under 15 min at 100 words/min');
+    const extra=parts.filter(p=>p.extra).map(p=>p.extra);
+    assert.equal(extra.length,1);
+    assert(extra[0].vi && extra[0].title && wordCount([...parts,...extra])>=1800);
+    const paragraphs=[...parts,...extra].flatMap(p=>p.paras);
+    assert.equal(new Set(paragraphs).size,paragraphs.length);
+    for(const p of parts){
+      assert(p.title && p.vi.length>120 && p.question.includes('?') && p.anchor && p.meaning && p.sources.length);
+      assert(wordCount([p])>=240 && !p.paras.some(t=>/@[bw]\d|undefined/.test(t)));
+      for(const key of p.sources)assert.match(sources[key][2],/^https:\/\//);
+    }
     const w=workshops[s.id];
     assert.equal(s.guide.words.length,3);
     assert.equal(s.guide.titles.length,3);
@@ -55,6 +71,37 @@ async function run(){
         await day.getByRole('button',{name:'Lưu lượt tự bấm giờ'}).click();
       };
       assert.equal(await day.locator('.hn-list a').count(),18);
+      const study=day.locator('.hn-learn'),tabs=study.locator('.hn-modes button');
+      const chapter=study.locator('select').first();
+      assert.equal(await study.locator('.hn-fact').innerText(),guides.temple[0].vi);
+      assert(await day.evaluate(n=>n.querySelector('.hn-learn').compareDocumentPosition(n.querySelector('.hanoi-clock')) & Node.DOCUMENT_POSITION_FOLLOWING));
+      await study.locator('.hn-anchor button').click();
+      await study.locator('.hn-next').click();
+      assert.equal(await study.locator('.hn-para p').first().innerText(),guides.temple[0].paras[0]);
+      await study.getByText('Đọc liền cả 5 phần').click();
+      assert.deepEqual(await study.locator('.hn-para p').allTextContents(),guides.temple.flatMap(p=>p.paras));
+      await tabs.nth(2).click();
+      assert(!(await study.locator('.hn-fact').isVisible()));
+      assert.equal(await study.locator('h3').innerText(),guides.temple[0].question);
+      await study.getByText('Xem lại kiến thức và câu mẫu').click();
+      assert(await study.locator('.hn-fact').isVisible());
+      await study.getByText('Đánh dấu đã học').click();
+      assert.equal((await read()).study.temple.done[0],true);
+      assert(!(await read()).calendar?.trialStops);
+      await study.getByText('Học phần 2 →').click();
+      await study.locator('.hn-pace select').selectOption('120');
+      assert.match(await study.locator('.hn-pace p').innerText(),/thiếu khoảng 274 từ/);
+      await page.reload();
+      assert.equal(await chapter.inputValue(),'1');
+      assert.match(await study.locator('.hn-learn-top').innerText(),/1\/5/);
+      assert.equal(await study.locator('.hn-pace select').inputValue(),'120');
+      await study.locator('.hn-pace button').click();
+      assert.equal(await chapter.inputValue(),'3');
+      assert.equal(await study.locator('.hn-bonus[open] .hn-bonus-fact').innerText(),guides.temple[3].extra.vi);
+      await tabs.nth(1).click();
+      assert(await study.locator('.hn-bonus[open] .hn-bonus-para').first().isVisible());
+      await study.locator('.hn-pace select').selectOption('100');
+      await chapter.selectOption('0');
       await checkAll();
       await day.locator('#hn-daily-note').fill('ripetere');
       await day.getByRole('button',{name:'Thử nói 3 phút',exact:true}).click();
@@ -75,6 +122,20 @@ async function run(){
       for(const [i,s] of talks.entries()){
         if(i)await show(14+i);
         assert.equal(await day.locator('h1').innerText(),s.title);
+        const parts=guides[s.id];
+        assert.equal(await chapter.locator('option').count(),5);
+        assert.equal(await study.locator('.hn-fact').innerText(),parts[0].vi);
+        assert.match(await study.locator('.hn-pace strong').innerText(),/≈ 1[56] phút/);
+        await chapter.selectOption('4');
+        assert.equal(await study.locator('.hn-fact').innerText(),parts[4].vi);
+        assert.equal(await study.locator('.hn-anchor blockquote').innerText(),parts[4].anchor);
+        assert.deepEqual(await study.locator('.hn-cite').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),parts[4].sources.map(k=>sources[k][2]));
+        await tabs.nth(1).click();
+        await study.getByText('Đọc liền cả 5 phần').click();
+        assert.deepEqual(await study.locator('.hn-para p').allTextContents(),parts.flatMap(p=>p.paras));
+        assert.deepEqual(await study.locator('.hn-bonus[open] .hn-bonus-para p').allTextContents(),parts.find(p=>p.extra).extra.paras);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow reading '+s.id);
+        await tabs.nth(0).click();
         assert.equal(await day.locator('.hn-story a').count(),3);
         assert.equal(await day.locator('dt').count(),3);
         assert.equal(await day.locator('.hanoi-speaking-block').count(),5);
@@ -127,11 +188,15 @@ async function run(){
       offlineLink.pathname+='index.html';
       await page.goto(offlineLink.href);
       assert.equal(await day.locator('.hn-pocket').count(),10);
+      await show(23);await page.reload();
+      assert.equal(await study.locator('.hn-fact').innerText(),guides['ngoc-son'][4].vi);
+      await tabs.nth(1).click();
+      assert.equal(await study.locator('.hn-para p').last().innerText(),guides['ngoc-son'][4].paras.at(-1));
       await show(27);assert.match(await day.locator('.hanoi-speaking').innerText(),/150\/150/);
       assert.equal(await page.evaluate(()=>localStorage.getItem('italiano-intensive-2026-v1')),original);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log('PASS '+width+'px · Vietnam date · 18 sessions · stories and sources · 3/15/150 minutes · rehearsal isolation · offline pocket guide');
+      console.log('PASS '+width+'px · Vietnam date · 18 sessions · 50 chapters · recall and reading pace · stories and sources · 3/15/150 minutes · rehearsal isolation · offline pocket guide');
     }
   } finally {await browser.close();}
 }

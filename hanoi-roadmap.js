@@ -182,7 +182,12 @@
           const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
           const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
         }));
-      home.append(header,window.HanoiCalendar.banner(),card,menu,links,schedule);
+      const guides=detail('Học kiến thức trước khi nói · 10 địa điểm');
+      guides.className='card hn-guides-index';
+      for(const s of window.HanoiTalks){
+        guides.append(link(s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
+      }
+      home.append(header,window.HanoiCalendar.banner(),guides,card,menu,links,schedule);
     }
     function listen(text,status){
       return button('Nghe tiếng Ý',()=>window.say(text,.85,()=>{
@@ -230,9 +235,12 @@
           area.append(el('h4',stop.title));
           if(run){
             const cues=detail('Gợi nhớ khi bí ý');
-            cues.append(el('p',stop.blocks.map(b=>b.title).join(' · ')));area.append(cues);
+            cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.title).join(' · ')));area.append(cues);
           }
         }else{
+          const outline=detail('Dàn ý 5 phần đã học');
+          window.HanoiGuides[stop.id].forEach((p,i)=>outline.append(el('p',(i+1)+'. '+p.title)));
+          area.append(outline);
           area.append(el('h4',stop.title),el('p','Tập một ý trong 3 phút. Khi đã quen, nối ba ý thành 9 phút. Lượt cuối tự dẫn cả năm ý từ đầu, đủ ít nhất 15 phút ở riêng điểm này.'));
           const sources=detail('Gợi nhớ lịch sử và xem nguồn');
           for(const key of stop.sources){
@@ -240,7 +248,7 @@
             const ref=link(name,url);ref.target='_blank';ref.rel='noopener noreferrer';
             sources.append(el('p',fact),ref);
           }
-          area.append(sources,el('p','Mỗi ý gồm ba lượt bạn nói khoảng một phút: kể lại bằng lời của mình, triển khai tình huống rồi trả lời khách và chuyển ý. Mở mẫu khi cần lấy từ hoặc ý.'));
+          area.append(sources,el('p','Có thể kể theo dàn ý đã học ở trên. Muốn luyện thêm, chọn một bài tập bên dưới, kể lại, triển khai tình huống rồi đáp khách.'));
           stop.blocks.forEach((block,i)=>{
             const panel=detail((i*3)+'–'+((i+1)*3)+' phút · '+block.title);
             panel.className='hanoi-speaking-block';panel.open=i===0;
@@ -300,7 +308,7 @@
         if(mode==='reader'){
           const cal=window.HanoiCalendar;
           box.querySelector('.hn-more')?.remove();
-          box.insertBefore(link('Học 3 câu chuyện và lời chuyển · '+stop.title,cal.path(cal.stopDay(stop.id)),'hn-more'),area);
+          box.insertBefore(link('Học kiến thức và đọc 5 phần lời dẫn · '+stop.title,cal.path(cal.stopDay(stop.id)),'hn-more'),area);
         }
         paint();showResult();
       }
@@ -333,7 +341,11 @@
       steps.forEach((name,i)=>{const a=link((i+1)+'. '+name,href(id,i));if(i===step)a.setAttribute('aria-current','step');track.append(a);});
       card.append(track);const body=el('section',null,'hanoi-step-body');body.dataset.step=String(step+1);
       if(step===0){
-        body.append(el('h2',item.goal),el('p',item.recall));
+        body.append(el('h2',item.goal));
+        for(const s of stopsFor(id)){
+          body.append(link('Học kiến thức và nghe lời dẫn · '+s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
+        }
+        body.append(el('p',item.recall));
         const list=el('dl');item.phrases.forEach(([phrase,meaning])=>list.append(it('dt',phrase),el('dd',meaning)));body.append(list);
         const facts=window.HanoiHistory.filter(c=>c.stage===id);
         if(facts.length){

@@ -23,12 +23,15 @@ Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi
 
 | Ngày | Nội dung |
 | --- | --- |
-| 13/12 | Nói thử 3 phút ở Văn Miếu, đối chiếu, sửa câu. |
-| 14–23/12 | Mỗi ngày một điểm, theo thứ tự trong `HanoiTalks`. Sáng 20 phút, tối 40 phút và 25 phút. Nghe lời mở, kể ngắn, học ba câu chuyện, thử đáp khách rồi tự nói 5 ý trong 15 phút. |
+| 13/12 | Học phần 1 Văn Miếu bằng tiếng Việt trong 8 phút, nghe và đọc 9 phút, cuối buổi tự nói 3 phút. |
+| 14–23/12 | Mỗi ngày một điểm, theo thứ tự trong `HanoiTalks`. Sáng 20 phút, tối 40 phút và 25 phút. Học nền tiếng Việt, nhắc câu chủ chốt, đọc và nghe 5 phần tiếng Ý, tự nhớ ý, đáp khách rồi tự dẫn 15 phút. |
 | 24–26/12 | Ôn theo ba nhóm 3, 3 và 4 điểm. Luyện câu hỏi rút ngẫu nhiên không lặp cho đến hết nhóm. |
 | 27/12 | Tổng duyệt 45 + 45 + 60 phút thuyết minh. Cộng thêm giờ nghỉ, chuyển điểm và hỏi đáp. |
 | 28–30/12 | Ôn ghi chú và diễn tập đón khách, đón đoàn và ôn nhẹ, tra cứu 10 thẻ khi dẫn tour. |
 
+- Bản v70 đưa mục “Học trước khi nói” lên trước đồng hồ. Từ trang tour chọn “Học kiến thức trước khi nói · 10 địa điểm” hoặc vào [buổi đầu](https://lizchuhong.github.io/italiano-master/?v=70#tour-ha-noi-3012/lich/13). Ngày 13 và 14 cùng dùng bài Văn Miếu. Thẻ tra nhanh, bước đầu và bước tự nói của từng chặng có đường dẫn tới bài theo điểm.
+- `hanoi-guides.js` có 50 phần với kiến thức tiếng Việt, câu hỏi nhớ lại và câu mẫu song ngữ. Mỗi điểm có một chuyện mở rộng đặt ở phần liên quan. Các khóa nguồn tham chiếu `HanoiWorkshopSources` trong `hanoi-history.js`. Một số đoạn mẫu cũ được dùng lại trong mạch kể. Chỉ đếm lời dẫn trong `paras`, không cộng lại các bài tập, câu trả lời của du khách hoặc thời gian di chuyển. Các bài chính có 1.526–1.606 từ. Khi kể thêm có 1.806–1.822 từ. Đây là dự tính để tập ở 100 và 120 từ/phút.
+- `hanoi-reader.js` lưu `study[stopId].part`, `study[stopId].done` và `study.pace` trong khóa tour. Không chuyển đánh dấu học thành lượt tự nói. Kiểm tra “Lời dẫn Ý” → “Đọc liền cả 5 phần”, thử 120 từ/phút rồi mở chuyện bổ sung. Đổi sang “Tự nhớ” phải ẩn đáp án. Kiểm tra đổi ngày, tải lại, mở bài ngoại tuyến sau khi đã nạp tài nguyên.
 - `hanoi-calendar.js` và `hanoi-calendar.css` hiển thị lịch, câu hỏi, bài đón khách và thẻ tra nhanh. `hanoi-talks.js` chứa lời mở, bản kể ngắn, từ vựng, hai cách đáp và câu chuyển theo điểm. `hanoi-workshops.js` chứa 30 đoạn mở rộng có nguồn từ `hanoi-history.js`. Phân biệt lời kể truyền thuyết với dữ kiện. Nguồn ngoài cần mạng, nội dung chữ dùng được sau lần nạp ngoại tuyến thành công. Giọng đọc tùy thiết bị.
 - `hanoi-roadmap.js` lưu trong khóa tour cũ. Trường `calendar[ngày]` lưu ô tự đánh dấu và ghi chú, `calendar.trialStops` giữ lần thử, `rehearsal.runStops` dành riêng cho tổng duyệt. Lượt 15 phút từng điểm dùng lại `longStops` của chặng. Xem một ngày không tự tạo thành tích. Cả ba loại đồng hồ do người học tự bấm và xác nhận. Giữ nguyên ID bài nộp theo chặng, giới hạn thu âm ba phút, không gán điểm AI cho cả bài dài.
 - Kiểm tra với dữ liệu giả trên Chromium bằng `node tests/hanoi-calendar.cjs http://127.0.0.1:8000/`. Dùng lại lệnh với URL Pages khi phát hành. Thử cả ngày Việt Nam trên thiết bị đặt múi giờ khác, xem lại ghi chú sau tải lại, chọn thẻ ngoại tuyến, xác nhận 3 phút không cộng vào 15 phút và lượt 15 phút cũ không tự hoàn thành tổng duyệt.
