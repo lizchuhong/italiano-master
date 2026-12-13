@@ -1,5 +1,5 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v68';
+const CACHE = PREFIX + 'v69';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
   './hanoi-calendar.css?v=1', './hanoi-workshops.js?v=2', './hanoi-calendar.js?v=1',
@@ -51,12 +51,17 @@ self.addEventListener('fetch', event => {
       const saved = await cache.match(request);
       if (saved) return saved;
     }
+    // Links shared with ?v=... still navigate to the same static app shell.
+    // Never strip version parameters from JS, CSS or other subresources.
+    const shell = request.mode === 'navigate' &&
+      (url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html');
+    const cacheKey = shell ? scope.href : request;
     try {
       const response = await fetch(request);
-      if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+      if (response.ok) await cache.put(cacheKey, response.clone()).catch(() => {});
       return response;
     } catch {
-      return (await cache.match(request)) || Response.error();
+      return (await cache.match(cacheKey)) || Response.error();
     }
   })());
 });

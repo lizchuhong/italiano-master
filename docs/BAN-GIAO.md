@@ -34,6 +34,12 @@ Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi
 - Kiểm tra với dữ liệu giả trên Chromium bằng `node tests/hanoi-calendar.cjs http://127.0.0.1:8000/`. Dùng lại lệnh với URL Pages khi phát hành. Thử cả ngày Việt Nam trên thiết bị đặt múi giờ khác, xem lại ghi chú sau tải lại, chọn thẻ ngoại tuyến, xác nhận 3 phút không cộng vào 15 phút và lượt 15 phút cũ không tự hoàn thành tổng duyệt.
 - Cục bộ đạt 158 ca Node, 9 chặng, lịch 18 ngày trên 390 và 1280 px, tour-reader, T1–T5, pages-smoke và gemini-device. Chưa thẩm định trên điện thoại thật hay đánh giá giọng người học.
 
+### Kiểm tra lịch trên GitHub Pages
+
+Đã so khớp 11 tệp của [bản lịch 075ed5f](https://github.com/lizchuhong/italiano-master/commit/075ed5f41a98b77906de38d7d8bb765ec7af3d23) với bản thử cục bộ. Trên URL gốc, `pages-smoke` và `hanoi-calendar` qua cả lượt tải lại ngoại tuyến ở hai kích thước của bài thử lịch. Khi bắt đầu từ URL có `?v=68`, trình duyệt mới có thể chưa lưu đúng địa chỉ kèm tham số trước khi mất mạng.
+
+Từ v69, service worker dùng khóa trang gốc cho điều hướng tới thư mục của app hoặc `index.html`. Tệp JS và CSS vẫn phân biệt phiên bản. Ca kiểm tra mở cả liên kết chưa từng truy cập `?v=offline-test#tour-ha-noi-3012/lich/30` và đường dẫn `index.html` khi ngoại tuyến. Luôn tải trang qua mạng lần đầu và chờ service worker hoàn tất cài đặt.
+
 ## Bản đồ mã nguồn
 
 | Tệp | Phần phụ trách |

@@ -1,5 +1,9 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-13 · Liên kết lịch khi mất mạng
+
+Trên Pages v68, cả 11 tệp đã đối chiếu trùng với bản kiểm thử. Các bài thử ẩn danh và lịch 18 ngày đạt ở URL gốc. Với dấu phiên bản trong URL, việc tải lại ngoại tuyến có thể thất bại khi liên kết chưa được lưu trước đó. Cache v69 dùng bản HTML của trang gốc cho các điều hướng của app và giữ nguyên tham số phiên bản của tài nguyên. Ca hồi quy kiểm tra thẻ 30/12 với hai URL mới ngay khi đã ngắt mạng.
+
 ## 2026-12-13 · Lịch dẫn tour Hà Nội 13–30/12
 
 Người học muốn tập trung vào thuyết minh tiếng Ý cho 10 điểm và đón đoàn cuối tháng. [Cách chạy, nội dung từng giai đoạn và dữ liệu](docs/BAN-GIAO.md).

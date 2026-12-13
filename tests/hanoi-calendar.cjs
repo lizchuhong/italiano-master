@@ -119,6 +119,14 @@ async function run(){
       await day.locator('.hn-pocket>summary').last().click();
       await day.locator('.hn-pocket[open] .hn-story summary').first().click();
       assert.match(await day.locator('.hn-story[open]').innerText(),/1865/);
+      // A shared link can include a release query that this device has never visited.
+      const offlineLink=new URL(url(30));
+      offlineLink.search='?v=offline-test';
+      await page.goto(offlineLink.href);
+      assert.equal(await day.locator('.hn-pocket').count(),10);
+      offlineLink.pathname+='index.html';
+      await page.goto(offlineLink.href);
+      assert.equal(await day.locator('.hn-pocket').count(),10);
       await show(27);assert.match(await day.locator('.hanoi-speaking').innerText(),/150\/150/);
       assert.equal(await page.evaluate(()=>localStorage.getItem('italiano-intensive-2026-v1')),original);
       assert.deepEqual(errors,[]);
