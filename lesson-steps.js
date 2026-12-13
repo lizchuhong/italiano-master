@@ -3,10 +3,10 @@
   'use strict';
 
   const sprint = [
-    { title: 'Khôi phục tiếng Ý', dates: '30/11 – 06/12', lessons: [1, 2, 3, 4, 5, 10] },
-    { title: 'Giao tiếp trên đường tour', dates: '07/12 – 13/12', lessons: [11, 13, 31, 26, 32, 14] },
-    { title: 'Thuyết minh và trả lời khách', dates: '14/12 – 20/12', lessons: [6, 7, 8, 16, 22, 24, 23, 28] },
-    { title: 'Tổng duyệt đón khách và dẫn tour', dates: '21/12 – 28/12', lessons: [43, 45, 38, 48, 49, 55, 56, 57, 58] }
+    { title: 'Khôi phục tiếng Ý', dates: 'Nền tảng', lessons: [1, 2, 3, 4, 5, 10] },
+    { title: 'Giao tiếp trên đường tour', dates: 'Giao tiếp', lessons: [11, 13, 31, 26, 32, 14] },
+    { title: 'Thuyết minh và trả lời khách', dates: 'Thuyết minh', lessons: [6, 7, 8, 16, 22, 24, 23, 28] },
+    { title: 'Tổng duyệt đón khách và dẫn tour', dates: 'Tổng duyệt', lessons: [43, 45, 38, 48, 49, 55, 56, 57, 58] }
   ];
   const stages = ['Học bài', 'Nghe & nói', 'Làm bài', 'Đối chiếu'];
   const labels = ['Mục tiêu', 'Ngữ pháp', 'Từ vựng', 'Phát âm', 'Nghe và nhắc lại', 'Luyện nói',

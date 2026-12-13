@@ -76,7 +76,8 @@ async function run(){
               const panels=practice.locator('.hanoi-speaking-block');assert.equal(await panels.count(),5);
               assert.equal(await panels.locator('blockquote[lang=it]').count(),10);
               assert.equal(await panels.last().locator('summary').first().textContent(),'12–15 phút · '+t.blocks[4].title);
-              assert.equal(await practice.locator('a').count(),t.sources.length);
+              assert.equal(await practice.locator('a[href^="https://"]').count(),t.sources.length);
+              assert.equal(await practice.locator('.hn-more').getAttribute('href'),prefix+'/lich/'+(14+talks.indexOf(t)));
               const confirm=practice.getByRole('button',{name:'Xác nhận lượt vừa nói đủ 15 phút'});
               assert(await confirm.isDisabled());
               if(j===0 && lesson.id==='literature'){

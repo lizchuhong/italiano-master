@@ -9,6 +9,34 @@ const hanoiTalks = [
       "pavilion",
       "stelae"
     ],
+    "guide": {
+      "titles": [
+        "Ba cổng và hai phẩm chất",
+        "Đôi cá chép trên mái",
+        "Khổng Tử ở điện Đại Thành"
+      ],
+      "brief": "Il tempio fu fondato nel 1070 per onorare Confucio e altri maestri. Guardate le finestre rotonde del padiglione Khuê Văn e la base quadrata. Il padiglione è molto più recente, del 1805. Davanti al pozzo Thiên Quang, cercate le due file di stele. Sulle 82 pietre rimaste possiamo leggere i nomi di chi superò gli esami e i luoghi di provenienza. E voi, come ricordate i vostri insegnanti?",
+      "intro": "Benvenuti al Tempio della Letteratura. Guardate il sentiero di mattoni rossi. Ci porta verso la porta centrale. Riuscite a vedere anche i due passaggi laterali?",
+      "words": [
+        [
+          "il cortile",
+          "sân trong"
+        ],
+        [
+          "la virtù",
+          "đức hạnh"
+        ],
+        [
+          "rendere omaggio a",
+          "bày tỏ lòng tôn kính với"
+        ]
+      ],
+      "guest": "Perché ci fa scegliere una porta prima di parlarci di Confucio?",
+      "hint": "Gắn tên hai cổng bên với phẩm chất người học, sau đó mới nhắc đến người thầy.",
+      "short": "I nomi delle due porte ci fanno pensare alla virtù e al talento.",
+      "full": "Una porta richiama la virtù, l’altra il talento. Qui si onorano i maestri. Secondo voi, quale qualità dovrebbe coltivare per prima una scuola?",
+      "bridge": "Abbiamo visto dove si rendeva omaggio ai maestri. Ora scopriamo dove studiavano gli allievi."
+    },
     "blocks": [
       {
         "title": "Qua cổng, hướng đoàn nhìn theo trục sân",
@@ -56,6 +84,34 @@ const hanoiTalks = [
       "academy",
       "stelae"
     ],
+    "guide": {
+      "titles": [
+        "Người thầy Chu Văn An",
+        "Ba vị vua và ba dấu mốc",
+        "Từ Hà Nội đến Huế"
+      ],
+      "brief": "Nel 1076 nacque l’Accademia imperiale. Qui si formavano gli studiosi. Nell’area Thái Học, ricostruita nel 2000, troviamo la statua del maestro Chu Văn An. Ripensate ora alle stele. Il primo esame che ricordano si tenne nel 1442, ma le prime pietre furono erette nel 1484. Perché secondo voi si volle conservare anche il nome del paese di ogni candidato?",
+      "intro": "Qui sorgeva l’Accademia imperiale. Fu fondata nel 1076, sei anni dopo il tempio. Iniziamo da un maestro, Chu Văn An.",
+      "words": [
+        [
+          "l’allievo",
+          "học trò"
+        ],
+        [
+          "la stele incisa",
+          "bia khắc chữ"
+        ],
+        [
+          "trasferire la scuola",
+          "chuyển trường sang nơi khác"
+        ]
+      ],
+      "guest": "Il re che fondò il tempio è anche quello che fece erigere le prime stele?",
+      "hint": "Chú ý hai họ Lý và Lê. Ghép đền, học viện, bia với từng vị vua.",
+      "short": "No. Lý Thánh Tông fondò il tempio. Le prime stele risalgono al regno di Lê Thánh Tông.",
+      "full": "Il tempio risale al 1070, sotto Lý Thánh Tông. Lý Nhân Tông istituì l’accademia nel 1076. Molto più tardi, nel 1484, Lê Thánh Tông fece erigere le prime stele.",
+      "bridge": "Dai nomi incisi sulla pietra passiamo alle parole pronunciate in una piazza, a Ba Đình."
+    },
     "blocks": [
       {
         "title": "Một học viện ra đời sau ngôi đền",
@@ -101,6 +157,34 @@ const hanoiTalks = [
     "sources": [
       "badinh"
     ],
+    "guide": {
+      "titles": [
+        "Căn phòng ở 48 Hàng Ngang",
+        "Trình tự ngày 2 tháng 9",
+        "Chiếc ấn trước đám đông"
+      ],
+      "brief": "Per capire questa piazza, partiamo da una casa nel Quartiere Antico. Al numero 48 di via Hàng Ngang, Hồ Chí Minh preparò la Dichiarazione d’indipendenza. Il 2 settembre 1945 la lesse qui, in piazza Ba Đình. Dopo la lettura, il governo provvisorio prestò giuramento. Immaginate il passaggio dal silenzio di una stanza alla voce di una persona davanti a una folla.",
+      "intro": "Siamo in piazza Ba Đình. Qui, il 2 settembre 1945, Hồ Chí Minh lesse la Dichiarazione d’indipendenza. Dove aveva scritto il testo?",
+      "words": [
+        [
+          "la dichiarazione",
+          "bản tuyên ngôn"
+        ],
+        [
+          "prestare giuramento",
+          "tuyên thệ"
+        ],
+        [
+          "il sigillo",
+          "con dấu, ấn"
+        ]
+      ],
+      "guest": "Che cosa successe subito dopo la lettura?",
+      "hint": "Kể theo trình tự buổi lễ. Tách nơi soạn thảo và nơi công bố.",
+      "short": "Il governo provvisorio prestò giuramento.",
+      "full": "Prima ci fu il saluto alla bandiera, poi la lettura della Dichiarazione. Subito dopo, il governo provvisorio prestò giuramento davanti alla folla.",
+      "bridge": "Ora guardate il mausoleo. Nel 1945, quando fu letta la Dichiarazione, questo edificio non c’era ancora."
+    },
     "blocks": [
       {
         "title": "Đọc không gian từ giữa quảng trường",
@@ -147,6 +231,34 @@ const hanoiTalks = [
       "badinh",
       "mausoleum"
     ],
+    "guide": {
+      "titles": [
+        "Vật liệu và cây từ nhiều miền",
+        "Khởi công và khánh thành",
+        "Từ nơi tưởng niệm đến nơi ở"
+      ],
+      "brief": "La piazza e il mausoleo raccontano due momenti diversi. Qui fu letta la Dichiarazione del 1945. I lavori per il mausoleo iniziarono il 2 settembre 1973. L’edificio fu inaugurato il 29 agosto 1975. Oggi qui si rende omaggio a Hồ Chí Minh. Anche i materiali e le piante donati da varie regioni ci parlano di questo legame.",
+      "intro": "Dalla piazza si vede il mausoleo di Hồ Chí Minh. Osservate la facciata e poi gli alberi. Anche il verde ci racconta una storia.",
+      "words": [
+        [
+          "il cantiere",
+          "công trường"
+        ],
+        [
+          "inaugurare",
+          "khánh thành"
+        ],
+        [
+          "donare una pianta",
+          "tặng cây"
+        ]
+      ],
+      "guest": "Da quale regione viene proprio quest’albero?",
+      "hint": "Phân biệt thông tin về sự đóng góp nói chung với xuất xứ một cây cụ thể.",
+      "short": "Per questo albero devo verificare. Ci furono donazioni da molte parti del Vietnam.",
+      "full": "Sappiamo che persone di diverse regioni donarono materiali e piante. Per sapere da dove proviene questo albero in particolare, cerchiamo una targhetta o chiediamo al personale.",
+      "bridge": "Qui si viene a rendere omaggio a Hồ Chí Minh. Alla casa su palafitte parleremo della sua vita quotidiana."
+    },
     "blocks": [
       {
         "title": "Nhìn từ quảng trường",
@@ -193,6 +305,34 @@ const hanoiTalks = [
       "badinh",
       "home"
     ],
+    "guide": {
+      "titles": [
+        "Chiếc bàn và điện thoại",
+        "Hai góc nhìn trên bộ tem",
+        "Từ đồ vật đến giai đoạn 1958–1969"
+      ],
+      "brief": "Hồ Chí Minh visse e lavorò in questa casa dal 1958 al 1969. Al piano inferiore si tenevano le riunioni. Pensate al tavolo attorno al quale si sedevano i partecipanti. Al piano superiore c’erano lo studio e la camera da letto. Se allarghiamo lo sguardo vediamo il giardino e lo stagno. Quale particolare scegliereste per una cartolina?",
+      "intro": "Questa è la casa su palafitte dove Hồ Chí Minh visse e lavorò dal 1958 al 1969. Guardiamo prima lo spazio sotto la casa.",
+      "words": [
+        [
+          "la casa su palafitte",
+          "nhà sàn"
+        ],
+        [
+          "lo studio",
+          "phòng làm việc"
+        ],
+        [
+          "il francobollo",
+          "con tem"
+        ]
+      ],
+      "guest": "Perché sul francobollo si vede una stanza e non tutta la casa?",
+      "hint": "Cho khách hình dung hai cỡ hình của bộ tem năm 2023, rồi gợi chuyện về con người.",
+      "short": "Il francobollo mostra Hồ Chí Minh al lavoro. Sul foglietto si vede anche il giardino.",
+      "full": "La serie del 2023 offre due punti di vista. Sul francobollo entriamo idealmente nello studio, sul foglietto vediamo la casa, il giardino e lo stagno. Voi quale immagine scegliereste?",
+      "bridge": "Tenete a mente i sostegni di questa casa. Alla prossima tappa cercheremo un unico pilastro di pietra."
+    },
     "blocks": [
       {
         "title": "Giải nghĩa một ngôi nhà sàn",
@@ -239,6 +379,34 @@ const hanoiTalks = [
       "pillar",
       "foundation"
     ],
+    "guide": {
+      "titles": [
+        "Một trụ đá và dáng sen",
+        "Hai năm 1954 và 1955",
+        "Ảnh tư liệu và mô hình thời Lý"
+      ],
+      "brief": "Un solo pilastro di pietra sostiene la struttura in legno. La forma ricorda un fiore di loto, simbolo di purezza nella tradizione buddista. Le origini della pagoda risalgono al 1049, sotto il re Lý Thái Tông. Dopo i danni del 1954, la pagoda fu ricostruita nel 1955. Guardate ancora il pilastro. Quale parte del fiore vi fa venire in mente?",
+      "intro": "Guardate prima il pilastro di pietra, poi la parte in legno. Che fiore vi ricorda questa forma? Nella tradizione buddista il loto richiama la purezza.",
+      "words": [
+        [
+          "il pilastro",
+          "trụ"
+        ],
+        [
+          "il fiore di loto",
+          "hoa sen"
+        ],
+        [
+          "la ricostruzione",
+          "việc phục dựng"
+        ]
+      ],
+      "guest": "Se la pagoda risale al 1049, anche il legno è di quell’epoca?",
+      "hint": "Phân biệt tuổi di tích, mốc phục dựng và tuổi từng bộ phận.",
+      "short": "Il 1049 è la data di fondazione. La pagoda fu ricostruita nel 1955.",
+      "full": "Nel 1049 il re Lý Thái Tông fece costruire la pagoda. Dopo i danni del 1954 ci fu la ricostruzione del 1955. Per datare quel pezzo di legno serve la documentazione del restauro.",
+      "bridge": "Ritroveremo l’acqua anche a Trấn Quốc. Lì sarà il lago a darci la prima chiave per capire il luogo."
+    },
     "blocks": [
       {
         "title": "Tìm trụ trước khi nhìn mái",
@@ -285,6 +453,34 @@ const hanoiTalks = [
       "westlake",
       "river"
     ],
+    "guide": {
+      "titles": [
+        "Món quà từ Ấn Độ",
+        "Một chiếc lá trong chuyến thăm",
+        "Ba niên đại ở Trấn Quốc"
+      ],
+      "brief": "Le origini della pagoda risalgono al sesto secolo, sulla riva del Fiume Rosso. A causa dell’erosione della riva, la pagoda fu trasferita sul Lago dell’Ovest. L’albero della Bodhi fu un dono del presidente indiano nel 1959. La torre a undici piani, invece, risale al 1998. Ora guardate insieme l’albero e la torre. A quale periodo appartiene ciascuno dei due ricordi?",
+      "intro": "Questa è la pagoda Trấn Quốc, sul Lago dell’Ovest. Le sue origini risalgono al sesto secolo. Guardiamo ora l’albero e la torre.",
+      "words": [
+        [
+          "un isolotto",
+          "một đảo nhỏ"
+        ],
+        [
+          "un dono",
+          "một món quà"
+        ],
+        [
+          "la torre a undici piani",
+          "tháp mười một tầng"
+        ]
+      ],
+      "guest": "Che legame c’è tra questo albero e l’India?",
+      "hint": "Nhắc người tặng, người nhận và năm tặng. Không lấy năm tặng làm tuổi cây.",
+      "short": "Nel 1959 il presidente indiano Rajendra Prasad donò l’albero a Hồ Chí Minh.",
+      "full": "Nel 1959 il presidente dell’India, Rajendra Prasad, offrì a Hồ Chí Minh un albero della Bodhi. Quella data ci parla di un incontro fra due Paesi. Le origini della pagoda sono molto più antiche.",
+      "bridge": "Lasciamo la quiete della pagoda. Nel Quartiere Antico proveremo a capire un mestiere dal nome di una via."
+    },
     "blocks": [
       {
         "title": "Một đảo nhỏ giữa cảnh Hồ Tây",
@@ -296,7 +492,7 @@ const hanoiTalks = [
       {
         "title": "Trở lại bờ sông Hồng",
         "model": "Alle sue origini la pagoda si trovava presso il Fiume Rosso. Le fonti fanno risalire la sua fondazione al sesto secolo. Fermiamoci su questa differenza: il luogo che visitate oggi è associato a un lago, mentre l’inizio della storia ci riporta a un fiume. Una buona cartina mentale ha bisogno di entrambi. Immaginate di tracciarvi due punti e di collegarli con una freccia.",
-        "develop": "Kể đoạn đầu lịch sử mà chưa dùng chữ lago, sau đó nối với nơi hiện tại. Giải nghĩa secolo sesto cho khách nhầm với sáu thế kỷ trước.",
+        "develop": "Kể đoạn đầu lịch sử mà chưa dùng chữ lago, sau đó nối với nơi hiện tại. Giải nghĩa sesto secolo cho khách nhầm với sáu thế kỷ trước.",
         "guest": "La pagoda ha soltanto sei secoli?",
         "reply": "«Sesto secolo» indica un periodo della storia. Non significa «sei secoli fa». La fondazione è molto più antica."
       },
@@ -312,7 +508,7 @@ const hanoiTalks = [
         "model": "Un visitatore vede la torre e sente parlare del sesto secolo. È comprensibile che colleghi subito le due cose. Spieghiamogli che una data può appartenere alla storia di un’istituzione senza essere la data di ogni edificio del complesso. Intanto possiamo osservare la torre davvero: seguitene il profilo, descrivete un elemento che si ripete e spiegate che cosa vorreste controllare per datarla con precisione.",
         "develop": "Chọn hai chi tiết thực thấy và một điều phải đọc bia hoặc tra sau. Nói rõ đó là ba loại thông tin khác nhau.",
         "guest": "Allora di che anno è esattamente quella torre?",
-        "reply": "Per una data precisa della torre consultiamo una fonte dedicata. La data antica di cui vi ho parlato riguarda le origini della pagoda."
+        "reply": "Secondo l’Agenzia di stampa vietnamita, la torre a undici piani risale al 1998. Le origini della pagoda, invece, risalgono al sesto secolo."
       },
       {
         "title": "Kết ở nơi mọi người vẫn hành lễ",
@@ -331,6 +527,34 @@ const hanoiTalks = [
       "silver",
       "streets"
     ],
+    "guide": {
+      "titles": [
+        "Ba công dụng của bạc",
+        "Làng nghề và bàn tay người thợ",
+        "Cách hỏi xuất xứ ở cửa hàng"
+      ],
+      "brief": "Il nome Hàng Bạc ricorda l’argento. Un tempo qui si fondeva il metallo, si realizzavano gioielli e si cambiava denaro. Anche altre vie ci raccontano un mestiere. Hàng Đồng richiama il rame e Lò Rèn il lavoro del fabbro. Scegliete un oggetto in vetrina. Che cosa vorreste chiedere all’artigiano che l’ha realizzato?",
+      "intro": "Leggete con me il nome della via, Hàng Bạc. Bạc significa argento. Che cosa vi viene in mente quando pensate a questo metallo?",
+      "words": [
+        [
+          "l’argentiere",
+          "thợ bạc"
+        ],
+        [
+          "fondere l’argento",
+          "nấu chảy bạc"
+        ],
+        [
+          "il cambio di moneta",
+          "việc đổi tiền"
+        ]
+      ],
+      "guest": "Qui si facevano solo gioielli o si poteva anche cambiare denaro?",
+      "hint": "Kể ba hoạt động từng có ở phố. Dùng thì quá khứ để tránh hứa dịch vụ hiện nay.",
+      "short": "Qui un tempo si poteva anche cambiare denaro.",
+      "full": "In questa via si fondeva l’argento, si facevano gioielli e si cambiava denaro. Per capire che cosa produce oggi una singola bottega possiamo chiedere direttamente a chi ci lavora.",
+      "bridge": "Qui un nome ci ha raccontato un mestiere. Sul lago Hoàn Kiếm sarà il nome a introdurre una leggenda."
+    },
     "blocks": [
       {
         "title": "Dùng tên phố làm đầu câu chuyện",
@@ -377,6 +601,34 @@ const hanoiTalks = [
       "lake",
       "ngocson"
     ],
+    "guide": {
+      "titles": [
+        "Tên Lục Thủy",
+        "Chuyện vua Lê Lợi trả gươm",
+        "Hai hướng tới tháp và đền"
+      ],
+      "brief": "Il lago un tempo si chiamava Lục Thủy, «acqua verde». Il nome Hoàn Kiếm significa «spada restituita». Secondo la leggenda, il re Lê Lợi restituì qui la spada alla Tartaruga d’Oro. Guardate ora la Torre della Tartaruga in mezzo all’acqua. Più in là, il ponte rosso porta a un’altra isola, quella del tempio Ngọc Sơn.",
+      "intro": "Un antico nome di questo lago era Lục Thủy, cioè «acqua verde». Il nome Hoàn Kiếm, invece, ci parla di una spada restituita. Conoscete la leggenda?",
+      "words": [
+        [
+          "la riva",
+          "bờ hồ"
+        ],
+        [
+          "secondo la leggenda",
+          "theo truyền thuyết"
+        ],
+        [
+          "restituire",
+          "trả lại"
+        ]
+      ],
+      "guest": "Perché parlate prima di un colore e poi di una spada?",
+      "hint": "Tách tên cũ gợi màu nước và tên gắn với truyền thuyết. Nêu rõ đây là tích kể.",
+      "short": "Lục Thủy significa «acqua verde». Hoàn Kiếm ricorda la leggenda della spada restituita.",
+      "full": "Un nome descrive un colore, l’altro un gesto. Secondo la leggenda, il re Lê Lợi restituì la spada alla Tartaruga d’Oro. Da quel gesto viene il nome Hoàn Kiếm.",
+      "bridge": "Ora cercate il ponte rosso. Ci porta all’isola del tempio Ngọc Sơn, mentre la Torre della Tartaruga rimane più lontana, nel lago."
+    },
     "blocks": [
       {
         "title": "Bờ hồ và hai hướng nhìn",
@@ -423,6 +675,34 @@ const hanoiTalks = [
       "lake",
       "ngocson"
     ],
+    "guide": {
+      "titles": [
+        "Tháp Bút và chữ Tả Thanh Thiên",
+        "Đài Nghiên và ba con cóc đá",
+        "Văn Xương và Trần Hưng Đạo"
+      ],
+      "brief": "Nel 1865 Nguyễn Văn Siêu fece erigere la Torre del Pennello. I tre caratteri sulla torre evocano l’idea di scrivere sul cielo azzurro. Poco oltre, tre rospi di pietra sorreggono la pietra da inchiostro. Il ponte Thê Húc conduce al tempio, dove si onorano fra gli altri Văn Xương, legato alle lettere, e il generale Trần Hưng Đạo. Vi ricordate il tema dello studio da cui siamo partiti?",
+      "intro": "Prima di attraversare il ponte, alzate gli occhi. Vedete la punta di un pennello? Ora cerchiamo l’altro strumento che serve per scrivere con l’inchiostro.",
+      "words": [
+        [
+          "il pennello",
+          "bút lông"
+        ],
+        [
+          "la pietra da inchiostro",
+          "nghiên mực"
+        ],
+        [
+          "attraversare il ponte",
+          "đi qua cầu"
+        ]
+      ],
+      "guest": "Che cosa significano i tre caratteri sulla torre?",
+      "hint": "Nêu cách đọc, nghĩa và mời khách hướng mắt lên. Nhắc mốc 1865 nếu cần.",
+      "short": "Si leggono «Tả Thanh Thiên». Significano «scrivere sul cielo azzurro».",
+      "full": "Nel 1865 Nguyễn Văn Siêu fece erigere questa torre. I caratteri «Tả Thanh Thiên» evocano l’idea di scrivere sul cielo azzurro. Se seguite la punta del pennello con gli occhi, dove arriva il vostro sguardo?",
+      "bridge": "Abbiamo cominciato il nostro percorso tra le stele e lo concludiamo con un pennello. Quale immagine di Hanoi porterete a casa?"
+    },
     "blocks": [
       {
         "title": "Dựa vào cây cầu để bước vào câu chuyện",

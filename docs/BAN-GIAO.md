@@ -17,6 +17,23 @@ Cập nhật ngày 13/12/2026. Đây là điểm bắt đầu cho người nhậ
 | Phân biệt bằng chứng thật và mô phỏng | Trang hướng dẫn ghi riêng kết quả kiểm thử, các bước API/micro và giới hạn thẩm định giáo trình. | `#huong-dan` và bảng xác minh bên dưới |
 | Chạy công khai và lưu đầy đủ lịch sử | GitHub Pages dùng HTML/JS/CSS cùng origin, `.nojekyll` ở gốc. Repo có lịch sử nguồn, yêu cầu, các lỗi từng gặp, kiểm thử và tài liệu phát triển. | [CHANGELOG.md](../CHANGELOG.md), `git log`, `tests/pages-smoke.cjs` |
 
+## Luyện dẫn tour Hà Nội từ 13 đến 30/12/2026
+
+Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012/lich) hoặc thêm `/13` đến `/30` sau `/lich`. Trang chủ và giáo trình chọn ngày theo giờ Việt Nam. Trước và sau giai đoạn này, nút mở toàn lịch. Người học có thể vào bất cứ ngày nào. Lịch học và thứ tự điểm dùng cho luyện tập. Xác nhận lại với điều hành trước khi báo giờ, tuyến, giá hay điều kiện vào cửa cho khách.
+
+| Ngày | Nội dung |
+| --- | --- |
+| 13/12 | Nói thử 3 phút ở Văn Miếu, đối chiếu, sửa câu. |
+| 14–23/12 | Mỗi ngày một điểm, theo thứ tự trong `HanoiTalks`. Sáng 20 phút, tối 40 phút và 25 phút. Nghe lời mở, kể ngắn, học ba câu chuyện, thử đáp khách rồi tự nói 5 ý trong 15 phút. |
+| 24–26/12 | Ôn theo ba nhóm 3, 3 và 4 điểm. Luyện câu hỏi rút ngẫu nhiên không lặp cho đến hết nhóm. |
+| 27/12 | Tổng duyệt 45 + 45 + 60 phút thuyết minh. Cộng thêm giờ nghỉ, chuyển điểm và hỏi đáp. |
+| 28–30/12 | Ôn ghi chú và diễn tập đón khách, đón đoàn và ôn nhẹ, tra cứu 10 thẻ khi dẫn tour. |
+
+- `hanoi-calendar.js` và `hanoi-calendar.css` hiển thị lịch, câu hỏi, bài đón khách và thẻ tra nhanh. `hanoi-talks.js` chứa lời mở, bản kể ngắn, từ vựng, hai cách đáp và câu chuyển theo điểm. `hanoi-workshops.js` chứa 30 đoạn mở rộng có nguồn từ `hanoi-history.js`. Phân biệt lời kể truyền thuyết với dữ kiện. Nguồn ngoài cần mạng, nội dung chữ dùng được sau lần nạp ngoại tuyến thành công. Giọng đọc tùy thiết bị.
+- `hanoi-roadmap.js` lưu trong khóa tour cũ. Trường `calendar[ngày]` lưu ô tự đánh dấu và ghi chú, `calendar.trialStops` giữ lần thử, `rehearsal.runStops` dành riêng cho tổng duyệt. Lượt 15 phút từng điểm dùng lại `longStops` của chặng. Xem một ngày không tự tạo thành tích. Cả ba loại đồng hồ do người học tự bấm và xác nhận. Giữ nguyên ID bài nộp theo chặng, giới hạn thu âm ba phút, không gán điểm AI cho cả bài dài.
+- Kiểm tra với dữ liệu giả trên Chromium bằng `node tests/hanoi-calendar.cjs http://127.0.0.1:8000/`. Dùng lại lệnh với URL Pages khi phát hành. Thử cả ngày Việt Nam trên thiết bị đặt múi giờ khác, xem lại ghi chú sau tải lại, chọn thẻ ngoại tuyến, xác nhận 3 phút không cộng vào 15 phút và lượt 15 phút cũ không tự hoàn thành tổng duyệt.
+- Cục bộ đạt 158 ca Node, 9 chặng, lịch 18 ngày trên 390 và 1280 px, tour-reader, T1–T5, pages-smoke và gemini-device. Chưa thẩm định trên điện thoại thật hay đánh giá giọng người học.
+
 ## Bản đồ mã nguồn
 
 | Tệp | Phần phụ trách |

@@ -1,5 +1,14 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-13 · Lịch dẫn tour Hà Nội 13–30/12
+
+Người học muốn tập trung vào thuyết minh tiếng Ý cho 10 điểm và đón đoàn cuối tháng. [Cách chạy, nội dung từng giai đoạn và dữ liệu](docs/BAN-GIAO.md).
+
+- App v68 đưa buổi hôm nay lên đầu sổ học và giáo trình, nối lịch với lộ trình tour. Bỏ mốc tháng 11 cũ ở các tab tuần của khóa 58 bài. Nút lịch gọn ở màn hình hẹp giữ được bốn thẻ bài đầu.
+- Thêm 10 bản kể ngắn, 30 đoạn thuyết minh có chú giải và nguồn, 30 cụm từ Ý–Việt, 10 câu chuyển hoặc kết tour. Gộp 50 câu hỏi ở năm ý mỗi điểm với 10 câu mới có hai cách đáp. Thêm tình huống đón đoàn, thay đổi lịch trình và thẻ tra nhanh.
+- Ngày 13 thử 3 phút. Ngày 14–23 luyện 15 phút mỗi điểm. Ngày 24–26 ôn và đáp khách. Ngày 27 tổng duyệt có đồng hồ riêng. Ngày 28–30 sửa lỗi, đón sân bay và dẫn tour. Không tự cộng lượt đã tập vào buổi tổng duyệt.
+- Đã chạy [kiểm thử lịch](tests/hanoi-calendar.cjs) ở 390 và 1280 px, 158 ca Node, kiểm tra chín chặng, tour-reader, audit T5, pages-smoke và gemini-device cục bộ với dữ liệu thử. Không gửi bài cá nhân hoặc gọi Gemini thật.
+
 ## 2026-12-13 · Ghi nhớ khóa Gemini trên máy riêng
 
 Yêu cầu của người học là chỉ nhập khóa một lần cho các bài sau và chỉ nhận gợi ý đổi khi hết Free Tier. [So sánh với bản 10/12](https://github.com/lizchuhong/italiano-master/compare/ba0cf02a73d1851292c31d94ab72f1f20cebb85d...fe098d796532e9ce1b313b986aa79db8c1bee8c1) · [Bàn giao và cách kiểm thử](docs/BAN-GIAO.md).

@@ -252,7 +252,9 @@
       state.started[n] ? stages[start.stage] : 'Bài hiện tại')), lessonTitle);
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
     const practiceLinks = node('div', 'focus-sheet-links');
-    practiceLinks.append(link('City tour Hà Nội 30/12', '#tour-ha-noi-3012', 'focus-sheet-link'),
+    const day=window.HanoiCalendar.today();
+    practiceLinks.append(link(day?'Lịch tour · '+day+'/12':'Lịch tour 13–30/12',day?window.HanoiCalendar.path(day):'#tour-ha-noi-3012/lich','focus-sheet-link hn-schedule'),
+      link('City tour Hà Nội 30/12', '#tour-ha-noi-3012', 'focus-sheet-link'),
       link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'),
       link('Sổ luyện viết cá nhân', '#viet', 'focus-sheet-link'));
     shell.append(course, card, practiceLinks, catalog(n));
@@ -856,7 +858,7 @@
     }
     if ((n === 18 && step.section === 0) || /tháng 10\b|\bOctober\b/i.test(body.textContent)) {
       const notice = node('p', 'focus-hint', 'Lịch gốc, chỉ tham khảo. Lộ trình cấp tốc xem ');
-      notice.append(link('trang chủ', '#lo-trinh'));
+      notice.append(link('trang chủ', '#tour-ha-noi-3012/lich'));
       body.append(notice);
     }
     if (!saved) msg.textContent = 'Chưa lưu được vị trí học trên thiết bị này.';
@@ -892,7 +894,7 @@
     '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
     '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
-    '#so-tay': notes, '#ke-hoach': plan, '#cap-do': window.LearningPlus.readiness,
+    '#so-tay': notes, '#ke-hoach': () => { plan(); root.prepend(window.HanoiCalendar.banner()); }, '#cap-do': window.LearningPlus.readiness,
     '#diem-den': window.LearningPlus.trips, '#tot-nghiep': window.LearningPlus.capstones,
     '#sao-luu': window.LearningPlus.backup, '#lich-on': reviews, '#so-loi': errors
   };

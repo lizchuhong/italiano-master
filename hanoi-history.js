@@ -1,5 +1,5 @@
 /* Short tour lessons. Each source supports the facts on its own card. */
-window.HanoiHistory = [
+const hanoiHistoryCards = [
   {
     stage:'welcome', title:'Thăng Long · vì sao Hà Nội là đất kinh đô?',
     fact:'Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư đến thành Đại La và đặt tên kinh đô mới là Thăng Long. Hãy hình dung một hành trình có điểm đi, điểm đến và một tên mới.',
@@ -61,7 +61,7 @@ window.HanoiHistory = [
     gloss:'il sesto secolo = thế kỷ thứ sáu · un isolotto = một đảo nhỏ',
     question:'Khách hỏi chùa ở hồ nào và có nguồn gốc từ khi nào. Bạn nhớ được cả hai ý không?',
     answer:'Hồ Tây và thế kỷ VI. Có thể nói ngắn: “Sul Lago dell’Ovest. Le sue origini risalgono al sesto secolo”.',
-    sources:[['Cục Du lịch Quốc gia Việt Nam · chùa Trấn Quốc','https://vietnamtourism.gov.vn/en/post/13010']]
+    sources:[['TTXVN · chùa Trấn Quốc','https://en.vietnamplus.vn/tran-quoc-pagoda-hanoi-tourist-attraction-post135139.vnp']]
   },
   {
     stage:'oldquarter', title:'Phố cổ · nghe tên phố để nhớ nghề',
@@ -84,7 +84,7 @@ window.HanoiHistory = [
 ];
 
 // Vietnamese fact anchors for the longer stop-by-stop speaking exercises.
-window.HanoiTalkSources = {
+const hanoiTalkSources = {
   temple: ['Văn Miếu · Nội tự', 'Văn Miếu lập năm 1070, Quốc Tử Giám năm 1076. Các sân của Nội tự nằm trên một trục.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple'],
   pavilion: ['Văn Miếu · Khuê Văn Các', 'Khuê Văn Các xây năm 1805; đế vuông, cửa sổ tròn ở tầng trên.', 'https://vanmieu.gov.vn/en/visit/architecture/khue-van-pavilion'],
   stelae: ['Văn Miếu · Vườn bia', 'Hai dãy bia ở hai bên giếng Thiên Quang. Có 82 bia ghi các khoa thi 1442–1779; đợt dựng bia đầu vào năm 1484.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple/doctoral-stelae-garden'],
@@ -94,10 +94,33 @@ window.HanoiTalkSources = {
   home: ['Bảo tàng Hồ Chí Minh · Nhà sàn', 'Chủ tịch Hồ Chí Minh ở và làm việc tại nhà sàn từ 1958 đến 1969.', 'https://baotanghochiminh.vn/ky-vat-ve-cu-pho-bang-nguyen-sinh-sac-duoc-bac-ho-cat-giu-tai-nha-san.htm'],
   foundation: ['Cổng Thông tin Chính phủ · Lịch sử chùa Một Cột', 'Chùa được dựng năm 1049 theo lệnh vua Lý Thái Tông. Hình hoa sen gắn với ý nghĩa thanh khiết.', 'https://en.baochinhphu.vn/one-pillar-pagoda-sets-asian-architectural-record-11114942.htm'],
   pillar: ['Cổng Thông tin Chính phủ · Chùa Một Cột', 'Khởi dựng thời Lý Thái Tông năm 1049, được tu sửa năm 1105. Phần gỗ trên trụ đá gợi hình hoa sen.', 'https://en.baochinhphu.vn/hns-one-pillar-pagoda-set-for-renovations-11110906.htm'],
-  westlake: ['Cục Du lịch Quốc gia Việt Nam · Trấn Quốc', 'Chùa có nguồn gốc từ thế kỷ VI. Vị trí ngày nay là một đảo nhỏ trong Hồ Tây.', 'https://vietnamtourism.gov.vn/en/post/13010'],
+  westlake: ['TTXVN · Trấn Quốc', 'Chùa có nguồn gốc từ thế kỷ VI. Bảo tháp 11 tầng được xây năm 1998 theo TTXVN.', 'https://en.vietnamplus.vn/tran-quoc-pagoda-hanoi-tourist-attraction-post135139.vnp'],
   river: ['TTXVN · Địa điểm xưa của Trấn Quốc', 'Chùa ban đầu ở bên sông Hồng, sau dời đến Hồ Tây do bờ sông bị xói lở.', 'https://en.vietnamplus.vn/hanois-iconic-tourist-sites-sit-empty-post170913.vnp'],
   silver: ['Đài Tiếng nói Việt Nam · Nghề bạc phố Hàng Bạc', 'Hàng Bạc gắn với việc chế tác bạc và nghề kim hoàn ở phố cổ Hà Nội.', 'https://english.vov.vn/en/culture/silver-craft-of-hang-bac-street-316333.vov'],
   streets: ['TTXVN · Tên phố và nghề', 'Hàng Bạc gợi nghề bạc, Hàng Đồng gợi đồ đồng, Lò Rèn gợi nghề rèn.', 'https://en.vietnamplus.vn/hanois-craft-streets-attract-tourists-post287693.vnp'],
   lake: ['Hanoi Go · Hồ Hoàn Kiếm và đền Ngọc Sơn', 'Theo truyền thuyết, vua Lê Lợi trả gươm cho Rùa Vàng. Cầu Thê Húc dẫn đến đền Ngọc Sơn; Tháp Rùa ở một vị trí khác trên hồ.', 'https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq'],
   ngocson: ['Du lịch Hà Nội · Đền Ngọc Sơn', 'Cụm di tích có Tháp Bút, Đài Nghiên, cầu Thê Húc và đền. Đền thờ Văn Xương Đế Quân và Trần Hưng Đạo, tức Trần Quốc Tuấn.', 'https://visithanoi.hanoi.gov.vn/hanoi-heritage/ngoc-son-temple-renowned-religious-and-cultural-landmark']
 };
+
+// Paragraphs in the extended lessons use these entries for their inline citations.
+const hanoiWorkshopSources = {
+  ...hanoiTalkSources,
+  greenLake: ['TTXVN · Tên cũ của hồ Hoàn Kiếm', 'Hồ từng được gọi là Lục Thủy, nghĩa là nước xanh.', 'https://en.vietnamplus.vn/hanois-lakes-reflect-the-citys-unique-beauty-post21052.vnp'],
+  stupa: hanoiTalkSources.westlake,
+  entryCourt: ['Trung tâm Văn Miếu · Sân Nhập Đạo', 'Đường gạch giữa sân dẫn tới cổng Đại Trung. Hai cổng bên mang tên Thành Đức và Đạt Tài. Trên nóc Đại Trung có đôi cá chép chầu bình.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple/entry-path'],
+  hall: ['Trung tâm Văn Miếu · Điện Đại Thành', 'Khu Đại Thành có sân Đại Bái, nhà Bái Đường và điện Đại Thành. Tượng Khổng Tử ở giữa điện, quay về phía nam.', 'https://vanmieu.gov.vn/en/visit/architecture/dien-dai-thanh'],
+  academyMove: ['Hanoi Go · Văn Miếu và Quốc Tử Giám', 'Năm 1802, vua Gia Long chuyển Quốc Tử Giám vào Huế. Dáng rùa, nét chữ và trang trí trên bia thay đổi theo từng thời kỳ.', 'https://hanoigo.hanoi.gov.vn/en/place/van-mieu-quoc-tu-giam-vh2uk'],
+  draft: ['TTXVN · Nhà 48 Hàng Ngang', 'Chủ tịch Hồ Chí Minh soạn Tuyên ngôn Độc lập tại 48 Hàng Ngang, trước khi đọc văn kiện ở Ba Đình ngày 2/9/1945.', 'https://en.vietnamplus.vn/uncle-hos-hanoi-house-named-a-special-historical-site-post93445.vnp'],
+  gifts: ['TTXVN · Vật liệu và cây tặng cho Lăng', 'Người dân từ nhiều nơi trong nước đóng góp vật liệu xây dựng, cây và cây cảnh cho khu Lăng.', 'https://en.vietnamplus.vn/ho-chi-minh-mausoleum-welcomes-3000-foreign-visitors-post131418.vnp'],
+  stamp: ['TTXVN · Bộ tem về nhà sàn năm 2023', 'Bộ tem do Lê Khánh Vượng thiết kế. Tem thể hiện Chủ tịch Hồ Chí Minh trong phòng làm việc; khối tem khắc họa ngôi nhà cùng vườn và ao cá.', 'https://en.vietnamplus.vn/new-stamp-collection-features-ho-chi-minhs-stilt-house-post253196.vnp'],
+  recovery: ['TTXVN · Tư liệu phục dựng chùa Một Cột', 'Triển lãm tại Bảo tàng Mỹ thuật giới thiệu tư liệu về chùa bị sập năm 1954, việc trùng tu năm 1955 và phương án tái hiện kiến trúc thời Lý bằng thực tế ảo.', 'https://en.vietnamplus.vn/hanois-iconic-pagoda-given-a-new-look-with-vr-technology-post191223.vnp'],
+  bodhi: ['TTXVN · Cây bồ đề Ấn Độ tặng năm 1959', 'Tổng thống Ấn Độ Rajendra Prasad tặng Chủ tịch Hồ Chí Minh cây bồ đề năm 1959. Lễ kỷ niệm 60 năm diễn ra tại chùa Trấn Quốc.', 'https://en.vietnamplus.vn/ceremony-marks-60th-anniversary-of-indian-bodhi-tree-gifted-to-vietnam-post165939.vnp'],
+  bodhiLeaf: ['Đài Tiếng nói Việt Nam · Lá bồ đề ở chùa Trấn Quốc', 'Trong chuyến thăm của Hoàng hậu Bhutan, trụ trì giới thiệu chùa và tặng khách lá bồ đề.', 'https://english.vov.vn/en/politics/presidents-spouse-bhutanese-queen-tour-tran-quoc-pagoda-post1223745.vov'],
+  silverTrades: ['Đài Tiếng nói Việt Nam · Ba nghề trên phố Hàng Bạc', 'Ba hoạt động trong lịch sử phố gồm đúc bạc, làm đồ trang sức và đổi tiền.', 'https://english.vov.vn/en/places/hang-bac-the-core-street-of-the-old-quarter-381058.vov']
+};
+if (typeof window !== 'undefined') {
+  window.HanoiHistory = hanoiHistoryCards;
+  window.HanoiTalkSources = hanoiTalkSources;
+  window.HanoiWorkshopSources = hanoiWorkshopSources;
+}
+if (typeof module !== 'undefined') module.exports = hanoiWorkshopSources;

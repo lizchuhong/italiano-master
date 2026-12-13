@@ -97,10 +97,12 @@
     '<div class="st-section-heading"><h2>Tiến độ của bạn</h2>'+action('Xem lịch sử','#nhat-ky','st-textlink')+'</div><div class="st-stats">'+[[done+'/'+total,'Bài học hoàn thành','book'],[n,'Bài thực hành đã lưu','pen'],[pendingTopics().length,'Chủ đề cần ôn','review']].map(([v,t,i])=>'<div>'+icon(i,21)+'<span><b>'+v+'</b><small>'+t+'</small></span></div>').join('')+'</div>'+
       '<div class="st-section-heading"><h2>Thư viện giáo trình</h2></div><div class="st-library">'+
       action('58 bài trong khóa gốc','#lo-trinh','st-outline')+action('City tour Hà Nội · 9 chặng','#tour-ha-noi-3012','st-outline')+action('Lịch sử tiếng Ý','#lich-su-tieng-y','st-outline')+'</div>';
+    root.querySelector('.st-heading').after(window.HanoiCalendar.banner());
   }
   function catalog(){
     root.innerHTML=pageTitle('Giáo trình','Chọn bài theo trình độ hoặc tiếp tục từ lần học gần nhất.')+
       '<section class="st-panel"><div class="st-section-heading st-catalog-head"><h2>Bài đọc và thực hành mở rộng</h2><a class="st-textlink" href="#lich-su-tieng-y">Lịch sử tiếng Ý</a></div><div class="st-rows">'+book().map(l=>'<a class="st-row" href="#bai-doc/'+l.id+'"><span class="st-level">'+e(l.level)+'</span><span><strong>'+e(l.title)+'</strong><small>'+e(l.subtitle)+'</small></span><span class="st-row-end">'+(read('lesson:'+l.id)?.done?'Đã học':read('lesson:'+l.id)?'Đang học':l.minutes+' phút')+icon('chevron',15)+'</span></a>').join('')+'</div></section><section class="st-panel"><h2>Khóa học đang có</h2><div class="st-buttons">'+action('58 bài trong giáo trình gốc','#danh-muc')+action('City tour Hà Nội · 9 chặng','#tour-ha-noi-3012','st-outline')+'</div></section>';
+    root.querySelector('.st-panel').before(window.HanoiCalendar.banner());
   }
   function languageHistory(){
     const eras=[

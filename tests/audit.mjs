@@ -178,7 +178,7 @@ try {
     assert.match(titles[4], /31\/12/);
     await go('#danh-muc');
     const dates = await page.locator('.focus-group-dates').allTextContents();
-    assert.deepEqual(dates, ['30/11 – 06/12', '07/12 – 13/12', '14/12 – 20/12', '21/12 – 28/12']);
+    assert.deepEqual(dates, ['Nền tảng', 'Giao tiếp', 'Thuyết minh', 'Tổng duyệt']);
     await go('#ke-hoach');
     assert.match(await page.locator('#root').innerText(), /Lịch gốc, chỉ tham khảo\. Lộ trình cấp tốc xem trang chủ/);
   });

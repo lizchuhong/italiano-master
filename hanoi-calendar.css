@@ -1,0 +1,66 @@
+/* Shared daily entry point on the studio, the original course and the Hanoi reader. */
+body[data-academy] a.hn-banner {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;
+  margin:16px 0 22px;padding:16px 20px;border-radius:13px;background:#fff1cf;
+  border:1px solid #ead3a0;color:#1b4633;text-decoration:none;line-height:1.35;
+}
+.hn-banner>span:first-child,.hn-hero>span {font-size:.8rem;font-weight:750;letter-spacing:.05em}
+.hn-banner>span:first-child {color:#73541b}
+.hn-banner>strong {grid-column:1;font-size:1.18rem}
+.hn-banner>span:last-child {grid-area:1 / 2 / 3 / 3;font-weight:700}
+body[data-academy] a.hn-banner:hover {background:#ffeab1}
+.hanoi-back,.hn-nav,.hn-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.hn-nav {padding:2px 0 10px;border-top:1px solid var(--line)}
+.hn-nav>* {padding:8px 4px;min-width:60px}
+.hn-nav>:last-child {text-align:right}
+.hn-day {line-height:1.56;overflow-wrap:anywhere}
+.hn-day .hn-picker {margin:0 0 12px}
+.hn-day summary {cursor:pointer;font-weight:650;padding:10px 0}
+.hn-picker>summary {color:#325740;font-size:.94rem}
+.hn-list {display:grid;gap:3px}
+.hn-list a {display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border-radius:8px;padding:9px 10px;text-decoration:none;background:white}
+.hn-list a[aria-current],.hn-list a:hover {background:#dbeede}
+.hn-hero {padding:22px 24px;background:#184934;border-radius:16px 16px 0 0;color:#fff}
+.hn-day .hn-hero h1 {font-size:clamp(1.55rem,4vw,2.05rem);line-height:1.18;color:white;letter-spacing:-.025em;margin:9px 0}
+.hn-day .hn-hero p {color:#f3f7f2;margin:0}
+.hn-hero>span {color:#ffdfa1;text-transform:uppercase}
+.hn-sessions,.hn-day .hn-panel {padding:18px 22px;margin:0 0 16px;background:#fff;border:1px solid #d6e0d8;border-radius:14px}
+.hn-day .hn-sessions {border-radius:0 0 16px 16px;padding-top:5px}
+.hn-sessions label {display:flex;gap:12px;align-items:flex-start;margin:0;border-bottom:1px solid #e5eae4;padding:12px 0;cursor:pointer;font:inherit;color:#304d3f}
+.hn-sessions label b,.hn-day .hn-panel>b {display:block;color:#17452f}
+.hn-day .hn-sessions input {appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:#1b6243}
+.hn-day .hn-progress {font-weight:650;margin:12px 0 2px;color:#22583f}
+.hn-day small,.hn-day .hn-status {color:#52685c;font-size:.9rem}
+.hn-day h2 {margin:0 0 10px;line-height:1.25;font-size:1.28rem}
+.hn-day blockquote {margin:12px 0 6px;border-left:3px solid #dbb45e;padding:6px 14px;font-size:1.07rem;line-height:1.65;color:#1a382b}
+.hn-day .hn-panel button.secondary {margin:5px 6px 10px 0}
+.hn-day dl {display:grid;grid-template-columns:1fr 1fr;border-radius:10px;background:#f0f6ed;gap:6px 12px;padding:14px 16px}
+.hn-day dt {font-weight:650}
+.hn-day dd {margin:0}
+.hn-day .hn-panel>details,.hn-day .hn-pocket>details {border-top:1px solid #e1e8df}
+.hn-day .hn-panel details[open]>summary {color:#146442}
+.hn-day .hn-panel details>p:first-of-type {margin-top:4px}
+.hn-day .hn-tip {padding:12px 15px;background:#fff6e1;border-radius:10px;color:#533d16}
+.hn-day .hn-cite,.hn-more {display:block;margin:8px 0 15px;font-size:.95rem}
+.hn-day .hn-panel textarea {width:100%;max-width:100%;font:inherit;margin-top:6px;padding:9px}
+.hn-day .hn-bottom {margin:16px 0 32px}
+.hn-day .hanoi-clock output {font-size:1.6rem;font-weight:700}
+.hn-day .hanoi-clock button:disabled {opacity:.65}
+.hn-day .hanoi-clock [hidden] {display:none!important}
+.hn-day .hn-progress+small {display:block;margin-top:7px}
+@media(max-width:540px){
+  body[data-academy] a.hn-banner {padding:13px 14px;gap:3px 8px}
+  .hn-banner>strong {font-size:1.05rem}
+  .hn-banner>span:last-child {grid-area:auto;grid-column:1/-1;font-size:.92rem;margin-top:4px}
+  .hn-hero,.hn-day .hn-panel,.hn-day .hn-sessions {padding:14px}
+  .hn-day .hn-sessions {padding-top:0}
+  .hn-list a {gap:7px;font-size:.92rem}
+  .hn-day blockquote {padding-left:10px;padding-right:0}
+  .hn-day .hn-bottom .focus-cta {width:100%;text-align:center}
+}
+body[data-academy] .focus-sheet-link.hn-schedule {color:#533d16;background:#fff1cf}
+.hn-shortcuts {display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+body[data-academy] .hn-shortcuts button.secondary {font-size:.89rem;min-height:42px;padding:6px 10px;margin:0;border:1px solid #8eb39c;background:transparent;color:white;border-radius:10px}
+body[data-academy] .hn-shortcuts button.secondary:first-child {background:#ffdfa1;color:#1b3c2e;border-color:#ffdfa1}
+body[data-academy] .hn-shortcuts button.secondary:hover {background:#fff3d9;color:#143925}
+.hn-day .hn-panel,.hn-day .hanoi-clock {scroll-margin-top:20px}
