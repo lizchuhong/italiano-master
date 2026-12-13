@@ -1,5 +1,19 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-13 · Ghi nhớ khóa Gemini trên máy riêng
+
+Yêu cầu của người học là chỉ nhập khóa một lần cho các bài sau và chỉ nhận gợi ý đổi khi hết Free Tier. [So sánh với bản 10/12](https://github.com/lizchuhong/italiano-master/compare/ba0cf02a73d1851292c31d94ab72f1f20cebb85d...fe098d796532e9ce1b313b986aa79db8c1bee8c1) · [Bàn giao và cách kiểm thử](docs/BAN-GIAO.md).
+
+| Trước đây | Thay đổi và ca hồi quy |
+| --- | --- |
+| Tải lại hoặc đóng trang sẽ mất khóa. | Thêm nút lưu trên máy riêng, chế độ trong phiên, thay và xóa khóa. Dùng chung cho viết ngắn/dài, nói, tour và chấm lại. Kiểm tra bằng hồ sơ Chromium tạm, đóng mở trình duyệt và hai tab. |
+| Thiếu xác nhận gửi bài cũng hiện yêu cầu nhập khóa. | Chỉ hỏi phần đang thiếu. Bài mới có khóa đã lưu thì chọn sẵn Gemini và để trống ô đồng ý gửi bài. Vẫn chọn được mô phỏng. |
+| Mọi lỗi 429 đều dùng chung cảnh báo. | Chỉ nhắc đổi khóa khi có dấu hiệu rõ về hạn mức Free Tier theo ngày. Kiểm tra giới hạn phút, gói khác, mức 0, phản hồi mơ hồ, chờ theo RetryInfo và thao tác chấm lại thủ công. Không gọi API ngầm. |
+| Lỗi 503 của sổ học nhắc vị trí bài và tên nút của tour. | Chỉ rõ bài trong sổ đã lưu và nút **Gửi chấm lại thủ công**. Giữ nguyên hướng dẫn riêng cho tour. |
+| Cache v66 | Đồng bộ HTML và precache v67 cho bộ chấm JS v8, CSS v5 và studio JS v5. |
+
+Đạt 158 ca Node và các bài thử Chromium với dữ liệu mô phỏng. Chưa xác minh API hoặc hạn mức bằng khóa thật. Xem [mã thử luồng lưu khóa](tests/gemini-device.cjs).
+
 ## 2026-12-10 · Sổ học cá nhân trên GitHub Pages
 
 Mốc trước nâng cấp là [d776a31](https://github.com/lizchuhong/italiano-master/commit/d776a31842db56cdb504d8d48dc5ddee345800ba). Bản nâng cấp nối tiếp lịch sử trên cùng nhánh `main`. Có thể xem từng dòng mã đã thay đổi trong [so sánh từ bản cũ đến bản ứng dụng mới](https://github.com/lizchuhong/italiano-master/compare/d776a31842db56cdb504d8d48dc5ddee345800ba...97e6e83424bac384f384476d41e5dcc99f749996).

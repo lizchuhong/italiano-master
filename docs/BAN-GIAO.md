@@ -1,6 +1,6 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 10/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 13/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
 ## Yêu cầu của chủ dự án và cách nghiệm thu
 
@@ -12,7 +12,8 @@ Cập nhật ngày 10/12/2026. Đây là điểm bắt đầu cho người nhậ
 | Lưu bài và giữ nguyên khi dịch vụ lỗi | Lưu bản nộp có ID riêng trước khi gửi. Sau HTTP 503, tải lại trang hoặc mở đúng bài trong nhật ký, bấm “Gửi chấm lại thủ công”. Lần thử lại cập nhật cùng ID. | `#nhat-ky`, `#bai-lam/<id>`; `tests/pages-smoke.cjs` |
 | Ôn theo nhận xét cá nhân | Mỗi chủ đề có lỗi hoặc nhận xét nguồn, ví dụ sửa nếu có, đường dẫn tới bài đã nộp và đề luyện tiếp. Khi có lỗi tái diễn sau lần ôn, chủ đề trở lại danh sách cần ôn. | `#on-rieng`; ca “manual retry or exercises from personal feedback” |
 | WebM, microphone và dữ liệu thử | Chọn tệp hoặc ghi rồi dừng, nghe lại, lưu và tải về. Có WebM mẫu dùng tín hiệu âm thanh ngắn. Giới hạn 8 MB và khoảng 3 phút. Mô phỏng kiểm tra đầu vào, không cho điểm phát âm. | `#noi`; kiểm thử WebM công khai và nhánh micro thiếu quyền |
-| API cá nhân và quyền riêng tư | Mặc định chạy mô phỏng. Người học tự xác nhận dự án Gemini Free Tier chưa liên kết thanh toán, nhập khóa trong phiên và đồng ý gửi bài đã chọn. Khi hết hạn mức thì dừng. App không bật billing hay yêu cầu gửi khóa trong chat. | `#huong-dan`, [AI-GRADING.md](../AI-GRADING.md), `tests/ai-grader.test.cjs` |
+| API cá nhân và quyền riêng tư | Không có khóa đã lưu thì mặc định mô phỏng. Trên máy riêng, nhập khóa một lần, xác nhận Free Tier chưa liên kết thanh toán rồi lưu để dùng lại qua các bài và lần mở trình duyệt. Vẫn có lựa chọn dùng trong phiên. Đồng ý riêng trước khi gửi tới Google. Không bật thanh toán, xin khóa trong chat hay lưu khóa vào Git. | `#huong-dan`, [AI-GRADING.md](../AI-GRADING.md), `tests/gemini-device.cjs` |
+| Hạn mức và đổi khóa | Chỉ nhắc đổi khóa khi phản hồi xác nhận hết Free Tier theo ngày. Lỗi tạm thời không làm mất khóa. Không tự gửi lại hoặc tự xoay khóa. | `quotaError` trong `italian-ai-grader.js`, `tests/ai-grader.test.cjs` |
 | Phân biệt bằng chứng thật và mô phỏng | Trang hướng dẫn ghi riêng kết quả kiểm thử, các bước API/micro và giới hạn thẩm định giáo trình. | `#huong-dan` và bảng xác minh bên dưới |
 | Chạy công khai và lưu đầy đủ lịch sử | GitHub Pages dùng HTML/JS/CSS cùng origin, `.nojekyll` ở gốc. Repo có lịch sử nguồn, yêu cầu, các lỗi từng gặp, kiểm thử và tài liệu phát triển. | [CHANGELOG.md](../CHANGELOG.md), `git log`, `tests/pages-smoke.cjs` |
 
@@ -34,8 +35,21 @@ Cập nhật ngày 10/12/2026. Đây là điểm bắt đầu cho người nhậ
 - `italiano-intensive-2026-v1` giữ dữ liệu khóa gốc. Bản nháp cũ dùng `state.answers['writing:it:free']`. Liên kết của bản cũ và tính năng xuất/nhập JSON cho khóa gốc cần tiếp tục hoạt động.
 - `italiano-hanoi-tour-20261230-v1` và các hậu tố lưu lộ trình tour. `italiano-tour-ai-v1:<task-id>` giữ bản chấm trong tour. Mốc hoàn thành và điểm AI có ý nghĩa riêng.
 - Trong localStorage, tiền tố `italiano-studio-v1:` chứa các bản ghi `lesson:`, `draft:`, `work:` và `review:`. Mỗi lần nộp tạo một `work:<uuid>`. Khi chấm lại, đọc bản nộp đã lưu.
-- Trong IndexedDB `italiano-studio-audio-v1`, kho `blobs` lưu âm thanh. Các bản ghi tham chiếu `audioRef`. Khóa Gemini nằm trong bộ nhớ phiên.
+- Trong IndexedDB `italiano-studio-audio-v1`, kho `blobs` lưu âm thanh. Các bản ghi tham chiếu `audioRef`.
+- Kho IndexedDB riêng `italiano-gemini-device-v1` chứa một bản ghi `credentials/gemini` gồm khóa mã hóa Web Crypto không xuất được, IV và bản mã AES-GCM. Xóa khóa sẽ bỏ cả bản ghi. Chỉ phát thông báo thay đổi giữa các tab qua BroadcastChannel. Không đưa khóa vào localStorage, JSON sao lưu, URL, nhật ký, bài nộp hay service worker. Mã cùng nguồn web và người sử dụng cùng hồ sơ trình duyệt vẫn có thể dùng khóa, kể cả khi khóa được mã hóa. Không dùng khóa chung trên trang công khai.
 - Cùng trình duyệt và cùng địa chỉ GitHub Pages có thể đọc lại dữ liệu đã có từ phiên bản cũ. Site riêng và Pages có hai kho riêng. Chức năng xuất/nhập JSON của khóa gốc không chuyển toàn bộ âm thanh và nhật ký studio giữa hai địa chỉ. Repo lưu mã và dữ liệu bài học; bài làm, khóa và bản ghi riêng của người học không thuộc lịch sử Git.
+
+## Ghi nhớ khóa Gemini · 13/12/2026
+
+Bản cũ xóa khóa khỏi bộ nhớ khi rời trang, nên người học cần lưu một lần trên bản mới. Mở **Hướng dẫn → Chấm bằng API cá nhân** rồi chọn **Lưu khóa cho các bài sau**. Khi quay lại, mục quản lý thu gọn và Gemini được chọn sẵn trong sổ học. Xác nhận gửi bài luôn tách biệt với xác nhận Free Tier. Nếu trình duyệt thiếu Web Crypto hoặc IndexedDB, vẫn có thể chấm mô phỏng hoặc dùng khóa trong phiên. Khi bỏ khóa, không xóa dữ liệu học. Xóa bản trên máy không thu hồi khóa ở Google.
+
+Chỉ đọc hạn mức từ phản hồi khi người học bấm gửi. HTTP 429 phải có cùng một vi phạm `google.rpc.QuotaFailure` chỉ rõ Free Tier và giới hạn theo ngày. Không suy ra hết lượt từ giới hạn theo phút, hạn mức bằng 0, 429 thiếu dữ kiện, 401, 403 hoặc 503. App không biết số lượt còn lại hay gói thanh toán của dự án. [Google áp dụng hạn mức theo dự án](https://ai.google.dev/gemini-api/docs/rate-limits). Đổi khóa cùng dự án không đặt lại hạn mức.
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| [Mã nâng cấp](https://github.com/lizchuhong/italiano-master/commit/fe098d796532e9ce1b313b986aa79db8c1bee8c1) và [lần triển khai Pages](https://github.com/lizchuhong/italiano-master/actions/runs/49086246528) | Đã đối chiếu HTML, service worker, JS và CSS bộ chấm cùng studio.js trên Pages. Cả 5 tệp trùng từng byte với bản kiểm thử. Đạt cả hai bài thử trên URL công khai. Mở ẩn danh, nộp bài 11.519 ký tự, thử 503, WebM và ngoại tuyến. Khởi động lại Chromium với khóa giả vẫn dùng được. Cả 4 yêu cầu Gemini đều bị chặn và trả kết quả giả lập. |
+| Kiểm thử cục bộ | Đạt 158/158 ca Node và kiểm tra cấu trúc 9 chặng. Đạt `tour-reader` ở 390 và 1280 px, `audit.mjs T5` gồm 3.278 liên kết cũ, `pages-smoke` và `gemini-device`. |
+| Cần kiểm tra bằng thiết bị và tài khoản cá nhân | Chưa gửi khóa thật tới Google, chưa quan sát hạn mức thật, chưa kiểm tra microphone vật lý hay Safari/iOS. Giữ nguyên giới hạn thẩm định nội dung bên dưới. |
 
 ## Bằng chứng kiểm thử ngày 10/12/2026
 
@@ -61,9 +75,10 @@ node --test tests/checker.test.mjs tests/ai-grader.test.cjs tests/studio.test.cj
 node tests/tour-reader.cjs
 node tests/audit.mjs T5
 node tests/pages-smoke.cjs https://lizchuhong.github.io/italiano-master/
+node tests/gemini-device.cjs https://lizchuhong.github.io/italiano-master/
 ```
 
-Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho `tests/pages-smoke.cjs`. Lần thử tạo dữ liệu tổng hợp trong context tạm thời.
+Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho cả `tests/pages-smoke.cjs` và `tests/gemini-device.cjs`. Ca thứ hai tạo hồ sơ Chromium tạm thời, tự sinh khóa giả, chặn mọi yêu cầu Gemini, khởi động lại trình duyệt rồi xóa hồ sơ. Kiểm tra không có yêu cầu lúc lưu, không gửi nếu chưa đồng ý, chấm lại đúng bài sau 429/503, thay khóa giữa hai tab, quên khóa và dùng trong phiên. Không điền khóa thật vào ca thử.
 
 ## Khi nhận một yêu cầu tiếp theo
 

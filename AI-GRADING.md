@@ -1,4 +1,4 @@
-# AI grading for the separate Hanoi tour roadmap
+# Personal Gemini grading for the studio and Hanoi tour
 
 Open `#tour-ha-noi-3012`. The entry test and all nine tour stages now accept Italian text or an audio recording. The original course state is unchanged. Multiple-choice questions remain locally scored against their answer key; the removed self-ratings are never used as AI scores.
 
@@ -7,19 +7,25 @@ The personal studio uses the same validated Gemini transport for writing and spe
 ## Personal setup (free-tier account required)
 
 1. Open https://aistudio.google.com/apikey and create a key in a project with the **Free Tier** available and **no linked billing account**. Some accounts may need provider verification. If the free tier is unavailable, stop; do not enable paid billing for this feature.
-2. In the roadmap, expand **Kết nối AI miễn phí · khóa cá nhân**. Paste your own key and confirm that the project is free-tier. Never put a key in Git, a chat message, or a shared configuration file.
-3. Select text or audio, review the submission, consent to sending that submission to Google, and press **Gửi AI chấm**.
+2. Open **Chấm bằng API cá nhân** at [#huong-dan](https://lizchuhong.github.io/italiano-master/#huong-dan) or the settings inside an exercise. Confirm the Free Tier project. Never send a key in chat or add it to Git.
+3. On your own device, choose **Lưu khóa cho các bài sau**. On a shared computer, choose **Dùng khóa trong phiên này** and close that tab when done. Use **Quản lý khóa** to replace a saved key or **Ngắt AI và xóa khóa** to forget it.
+4. Review the text or audio, consent to sending that submission to Google and press the grading button. A saved key preselects Gemini in new studio exercises. Local simulation remains available. Saving or restoring a key never calls Google.
 
-The app cannot infer a project's billing tier from an API key. This is a personal bring-your-own-key feature, not a shared production API service. It keeps the key only in a closure in the current page session (cleared on disconnect/pagehide); it is not persisted, logged, included in exports, or embedded in the repository. Each user supplies their own key. For a shared service, use an authenticated backend and server-side secrets rather than distributing a shared key.
+### Device storage and trust boundary
+
+The previous release kept the key only in memory. There is no historical key to migrate. Saving is explicit. Web Crypto encrypts each credential with AES-GCM using a random 96-bit IV and a new non-exportable 256-bit CryptoKey. IndexedDB stores the ciphertext, IV and CryptoKey together in one transaction in `italiano-gemini-device-v1` / `credentials` / `gemini`. Deleting that record removes all three. The password input is cleared after use. The key stays out of learner storage, backup JSON, page URLs, cache and application logs.
+
+Anyone with access to this browser profile or script execution on the same origin, including other projects served under the same Pages host, could use or recover the key. Use a trusted personal profile only. Private windows, clearing site data and browser storage policies can prevent recovery. Session-only grading and local simulation are alternatives when persistence is unavailable. Open tabs supporting BroadcastChannel receive only a change notification and re-read the record. A session-only choice stays local to its tab. Forgetting the browser copy does not revoke a Google key. Revoke compromised credentials in AI Studio.
 
 ## Costs and data
 
 - Fixed model: `gemini-3.5-flash-lite`, standard `generateContent`, no grounding/tools, no automatic retries, no fallback model, one in-flight request at a time.
 - Free-tier eligibility, quotas and prices are controlled by Google, not guaranteed by this app. An input key from a paid project could incur charges; the app warns against using one and cannot verify billing itself.
-- HTTP 429/403/404 leaves the submission ungraded and offers no upgrade path.
+- Only HTTP 429 with a structured Google QuotaFailure violation identifying **both** a daily limit and Free Tier suggests managing the key. Explicit zero limits, minute limits and ambiguous responses give no replacement prompt. RetryInfo and Retry-After can suggest a delay. Google applies [limits per project](https://ai.google.dev/gemini-api/docs/rate-limits). A second key in that project shares its quota. There is no background polling, automatic key rotation or quota counter.
+- HTTP 503 keeps a manual retry path. Authorization failures and unavailable models have separate messages. No provider error body is copied to the saved quota warning. See [Google troubleshooting](https://ai.google.dev/gemini-api/docs/troubleshooting).
 - The user explicitly consents to sending the selected practice submission to Google. Google's free-tier terms may allow product improvement using inputs/outputs. Avoid real guest data.
 - Request auth is in `x-goog-api-key`, not the URL; requests use `no-store`, omit credentials and reject redirects. The PWA service worker ignores non-GET and cross-origin requests.
-- Audio is kept only in memory for this page and may be downloaded before navigation. Text drafts and AI feedback persist under `italiano-tour-ai-v1:<task-id>` on this device. No automatic cross-device synchronization.
+- Hanoi tour audio is kept only in memory for this page and may be downloaded before navigation. Text drafts and AI feedback persist under `italiano-tour-ai-v1:<task-id>` on this device. No automatic cross-device synchronization.
 
 ## Assessment boundaries
 
@@ -46,5 +52,7 @@ node --check italian-ai-grader.js
 node --check hanoi-roadmap.js
 git diff --check
 ```
+
+See [the handoff](docs/BAN-GIAO.md) for Playwright setup. Run `node tests/gemini-device.cjs http://localhost:8000/` for the complete browser flow. It generates disposable values, intercepts Gemini, restarts a temporary Chromium profile and removes it after the run.
 
 Tests use a mocked provider, never a real credential. They cover consent and key guards, score validation, audio vs text separation, quota/auth handling, persistence/invalidation, unsafe HTML, disconnect, and isolation of original course/roadmap progress. A live paid/free account call and native microphone behavior require the user's own free-tier setup and device; they must not be represented as verified by the mock tests.

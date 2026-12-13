@@ -16,7 +16,15 @@ Học tiếng Ý bằng tiếng Việt với 58 bài trong giáo trình gốc, 9
 | Tập dẫn tour theo từng chặng | [City tour Hà Nội](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012) |
 | Xem giới hạn đã kiểm thử, cách dùng khóa và microphone | [Hướng dẫn](https://lizchuhong.github.io/italiano-master/#huong-dan) |
 
-Ứng dụng mặc định chấm mô phỏng ngay trên thiết bị. Muốn thử AI thật, tự nhập khóa Gemini của dự án Free Tier **chưa liên kết thanh toán** trong ứng dụng và xác nhận riêng cho bài gửi tới Google. Khóa chỉ tồn tại trong bộ nhớ phiên. Không gửi khóa trong chat, ghi vào repo hoặc bật thanh toán. Bài và tiến độ thuộc trình duyệt và địa chỉ web đang dùng. Đổi thiết bị hoặc đổi từ Site riêng sang GitHub Pages sẽ dùng kho dữ liệu khác.
+## Nhập một lần để chấm bằng Gemini
+
+1. Mở [Hướng dẫn → Chấm bằng API cá nhân](https://lizchuhong.github.io/italiano-master/#huong-dan). Nhập khóa ngay trong app và xác nhận dự án Free Tier **chưa liên kết thanh toán**. Không gửi khóa trong chat, ghi vào repo hay bật thanh toán.
+2. Trên máy riêng, bấm **Lưu khóa cho các bài sau**. Cùng trình duyệt sẽ mở lại khóa cho bài viết, bài nói, chấm lại và tour Hà Nội. Trên máy dùng chung, chọn **Dùng khóa trong phiên này** và đóng tab khi xong. Người dùng chung hồ sơ trình duyệt và mã chạy cùng nguồn web có thể sử dụng khóa đã lưu.
+3. Chọn bài và xác nhận trước khi gửi tới Google. Có thể chọn mô phỏng bất cứ lúc nào. Mở **Quản lý khóa** để thay hoặc xóa khóa đã lưu.
+
+Ứng dụng chỉ gợi ý đổi khóa khi Google xác nhận đã hết hạn mức Free Tier theo ngày. [Hạn mức áp dụng theo dự án](https://ai.google.dev/gemini-api/docs/rate-limits). Đổi khóa cùng dự án không cấp thêm lượt. Khi quá tải hoặc bị giới hạn tạm thời, hãy đợi rồi bấm gửi lại. Không có yêu cầu tự động kiểm tra hạn mức.
+
+Khóa, bài và tiến độ thuộc địa chỉ web và hồ sơ trình duyệt đang dùng. Khi xóa dữ liệu trang, đổi máy hoặc đóng cửa sổ riêng tư, có thể cần nhập lại. Bản cũ chỉ giữ khóa trong bộ nhớ nên cần lưu lần đầu trên bản mới.
 
 ## Chạy từ bản clone
 
