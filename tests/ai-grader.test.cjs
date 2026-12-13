@@ -333,3 +333,41 @@ test('Leaving a tour task releases a pending or active microphone and keeps the 
     assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
   }finally{f.close();}
 });
+
+test('Only explicit daily Free Tier exhaustion suggests changing a key, never minute, zero, paid or generic limits',async()=>{
+  const daily={quotaId:'GenerateRequestsPerDayPerProjectPerModel-FreeTier',quotaValue:'20'};
+  const minute={quotaId:'GenerateRequestsPerMinutePerProjectPerModel-FreeTier',quotaValue:'5'};
+  const shared={quotaMetric:'generativelanguage.googleapis.com/generate_content_free_tier_requests',quotaId:'RequestsPerDay'};
+  for(const [violations,exhausted,reason] of [
+    [[daily],true],[[minute,shared],true],[[minute],false],[[shared],false,'limit: 0'],[[{...daily,quotaValue:'0'}],false],
+    [[{quotaId:'PerDay-PaidTier'},minute],false],[[null,{}],false],[[],false]
+  ]){
+    const f=fixture();let calls=0;
+    try{
+      f.w.fetch=async()=>{calls++;return {ok:false,status:429,json:async()=>({error:{message:reason||'private-provider-details',details:[
+        {'@type':'type.googleapis.com/google.rpc.QuotaFailure',violations},
+        {'@type':'type.googleapis.com/google.rpc.RetryInfo',retryDelay:'12.3s'}
+      ]}})};};
+      f.connect();f.text();f.consent();f.request();await f.wait();
+      assert.equal(calls,1);assert.equal(f.w.ItalianAIGrader.hasKey(),true);
+      assert.match(f.box.textContent,/HTTP 429/);
+      assert.equal(f.box.textContent.includes('đổi khóa'),exhausted);
+      assert.equal(f.box.textContent.includes('hết hạn mức Free Tier'),exhausted);
+      if(!exhausted)assert.match(f.box.textContent,/13 giây/);
+      assert.doesNotMatch(f.box.textContent,/private-provider-details/);
+      assert.equal(f.w.ItalianAIGrader.outcome('test'),null);
+    }finally{f.close();}
+  }
+});
+
+test('A blocked browser store leaves the session-only option usable and keeps the credential out of learner data',async()=>{
+  const f=fixture();
+  try{
+    assert.equal(f.root.querySelector('#save-gemini'),null);
+    f.connect();assert(f.w.ItalianAIGrader.hasKey());
+    assert.equal(f.root.querySelector('#tour-gemini-key').value,'');
+    assert(!JSON.stringify(f.w.localStorage).includes('fake-test-credential'));
+    f.w.dispatchEvent(new f.w.Event('pagehide'));
+    assert(!f.w.ItalianAIGrader.hasKey());
+  }finally{f.close();}
+});

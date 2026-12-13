@@ -16,25 +16,148 @@
     try { const r=JSON.parse(localStorage.getItem(PREFIX+id)||'{}');return r && typeof r==='object' && !Array.isArray(r)?r:{}; } catch { return {}; }
   }
   function write(id,record) { try { localStorage.setItem(PREFIX+id,JSON.stringify(record));return true; } catch { return false; } }
-  function dispose() { for(const stop of cleanups)stop();cleanups.clear();activeRequest?.abort(); }
-  window.addEventListener('pagehide',()=>{dispose();apiKey='';});
-  function settings(root) {
+  // The device credential is separate from learner records, audio, exports and the HTTP cache.
+  const KEY_DB = 'italiano-gemini-device-v1';
+  const validKey = value => typeof value==='string' && value.length>=20 && value.length<=256 && /^[!-~]+$/.test(value);
+  let remembered=false, loadingKey=false, loadedKey=false, refreshPending=false;
+  let keyNotice='', renderSettings=null, channel;
+  function deviceSupported(){
+    try { return Boolean(window.indexedDB && window.crypto?.subtle); } catch { return false; }
+  }
+  function deviceRecord(mode,action){
+    return new Promise((resolve,reject)=>{
+      const open=indexedDB.open(KEY_DB,1);
+      open.onupgradeneeded=()=>open.result.createObjectStore('credentials');
+      open.onerror=()=>reject(open.error);
+      open.onsuccess=()=>{
+        const db=open.result;
+        try{
+          const tx=db.transaction('credentials',mode);
+          const request=action(tx.objectStore('credentials'));
+          tx.onabort=()=>reject(tx.error);
+          tx.oncomplete=()=>resolve(request.result);
+        }catch(err){reject(err);}
+        finally{db.close();}
+      };
+    });
+  }
+  async function seal(value){
+    const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(value));
+    return {key,iv,data};
+  }
+  function useKey(value,saved){
+    activeRequest?.abort();
+    apiKey=value;remembered=saved;
+    document.querySelectorAll('.ai-task .ai-consent input, #send-consent, #retry-consent').forEach(box=>box.checked=false);
+  }
+  function finishKeyChange(){
+    loadingKey=false;loadedKey=true;
+    renderSettings?.(true);
+    if(refreshPending){refreshPending=false;restoreKey();}
+  }
+  async function restoreKey(){
+    if(loadingKey){refreshPending=true;return;}
+    if(apiKey&&!remembered)return; // An explicit session choice is private to this tab.
+    loadingKey=true;keyNotice='';renderSettings?.(false);
+    try{
+      const record=await deviceRecord('readonly',store=>store.get('gemini'));
+      if(!record){useKey('',false);return;}
+      const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.key,record.data);
+      const value=new TextDecoder().decode(bytes);
+      if(!validKey(value))throw Error();
+      useKey(value,true);
+    }catch{
+      useKey('',false);
+      keyNotice='Không mở được kho khóa. Bạn có thể dùng khóa trong phiên này hoặc chấm mô phỏng.';
+    }finally{finishKeyChange();}
+  }
+  async function changeDeviceKey(value){
+    loadingKey=true;keyNotice='';activeRequest?.abort();renderSettings?.(false);
+    try{
+      const record=value?await seal(value):null;
+      await deviceRecord('readwrite',store=>record?store.put(record,'gemini'):store.delete('gemini'));
+      useKey(value,Boolean(value));
+      channel?.postMessage('changed');
+    }catch{
+      keyNotice=value?'Không lưu được khóa mới. Kiểm tra quyền lưu dữ liệu của trang.':'Không xóa được khóa trong trình duyệt. Hãy kiểm tra quyền lưu dữ liệu và thử lại.';
+    }finally{finishKeyChange();}
+  }
+  function dispose() { for(const stop of cleanups)stop();cleanups.clear();renderSettings=null;activeRequest?.abort(); }
+  window.addEventListener('pagehide',event=>{
+    if(!event.persisted)dispose();
+    useKey('',false);
+    loadedKey=false;
+    const field=document.getElementById('tour-gemini-key');
+    if(field)field.value='';
+  });
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    if(renderSettings && deviceSupported())restoreKey();
+    else renderSettings?.(true);
+  });
+  function settings(root,onChange) {
+    const available=deviceSupported();
+    if(available&&!channel&&window.BroadcastChannel){
+      try{
+        channel=new BroadcastChannel(KEY_DB);
+        channel.onmessage=event=>{if(event.data==='changed')restoreKey();};
+      }catch{ /* No cross-tab notifications in this browser. */ }
+    }
+    if(available&&!loadedKey&&!loadingKey)restoreKey();
     const panel=el('details',null,'card ai-settings');panel.id='tour-ai-settings';panel.open=!apiKey;
-    panel.append(el('summary','Kết nối AI miễn phí · khóa cá nhân'));
-    panel.append(el('p','Dùng Gemini Free Tier với hạn mức của tài khoản Google. Nếu dự án không có Free Tier hoặc hết hạn mức, dừng chấm; không bật Billing và không tự đổi model. App không kiểm tra được gói thanh toán từ khóa.'));
-    const guide=el('ol');
-    const one=el('li');one.append(link('Mở Google AI Studio → API keys','https://aistudio.google.com/apikey'),' và tạo khóa cho dự án Free Tier chưa liên kết thanh toán. Không dùng khóa của dự án trả phí.');
-    guide.append(one,el('li','Nhập khóa riêng ở dưới. Không gửi khóa trong chat, không chia sẻ khóa với người khác. Khóa chỉ giữ trong bộ nhớ phiên trang; tải lại cần nhập lại.'),el('li','Chọn bài viết hoặc ghi âm, kiểm tra nội dung rồi bấm Gửi AI chấm. Chỉ bài bạn chọn mới được gửi trực tiếp tới Google.'));
-    panel.append(guide,el('p','Đây là chế độ cá nhân, không nhúng khóa dùng chung vào website. Google có thể dùng bài viết / âm thanh của Free Tier để cải thiện sản phẩm; chỉ nộp bài luyện của bạn, tránh thông tin khách thật. AI có thể chấm sai; kết quả có dẫn chứng để kiểm tra và không tự chứng nhận đủ khả năng dẫn tour.'));
-    const refs=el('p');refs.append(link('Giá và Free Tier','https://ai.google.dev/gemini-api/docs/pricing'),' · ',link('Chính sách dữ liệu','https://ai.google.dev/gemini-api/terms'),' · ',link('Bảo vệ khóa','https://ai.google.dev/gemini-api/docs/api-key'));panel.append(refs);
+    const summary=el('summary');
     const label=el('label','Khóa Gemini API của bạn');label.htmlFor='tour-gemini-key';
-    const input=el('input');input.id=label.htmlFor;input.type='password';input.autocomplete='off';input.spellcheck=false;input.maxLength=256;
-    const freeLabel=el('label',null,'ai-consent'),free=el('input');free.type='checkbox';free.id='tour-free-tier';freeLabel.append(free,'Tôi đã kiểm tra: dự án này là Free Tier, chưa liên kết thanh toán.');
-    const connect=button('Dùng khóa trong phiên này'),clear=button('Ngắt AI và xóa khóa phiên');
-    const status=el('p',apiKey?'Đã nhập khóa trong phiên. Chưa xác minh kết nối.':'Chưa kết nối AI. Bài chưa chấm sẽ giữ trạng thái chờ.');status.setAttribute('role','status');
-    connect.addEventListener('click',()=>{if(!free.checked){status.textContent='Kiểm tra Free Tier trong AI Studio trước khi kết nối; không dùng dự án trả phí.';return;}const value=input.value.trim();if(value.length<20||value.length>256||/\s/.test(value)){status.textContent='Khóa chưa đúng định dạng. Sao chép khóa từ AI Studio.';return;}activeRequest?.abort();apiKey=value;input.value='';status.textContent='Đã nhập khóa cho phiên này. Chỉ gửi yêu cầu khi bạn bấm Gửi AI chấm; chưa xác minh khóa với Google.';});
-    clear.addEventListener('click',()=>{activeRequest?.abort();apiKey='';input.value='';free.checked=false;status.textContent='Đã ngắt AI và xóa khóa khỏi phiên trang.';});
-    panel.append(label,input,freeLabel,connect,clear,status);root.append(panel);
+    const input=el('input');input.id=label.htmlFor;input.type='password';input.autocomplete='off';input.spellcheck=false;
+    const freeLabel=el('label',null,'ai-consent'),free=el('input');free.type='checkbox';free.id='tour-free-tier';freeLabel.append(free,'Tôi đã kiểm tra dự án này dùng Free Tier và chưa liên kết thanh toán.');
+    const save=button('Lưu khóa cho các bài sau'),session=button('Dùng khóa trong phiên này'),clear=button('Ngắt AI và xóa khóa');
+    save.className='save-gemini';save.id='save-gemini';session.id='session-gemini';clear.id='forget-gemini';
+    const status=el('p');status.setAttribute('role','status');
+    const guide=el('ol');
+    const one=el('li');one.append(link('Mở Google AI Studio','https://aistudio.google.com/apikey'),' và chọn khóa của dự án Free Tier chưa liên kết thanh toán. App không thể tự xác minh gói từ khóa.');
+    guide.append(one,el('li',available?'Dán khóa tại đây. Chỉ lưu trên máy riêng. Người dùng chung trình duyệt và mã chạy trên cùng tên miền có thể sử dụng khóa. Trên máy chung, chỉ dùng trong phiên và đóng tab sau khi học.':'Trình duyệt này chỉ hỗ trợ dùng khóa trong phiên hiện tại.'),
+      el('li','Khi làm bài, xác nhận rồi bấm gửi để Google chấm. Không gửi khóa trong chat. Không bật thanh toán.'));
+    panel.append(summary,guide,label,input,freeLabel);
+    if(available)panel.append(save);
+    panel.append(session,clear,status,el('p','Xóa dữ liệu trang hoặc đóng cửa sổ riêng tư có thể làm mất khóa. Google có thể dùng bài gửi qua Free Tier để cải thiện sản phẩm. Tránh gửi thông tin khách thật. AI có thể chấm sai.'));
+    const refs=el('p');refs.append(link('Xem hạn mức','https://aistudio.google.com/rate-limit?timeRange=last-28-days'),' · ',link('Chính sách dữ liệu','https://ai.google.dev/gemini-api/terms'),' · ',link('Bảo vệ khóa','https://ai.google.dev/gemini-api/docs/api-key'));panel.append(refs);
+    root.append(panel);
+    renderSettings=changed=>{
+      for(const control of [input,free,save,session,clear])control.disabled=loadingKey;
+      session.hidden=remembered;
+      clear.hidden=!apiKey&&!keyNotice;
+      summary.textContent=loadingKey?'Gemini · Đang xử lý khóa…':remembered?'Gemini · Đã lưu khóa trên trình duyệt này · Quản lý khóa':apiKey?'Gemini · Khóa trong phiên · Quản lý khóa':'Kết nối AI miễn phí · khóa cá nhân';
+      label.textContent=remembered?'Khóa Gemini mới (chỉ nhập khi cần thay thế)':'Khóa Gemini API của bạn';
+      save.textContent=remembered?'Lưu khóa mới':'Lưu khóa cho các bài sau';
+      status.textContent=loadingKey?'':keyNotice||(apiKey?'Khóa sẵn sàng. Chỉ gửi tới Google khi bạn xác nhận và bấm gửi bài.':'Chưa kết nối AI. Bạn vẫn có thể chấm mô phỏng.');
+      if(changed&&!loadingKey){
+        if(!keyNotice){
+          if(apiKey)panel.open=false;
+          input.value='';free.checked=false;
+        }
+        onChange?.(remembered);
+      }
+    };
+    function connect(persist){
+      if(loadingKey)return;
+      if(!free.checked){status.textContent='Kiểm tra Free Tier trong AI Studio trước khi kết nối. Không dùng dự án trả phí.';return;}
+      const value=input.value.trim();
+      if(!validKey(value)){status.textContent='Khóa chưa đúng định dạng. Sao chép khóa từ AI Studio.';return;}
+      if(persist){changeDeviceKey(value);return;}
+      if(!remembered){keyNotice='';useKey(value,false);finishKeyChange();}
+    }
+    save.onclick=()=>connect(true);
+    session.onclick=()=>connect(false);
+    clear.onclick=()=>{
+      if(loadingKey)return;
+      if(remembered || (available&&keyNotice)){changeDeviceKey('');return;}
+      keyNotice='';useKey('',false);finishKeyChange();
+    };
+    renderSettings(true);
+  }
+  function keyProblem(){
+    return loadingKey?'Đang mở khóa đã lưu. Vui lòng chờ một chút.':apiKey?'':'Mở “Kết nối AI miễn phí” và nhập khóa Free Tier.';
   }
   const schema = {type:'OBJECT',required:['status','kind','transcript','criteria','corrections','next_steps','limitations'],properties:{
     status:{type:'STRING',enum:['graded','insufficient_evidence']},kind:{type:'STRING',enum:['text','audio']},transcript:{type:'STRING'},
@@ -195,26 +318,50 @@ Do not fact-check history using memory. Mark historical claims as needing source
     if(!formats[type])throw Error('Dùng tệp WAV, MP3, M4A, AAC, OGG, FLAC hoặc WebM có kiểu âm thanh hợp lệ.');
     return {mimeType:formats[type],data:bytesBase64(new Uint8Array(await blobBuffer(blob)))};
   }
-  function unavailableError(response,kind) {
+  function unavailableError(response,kind,archived) {
     const header=response.headers?.get('Retry-After')?.trim() || '';
     let seconds=0;
     if(/^\d+$/.test(header))seconds=Number(header);
     else if(header)seconds=Math.ceil((Date.parse(header)-Date.now())/1000);
     const wait=Number.isSafeInteger(seconds) && seconds>0?'Chờ '+seconds+' giây':'Chờ một lúc';
-    const kept=kind==='audio'?'Bản ghi vẫn ở tab này.':'Bài viết vẫn ở ô nhập.';
-    const error=new Error('Gemini tạm thời chưa chấm được (HTTP 503). '+kept+' '+wait+' rồi bấm “Gửi AI chấm lại”.');
+    const kept=archived?'Bài đã lưu.':kind==='audio'?'Bản ghi vẫn ở tab này.':'Bài viết vẫn ở ô nhập.';
+    const retry=archived?'Gửi chấm lại thủ công':'Gửi AI chấm lại';
+    const error=new Error('Gemini tạm thời chưa chấm được (HTTP 503). '+kept+' '+wait+' rồi bấm “'+retry+'”.');
     error.status=503;
     return error;
   }
-  async function request(task,kind,text,audio,signal) {
-    if(!apiKey)throw Error('Mở “Kết nối AI miễn phí” và nhập khóa Free Tier trước.');
+  async function quotaError(response) {
+    // A bare 429 can also mean a per-minute or token limit. Never expose provider messages.
+    let details=[],zeroLimit=false;
+    try{
+      const body=await response.json();
+      zeroLimit=/\blimit\s*:\s*0\b/i.test(body?.error?.message||'');
+      if(Array.isArray(body?.error?.details))details=body.error.details;
+    }catch{ /* A proxy can return a 429 without a JSON payload. */ }
+    const daily=!zeroLimit && details.some(d=>d?.['@type']==='type.googleapis.com/google.rpc.QuotaFailure' &&
+      Array.isArray(d.violations) && d.violations.some(v=>{
+        const name=[v?.quotaId,v?.quotaMetric].filter(x=>typeof x==='string').join(' ');
+        return /free[_ -]?tier/i.test(name) && /per[_ -]?day|daily|\bRPD\b/i.test(name) &&
+          (v.quotaValue===undefined || Number(v.quotaValue)>0);
+      }));
+    const delay=details.find(d=>d?.['@type']==='type.googleapis.com/google.rpc.RetryInfo')?.retryDelay;
+    const seconds=Number(response.headers?.get('Retry-After')) || (/^\d+(\.\d+)?s$/.test(delay)?Math.ceil(parseFloat(delay)):0);
+    const wait=Number.isSafeInteger(seconds)&&seconds>0?'Chờ '+seconds+' giây':'Chờ một lúc';
+    const err=Error(daily?
+      'Đã hết hạn mức Free Tier trong ngày cho mô hình này (HTTP 429). Chờ hạn mức đặt lại hoặc mở Quản lý khóa nếu cần đổi khóa. Khóa cùng dự án dùng chung hạn mức.':
+      'Gemini đang giới hạn yêu cầu (HTTP 429). '+wait+' rồi gửi lại thủ công. Khóa vẫn được giữ.');
+    err.status=429;
+    return err;
+  }
+  async function request(task,kind,text,audio,signal,archived=false) {
+    if(keyProblem())throw Error(keyProblem());
     if(navigator.onLine===false)throw Error('Đang offline. Đã giữ bài nháp; kết nối mạng để chấm AI.');
     const parts=[{text:JSON.stringify({task:task.prompt,kind,criteria:task.criteria.map((description,i)=>({id:'c'+(i+1),description})),learner_text:kind==='text'?text:''})}];
     if(kind==='audio')parts.push({inlineData:audio});
     const response=await fetch(ENDPOINT,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents:[{role:'user',parts}],generationConfig:{temperature:0,maxOutputTokens:8192,responseMimeType:'application/json',responseSchema:kind==='audio'?audioSchema:schema}})});
     if(!response.ok){
-      if(response.status===503)throw unavailableError(response,kind);
-      if(response.status===429)throw Error('Hết hạn mức hoặc quá nhiều yêu cầu. Đợi rồi thử lại; app không tự thử lại, nâng gói hay đổi model.');
+      if(response.status===503)throw unavailableError(response,kind,archived);
+      if(response.status===429)throw await quotaError(response);
       if([401,403].includes(response.status))throw Error('Khóa không được phép hoặc Free Tier chưa khả dụng. Kiểm tra dự án / khóa trong AI Studio; không bật Billing để tiếp tục.');
       if(response.status===404)throw Error('Model chưa khả dụng với tài khoản. Đã dừng; không tự đổi sang model khác.');
       throw Error('Dịch vụ AI chưa xử lý được bài (HTTP '+response.status+'). Giữ bài nháp và thử sau.');
@@ -318,7 +465,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     submit.addEventListener('click',async()=>{
       if(busy||recording||micPending)return;
       if(activeRequest){status.textContent='Một bài đang được chấm. Chờ kết quả trước khi gửi bài khác.';return;}
-      if(!apiKey){status.textContent='Mở “Kết nối AI miễn phí” và nhập khóa Free Tier.';document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
+      if(keyProblem()){status.textContent=keyProblem();document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
       if(!consent.checked){status.textContent='Đọc và xác nhận việc gửi bài tới Google trước khi chấm.';return;}
       if(record.mode==='text'&&(!record.text.trim()||record.text.length>maxText)){status.textContent='Nhập bài viết, tối đa 100.000 ký tự.';return;}
       if(record.mode==='audio'&&!audio){status.textContent='Chọn hoặc ghi âm bài nói. Không dùng ghi chú thay cho âm thanh.';return;}
@@ -338,7 +485,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
         persist();draw();onUpdate();
       }catch(error){
         if(disposed)return;
-        if(error.status===503 && !controller.signal.aborted)submit.textContent='Gửi AI chấm lại';
+        if([429,503].includes(error.status) && !controller.signal.aborted)submit.textContent='Gửi AI chấm lại';
         status.textContent=controller.signal.aborted?'Đã dừng hoặc quá thời gian chờ. Chưa có điểm mới; không tự thử lại.':error instanceof TypeError?'Không kết nối được Google. Kiểm tra mạng / trình duyệt; bài nháp vẫn giữ nguyên.':error.message;
       }
       finally{clearTimeout(timeout);if(activeRequest===controller)activeRequest=null;busy=false;if(!disposed)form.disabled=false;}
@@ -348,7 +495,8 @@ Do not fact-check history using memory. Mark historical claims as needing source
   }
   function outcome(id) {const r=read(id);if(r.version!==VERSION||!r.result)return null;try{return validate(r.result,r.mode,r.text||'',true);}catch{return null;}}
   async function gradeStudio(task, kind, text, blob, consent) {
-    if (!consent || !apiKey) throw Error('Hãy nhập khóa Free Tier trong Hướng dẫn và xác nhận gửi bài.');
+    if (keyProblem()) throw Error(keyProblem());
+    if (!consent) throw Error('Hãy xác nhận gửi bài này tới Google.');
     if (activeRequest) throw Error('Một bài đang được chấm. Hãy chờ kết quả.');
     if (kind === 'text' && (!text.trim() || text.length > maxText)) throw Error('Nhập từ 1 đến 100.000 ký tự.');
     const controller = new AbortController();
@@ -356,11 +504,11 @@ Do not fact-check history using memory. Mark historical claims as needing source
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
       const audio = kind === 'audio' ? await audioPayload(blob) : null;
-      return await request(task, kind, text, audio, controller.signal);
+      return await request(task, kind, text, audio, controller.signal, true);
     } finally {
       clearTimeout(timeout);
       if (activeRequest === controller) activeRequest = null;
     }
   }
-  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose,gradeStudio,hasKey:()=>Boolean(apiKey),audioPayload};
+  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose,gradeStudio,keyProblem,hasKey:()=>!keyProblem(),audioPayload};
 })();

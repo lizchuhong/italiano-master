@@ -6,7 +6,7 @@
 .ai-consent {display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .ai-consent input {width:20px;min-width:20px;margin-top:5px}
 .ai-task button, .ai-settings button {margin:4px 6px 4px 0}
-.ai-task [hidden] {display:none!important}
+.ai-settings [hidden], .ai-task [hidden] {display:none!important}
 .ai-task button:disabled {opacity:.6;cursor:wait}
 .ai-task audio {max-width:100%}
 
@@ -52,3 +52,11 @@
 .hanoi-speaking-block summary { cursor:pointer; }
 .hanoi-clock { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
 .hanoi-clock output { font-size:1.35rem; font-variant-numeric:tabular-nums; }
+
+.ai-settings summary {cursor:pointer;font-weight:650;line-height:1.5}
+.ai-settings #tour-gemini-key {display:block;width:100%;max-width:36rem;box-sizing:border-box;padding:12px;margin:6px 0 14px;font:inherit;border-radius:10px;border:1px solid var(--line);color:inherit;background:transparent}
+.ai-settings .ai-consent {margin-bottom:12px;line-height:1.5}
+.ai-settings .ai-consent input {flex-shrink:0}
+.ai-settings button {white-space:normal;max-width:100%}
+.ai-settings .save-gemini {background:#135c51;color:white}
+.ai-settings button:disabled {opacity:.6;cursor:wait}

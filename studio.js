@@ -204,8 +204,20 @@
     return '<fieldset class="st-engine"><legend>Cách chấm</legend><label><input type="radio" name="engine" value="demo" checked> Mô phỏng trên thiết bị</label><label><input type="radio" name="engine" value="live"> Gemini · khóa cá nhân</label></fieldset><div id="demo-opts"><details><summary>Thử tình huống HTTP 503</summary><label class="st-check"><input id="test503" type="checkbox"> Mô phỏng lỗi 503 cho lần gửi này</label></details></div><div id="live-opts" hidden><div id="key-panel"></div><label class="st-check"><input id="send-consent" type="checkbox"> Tôi đồng ý gửi bài này tới Google để chấm.</label></div>';
   }
   function bindEngine(){
-    ItalianAIGrader.settings(q('#key-panel'));
-    root.querySelectorAll('[name=engine]').forEach(i=>i.onchange=()=>{const real=q('[name=engine]:checked').value==='live';q('#demo-opts').hidden=real;q('#live-opts').hidden=!real;});
+    let chosen=false;
+    function showOptions(){
+      const real=q('[name=engine]:checked').value==='live';
+      q('#demo-opts').hidden=real;q('#live-opts').hidden=!real;
+      if(!real)q('#send-consent').checked=false;
+    }
+    root.querySelectorAll('[name=engine]').forEach(i=>i.onchange=()=>{chosen=true;showOptions();});
+    ItalianAIGrader.settings(q('#key-panel'),saved=>{
+      if(!chosen)q(saved?'[value="live"]':'[value="demo"]').checked=true;
+      showOptions();
+    });
+  }
+  function liveProblem(consent){
+    return ItalianAIGrader.keyProblem() || (consent?'':'Hãy xác nhận gửi bài này tới Google.');
   }
   function updateWork(w){write('work:'+w.id,w);}
   function workStatus(w){return statusNames[w.status]||'Đã lưu';}
@@ -299,7 +311,7 @@
       if(busy||picking)return;
       const engine=q('[name=engine]:checked').value,consent=q('#send-consent').checked;
       if(audio?!blob:!d.text.trim()){msg('#work-msg',audio?'Hãy chọn hoặc ghi âm trước khi gửi.':'Hãy nhập nội dung tiếng Ý trước khi gửi.');return;}
-      if(grade&&engine==='live'&&(!consent||!ItalianAIGrader.hasKey())){msg('#work-msg','Hãy nhập khóa Free Tier và xác nhận gửi bài tới Google.');return;}
+      if(grade&&engine==='live'&&liveProblem(consent)){msg('#work-msg',liveProblem(consent));return;}
       const simulate=grade&&engine==='demo'&&q('#test503').checked;
       const w={id:crypto.randomUUID(),date:new Date().toISOString(),kind,title:audio?'Bài luyện nói':kind==='dai'?'Bài viết dài':'Đoạn viết ngắn',prompt,engine,text:audio?'':d.text,audioRef:d.audioRef,name:d.name,status:'saved',lesson:l?.id};
       busy=true;lock();
@@ -348,7 +360,7 @@
     if(w.engine==='live'){ItalianAIGrader.settings(q('#retry-options'));q('#retry-options').insertAdjacentHTML('beforeend','<label class="st-check"><input id="retry-consent" type="checkbox"> Tôi đồng ý gửi lại bài này tới Google.</label>');}
     retry.onclick=async()=>{
       const consent=Boolean(q('#retry-consent')?.checked);
-      if(w.engine==='live'&&(!consent||!ItalianAIGrader.hasKey())){q('#retry-status').textContent='Nhập khóa Free Tier và đồng ý gửi lại bài.';return;}
+      if(w.engine==='live'&&liveProblem(consent)){q('#retry-status').textContent=liveProblem(consent);return;}
       retry.disabled=true;q('#retry-status').textContent='Đang chấm bài đã lưu…';await loaded;
       if(disposed)return;
       try{w.feedback=await evaluate(w,blob,consent,false);w.status=w.feedback.status;delete w.error;}
@@ -368,7 +380,7 @@
       '<section class="st-panel"><h2>Luyện ngay bằng dữ liệu mô phỏng</h2><ol><li>Mở Luyện viết, chọn đoạn ngắn hoặc bài dài rồi tự viết hoặc dùng mẫu có lỗi.</li><li>Đọc góp ý tức thì, chọn Mô phỏng trên thiết bị rồi gửi bài. Mở Sổ ôn tập để luyện lại từng nhận xét.</li><li>Để thử lỗi 503, mở mục Thử tình huống HTTP 503 trước khi gửi. Bài vẫn nằm trong Lịch sử học. Bấm Gửi chấm lại thủ công khi sẵn sàng.</li></ol></section>'+
       '<section class="st-panel"><h2>Chấm bằng API cá nhân</h2><div id="guide-key"></div></section>'+
       '<section class="st-panel"><h2>Microphone và WebM</h2><ol><li>Mở Luyện nói. Bấm Dùng WebM mẫu để thử với một tín hiệu ngắn hoặc chọn tệp của bạn.</li><li>Trên thiết bị có micro, mở Site qua HTTPS, bấm Ghi âm và cho phép truy cập micro. Nếu trình duyệt đã chặn, mở cài đặt quyền của trang để cấp lại.</li><li>Bấm Dừng ghi, nghe lại rồi lưu hoặc gửi. Tệp và nhận xét ở trên thiết bị này. Chỉ chế độ Gemini có thể nhận xét nội dung lời nói.</li></ol></section>'+
-      '<section class="st-panel"><h2>Trạng thái kiểm thử</h2><dl class="st-evidence"><div><dt>Đã chạy với dữ liệu thử</dt><dd>Bộ kiểm tra nội dung 9 chặng Hà Nội, 5 ca tích hợp của sổ học mới và 151 ca kiểm tra bộ sửa tiếng Ý, chấm bài, WebM cùng các lỗi dịch vụ giả lập.</dd></div><div><dt>Kiểm tra luồng học</dt><dd id="qa-studio">Trên Chrome với bài mẫu: đã lưu và chấm bài 11.519 ký tự, tải lại rồi chấm lại thủ công sau HTTP 503, mở bài luyện từ lỗi mạo từ, lưu và phát lại WebM sau khi tải lại trang. Kiểm tra DOM đã mở đủ 58 bài gốc và 36 bước học Hà Nội.</dd></div><div><dt>Hồi quy giáo trình gốc đã đạt</dt><dd>Chromium đã chạy tour-reader ở 390 và 1280 px cùng bộ audit T1–T5, gồm 3.278 liên kết bài học cũ, sửa từng câu và tải lại khi ngoại tuyến.</dd></div><div><dt>Cần xác minh trên thiết bị thật</dt><dd>Chấm qua tài khoản Gemini cá nhân, chất lượng nhận xét thực tế, microphone vật lý và độ tương thích từng trình duyệt.</dd></div><div><dt>Nội dung học</dt><dd>Kiến thức lịch sử gắn nguồn theo bài. Mức A1–B1 là ước lượng khi biên soạn, chưa có thẩm định độc lập của giáo viên.</dd></div></dl></section>'+
+      '<section class="st-panel"><h2>Trạng thái kiểm thử</h2><dl class="st-evidence"><div><dt>Đã chạy với dữ liệu thử</dt><dd>Bộ kiểm tra nội dung 9 chặng Hà Nội, bộ sửa tiếng Ý, chấm bài, sổ học, WebM và các lỗi dịch vụ giả lập. Đã thử lưu, mở lại, thay và xóa khóa giả trên Chromium. Lỗi 429 chỉ gợi ý đổi khóa khi Google báo rõ đã hết hạn mức Free Tier theo ngày.</dd></div><div><dt>Kiểm tra luồng học</dt><dd id="qa-studio">Trên Chrome với bài mẫu: đã lưu và chấm bài 11.519 ký tự, tải lại rồi chấm lại thủ công sau HTTP 503, mở bài luyện từ lỗi mạo từ, lưu và phát lại WebM sau khi tải lại trang. Kiểm tra DOM đã mở đủ 58 bài gốc và 36 bước học Hà Nội.</dd></div><div><dt>Hồi quy giáo trình gốc đã đạt</dt><dd>Chromium đã chạy tour-reader ở 390 và 1280 px cùng bộ audit T1–T5, gồm 3.278 liên kết bài học cũ, sửa từng câu và tải lại khi ngoại tuyến.</dd></div><div><dt>Cần xác minh trên thiết bị thật</dt><dd>Chấm qua tài khoản Gemini cá nhân, chất lượng nhận xét thực tế, microphone vật lý và độ tương thích từng trình duyệt.</dd></div><div><dt>Nội dung học</dt><dd>Kiến thức lịch sử gắn nguồn theo bài. Mức A1–B1 là ước lượng khi biên soạn, chưa có thẩm định độc lập của giáo viên.</dd></div></dl></section>'+
       '<section class="st-panel"><h2>Dữ liệu từ phiên bản cũ</h2><p>Tiến độ và bài làm thuộc từng trình duyệt và từng địa chỉ web. Để mang dữ liệu khóa gốc sang Site này, xuất JSON trong mục Tiến độ của app cũ, rồi nhập ở đây. Bản JSON khóa gốc gồm bài viết theo câu, ghi chú và tiến độ của 58 bài. Các tệp âm thanh và điểm tour có nơi lưu riêng.</p>'+action('Mở công cụ nhập tiến độ','#tien-do','st-outline')+'</section>'+
       '<section class="st-panel"><h2>Ảnh bưu thiếp Firenze</h2><p>Ảnh của Mario Roberto Duran Ortiz, 2024. Bản hiển thị đã thu nhỏ và chuyển định dạng WebP.</p><a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:2024_04_Florence_Duomo_from_Piazzale_Michelangelo_6869.jpg">Ảnh gốc trên Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></section>';
     ItalianAIGrader.settings(q('#guide-key'));
