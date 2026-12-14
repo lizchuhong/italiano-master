@@ -105,3 +105,59 @@ body[data-academy] .hn-day .hn-pace .secondary {max-width:100%;white-space:norma
   .hn-day .hn-content {font-size:1rem}
   .hn-day .hn-turn button {width:100%;margin:0}
 }
+
+/* Guided study. Timing, extra reading and grading stay in their own steps. */
+.hn-day[data-guided] .hn-hero {padding:16px 22px}
+.hn-day[data-guided] .hn-hero h1 {margin:5px 0 0;font-size:clamp(1.45rem,3vw,1.8rem)}
+.hn-day[data-guided] .hn-learn {margin:0 0 36px;padding-top:10px}
+.hn-day .hn-meter {display:flex;gap:5px;margin:3px 0 22px}
+.hn-meter span {flex:1;height:5px;border-radius:5px;background:#e5ede6}
+.hn-meter span.filled {background:#217357}
+.hn-day .hn-map {background:none;padding:0;margin-left:auto}
+.hn-day .hn-map summary {font-size:.9rem;color:#236048}
+.hn-day .hn-map[open] {width:100%;padding:0 14px 8px;background:#f4f7f1}
+.hn-day .hn-map[open] p {margin:12px 0;font-size:.95rem;line-height:1.5}
+.hn-day .hn-map .hn-count {color:#18553e;font-weight:650}
+.hn-day .hn-content h2 {color:#164633;font-size:1.38rem}
+.hn-day .hn-content h3 {font-size:1.08rem;line-height:1.4}
+.hn-day .hn-content p {margin:8px 0 14px}
+.hn-day .hn-content details {margin:10px 0;border-radius:10px}
+.hn-day .hn-content details>summary {font-size:.95rem}
+.hn-day .hn-content .hn-anchor {margin:10px 0;padding:12px 16px;background:#f4f7ef;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 16px}
+.hn-day .hn-content .hn-anchor blockquote,.hn-day .hn-content .hn-anchor p {margin:0}
+.hn-day .hn-content .hn-anchor button {margin:0;grid-column:2;grid-row:1/3}
+.hn-day .hn-content .hn-anchor .hn-status {grid-column:1/-1;grid-row:3}
+.hn-status:empty,.hn-mini p:empty {display:none}
+.hn-day .hn-content .hn-anchor p {color:#495d50;font-size:.95rem}
+.hn-day .hn-mini b {display:block;margin-bottom:6px}
+.hn-day .hn-mini p {color:#875016}
+.hn-day .hn-mini p[data-correct=true] {color:#1d6344}
+body[data-academy] .hn-mini button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #307455;background:#f0f7ed}
+.hn-chunks {display:grid;gap:7px}
+body[data-academy] .hn-content button.hn-chunk {display:grid;grid-template-columns:1fr 1.1fr auto;align-items:center;padding:11px 14px;gap:5px 15px;line-height:1.45;border-radius:10px;text-align:left;background:white;border:1px solid #cfdfd3;white-space:normal;font:inherit;font-size:1rem;color:#234c3c}
+body[data-academy] .hn-content button.hn-chunk:hover {background:#edf6ee}
+.hn-chunk small {white-space:nowrap}
+.hn-day .hn-learn button {white-space:normal;max-width:100%}
+.hn-day .hn-content textarea {width:100%;font:inherit;padding:12px;border:1px solid #b2c6ba;border-radius:10px}
+.hn-day .hn-learn .hn-panel,.hn-day .hn-learn .hn-sessions {border:none;padding:0;margin:14px 0}
+.hn-day .hn-content .hn-passage {padding-top:10px;scroll-margin-top:16px}
+.hn-passage .hn-para {padding-top:0}
+.hn-lines {display:flex;justify-content:space-between}
+.hn-day .hn-lines button:disabled {opacity:.55}
+.hn-day .hn-turn {border-top:1px solid #dee8e0;padding-top:14px;margin:20px 0 3px}
+body[data-academy] .hn-day .hn-learn .hn-next {margin:0 0 0 auto;padding:12px 20px;border-radius:11px;font-weight:700;font-size:1rem;display:inline-block;text-decoration:none;text-align:center}
+body[data-academy] .hn-day .hn-learn .hn-next:hover {background:#123d30}
+.hn-day .hn-learn .hn-finish .hn-next {margin:10px 0}
+@media(max-width:600px){
+ .hn-day .hn-learn-top {gap:0 8px}
+ .hn-day[data-guided] .hn-hero {padding:14px}
+ .hn-day .hn-map summary {font-size:.83rem}
+ .hn-day .hn-content .hn-anchor {display:block;padding:12px}
+ .hn-day .hn-content .hn-anchor button {margin:6px 0}
+ body[data-academy] .hn-content button.hn-chunk {grid-template-columns:1fr auto;gap:2px 8px}
+ .hn-chunk small {grid-column:2;grid-row:1/3}
+ .hn-day .hn-content h2 {font-size:1.22rem}
+ .hn-day .hn-learn .hn-turn {flex-direction:column-reverse}
+ .hn-day .hn-learn .hn-turn button {width:100%}
+ .hn-day .hn-pace select {width:100%}
+}

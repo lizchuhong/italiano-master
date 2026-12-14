@@ -25,7 +25,7 @@
       phase:'Tại điểm '+(day-13)+'/10', title:stop.title, duration:'85 phút', stop, stage:stop.stage,
       goal:window.HanoiWorkshops[stop.id].title.split(' · ')[1]+'.',
       sessions:[
-        ['06:35–06:55','Đọc 5 phần kiến thức tiếng Việt, mỗi phần 3 phút. Dành 5 phút nghe và nhắc lại 5 câu tiếng Ý.'],
+        ['06:35–06:55','Tập mở lời, học 5 ý và nhắc lại câu chính của từng ý.'],
         ['20:00–20:40','20 phút đọc và nghe lời dẫn theo phần. Dành 10 phút tự nhớ 5 ý, 10 phút tập đáp khách và nối ý.'],
         ['20:50–21:15','Tự dẫn 15 phút từ dàn ý. Nghe lại 2 phút, dành 8 phút ghi một lỗi, sửa và nói lại.']
       ]
@@ -41,10 +41,10 @@
     }
     return {
       13:{phase:'Khởi động', title:'Học Văn Miếu từ đầu',duration:'20 phút',stage:'literature',
-        goal:'Hôm nay chỉ cần học phần 1. Hiểu vì sao có Văn Miếu, nghe lời dẫn rồi kể lại trong 3 phút.',
-        sessions:[['8 phút','Đọc phần 1 bằng tiếng Việt. Nhớ người lập đền, người được thờ và sự khác nhau giữa đền với trường.'],
-          ['9 phút','Nghe câu dễ nhớ, mở “Lời dẫn Ý”, đọc theo từng đoạn rồi chọn “Tự nhớ” để thử trả lời.'],
-          ['3 phút','Gấp mẫu và tự kể từ cổng vào sân. Ghi lại điều còn vấp để sửa ngày mai.']]},
+        goal:'Học cách chào đoàn, phân biệt đền với trường và thử kể lại trong 3 phút.',
+        sessions:[['8 phút','Tôi đã chào đoàn, hiểu ai lập Văn Miếu, đền thờ ai và khác với trường thế nào.'],
+          ['9 phút','Tôi đã nhắc lại các câu ngắn và thử kể bằng tiếng Ý khi gấp mẫu.'],
+          ['3 phút','Tôi đã tự kể từ cổng vào sân và tìm ra một chỗ cần sửa.']]},
       27:{phase:'Tổng duyệt',title:'Dẫn thử đủ 10 điểm',duration:'150 phút nói + nghỉ và hỏi đáp',stage:'rehearsal',
         goal:'Dành thêm ít nhất 65 phút ngoài lịch học thường ngày. Bấm giờ riêng từng điểm, tạm dừng khi khách nói hoặc khi nghỉ.',
         sessions:[['Lượt 1 · 45 phút','Mở tour rồi dẫn Văn Miếu, Quốc Tử Giám và Ba Đình.'],
@@ -67,13 +67,27 @@
     }[day];
   }
   function banner() {
-    const d=today(),item=lesson(d||first);
+    const d=today();
+    let data={};
+    try{data=JSON.parse(localStorage.getItem('italiano-hanoi-tour-20261230-v1'))||{};}catch{}
+    const saved=data.calendar?.resumeDay;
+    const lastDay=days.includes(saved)?saved:null;
+    const oldDay=days.find(day=>Object.values(data.calendar?.[day]?.checks||{}).some(Boolean)&&lesson(day).sessions.some((_,i)=>!data.calendar[day].checks[i]));
+    const completed=day=>{
+      const s=stops[day-14];
+      const said=day===13?data.calendar?.trialStops?.temple?.done:s&&data[s.stage]?.longStops?.[s.id]?.done;
+      return said&&lesson(day).sessions.every((_,i)=>data.calendar?.[day]?.checks?.[i]===true);
+    };
+    const resume=lastDay&&!(data.calendar[saved]?.step==='xong'&&completed(saved));
+    let start=lastDay||oldDay||(d>=24?d:first);
+    if(!resume)while(start<24&&completed(start))start++;
+    const next=lastDay&&start!==lastDay;
     const a=document.createElement('a');
-    a.className='hn-banner';a.href=d?path(d):base+'/lich';
+    a.className='hn-banner';a.href=path(start);
     const label=document.createElement('span'),title=document.createElement('strong'),cta=document.createElement('span');
-    label.textContent='HÀ NỘI  /  '+(d?'HÔM NAY '+d+'/12':'13–30/12/2026');
-    title.textContent=d?item.title:'Lịch luyện dẫn tour bằng tiếng Ý';
-    cta.textContent=d?'Mở buổi học →':'Xem lịch →';
+    label.textContent='DẪN TOUR HÀ NỘI  /  '+(start===13&&!resume?'KHỞI ĐỘNG · 20 PHÚT':(start===d?'HÔM NAY · ':'')+start+'/12');
+    title.textContent=lesson(start).title+(resume&&data.calendar[saved]?.stepLabel?' · '+data.calendar[saved].stepLabel:'');
+    cta.textContent=resume?'Học tiếp →':next?'Buổi tiếp theo →':start===13?'Bắt đầu từ đây →':'Mở buổi học →';
     a.append(label,title,cta);
     return a;
   }
@@ -98,11 +112,12 @@
     const {el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading}=api;
     const now=today(), day=days.includes(+arg)?+arg:now||first;
     const item=lesson(day), {stop,stage}=item;
+    const guided=day===13||Boolean(stop);
     const page=el('article',null,'hn-day');
     page.dataset.day=day;
     container.replaceChildren(page);
     const log=d=>read().calendar?.[d]||{};
-    const save=patch=>writeStage('calendar',{[day]:{...log(day),...patch}});
+    const save=patch=>writeStage('calendar',{resumeDay:day,[day]:{...log(day),...patch}});
     const practiced=(data,d)=>{
       if(d===13)return data.calendar?.trialStops?.temple?.done===true;
       if(d===27)return stops.every(s=>data.rehearsal?.runStops?.[s.id]?.done===true);
@@ -137,7 +152,7 @@
     const update=()=>{
       const data=read(),count=days.filter(d=>finished(data,d)).length;
       const n=stops.filter(s=>completeStop(data,s)).length;
-      all.querySelector('summary').textContent='Lịch 13–30/12  ·  '+count+'/18 ngày  ·  '+n+'/10 điểm đủ 15 phút';
+      all.querySelector('summary').textContent='Lịch 13–30/12  ·  '+count+'/18 ngày'+(guided?'':'  ·  '+n+'/10 điểm đủ 15 phút');
       days.forEach((d,i)=>{
         const badge=dayLinks[i].lastChild;
         badge.textContent=finished(data,d)?'✓ Xong':now===d?'Hôm nay':'';
@@ -160,11 +175,14 @@
     });
     tasks.append(progress);
     if(item.group)tasks.append(el('small','Mục tiêu 70% nghe nói · 20% từ và ý · 10% sửa câu. Nếu chỉ có 20 phút, thử một ý, đáp một khách rồi nói lại.'));
-    page.append(nav,all,headline);
-    if(day===13||stop){
-      page.append(window.HanoiReader(stop||stops[0],api,day===13));
-      tasks.prepend(el('h2','Lịch buổi học'));
+    if(guided){
+      all.insertBefore(nav,list);
+      page.append(all,headline);
+    }else{
+      if(arg)writeStage('calendar',{resumeDay:day});
+      page.append(nav,all,headline);
     }
+    if(guided)tasks.prepend(el('h2','Tự kiểm tra cuối buổi'));
     page.append(tasks);
     if(!arg)all.open=true;
     const shortcuts=el('div',null,'hn-shortcuts');
@@ -179,14 +197,11 @@
         section.scrollIntoView({block:'start'});
       }));
     }
-    if(day===13||stop)jump('Học trước','.hn-learn');
-    if(day===13)jump('Thử nói 3 phút','.hanoi-clock');
-    if(stop||day===27)jump('Bấm giờ','.hanoi-clock');
+    if(day===27)jump('Bấm giờ','.hanoi-clock');
     if(day===30)jump('Tra 10 điểm','.hn-stops');
     if(item.group||day===27)jump('Khách hỏi','.hn-deck');
-    if(day!==30)jump('Ghi âm và sửa câu','.hn-notes');
-    if(stop)jump('Lịch buổi học','.hn-sessions');
-    headline.append(shortcuts);
+    if(!guided&&day!==30)jump('Ghi âm và sửa câu','.hn-notes');
+    if(!guided)headline.append(shortcuts);
     const panel=(title,cls='')=>{
       const box=el('section',null,'hn-panel '+cls);
       box.append(el('h2',title));page.append(box);return box;
@@ -273,10 +288,8 @@
     }
     if(day===13){
       page.append(speakingPractice([stops[0]],null,'trial'));
-      const match=detail('Sau lượt thử · đối chiếu Văn Miếu');
-      match.className='hn-panel';guide(stops[0],match,true);page.append(match);
     }else if(stop){
-      guide(stop,panel('Ôn thêm · từ vựng và chuyện kể ngắn'));
+      guide(stop,panel('Ôn thêm · từ vựng và chuyện kể ngắn','hn-library'));
       page.append(speakingPractice([stop],null,'daily'));
     }else if(item.group){
       routeCards(item.group);deck(item.group);
@@ -311,6 +324,7 @@
     }
     if(day!==30){
       const notes=panel('Nghe lại và sửa một câu','hn-notes');
+      if(guided)notes.append(el('p','Chọn đúng một chỗ bạn vừa ngập ngừng. Viết câu cũ, sửa một cụm rồi nói lại câu mới hai lần. Nếu không ghi âm, dùng câu bạn còn nhớ.'));
       const note=el('textarea'),label=el('label','Câu bị vấp, câu đã sửa hoặc điều cần tra lại');
       note.id='hn-daily-note';note.rows=2;note.value=log(day).note||'';label.htmlFor=note.id;
       const saved=el('small');saved.setAttribute('role','status');
@@ -326,7 +340,11 @@
     next.append(link('9 chặng học',base),link('Lịch 18 ngày',base+'/lich'));
     if(day<last)next.append(link('Ngày '+(day+1)+'/12 →',path(day+1),'study-primary focus-cta'));
     page.append(next);
+    if(guided)window.HanoiReader(stop||stops[0],api,{
+      page,day,headline,tasks,next,item,path,overview:!arg,log:()=>log(day),finished:()=>finished(read(),day),
+      practiced:()=>practiced(read(),day)
+    });
     page.addEventListener('tour-speaking-updated',update);update();
   }
-  window.HanoiCalendar={render,banner,stopDay,path,today};
+  window.HanoiCalendar={render,banner,stopDay,path,today,title:d=>lesson(d).title};
 })();

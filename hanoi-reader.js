@@ -1,170 +1,337 @@
-// Knowledge, narration and recall are independent of the speaking timers.
+// One visible task at a time. The day owns the cursor, the stop owns the learned marks.
 (() => {
   'use strict';
-  const words = p => p.paras.join(' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
-  const duration = (n,pace) => {
+  const words=p=>p.paras.join(' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+  const duration=(n,pace)=>{
     const s=Math.round(n*60/pace);
     return Math.floor(s/60)+' phút'+(s%60?' '+s%60+' giây':'');
   };
-  window.HanoiReader = function(stop,api,trial){
+  function sequence(trial,parts){
+    const steps=[];
+    const add=(key,phase,title,part)=>steps.push({key,phase,title,part});
+    add('bat-dau',1,'Mở lời với khách');
+    parts.forEach((p,i)=>add('y-'+(i+1),2,'Hiểu ý '+(i+1),i));
+    parts.forEach((p,i)=>{
+      add('nghe-'+(i+1),3,'Nghe và nói theo '+(i+1),i);
+      add('nho-'+(i+1),trial?4:3,'Tự nhớ ý '+(i+1),i);
+    });
+    if(!trial)add('dap',4,'Đáp lời khách');
+    add('noi',5,trial?'Nói thử 3 phút':'Tự dẫn 15 phút');
+    add('sua',6,'Sửa một câu');
+    add('xong',7,'Kết thúc buổi học');
+    return steps;
+  }
+
+  window.HanoiReader=function(stop,api,ctx){
     const {el,it,button,detail,link,read,writeStage,listen}=api;
-    const parts=window.HanoiGuides[stop.id], counts=parts.map(words), total=counts.reduce((a,b)=>a+b,0);
-    const extraIndex=parts.findIndex(p=>p.extra), extra=parts[extraIndex].extra;
-    const extended=total+words(extra);
-    const study=()=>read().study||{}, record=()=>study()[stop.id]||{};
+    const {page,day,headline,tasks,next,item,path,log,finished,practiced}=ctx;
+    const trial=day===13,all=window.HanoiGuides[stop.id],parts=trial?all.slice(0,1):all;
+    const {starts,chunks}=window.HanoiFoundations;
+    const start=starts[stop.id],steps=sequence(trial,parts);
+    const record=()=>read().study?.[stop.id]||{};
     const patch=changes=>writeStage('study',{[stop.id]:{...record(),...changes}});
-    let current=Number.isInteger(record().part)&&parts[record().part]?record().part:0;
+    const save=changes=>writeStage('calendar',{[day]:{...log(),...changes},resumeDay:day});
+    const find=k=>steps.find(s=>s.key===k);
+    const step=find(api.step)||find(log().step)||steps[0];
+    const i=steps.indexOf(step),part=parts[step.part];
+    const url=s=>path(day)+'/'+s.key;
+    const inLesson=location.hash.startsWith(path(day)+'/');
+    const saved=ctx.overview||save({step:step.key,stepLabel:step.title});
+    if(!ctx.overview&&part&&!trial&&record().part!==step.part)patch({part:step.part});
+    function go(to){
+      if(!inLesson)history.replaceState(history.state,'',url(step));
+      location.hash=url(to);
+    }
     const box=el('section',null,'hn-learn');
-    box.setAttribute('aria-label','Học trước khi nói');
-    const top=el('div',null,'hn-learn-top'), count=el('span');
-    count.setAttribute('role','status');
-    top.append(el('h2','Học trước khi nói'),count);
-    const select=el('select');
-    select.setAttribute('aria-label','Chọn phần thuyết minh');
-    parts.forEach((p,i)=>select.add(new Option('',String(i))));
-    function update(){
-      let n=0;
-      parts.forEach((p,i)=>{
-        const done=record().done?.[i]===true;
-        if(done)n++;
-        select.options[i].textContent=(done?'✓ ':'')+(i+1)+'. '+p.title;
-      });
-      select.value=String(current);
-      count.textContent='Đã học '+n+'/'+parts.length;
+    box.dataset.step=step.key;
+    page.dataset.guided='true';
+    headline.querySelector('p').remove();
+    headline.after(box);
+    const practice=page.querySelector('.hanoi-speaking'),notes=page.querySelector('.hn-notes');
+    const library=page.querySelector('.hn-library');
+    practice.hidden=step.key!=='noi';
+    notes.hidden=step.key!=='sua';
+    tasks.hidden=step.key!=='xong';
+    next.hidden=true;
+    if(library)library.hidden=true;
+    const top=el('div',null,'hn-learn-top'),meter=el('div',null,'hn-meter');
+    const time=trial?['2 phút','6 phút','6 phút','3 phút','3 phút','Sau khi nói','Tổng kết'][i]:
+      (step.phase<=2?'06:35–06:55':step.phase<=4?'20:00–20:40':'20:50–21:15');
+    top.append(el('span','Bước '+(i+1)+'/'+steps.length+' · '+time));
+    const map=detail('Đổi bước');
+    map.className='hn-map';
+    const picker=el('select');
+    picker.setAttribute('aria-label','Chuyển bước học');
+    for(const s of steps){
+      const name=(steps.indexOf(s)+1)+'. '+s.title+(s.part!==undefined?' · '+parts[s.part].title:'');
+      picker.add(new Option(name,s.key,false,s===step));
     }
-    const nav=el('div',null,'hn-modes'),content=el('div',null,'hn-content');
-    const tabs=['Học ý','Lời dẫn Ý','Tự nhớ'].map((t,i)=>button((i+1)+'. '+t,()=>view(i)));
-    nav.append(...tabs);
-    const paceBar=el('div',null,'hn-pace'),pace=el('select'),estimate=el('strong'),hint=el('p');
-    pace.setAttribute('aria-label','Tốc độ nói ước tính');
-    for(let i=60;i<=160;i+=5)pace.add(new Option(i+' từ/phút',String(i)));
-    pace.value=String(study().pace||100);
-    if(!pace.value)pace.value='100';
-    estimate.setAttribute('aria-live','polite');
-    const longer=el('b'),amount=el('span');
-    function openExtra(){
-      move(extraIndex);
-      const bonus=content.querySelector('.hn-bonus');
-      bonus.open=true;
-      bonus.querySelector('summary').focus({preventScroll:true});
-      bonus.scrollIntoView({block:'start'});
+    picker.onchange=()=>go(find(picker.value));
+    map.append(picker);
+    if(!trial&&step.key==='bat-dau'&&parts[record().part]){
+      const previous=record().part;
+      map.append(button('Về ý đã mở · '+parts[previous].title,()=>go(find('y-'+(previous+1)))));
     }
-    const bonusLink=button('Học chuyện mở rộng · '+extra.title,openExtra);
-    const fmt=n=>n.toLocaleString('vi-VN')+' từ ≈ '+duration(n,Number(pace.value));
-    const calc=()=>{
-      const rate=Number(pace.value),short=rate*15-total;
-      estimate.textContent='Bài chính · '+fmt(total);
-      longer.textContent='Khi kể thêm · '+fmt(extended);
-      amount.textContent='Phần '+(current+1)+' có '+counts[current]+' từ, khoảng '+duration(counts[current],rate)+' trước khi kể thêm.';
-      hint.textContent=short>0?'Bài chính còn thiếu khoảng '+short+' từ cho 15 phút. '+
-        (extended>=rate*15?'Kể thêm chuyện ở phần '+(extraIndex+1)+' để đủ thời lượng ước tính.':
-        'Sau chuyện mở rộng vẫn cần khoảng '+(rate*15-extended)+' từ. Tập triển khai thêm câu hỏi của khách rồi bấm giờ lại.'):
-        'Chỉ tính lời dẫn tiếng Ý. Thử nói một phút, đếm số từ rồi chọn tốc độ gần nhất.';
+    for(const [when,task] of item.sessions){
+      const row=el('p');row.append(el('b',when+' · '),task);map.append(row);
+    }
+    const count=el('p',null,'hn-count');
+    const updateCount=()=>{
+      const learned=parts.filter((_,j)=>record().done?.[j]).length;
+      count.textContent='Đã đánh dấu học '+learned+'/'+parts.length+' ý. Số phút tự nói được lưu riêng.';
     };
-    pace.onchange=()=>{calc();writeStage('study',{pace:Number(pace.value)});};
-    paceBar.append(estimate,pace,longer,amount,hint,bonusLink);
-    box.append(top,select,nav,content,paceBar);
-    function move(i){
-      current=i;patch({part:i});update();view(0,true);
+    updateCount();map.append(count);
+    top.append(map);
+    for(let j=0;j<steps.length;j++)meter.append(el('span',null,j<=i?'filled':''));
+    meter.setAttribute('aria-hidden','true');
+    const content=el('div',null,'hn-content');
+    box.append(top,meter,content);
+    if(!saved)box.append(el('p','Trình duyệt chưa lưu được bước học. Hãy giữ lại liên kết này.','hn-tip'));
+    const actions=el('div',null,'hn-turn');
+    if(i>0)actions.append(button('‹ Quay lại',()=>go(steps[i-1])));
+    function forward(label,fn){
+      actions.append(button(label+' →',fn||(()=>go(steps[i+1])),'hn-next'));
     }
-    select.onchange=()=>move(Number(select.value));
-    function spoken(node,text,tag='blockquote'){
+    function speak(node,text,tag='blockquote'){
       const msg=el('span',null,'hn-status');msg.setAttribute('role','status');
       node.append(it(tag,text),listen(text,msg),msg);
       if(tag==='p')node.append(button('Dừng nghe',()=>window.speechSynthesis?.cancel()));
     }
-    function extraCard(p,withAudio,open=false){
-      const card=detail('Kể thêm · '+p.extra.title);
-      card.className='hn-bonus';card.open=open;
-      card.append(el('p',p.extra.vi,'hn-bonus-fact'));
-      if(withAudio){
-        for(const text of p.extra.paras){
-          const row=el('div',null,'hn-bonus-para');spoken(row,text,'p');card.append(row);
-        }
-      }else card.append(button('Nghe và đọc chuyện mở rộng',()=>{
-        view(1);
-        const expanded=content.querySelector('.hn-bonus');
-        expanded.open=true;expanded.scrollIntoView({block:'start'});
-      }));
-      return card;
+    function model(node,text,vi){
+      const card=el('div',null,'hn-anchor');speak(card,text);card.append(el('p',vi));node.append(card);
     }
-    function lesson(node,p){
-      node.append(el('p',p.vi,'hn-fact'));
-      const sample=el('div',null,'hn-anchor');
-      sample.append(el('b','Một câu dễ nhớ'));
-      spoken(sample,p.anchor);
-      sample.append(el('p',p.meaning));
-      node.append(sample);
-      if(p.extra)node.append(extraCard(p,false));
-      const sources=detail('Nguồn đối chiếu · '+p.sources.length);
+    function citations(node,p){
+      const refs=detail('Nguồn đối chiếu · '+p.sources.length);
       for(const key of p.sources){
         const [name,fact,url]=window.HanoiWorkshopSources[key];
         const cite=link(name+' ↗',url,'hn-cite');cite.target='_blank';cite.rel='noopener noreferrer';
-        sources.append(cite,el('p',fact));
+        refs.append(cite,el('p',fact));
       }
-      node.append(sources);
+      node.append(refs);
     }
-    function narrative(p,full=false){
-      for(const text of p.paras){
-        const row=el('div',null,'hn-para');
-        spoken(row,text,'p');content.append(row);
+    function opening(){
+      const [a,va,b,vb,why,q,correct,one,two,explain]=start;
+      content.append(el('h2','Mở lời với khách'));
+      if(trial)content.append(el('p','Bạn sẽ chào đoàn, kể vì sao Văn Miếu được lập rồi thử nói trong 3 phút. Bắt đầu bằng hai câu sau. Nghe và nhắc lại từng câu.'));
+      else content.append(el('p','Mục tiêu hôm nay · '+item.goal+' Bắt đầu bằng hai câu ngắn. Nghe rồi nhắc lại từng câu.'));
+      model(content,a,va);model(content,b,vb);
+      content.append(el('p',why,'hn-tip'));
+      const quiz=el('div',null,'hn-mini'),msg=el('p');
+      msg.setAttribute('role','status');
+      quiz.append(el('b',q));
+      [one,two].forEach((label,j)=>{
+        const choice=button(label,()=>{
+          for(const c of quiz.querySelectorAll('button'))c.setAttribute('aria-pressed',String(c===choice));
+          msg.textContent=(j===correct?'Đúng rồi. ':'Thử lại nhé. ')+explain;
+          msg.dataset.correct=String(j===correct);
+        });
+        choice.lang='it';quiz.append(choice);
+      });
+      quiz.append(msg);content.append(quiz);
+      forward('Hiểu ý đầu tiên');
+    }
+    function fact(){
+      content.append(el('h2',(trial?'':'Ý '+(step.part+1)+'/5 · ')+part.title),el('p',part.vi,'hn-fact'));
+      content.append(el('h3','Nói từng cụm'),el('p','Đọc từ trên xuống. Ghép ba cụm lại rồi nghe cả câu để kiểm tra nhịp.'));
+      const list=el('div',null,'hn-chunks');
+      const status=el('span',null,'hn-status');status.setAttribute('role','status');
+      chunks[stop.id][step.part].forEach(pair=>{
+        const [text,meaning]=pair.split('|');
+        const play=listen(text,status);play.className='hn-chunk';
+        play.replaceChildren(it('b',text),el('span',meaning),el('small','Nghe'));
+        play.setAttribute('aria-label','Nghe '+text+' · '+meaning);
+        list.append(play);
+      });
+      content.append(list,status);
+      model(content,part.anchor,part.meaning);
+      if(stop.id==='temple'&&step.part===0){
+        content.append(el('p','Rendere omaggio a nghĩa là tỏ lòng tôn kính với ai. Thêm si để nói chung “người ta”. Ghép a với i maestri thành ai maestri.','hn-tip'));
       }
-      if(p.extra)content.append(extraCard(p,true,full||Number(pace.value)*15>total));
+      citations(content,part);
+      forward(step.part<parts.length-1?'Học ý '+(step.part+2):trial?'Nghe và nói theo':'Buổi tối · Nghe từ ý 1');
     }
-    function view(mode,focus=false){
-      const p=parts[current];
-      if(content.childElementCount)window.speechSynthesis?.cancel();
-      tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===mode)));
-      content.replaceChildren();
-      const actions=el('div',null,'hn-turn');
-      if(mode===0){
-        lesson(content,p);
-        actions.append(button('Đọc và nghe lời dẫn →',()=>view(1,true),'hn-next'));
-      }else if(mode===1){
-        const full=button('Đọc liền cả 5 phần',()=>{
-          if(full.getAttribute('aria-pressed')==='true'){view(1,true);return;}
-          full.setAttribute('aria-pressed','true');full.textContent='Chỉ đọc phần '+(current+1);
-          content.replaceChildren(full);
-          parts.forEach((chapter,i)=>{
-            content.append(el('h3',(i+1)+'. '+chapter.title));narrative(chapter,true);
+    function paragraph(node,text,bonus=false){
+      const row=el('div',null,bonus?'hn-bonus-para':'hn-para');
+      speak(row,text,'p');node.append(row);
+    }
+    function extra(node,p){
+      const card=detail('Kể thêm · '+p.extra.title);card.className='hn-bonus';
+      card.append(el('p',p.extra.vi,'hn-bonus-fact'));
+      for(const text of p.extra.paras)paragraph(card,text,true);
+      citations(card,p);node.append(card);return card;
+    }
+    function readingTools(){
+      const total=all.reduce((n,p)=>n+words(p),0),bonus=all.find(p=>p.extra);
+      const extended=total+words(bonus.extra);
+      const tools=detail('Bài đủ 5 phần, tốc độ đọc và chuyện mở rộng');
+      const bar=el('div',null,'hn-pace'),pace=el('select'),estimate=el('strong'),longer=el('b'),hint=el('p');
+      pace.setAttribute('aria-label','Tốc độ nói ước tính');
+      for(let rate=60;rate<=160;rate+=5)pace.add(new Option(rate+' từ/phút',String(rate)));
+      pace.value=String(read().study?.pace||100);
+      if(!pace.value)pace.value='100';
+      const fmt=n=>n.toLocaleString('vi-VN')+' từ ≈ '+duration(n,Number(pace.value));
+      function calc(){
+        const short=Number(pace.value)*15-total;
+        estimate.textContent='Bài chính · '+fmt(total);
+        longer.textContent='Khi kể thêm · '+fmt(extended);
+        hint.textContent=short>0?'Bài chính còn thiếu khoảng '+short+' từ cho 15 phút. '+
+          (short<=extended-total?'Bạn có thể kể thêm chuyện bên dưới.':'Hãy tập triển khai thêm câu hỏi của khách rồi bấm giờ lại.'):
+          'Thời lượng chỉ là ước tính. Đồng hồ ở bước tự dẫn tính thời gian bạn nói.';
+      }
+      pace.onchange=()=>{calc();writeStage('study',{pace:Number(pace.value)});};
+      calc();bar.append(estimate,pace,longer,hint);tools.append(bar);
+      const full=detail('Đọc liền cả 5 phần');full.className='hn-full';
+      full.ontoggle=()=>{
+        if(!full.open||full.querySelector('h3'))return;
+        all.forEach((p,j)=>{
+          full.append(el('h3',(j+1)+'. '+p.title));
+          for(const text of p.paras)paragraph(full,text);
+          citations(full,p);
+        });
+        full.append(button('Về đầu bài',()=>full.scrollIntoView({block:'start'})));
+      };
+      tools.append(full);extra(tools,bonus);content.append(tools);
+    }
+    function listenAlong(){
+      content.append(el('h2',trial?'Tập kể bằng ba câu ngắn':'Nghe ý '+(step.part+1)+'/5 · '+part.title),
+        el('p',trial?'Nhắc lại từng câu. Khi đã quen, nối câu chào với ba câu này.':'Nhắc câu chính trước. Nghe từng đoạn, dừng ở dấu chấm rồi nhắc lại bằng lời của bạn.'));
+      model(content,part.anchor,part.meaning);
+      if(stop.id==='temple'&&step.part===0){
+        const dates=trial?el('div'):detail('Cách kể hai mốc năm bằng câu ngắn');
+        model(dates,'Il tempio risale al 1070.','Ngôi đền có từ năm 1070 · millesettanta.');
+        model(dates,'L’accademia fu fondata nel 1076.','Học viện được thành lập năm 1076 · millesettantasei.');
+        content.append(dates);
+      }
+      const key=step.key,paragraphs=part.paras;
+      let pos=log().paragraphs?.[key]||0;
+      if(!Number.isInteger(pos)||!paragraphs[pos])pos=0;
+      const reader=el('div',null,'hn-passage');
+      const longer=detail('Nghe thêm lời dẫn dài · tùy chọn');longer.className='hn-long';
+      if(trial){longer.append(reader);content.append(longer);}else content.append(reader);
+      function show(){
+        reader.replaceChildren(el('b','Đoạn '+(pos+1)+'/'+paragraphs.length));
+        paragraph(reader,paragraphs[pos]);
+        const controls=el('div',null,'hn-lines');
+        for(const delta of [-1,1]){
+          const b=button(delta<0?'‹ Đoạn trước':'Đoạn sau ›',()=>{
+            window.speechSynthesis?.cancel();pos+=delta;
+            save({paragraphs:{...log().paragraphs,[key]:pos}});show();
+            reader.tabIndex=-1;reader.focus({preventScroll:true});reader.scrollIntoView({block:'start'});
           });
-          actions.prepend(button('Về đầu bài',()=>box.scrollIntoView({block:'start'})));
-          content.append(actions);
-        });
-        full.setAttribute('aria-pressed','false');content.append(full);
-        narrative(p);
-        actions.append(button('Tự nhớ phần '+(current+1)+' →',()=>view(2,true),'hn-next'));
-      }else{
-        content.append(el('h3',p.question),el('p','Nhớ lại bằng tiếng Việt trước. Sau đó thử kể cho khách bằng một câu tiếng Ý.'));
-        const key=detail('Xem lại kiến thức và câu mẫu');lesson(key,p);content.append(key);
-        const mark=button('',()=>{
-          const done={...record().done,[current]:record().done?.[current]!==true};
-          if(patch({done})){update();label();}
-        });
-        function label(){
-          const done=record().done?.[current]===true;
-          mark.textContent=done?'✓ Đã học · bỏ dấu':'Đánh dấu đã học';
-          mark.setAttribute('aria-pressed',String(done));
+          b.disabled=!paragraphs[pos+delta];
+          if(!trial&&delta===1){
+            actions.querySelector('.hn-next')?.remove();
+            if(b.disabled)forward('Gấp mẫu và tự nhớ');
+            else{
+              b.className='hn-next';b.textContent='Nghe đoạn '+(pos+2)+'/'+paragraphs.length+' →';actions.append(b);
+            }
+          }else controls.append(b);
         }
-        label();actions.append(mark);
-        if(current<parts.length-1)actions.append(button('Học phần '+(current+2)+' →',()=>move(current+1),'hn-next'));
-        if(trial||current===parts.length-1){
-          actions.append(button(trial?'Luyện 3 phút':'Luyện 15 phút',()=>{
-            const clock=box.closest('.hn-day').querySelector('.hanoi-clock');
-            clock.tabIndex=-1;clock.focus({preventScroll:true});clock.scrollIntoView({block:'start'});
-          },'hn-next'));
-        }
+        reader.append(controls);
       }
-      content.append(actions);
-      if(mode===2){
-        const cues=detail('Dàn ý để tự dẫn cả bài');
-        parts.forEach((item,i)=>cues.append(el('p',(i+1)+'. '+item.title)));
-        content.append(cues);
-      }
-      calc();
-      if(focus){tabs[mode].focus({preventScroll:true});box.scrollIntoView({block:'start'});}
+      show();
+      if(trial)forward('Gấp mẫu và tự nhớ');else readingTools();
     }
-    update();view(0);
-    return box;
+    function recall(){
+      content.append(el('h2','Tự nhớ '+(trial?'':(step.part+1)+'/5 ')+'· '+part.title),el('h3',part.question),
+        el('p','Trả lời bằng tiếng Việt, rồi thử nói một câu tiếng Ý mà không nhìn mẫu. Bạn cũng có thể gõ câu đó ở đây.'));
+      const draft=el('textarea');draft.rows=3;draft.lang='it';draft.placeholder='Scrivi qui…';
+      draft.setAttribute('aria-label','Câu tự nhớ bằng tiếng Ý');
+      const status=el('small');status.setAttribute('role','status');
+      draft.value=log().recall?.[step.part]||'';
+      draft.oninput=()=>{status.textContent=save({recall:{...log().recall,[step.part]:draft.value}})?'Đã lưu câu của bạn.':'Chưa lưu được. Hãy sao chép câu này.';};
+      const solution=detail('Xem lại kiến thức và câu mẫu');
+      solution.append(el('p',part.vi,'hn-fact'));model(solution,part.anchor,part.meaning);citations(solution,part);
+      content.append(draft,status,solution);
+      const mark=button('',()=>{if(patch({done:{...record().done,[step.part]:!record().done?.[step.part]}}))sync();});
+      function sync(){
+        const done=record().done?.[step.part]===true;
+        mark.textContent=done?'✓ Đã học · bỏ dấu':'Đánh dấu đã học';
+        mark.setAttribute('aria-pressed',String(done));updateCount();
+      }
+      sync();content.append(mark);
+      forward(steps[i+1].title);
+    }
+    function reply(){
+      const g=stop.guide;
+      content.append(el('h2','Đáp một câu của khách'),el('p','Nghe khách hỏi, tự đáp bằng một hoặc hai câu. Sau đó đối chiếu với gợi ý.'));
+      speak(content,g.guest);
+      const key=detail('Xem hai cách đáp');
+      key.append(el('p',g.hint),el('b','Đáp ngắn'));speak(key,g.short);key.append(el('b','Giải thích thêm'));speak(key,g.full);
+      content.append(key,el('h3','Nối lời dẫn'));speak(content,g.bridge);
+      const supplement=detail('Ôn thêm từ vựng và chuyện kể ngắn');
+      library.hidden=false;library.querySelector('h2').remove();supplement.append(library);content.append(supplement);
+      forward('Tự dẫn 15 phút');
+    }
+    function rehearse(){
+      content.append(el('h2',trial?'Từ câu ngắn đến 3 phút':'Nối 5 ý thành bài dẫn'));
+      if(trial){
+        content.append(el('p','Hãy thử từng phút. Nếu chưa nói liền được, dừng đồng hồ để xem gợi ý rồi tiếp tục.'),
+          el('ol',null,'hn-prompts'));
+        for(const cue of ['Chào khách và mời nhìn dọc các sân.','Kể về ngôi đền năm 1070 và người được thờ.','Phân biệt với trường năm 1076, rồi hỏi khách về một người thầy.']){
+          content.lastChild.append(el('li',cue));
+        }
+      }else{
+        content.append(el('p','Dành khoảng 3 phút cho mỗi ý. Bắt đầu từ chi tiết nhìn thấy, kể ý nghĩa rồi đặt câu hỏi cho khách.'));
+      }
+      const help=detail(trial?'Gợi ý từng phút bằng tiếng Ý':'Cần gợi ý để bắt đầu?');
+      if(trial){
+        const cues=[
+          ['Mời khách quan sát','Guardate i cortili davanti a noi. Che cosa vedete?','Mời cả đoàn nhìn các sân phía trước. Quý vị thấy gì?'],
+          ['Kể về ngôi đền','Nel 1070 il re Lý Thánh Tông fece fondare un tempio dedicato a Confucio.','Năm 1070, vua Lý Thánh Tông cho lập đền thờ Khổng Tử.'],
+          ['Nối với việc học','L’accademia era una scuola. Ricordate un insegnante importante per voi?','Học viện là một trường học. Quý vị có nhớ người thầy nào quan trọng với mình không?']
+        ];
+        cues.forEach(([name,text,meaning],j)=>{
+          help.append(el('b','Phút '+(j+1)+' · '+name));model(help,text,meaning);
+        });
+        help.append(el('p','Các câu trên giúp mở ý. Hãy kể thêm chi tiết từ bài nghe để nói đủ thời gian.'));
+      }else{
+        help.append(it('p',start[0]),it('p',start[2]));
+        parts.forEach(p=>help.append(it('p',p.anchor)));
+      }
+      content.append(help);
+      box.append(practice);
+      const btn=button('',()=>go(steps[i+1]));
+      const refresh=()=>{
+        btn.textContent=practiced()?'Sửa một câu →':'Tôi sẽ tập tiếp sau · Sang sửa câu →';
+        btn.className=practiced()?'hn-next':'secondary';
+      };
+      refresh();page.addEventListener('tour-speaking-updated',refresh);
+      actions.append(btn);
+    }
+    function repair(){
+      const prompt=detail('Xem ví dụ sửa câu');
+      prompt.append(el('p','Với khách đi theo đoàn, đổi lời mời dành cho một người thành lời mời cả nhóm.'),
+        it('p','Guarda → Guardate'),el('p','Ví dụ khi mời cả đoàn nhìn một chi tiết.'),it('p','Guardate qui, per favore.'));
+      const label=notes.querySelector('label');
+      label.before(prompt);
+      const attempts=Object.values(log().recall||{}).filter(t=>typeof t==='string'&&t.trim());
+      if(attempts.length){
+        const recallList=detail('Xem câu bạn đã tự nhớ');attempts.forEach(t=>recallList.append(it('p',t)));label.before(recallList);
+      }
+      box.append(notes);forward('Tự kiểm tra cuối buổi');
+    }
+    function wrap(){
+      box.append(tasks);
+      const finish=el('div',null,'hn-finish');
+      function refresh(){
+        finish.replaceChildren();
+        if(!practiced())finish.append(button('Trở lại lượt nói '+(trial?3:15)+' phút',()=>go(find('noi')),'hn-next'));
+        if(finished())finish.append(el('p','Bạn đã hoàn thành buổi '+day+'/12. Buổi kế tiếp học '+window.HanoiCalendar.title(day+1)+'.'));
+        else finish.append(el('p','Chỉ đánh dấu những việc bạn đã làm. Bạn có thể dừng tại đây và quay lại sau.'));
+        const a=link((finished()?'Học tiếp':'Xem trước')+' · '+(day+1)+'/12 →',path(day+1),finished()?'hn-next':'hn-more');
+        finish.append(a);
+      }
+      tasks.addEventListener('change',refresh);refresh();box.append(finish);
+    }
+    if(step.key==='bat-dau')opening();
+    else if(step.key.startsWith('y-'))fact();
+    else if(step.key.startsWith('nghe-'))listenAlong();
+    else if(step.key.startsWith('nho-'))recall();
+    else if(step.key==='dap')reply();
+    else if(step.key==='noi')rehearse();
+    else if(step.key==='sua')repair();
+    else wrap();
+    box.append(actions);
   };
 })();
