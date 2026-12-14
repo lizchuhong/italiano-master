@@ -17,6 +17,7 @@ Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang l
 | Ghi âm, tải WebM hoặc thử với tệp mẫu | [Luyện nói](https://lizchuhong.github.io/italiano-master/#noi) |
 | Xem lại bài, nhận xét, điểm và chấm lại sau HTTP 503 | [Lịch sử học](https://lizchuhong.github.io/italiano-master/#nhat-ky) |
 | Luyện lại lỗi trong chính câu mình đã nộp | [Sổ ôn tập](https://lizchuhong.github.io/italiano-master/#on-rieng) |
+| Đón khách ở sân bay, giới thiệu Hà Nội trên xe, hỗ trợ nhận phòng | [Học từ câu chào](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/san-bay) · [Tiếp tục](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach) · [Ôn ba lượt nói](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/thuc-hanh) |
 | Tập dẫn tour theo từng chặng | [City tour Hà Nội](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012) |
 | Xem giới hạn đã kiểm thử, cách dùng khóa và microphone | [Hướng dẫn](https://lizchuhong.github.io/italiano-master/#huong-dan) |
 

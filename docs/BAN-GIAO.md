@@ -17,6 +17,26 @@ Cập nhật ngày 14/12/2026. Đây là điểm bắt đầu cho người nhậ
 | Phân biệt bằng chứng thật và mô phỏng | Trang hướng dẫn ghi riêng kết quả kiểm thử, các bước API/micro và giới hạn thẩm định giáo trình. | `#huong-dan` và bảng xác minh bên dưới |
 | Chạy công khai và lưu đầy đủ lịch sử | GitHub Pages dùng HTML/JS/CSS cùng origin, `.nojekyll` ở gốc. Repo có lịch sử nguồn, yêu cầu, các lỗi từng gặp, kiểm thử và tài liệu phát triển. | [CHANGELOG.md](../CHANGELOG.md), `git log`, `tests/pages-smoke.cjs` |
 
+## Bài đón đoàn từ sân bay về khách sạn · v72 ngày 14/12/2026
+
+Yêu cầu là thêm một bài hướng dẫn theo thứ tự từ lúc gặp khách đến khi rời khách sạn sau khi bàn giao. [Bắt đầu từ sảnh đến](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/san-bay) · [Mở đúng bước đã lưu](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach) · [Ôn ba lượt trước khi đón khách](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/thuc-hanh).
+
+| Bước | Thực hành |
+| --- | --- |
+| 1–2 | Nhận đúng đoàn, chuyển từ Lei sang voi, hỏi thăm, kiểm người và hành lý, hẹn trước khi ra xe. |
+| 3–5 | Giới thiệu lái xe, đích đến, thời lượng ước tính. Hỏi khách muốn nghỉ hay nghe chuyện. Chỉ mô tả cầu Nhật Tân khi đi đúng tuyến. Có câu chuyện nghề ở phố Hàng Bạc để thay thế. |
+| 6–8 | Nhắc kiểm đồ, thống nhất điểm tập trung, trao đổi với lễ tân, hỏi tình trạng phòng và phương án gửi đồ, hẹn giờ gặp khác với giờ xuất phát, bàn giao và chia tay. |
+| 9 | Tự nói ba lượt, nghe mẫu liền mạch, ôn câu chưa đúng và tùy chọn chấm bản viết hoặc trích đoạn âm thanh tối đa ba phút. |
+
+Các tên, số người, thời lượng và dịch vụ đều là tình huống giả định. Khi dẫn đoàn, dùng thông tin đã xác nhận với điều hành, lái xe và khách sạn. Không dùng dữ liệu cá nhân thật trong bài gửi AI.
+
+- `hanoi-transfer.js` chứa nội dung, đường dẫn từng bước và giao diện. `hanoi-history.js` lưu nguồn VOV, JICA và TTXVN. Câu chuyện không bắt buộc nếu khách mệt. Lối vào nằm ở Tổng quan, Giáo trình, lộ trình Hà Nội, bài chào và điều phối, lịch 28–29/12.
+- `hanoi-roadmap.js` dùng trường `transfer` trong kho tour hiện có. `step` lưu bước gần nhất, `answers` lưu lựa chọn cuối cùng, `checks` ghi lượt nói tự xác nhận. Chuyển bước không cộng điểm. Tiến độ của Văn Miếu, lịch và các đồng hồ độc lập với bài này.
+- Chỉ khởi tạo ô nộp khi đến bước thực hành. ID `airport-transfer` dùng kho riêng `italiano-tour-ai-v1:airport-transfer`. Không ghi vào `stage-welcome` hay `stage-logistics`. Ghi âm trong tab có thể tải về trước khi đóng trang. Phản hồi dùng chung sổ ôn của tour. Không cần khóa cho các câu hỏi cục bộ.
+- Khi thay đổi đường dẫn, giữ `#tour-ha-noi-3012/don-khach` để mở tiếp, hậu tố `/san-bay` để bắt đầu và `/thuc-hanh` để ôn. Giữ thứ tự tải lịch sử, bài đón đoàn rồi lộ trình. Đồng bộ phiên bản trong HTML và `sw.js`.
+
+**Kiểm tra [bản ứng dụng](https://github.com/lizchuhong/italiano-master/commit/62914e89bf288c525268ebbee75be742f153dc07)**. Cục bộ đạt 158/158 ca Node, cấu trúc chín chặng, tour-reader, lịch 18 ngày, T1–T5, pages-smoke, gemini-device và hanoi-transfer. Trên GitHub Pages, cả tám tệp của ứng dụng trùng từng byte với bản đã thử. Đạt các ca mở ẩn danh, Gemini giả, lịch 18 ngày và bài đón khách. Ở 390 và 1280 px đã thử cả tám câu đáp, sửa câu sai, tải lại, trở về từ Tổng quan, lịch ngày 28–29, ba dấu tự luyện, WebM mẫu, giữ nháp cũ và mở ngoại tuyến. Ở 375 px đã thử bốn liên kết trực tiếp và mở ba mẫu nói liền mạch. Chưa xác minh giọng đọc trên từng trình duyệt, micro vật lý, đánh giá bằng Gemini thật hay lịch đón thực tế.
+
 ## Học từ đầu và trở lại đúng chỗ · v71 ngày 14/12/2026
 
 **Yêu cầu.** Người học thấy tư liệu đã đủ nhưng vướng ở bước đầu, đặc biệt khi bài Văn Miếu hiển thị nội dung dài, lịch tập, đồng hồ và ô sửa cùng lúc. Khi thay đổi giao diện, thử đi từ [trang chủ](https://lizchuhong.github.io/italiano-master/) đến [buổi khởi động](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau) chỉ bằng các nút tiếp theo.
@@ -121,11 +141,12 @@ node --test tests/checker.test.mjs tests/ai-grader.test.cjs tests/studio.test.cj
 node tests/tour-reader.cjs
 node tests/audit.mjs T5
 node tests/hanoi-calendar.cjs https://lizchuhong.github.io/italiano-master/
+node tests/hanoi-transfer.cjs https://lizchuhong.github.io/italiano-master/
 node tests/pages-smoke.cjs https://lizchuhong.github.io/italiano-master/
 node tests/gemini-device.cjs https://lizchuhong.github.io/italiano-master/
 ```
 
-Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho `tests/hanoi-calendar.cjs`, `tests/pages-smoke.cjs` và `tests/gemini-device.cjs`. Ca cuối tạo hồ sơ Chromium tạm thời, tự sinh khóa giả, chặn mọi yêu cầu Gemini, khởi động lại trình duyệt rồi xóa hồ sơ. Kiểm tra không có yêu cầu lúc lưu, không gửi nếu chưa đồng ý, chấm lại đúng bài sau 429/503, thay khóa giữa hai tab, quên khóa và dùng trong phiên. Không điền khóa thật vào ca thử.
+Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho `tests/hanoi-calendar.cjs`, `tests/hanoi-transfer.cjs`, `tests/pages-smoke.cjs` và `tests/gemini-device.cjs`. Ca cuối tạo hồ sơ Chromium tạm thời, tự sinh khóa giả, chặn mọi yêu cầu Gemini, khởi động lại trình duyệt rồi xóa hồ sơ. Kiểm tra không có yêu cầu lúc lưu, không gửi nếu chưa đồng ý, chấm lại đúng bài sau 429/503, thay khóa giữa hai tab, quên khóa và dùng trong phiên. Không điền khóa thật vào ca thử.
 
 ## Khi nhận một yêu cầu tiếp theo
 

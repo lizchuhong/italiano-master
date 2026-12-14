@@ -1,5 +1,14 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-14 · Từ sân bay về khách sạn · v72
+
+Người học yêu cầu thêm một bài liền mạch về đón khách, nội dung nói trên đường về và bàn giao đoàn tại khách sạn. [Thay đổi so với v71](https://github.com/lizchuhong/italiano-master/compare/15cbd9b58718edb0e77d4ddcf1d6b179b7986fd0...62914e89bf288c525268ebbee75be742f153dc07) · [Bài mới](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/san-bay).
+
+- Lịch cũ có bốn câu hỏi ở sân bay và một lời hẹn. Nay ngày 28/12 dẫn tới bài tập đủ hành trình. Ngày 29/12 có lối ôn nhanh ba lượt. Vẫn giữ chín chặng chính, mười điểm thuyết minh và lịch cũ.
+- Tám tình huống có giải thích tiếng Việt, lời nói tiếng Ý, nghe mẫu, câu khách hỏi, phản hồi khi chọn câu đáp và yêu cầu thay đổi chi tiết. Ba mẫu nói liền mạch có bản dịch. Câu chuyện trên xe có nguồn và điều kiện dùng theo tuyến thực tế.
+- Lưu bước, đáp án và ba dấu tự luyện riêng. Bài chấm tùy chọn có ID riêng để giữ nháp của chặng điều phối và lời chào. Thêm tài nguyên vào cache ngoại tuyến v72.
+- Bổ sung [bài kiểm tra trình duyệt](tests/hanoi-transfer.cjs). Xem [hướng dẫn bàn giao](docs/BAN-GIAO.md) và [kết quả triển khai](https://github.com/lizchuhong/italiano-master/actions/runs/49190832196).
+
 ## 2026-12-14 · Bắt đầu từ câu chào và làm từng việc · v71
 
 Người học có đủ tư liệu nhưng khó biết nên bắt đầu ở đâu. Trước khi sửa, bộ kiểm tra lịch v70 vẫn đạt trên cả hai kích thước màn hình. Các ca thử cũ xác nhận có nội dung và nút hoạt động, chưa kiểm tra thứ tự người mới gặp chúng. [So sánh mã v70 và v71](https://github.com/lizchuhong/italiano-master/compare/f6fa98baa810683483c29516ad4f50f1f99f0755...0e02ab99110f0f150802d41abe3f04ec1159af3b) · [Cách kiểm tra lại](docs/BAN-GIAO.md).
