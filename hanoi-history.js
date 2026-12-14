@@ -134,6 +134,8 @@ const hanoiWorkshopSources = {
   recovery: ['TTXVN · Tư liệu phục dựng chùa Một Cột', 'Triển lãm tại Bảo tàng Mỹ thuật giới thiệu tư liệu về chùa bị sập năm 1954, việc trùng tu năm 1955 và phương án tái hiện kiến trúc thời Lý bằng thực tế ảo.', 'https://en.vietnamplus.vn/hanois-iconic-pagoda-given-a-new-look-with-vr-technology-post191223.vnp'],
   bodhi: ['TTXVN · Cây bồ đề Ấn Độ tặng năm 1959', 'Tổng thống Ấn Độ Rajendra Prasad tặng Chủ tịch Hồ Chí Minh cây bồ đề năm 1959. Lễ kỷ niệm 60 năm diễn ra tại chùa Trấn Quốc.', 'https://en.vietnamplus.vn/ceremony-marks-60th-anniversary-of-indian-bodhi-tree-gifted-to-vietnam-post165939.vnp'],
   bodhiLeaf: ['Đài Tiếng nói Việt Nam · Lá bồ đề ở chùa Trấn Quốc', 'Trong chuyến thăm của Hoàng hậu Bhutan, trụ trì giới thiệu chùa và tặng khách lá bồ đề.', 'https://english.vov.vn/en/politics/presidents-spouse-bhutanese-queen-tour-tran-quoc-pagoda-post1223745.vov'],
+  airportPylons: ['JICA · Ảnh cầu Nhật Tân, trang 2 (PDF)', 'Các trụ tháp trên cầu có dạng chữ A.', 'https://www2.jica.go.jp/en/evaluation/pdf/2019_VNXIII-2_4_f.pdf#page=2'],
+  airportBridge: ['VOV · Cầu Nhật Tân và đường nối sân bay', 'Cầu Nhật Tân vượt sông Hồng, thuộc tuyến kết nối sân bay Nội Bài với nội thành Hà Nội.', 'https://english.vov.vn/en/photos/overview-of-nhat-tan-bridge-and-hanois-most-modern-road-286571.vov'],
   silverTrades: ['Đài Tiếng nói Việt Nam · Ba nghề trên phố Hàng Bạc', 'Ba hoạt động trong lịch sử phố gồm đúc bạc, làm đồ trang sức và đổi tiền.', 'https://english.vov.vn/en/places/hang-bac-the-core-street-of-the-old-quarter-381058.vov']
 };
 if (typeof window !== 'undefined') {

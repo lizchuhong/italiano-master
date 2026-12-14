@@ -130,6 +130,7 @@
     shell.append(top,home,reader,tools,diagnostic,bank,status);
     const tasks=[...entryTasks.map((t,i)=>({...t,id:'entry-'+i})),
       ...stages.map(s=>({id:'stage-'+s.id,title:s.title,criteria:stageCriteria,stage:s.id}))];
+    tasks.push(window.HanoiTransfer.task);
     const study=window.HanoiStudy.mount(tools,tasks,questions,KEY+'-entry-test',id=>{location.hash=base+'/lich-su/'+id;});
     const history=tools.querySelector('#hanoi-history'),plan=tools.querySelector('#hanoi-personal-plan');
     const settingsHost=el('div');window.ItalianAIGrader.settings(settingsHost);
@@ -187,7 +188,8 @@
       for(const s of window.HanoiTalks){
         guides.append(link(s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
       }
-      home.append(header,window.HanoiCalendar.banner(),guides,card,menu,links,schedule);
+      const transferLink=link('Đón khách · Từ sân bay về khách sạn →',base+'/don-khach','hn-transfer-link');
+      home.append(header,window.HanoiCalendar.banner(),transferLink,guides,card,menu,links,schedule);
     }
     function listen(text,status){
       return button('Nghe tiếng Ý',()=>window.say(text,.85,()=>{
@@ -329,6 +331,14 @@
       };
       display();return box;
     }
+    function transferGrading(){
+      if(!grades.has('transfer')){
+        const grading=detail('Ghi âm, nộp bài hoặc đọc nhận xét');
+        window.ItalianAIGrader.mountTask(grading,window.HanoiTransfer.task,study.refresh);
+        grades.set('transfer',grading);
+      }
+      return gradingFor('transfer');
+    }
     function gradingFor(id){
       const grading=grades.get(id);
       grading.querySelector('summary').after(settingsHost);
@@ -348,6 +358,7 @@
           body.append(link('Học kiến thức và nghe lời dẫn · '+s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
         }
         body.append(el('p',item.recall));
+        if(id==='welcome'||id==='logistics')body.append(link('Luyện cả hành trình từ sân bay về khách sạn',base+'/don-khach','hn-more'));
         const list=el('dl');item.phrases.forEach(([phrase,meaning])=>list.append(it('dt',phrase),el('dd',meaning)));body.append(list);
         const facts=window.HanoiHistory.filter(c=>c.stage===id);
         if(facts.length){
@@ -433,19 +444,20 @@
       const [,view,arg,index,stopId]=hash.split('/');
       const item=view==='hoc' && lessons.find(l=>l.id===arg);
       const step=/^[1-4]$/.test(index)?Number(index)-1:0;
-      const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',calendar=view==='lich';
-      const atHome=!calendar&&!item&&!review&&!hist&&!test;
-      home.hidden=!atHome;reader.hidden=!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
+      const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',calendar=view==='lich',transfer=view==='don-khach';
+      const atHome=!transfer&&!calendar&&!item&&!review&&!hist&&!test;
+      home.hidden=!atHome;reader.hidden=!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
       top.append(link(calendar?'Sổ học':'Lịch 13–30/12',calendar?'#studio':base+'/lich'));
+      if(transfer)window.HanoiTransfer.render(reader,arg,{el,it,link,button,detail,listen,read,writeStage,grading:transferGrading});
       if(calendar)window.HanoiCalendar.render(reader,arg,{step:index,el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading:gradingFor});
       if(atHome)homeView();
       if(item)readerView(item,step,stopId);
       if(hist && arg)study.openHistory(arg);
       if(test){diagnostic.prepend(settingsHost);diagnostic.querySelector('#hanoi-entry-test').open=true;}
       if(focus){
-        const active=item||calendar?reader:review?plan:hist?history:test?diagnostic:home;
+        const active=item||calendar||transfer?reader:review?plan:hist?history:test?diagnostic:home;
         const heading=active.querySelector('h1')||active.querySelector('h2,summary');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
         window.scrollTo(0,0);
       }

@@ -50,11 +50,11 @@
         sessions:[['Lượt 1 · 45 phút','Mở tour rồi dẫn Văn Miếu, Quốc Tử Giám và Ba Đình.'],
           ['Lượt 2 · 45 phút','Lăng, nhà sàn và chùa Một Cột. Luyện một tình huống thay đổi lối tham quan.'],
           ['Lượt 3 · 60 phút','Trấn Quốc, Hàng Bạc, Hoàn Kiếm và Ngọc Sơn. Kết tour và trả lời câu hỏi còn lại.']]},
-      28:{phase:'Sửa lỗi',title:'Diễn tập đón khách sân bay',duration:'85 phút',stage:'logistics',
-        goal:'Tự chào đoàn, kiểm số người và hành lý. Khi có người đến chậm, chốt điểm hẹn và cách liên lạc.',
+      28:{phase:'Sửa lỗi',title:'Diễn tập từ sân bay về khách sạn',duration:'85 phút',stage:'logistics',
+        goal:'Đón đúng đoàn, trò chuyện trên xe, hỗ trợ nhận phòng và chốt giờ hẹn.',
         sessions:[['06:35–06:55','Đọc lại ghi chú và nhận xét. Chọn ba lỗi hay gặp, nói lại từng câu đã sửa.'],
-          ['20:00–20:40','Tập bốn tình huống sân bay hai lượt. Đổi số khách, vị trí và thời gian ở lượt sau.'],
-          ['20:50–21:15','Nối lời chào, đếm người, kiểm hành lý, ra xe và mở tour. Nghe lại một đoạn và sửa một lỗi.']]},
+          ['20:00–20:40','Học lần lượt tám tình huống từ sảnh đến tới khách sạn. Tập đáp từng câu khách hỏi.'],
+          ['20:50–21:15','Tập nói ba lượt ở sân bay, trên xe và tại khách sạn. Đổi giờ hẹn, nghe lại và sửa một lỗi.']]},
       29:{phase:'Đón đoàn',title:'Đón khách và ôn nhẹ',duration:'15 phút ôn',stage:'welcome',
         goal:'Dùng thông tin đã xác nhận với điều hành. Chỉ xem nhanh lời chào và những câu cần thiết.',
         sessions:[['Trước khi đón · 10 phút','Đối chiếu chuyến bay, điểm đón và số người. Tự nói lời chào, hỏi hành lý và nhắc cách liên hệ.'],
@@ -184,6 +184,10 @@
     }
     if(guided)tasks.prepend(el('h2','Tự kiểm tra cuối buổi'));
     page.append(tasks);
+    if(day===28||day===29){
+      headline.after(link(day===28?'Luyện từ sân bay về khách sạn →':'Ôn nhanh ba lượt đón đoàn →',
+        base+'/don-khach'+(day===29?'/thuc-hanh':''),'hn-transfer-link'));
+    }
     if(!arg)all.open=true;
     const shortcuts=el('div',null,'hn-shortcuts');
     function jump(label,selector){

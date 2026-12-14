@@ -161,3 +161,14 @@ body[data-academy] .hn-day .hn-learn .hn-next:hover {background:#123d30}
  .hn-day .hn-learn .hn-turn button {width:100%}
  .hn-day .hn-pace select {width:100%}
 }
+
+/* Airport transfer role-play */
+body[data-academy] a.hn-transfer-link {display:block;padding:14px 18px;margin:8px 0 16px;color:#194c35;background:#edf5eb;border:1px solid #c6dbc9;border-radius:12px;font-weight:700;text-decoration:none}
+body[data-academy] a.hn-transfer-link:hover {background:#dcecd9}
+.hn-transfer .hn-transfer-round {padding:16px 0;border-top:1px solid #dae3da}
+.hn-transfer .hn-transfer-round label {display:flex;align-items:center;gap:10px;cursor:pointer}
+.hn-transfer .hn-transfer-round input {appearance:auto;width:20px;min-height:0;height:20px;margin:0;accent-color:#18553e}
+body[data-academy] .hn-transfer .hn-mini button[lang=it] {width:100%;text-align:left;padding:12px;line-height:1.5;margin:5px 0}
+.hn-transfer .hn-content small {display:block;margin:0 0 10px}
+.hn-transfer .hn-content .ai-task textarea {width:100%}
+.hn-transfer .hn-turn a {max-width:100%}
