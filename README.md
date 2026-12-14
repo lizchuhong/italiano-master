@@ -2,7 +2,11 @@
 
 Học tiếng Ý bằng tiếng Việt với 58 bài trong giáo trình gốc, 9 chặng dẫn tour Hà Nội và 6 bài đọc–viết mở rộng A1–B1. Mở bằng trình duyệt trên máy tính hoặc điện thoại. Việc học, nhận góp ý cục bộ, lưu bài và ôn theo tiến độ đều dùng được mà không cần tài khoản ChatGPT, tài khoản GitHub hay API key.
 
-**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)**
+**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)** · [Bắt đầu buổi Văn Miếu 20 phút](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau)
+
+Nếu mới tập dẫn tour, hãy bắt đầu với hai câu chào. Đi theo nút bên dưới mỗi bài để học một ý, ghép câu, nghe, tự nhớ, nói thử 3 phút rồi sửa một câu. Buổi đầu chỉ có một ý. Sang buổi tiếp theo bạn mới học đủ năm ý và luyện 15 phút.
+
+Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang làm trên cùng trình duyệt. Chọn **Đổi bước** khi muốn ôn một phần cụ thể. Mở **Lịch 13–30/12** để chọn ngày. Chế độ tự luyện không cần micro hay khóa Gemini.
 
 | Muốn làm gì | Mở ở đâu |
 | --- | --- |

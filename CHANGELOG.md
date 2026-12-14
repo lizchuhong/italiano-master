@@ -1,5 +1,18 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-14 · Bắt đầu từ câu chào và làm từng việc · v71
+
+Người học có đủ tư liệu nhưng khó biết nên bắt đầu ở đâu. Trước khi sửa, bộ kiểm tra lịch v70 vẫn đạt trên cả hai kích thước màn hình. Các ca thử cũ xác nhận có nội dung và nút hoạt động, chưa kiểm tra thứ tự người mới gặp chúng. [So sánh mã v70 và v71](https://github.com/lizchuhong/italiano-master/compare/f6fa98baa810683483c29516ad4f50f1f99f0755...0e02ab99110f0f150802d41abe3f04ec1159af3b) · [Cách kiểm tra lại](docs/BAN-GIAO.md).
+
+| Vướng mắc | Bản sửa |
+| --- | --- |
+| Buổi 13/12 chỉ yêu cầu một ý nhưng có thể bị dẫn sang phần 4, năm ý, bài mở rộng và tính 15 phút. | [Buổi nhập môn](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau) gồm bảy bước, một ý và lượt thử ba phút. Phần nghe dài có thể mở thêm. Lịch, đồng hồ, ô nhập và chấm bài xuất hiện theo từng việc. |
+| Từ một câu mẫu phải chuyển ngay sang đoạn dài. | Mỗi điểm có hai câu mở, chú giải và câu kiểm tra có phản hồi. Chia 50 câu thành 150 cụm nghe riêng kèm nghĩa. Thử nhớ và lưu câu của mình trước khi xem mẫu. |
+| Mở lại bị mất bước hoặc dùng chung vị trí giữa hai buổi Văn Miếu. | Tách bước, đoạn nghe và câu tự nhớ theo ngày. Giữ các dấu đã học theo điểm, ghi chú cũ và đồng hồ riêng. Trang chủ tiếp tục đúng buổi. Lối vào bài đọc khác được ghi rõ. |
+| Khó biết đã học đủ hay chưa. | Thanh tiến trình chỉ vị trí. Cuối buổi có bảng tự kiểm, nút trở về lượt nói còn thiếu và lối sang buổi sau. Mở bài hoặc chuyển bước không tự cấp thành tích. |
+
+Đã chạy 158 ca Node, kiểm tra chín chặng, lịch 18 ngày, khóa gốc, chế độ ngoại tuyến và kiểm tra Gemini giả lập. Xem [báo cáo phát hành](https://github.com/lizchuhong/italiano-master/actions/runs/49189507181).
+
 ## 2026-12-13 · Học kiến thức trước khi dẫn tour · v70
 
 - Người học cần đủ lời để tự thuyết minh 15 phút tại mỗi điểm. Bản cũ chỉ có khoảng 580–648 từ mẫu mỗi điểm. [Bài học mới và hướng dẫn kiểm tra](docs/BAN-GIAO.md) đặt kiến thức tiếng Việt trước lời dẫn Ý và lượt tự nói. Bổ sung 50 phần, 10 chuyện mở rộng, câu tự ôn và nguồn tra cứu theo phần.

@@ -1,6 +1,6 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 13/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 14/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
 ## Yêu cầu của chủ dự án và cách nghiệm thu
 
@@ -17,9 +17,29 @@ Cập nhật ngày 13/12/2026. Đây là điểm bắt đầu cho người nhậ
 | Phân biệt bằng chứng thật và mô phỏng | Trang hướng dẫn ghi riêng kết quả kiểm thử, các bước API/micro và giới hạn thẩm định giáo trình. | `#huong-dan` và bảng xác minh bên dưới |
 | Chạy công khai và lưu đầy đủ lịch sử | GitHub Pages dùng HTML/JS/CSS cùng origin, `.nojekyll` ở gốc. Repo có lịch sử nguồn, yêu cầu, các lỗi từng gặp, kiểm thử và tài liệu phát triển. | [CHANGELOG.md](../CHANGELOG.md), `git log`, `tests/pages-smoke.cjs` |
 
+## Học từ đầu và trở lại đúng chỗ · v71 ngày 14/12/2026
+
+**Yêu cầu.** Người học thấy tư liệu đã đủ nhưng vướng ở bước đầu, đặc biệt khi bài Văn Miếu hiển thị nội dung dài, lịch tập, đồng hồ và ô sửa cùng lúc. Khi thay đổi giao diện, thử đi từ [trang chủ](https://lizchuhong.github.io/italiano-master/) đến [buổi khởi động](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau) chỉ bằng các nút tiếp theo.
+
+| Buổi | Dòng học |
+| --- | --- |
+| Khởi động 13/12 | Mở lời → hiểu ý đầu tiên → nghe ba câu → gấp mẫu, tự nhớ → thử nói 3 phút → sửa một câu → tự kiểm. Thời gian học gợi ý 2 + 6 + 6 + 3 + 3 phút. Không bắt buộc dùng API hay microphone. |
+| Mỗi điểm 14–23/12 | 20 bước gồm mở lời, năm ý kèm 15 cụm, năm cặp nghe và tự nhớ, đáp khách, tự dẫn, sửa câu, tự kiểm. Buổi sáng nắm ý, buổi tối nghe lại theo thứ tự. Trong phần nghe, nút chính mở từng đoạn trước khi chuyển sang tự nhớ. Tốc độ đọc và bài liền mạch nằm trong mục mở rộng. |
+| Lịch 24–30/12 | Giữ phần ôn tuyến, tổng duyệt, đón khách và thẻ dùng tại điểm. Mở lịch để chọn thủ công. |
+
+- `hanoi-foundations.js` chứa 10 bộ câu mở đầu và câu kiểm tra. Mỗi hàng trong `chunks` có ba cụm Ý–Việt, ghép lại phải đúng nguyên văn `anchor` trong `hanoi-guides.js`. Các nguồn lịch sử đi cùng phần học. Đừng thêm dữ kiện mới vào bài tập khi chưa có nguồn.
+- `hanoi-reader.js` dựng từng màn hình. Đường dẫn dạng `#tour-ha-noi-3012/lich/13/nghe-1` chỉ định bước. Nếu chỉ có ngày, ưu tiên vị trí đã lưu của buổi đó. Buổi cũ chưa lưu bước luôn có phần nhập môn. Dùng **Đổi bước** để đến ý từng mở. Tiến trình trên thanh chỉ vị trí trong bài.
+- Trong khóa tour cũ, `calendar.resumeDay` chọn buổi học tiếp, `calendar[ngày].step` và `stepLabel` lưu nhiệm vụ, `paragraphs` lưu vị trí nghe theo ý và `recall` giữ câu nháp. Dữ liệu nằm ở trình duyệt. Bản xuất tiến độ tour có thể chứa câu riêng tư. Dấu đã học của cùng một ý vẫn dùng chung theo điểm trong `study`. Vị trí buổi đầu và buổi đầy đủ độc lập. Phiên bản mới không xóa `checks`, `note`, `trialStops`, `longStops` hay `runStops`.
+- `hanoi-calendar.js` đặt lối vào học tiếp trên trang chủ. Nút cho buổi tiếp theo xuất hiện sau khi hoàn tất khởi động tại bước cuối. Giữ `hanoi-roadmap.js` quản lý đồng hồ và các phần tử chấm đang dùng. Ghi âm và chấm AI ở bước sửa câu, mỗi trích đoạn tối đa ba phút, cần người học tự đồng ý.
+- Giữ phiên bản tài nguyên trong `index.html` trùng với `sw.js`. V71 dùng bộ dữ liệu mở đầu v1, trình đọc v2, lịch JS/CSS v3, lộ trình v11 và sổ học v7.
+
+**Kiểm tra.** [Mã đã phát hành](https://github.com/lizchuhong/italiano-master/commit/0e02ab99110f0f150802d41abe3f04ec1159af3b) · [GitHub Pages](https://github.com/lizchuhong/italiano-master/actions/runs/49189507181). Cục bộ đạt 158/158 ca Node, kiểm tra cấu trúc chín chặng, `audit.mjs T5` kể cả 3.278 liên kết, `tour-reader`, `hanoi-calendar`, `pages-smoke` và `gemini-device`. Trên GitHub Pages, 8 tệp ứng dụng đã thay đổi khớp từng byte với bản thử. Kiểm tra ẩn danh, lưu API bằng dữ liệu giả và lịch đều đạt. Chromium ở 390 và 1280 px đã thử đủ 18 ngày và 50 phần, khôi phục ngoại tuyến và xác nhận các mốc 3, 15 và 150 phút bằng đồng hồ giả lập. Ở 375 px đã thử liên kết đầu bài kèm phiên bản, về Sổ học và tiếp tục đúng bước Hiểu ý 1.
+
+Khi thử lại, giữ ca có dữ liệu cũ đang ở ý 4 nhưng buổi khởi động chỉ có một ý. Thử trả lời sai rồi đúng, nhấn Back và Forward, đi qua trang chủ, tải lại giữa đoạn, chuyển 13 → 14 → 13, nộp lượt nói thiếu phút và mở thẻ khi mất mạng. Chưa xác minh chất lượng phát âm, giọng đọc trên từng thiết bị, microphone vật lý, đánh giá chuyên môn của giáo viên hay Gemini thật. Toàn bộ yêu cầu chấm trong thử nghiệm dùng phản hồi giả.
+
 ## Luyện dẫn tour Hà Nội từ 13 đến 30/12/2026
 
-Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012/lich) hoặc thêm `/13` đến `/30` sau `/lich`. Trang chủ và giáo trình chọn ngày theo giờ Việt Nam. Trước và sau giai đoạn này, nút mở toàn lịch. Người học có thể vào bất cứ ngày nào. Lịch học và thứ tự điểm dùng cho luyện tập. Xác nhận lại với điều hành trước khi báo giờ, tuyến, giá hay điều kiện vào cửa cho khách.
+Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012/lich) hoặc thêm `/13` đến `/30` sau `/lich`. Lịch hiển thị ngày hiện tại theo giờ Việt Nam. Trang chủ và giáo trình ưu tiên vị trí đang học. Người học có thể vào bất cứ ngày nào. Lịch học và thứ tự điểm dùng cho luyện tập. Xác nhận lại với điều hành trước khi báo giờ, tuyến, giá hay điều kiện vào cửa cho khách.
 
 | Ngày | Nội dung |
 | --- | --- |
@@ -29,9 +49,9 @@ Mở [lịch 18 ngày](https://lizchuhong.github.io/italiano-master/#tour-ha-noi
 | 27/12 | Tổng duyệt 45 + 45 + 60 phút thuyết minh. Cộng thêm giờ nghỉ, chuyển điểm và hỏi đáp. |
 | 28–30/12 | Ôn ghi chú và diễn tập đón khách, đón đoàn và ôn nhẹ, tra cứu 10 thẻ khi dẫn tour. |
 
-- Bản v70 đưa mục “Học trước khi nói” lên trước đồng hồ. Từ trang tour chọn “Học kiến thức trước khi nói · 10 địa điểm” hoặc vào [buổi đầu](https://lizchuhong.github.io/italiano-master/?v=70#tour-ha-noi-3012/lich/13). Ngày 13 và 14 cùng dùng bài Văn Miếu. Thẻ tra nhanh, bước đầu và bước tự nói của từng chặng có đường dẫn tới bài theo điểm.
+- Trước v71, bản v70 đưa mục “Học trước khi nói” lên trước đồng hồ. Từ trang tour chọn “Học kiến thức trước khi nói · 10 địa điểm” hoặc vào [buổi đầu](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau). Ngày 13 và 14 cùng dùng bài Văn Miếu nhưng có bước học riêng. Thẻ tra nhanh, bước đầu và bước tự nói của từng chặng có đường dẫn tới bài theo điểm.
 - `hanoi-guides.js` có 50 phần với kiến thức tiếng Việt, câu hỏi nhớ lại và câu mẫu song ngữ. Mỗi điểm có một chuyện mở rộng đặt ở phần liên quan. Các khóa nguồn tham chiếu `HanoiWorkshopSources` trong `hanoi-history.js`. Một số đoạn mẫu cũ được dùng lại trong mạch kể. Chỉ đếm lời dẫn trong `paras`, không cộng lại các bài tập, câu trả lời của du khách hoặc thời gian di chuyển. Các bài chính có 1.526–1.606 từ. Khi kể thêm có 1.806–1.822 từ. Đây là dự tính để tập ở 100 và 120 từ/phút.
-- `hanoi-reader.js` lưu `study[stopId].part`, `study[stopId].done` và `study.pace` trong khóa tour. Không chuyển đánh dấu học thành lượt tự nói. Kiểm tra “Lời dẫn Ý” → “Đọc liền cả 5 phần”, thử 120 từ/phút rồi mở chuyện bổ sung. Đổi sang “Tự nhớ” phải ẩn đáp án. Kiểm tra đổi ngày, tải lại, mở bài ngoại tuyến sau khi đã nạp tài nguyên.
+- `hanoi-reader.js` lưu `study[stopId].part`, `study[stopId].done` và `study.pace` trong khóa tour. Không chuyển đánh dấu học thành lượt tự nói. Trong bước nghe của ngày 14–23, mở “Bài đủ 5 phần, tốc độ đọc và chuyện mở rộng” → “Đọc liền cả 5 phần”, thử 120 từ/phút rồi mở chuyện bổ sung. Đổi sang “Tự nhớ” phải ẩn đáp án. Kiểm tra đổi ngày, tải lại, mở bài ngoại tuyến sau khi đã nạp tài nguyên.
 - `hanoi-calendar.js` và `hanoi-calendar.css` hiển thị lịch, câu hỏi, bài đón khách và thẻ tra nhanh. `hanoi-talks.js` chứa lời mở, bản kể ngắn, từ vựng, hai cách đáp và câu chuyển theo điểm. `hanoi-workshops.js` chứa 30 đoạn mở rộng có nguồn từ `hanoi-history.js`. Phân biệt lời kể truyền thuyết với dữ kiện. Nguồn ngoài cần mạng, nội dung chữ dùng được sau lần nạp ngoại tuyến thành công. Giọng đọc tùy thiết bị.
 - `hanoi-roadmap.js` lưu trong khóa tour cũ. Trường `calendar[ngày]` lưu ô tự đánh dấu và ghi chú, `calendar.trialStops` giữ lần thử, `rehearsal.runStops` dành riêng cho tổng duyệt. Lượt 15 phút từng điểm dùng lại `longStops` của chặng. Xem một ngày không tự tạo thành tích. Cả ba loại đồng hồ do người học tự bấm và xác nhận. Giữ nguyên ID bài nộp theo chặng, giới hạn thu âm ba phút, không gán điểm AI cho cả bài dài.
 - Kiểm tra với dữ liệu giả trên Chromium bằng `node tests/hanoi-calendar.cjs http://127.0.0.1:8000/`. Dùng lại lệnh với URL Pages khi phát hành. Thử cả ngày Việt Nam trên thiết bị đặt múi giờ khác, xem lại ghi chú sau tải lại, chọn thẻ ngoại tuyến, xác nhận 3 phút không cộng vào 15 phút và lượt 15 phút cũ không tự hoàn thành tổng duyệt.
@@ -100,11 +120,12 @@ node teaching-kit/check-lessons.cjs hanoi-lessons.js
 node --test tests/checker.test.mjs tests/ai-grader.test.cjs tests/studio.test.cjs
 node tests/tour-reader.cjs
 node tests/audit.mjs T5
+node tests/hanoi-calendar.cjs https://lizchuhong.github.io/italiano-master/
 node tests/pages-smoke.cjs https://lizchuhong.github.io/italiano-master/
 node tests/gemini-device.cjs https://lizchuhong.github.io/italiano-master/
 ```
 
-Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho cả `tests/pages-smoke.cjs` và `tests/gemini-device.cjs`. Ca thứ hai tạo hồ sơ Chromium tạm thời, tự sinh khóa giả, chặn mọi yêu cầu Gemini, khởi động lại trình duyệt rồi xóa hồ sơ. Kiểm tra không có yêu cầu lúc lưu, không gửi nếu chưa đồng ý, chấm lại đúng bài sau 429/503, thay khóa giữa hai tab, quên khóa và dùng trong phiên. Không điền khóa thật vào ca thử.
+Có thể đặt `PLAYWRIGHT_CHROMIUM_EXECUTABLE` trỏ tới Chromium tương thích đã cài sẵn. Để thử bản đang sửa, chạy `python -m http.server 8000` ở gốc repo và truyền `http://localhost:8000/` cho `tests/hanoi-calendar.cjs`, `tests/pages-smoke.cjs` và `tests/gemini-device.cjs`. Ca cuối tạo hồ sơ Chromium tạm thời, tự sinh khóa giả, chặn mọi yêu cầu Gemini, khởi động lại trình duyệt rồi xóa hồ sơ. Kiểm tra không có yêu cầu lúc lưu, không gửi nếu chưa đồng ý, chấm lại đúng bài sau 429/503, thay khóa giữa hai tab, quên khóa và dùng trong phiên. Không điền khóa thật vào ca thử.
 
 ## Khi nhận một yêu cầu tiếp theo
 
