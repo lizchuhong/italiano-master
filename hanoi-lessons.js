@@ -28,16 +28,16 @@ const hanoiLessons = [
   },
   {
     id:'literature', group:'Thuyết minh tại điểm', title:'Văn Miếu và Quốc Tử Giám', minutes:40,
-    goal:'Dẫn riêng Văn Miếu và khu Quốc Tử Giám, ít nhất 15 phút nói tiếng Ý ở mỗi điểm. Từ hiện vật, dẫn khách đến câu chuyện về giáo dục.', recall:'Dùng một câu mời cả đoàn chú ý. Bạn sẽ cho khách nhìn thấy điều gì trước?',
-    phrases:[['Guardate queste stele.','Hãy nhìn những tấm bia này.'],['Su queste pietre sono incisi…','Trên những phiến đá này có khắc…'],['Sei anni dopo…','Sáu năm sau…']],
-    model:[['Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.','Văn Miếu được dựng năm 1070. Sáu năm sau, Quốc Tử Giám được thành lập.'],['Guardate queste stele. Vi sono incisi i nomi di chi superò gli esami. Perché, secondo voi, si sceglieva la pietra per conservare quei nomi?','Quý khách hãy nhìn những tấm bia này. Trên bia có khắc tên người đỗ. Theo quý khách, vì sao người ta chọn đá để lưu lại những cái tên ấy?']],
+    goal:'Dẫn riêng Văn Miếu và khu Quốc Tử Giám, ít nhất 15 phút nói tiếng Ý ở mỗi điểm. Từ hiện vật, dẫn khách đến câu chuyện về giáo dục.', recall:'Vì sao có hai bia Hạ Mã trước cổng? Tìm Tứ trụ và ba lối Văn Miếu Môn.',
+    phrases:[['Prima di entrare, guardate le due stele Hạ Mã.','Trước khi vào, hãy nhìn hai bia Hạ Mã.'],['Su queste pietre sono incisi…','Trên những phiến đá này có khắc…'],['Sei anni dopo…','Sáu năm sau…']],
+    model:[['Alle stele Hạ Mã tutti dovevano scendere da cavallo per rispetto. Oltre i quattro pilastri c’è la porta Văn Miếu Môn. Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.','Đến hai bia Hạ Mã, mọi người phải xuống ngựa để tỏ lòng tôn kính. Qua Tứ trụ là Văn Miếu Môn. Văn Miếu được dựng năm 1070. Sáu năm sau, Quốc Tử Giám được thành lập.'],['Oltre la porta Đại Trung e il padiglione Khuê Văn, guardate le 82 stele accanto al pozzo Thiên Quang. Vi sono incisi i nomi di chi superò gli esami. Perché, secondo voi, si sceglieva la pietra per conservare quei nomi?','Qua cổng Đại Trung và Khuê Văn Các, mời quý khách nhìn 82 bia bên giếng Thiên Quang. Trên bia có khắc tên người đỗ. Theo quý khách, vì sao người ta chọn đá để lưu lại những cái tên ấy?']],
     guest:'Il tempio e l’accademia nacquero nello stesso anno?', choices:['Sì, entrambi nel 1070.','No. Prima il tempio, nel 1070, e poi l’accademia, nel 1076.'], right:1,
     why:'1070 là mốc dựng Văn Miếu. Quốc Tử Giám được lập sau đó sáu năm. Các bia ghi tên người đỗ là một ý riêng để chỉ cho khách.',
     variation:'Khách chỉ có 30 giây ở vườn bia. Bỏ bớt niên đại và giải thích điều họ có thể nhìn thấy.',
-    cues:'đền trước · học viện sau · tên người trên bia · một câu hỏi mở',
+    cues:'Hạ Mã · Tứ trụ · Văn Miếu Môn · Đại Trung · Khuê Văn Các · Thiên Quang và 82 bia · Đại Thành · Thái Học',
     output:'Tự thuyết minh Văn Miếu ít nhất 15 phút, sau đó luyện riêng 15 phút tại Quốc Tử Giám. Có thể chia hai điểm sang hai buổi.',
     rubric:['Chỉ được chi tiết trên bia','Phân biệt mốc dựng đền, lập trường và dựng lại khu Thái Học','Câu hỏi cuối bám vào hiện vật'],
-    bridge:'Lasciamo le stele e passiamo a un altro luogo della memoria di Hanoi.'
+    bridge:'Lasciamo il cortile della scuola. A Ba Đình parleremo di una piazza e di un discorso.'
   },
   {
     id:'hochiminh', group:'Thuyết minh tại điểm', title:'Ba Đình · bốn điểm, bốn câu chuyện', minutes:75,
@@ -47,7 +47,7 @@ const hanoiLessons = [
     guest:'Hồ Chí Minh abitava nel mausoleo?', choices:['Abitava nella casa su palafitte. Il mausoleo fu inaugurato più tardi.','Sì, era la sua casa in piazza Ba Đình.'], right:0,
     why:'Nhà sàn từng là nơi ở và làm việc. Lăng được khánh thành năm 1975. Nói công dụng trước sẽ dễ hiểu hơn đọc liên tiếp nhiều năm.',
     variation:'Khách hỏi về đóa sen khi bạn vẫn đang nói về quảng trường. Trả lời ngắn, rồi báo lúc nào đoàn sẽ tìm chi tiết ấy.',
-    cues:'Ba Đình và Lăng · nhà sàn · chùa Một Cột · câu nối',
+    cues:'cột cờ và Lăng · Nhà 54 và Nhà sàn · sân Diên Hựu và hồ Linh Chiểu · đài sen',
     output:'Dẫn lần lượt bốn điểm, mỗi điểm ít nhất 15 phút tiếng Ý của bạn. Có thể luyện mỗi ngày một điểm. Trước khi kết, nối sang điểm kế tiếp bằng một chi tiết.',
     rubric:['Kể được sự kiện tại quảng trường và lịch sử xây Lăng','Phân biệt được Lăng và nhà sàn','Giới thiệu chùa Một Cột bằng chi tiết quan sát và hình tượng hoa sen'],
     bridge:'Dalla forma del loto passiamo a un altro luogo di culto, sul Lago dell’Ovest.'
@@ -60,7 +60,7 @@ const hanoiLessons = [
     guest:'Anche la torre che vediamo è del sesto secolo?', choices:['Sì, tutta la pagoda ha la stessa età.','Al sesto secolo risalgono le origini della pagoda. Per la torre devo verificare.'], right:1,
     why:'Mốc thế kỷ VI dùng cho nguồn gốc ngôi chùa. Câu hỏi của khách nói riêng về tòa tháp nên cần kiểm tra riêng.',
     variation:'Khách hỏi một niên đại bạn chưa nhớ. Thừa nhận điều cần kiểm tra và quay về một chi tiết đang thấy.',
-    cues:'mặt hồ · đảo nhỏ · thế kỷ VI · kiểm tra niên đại riêng',
+    cues:'đường Thanh Niên · đảo Kim Ngư · tam quan · ba nếp nhà · tháp · cây bồ đề',
     output:'Tự dẫn 15 phút trở lên ở chùa Trấn Quốc, từ cảnh Hồ Tây đến lịch sử dời chùa. Trả lời câu hỏi về tuổi của từng hạng mục.',
     rubric:['Xác định đúng Hồ Tây','Dùng đúng phạm vi của mốc thế kỷ VI','Trả lời lịch sự khi chưa biết'],
     bridge:'Dopo la visita alla pagoda, spostiamo lo sguardo sulla vita delle strade.'
@@ -73,7 +73,7 @@ const hanoiLessons = [
     guest:'Qui tutti i negozi lavorano ancora l’argento?', choices:['Il nome ricorda quel mestiere. Guardiamo che cosa si vende oggi.','Certo, ogni negozio produce solo gioielli.'], right:0,
     why:'Nguồn lịch sử giải thích tên phố. Muốn nói một cửa hàng hiện làm gì, hãy dựa vào quan sát hoặc thông tin đã kiểm tra.',
     variation:'Trước mặt là một cửa hàng bán mặt hàng khác. Giữ câu chuyện về tên phố và thay câu hỏi cho đúng điều đang thấy.',
-    cues:'Hàng Bạc · nghề thủ công · quá khứ · một quan sát hôm nay',
+    cues:'phía Hàng Mắm · biển phố · nghề bạc · đình Kim Ngân số 42 · hẹn phía Hàng Đào',
     output:'Thuyết minh Hàng Bạc ít nhất 15 phút. Dẫn từ tên phố đến người thợ, một món đồ, các phố nghề khác và tình huống đi bộ cùng khách.',
     rubric:['Nối Hàng Bạc với nghề bạc','Phân biệt nghề xưa và quan sát hiện tại','Có tương tác và điểm hẹn rõ'],
     bridge:'Ora passiamo dalle insegne delle strade al nome di un lago.'
@@ -86,7 +86,7 @@ const hanoiLessons = [
     guest:'Possiamo dire che la tartaruga ricevette davvero la spada?', choices:['Sì, il ponte lo dimostra.','È una leggenda legata al nome del lago. Il ponte che vediamo conduce al tempio.'], right:1,
     why:'“Secondo la leggenda” báo cho khách biết đây là chuyện kể. Cầu và đền là các chi tiết có thể chỉ trên thực địa.',
     variation:'Khách nhầm Tháp Rùa với đền Ngọc Sơn. Chỉ lại hướng của cầu Thê Húc và nói cầu dẫn đến đâu.',
-    cues:'theo truyền thuyết · Lê Lợi trả gươm · cầu Thê Húc · hỏi khách',
+    cues:'bờ đông · chuyện trả gươm · hai tháp · Nghi môn · Tháp Bút · Long Môn – Hổ Bảng · Đài Nghiên · cầu Thê Húc · Đắc Nguyệt · Trấn Ba · khu thờ',
     output:'Tự nói ít nhất 15 phút về hồ Hoàn Kiếm, rồi luyện riêng ít nhất 15 phút về đền Ngọc Sơn. Dùng cây cầu để chuyển từ truyền thuyết sang nơi thờ.',
     rubric:['Gọi rõ đây là truyền thuyết','Có nhân vật và hành động trả gươm','Phân biệt các nhân vật được thờ ở đền với nhân vật trong truyền thuyết'],
     bridge:'Prima di salutarci, confermiamo insieme il programma finale.'

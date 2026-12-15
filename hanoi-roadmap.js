@@ -237,11 +237,11 @@
           if(run)area.append(el('h4',stop.title));
           if(run){
             const cues=detail('Gợi nhớ khi bí ý');
-            cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.title).join(' · ')));area.append(cues);
+            cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.place).join(' → ')));area.append(cues);
           }
         }else{
           const outline=detail('Dàn ý 5 phần đã học');
-          window.HanoiGuides[stop.id].forEach((p,i)=>outline.append(el('p',(i+1)+'. '+p.title)));
+          window.HanoiGuides[stop.id].forEach((p,i)=>outline.append(el('p',(i+1)+'. '+p.place),it('p',p.lead),el('small',p.translation)));
           const prompts=mode==='daily'?detail('Bài tập mở rộng và nguồn tham khảo'):area;
           area.append(outline);
           prompts.append(el('h4',stop.title),el('p','Tập một ý trong 3 phút. Khi đã quen, nối ba ý thành 9 phút. Lượt cuối tự dẫn cả năm ý từ đầu, đủ ít nhất 15 phút ở riêng điểm này.'));

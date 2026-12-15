@@ -11,10 +11,39 @@ const root=process.argv[2] || 'http://127.0.0.1:8000/';
 const tour='italiano-hanoi-tour-20261230-v1';
 const url=day=>root+'#tour-ha-noi-3012/lich/'+day;
 
+const landmarks={
+  temple:['Hạ Mã','Tứ trụ','Văn Miếu Môn','Nhập Đạo','Đại Trung','Thành Đạt','Khuê Văn Các','Thiên Quang','vườn bia','cổng Đại Thành','Đại Bái','điện thờ','Thái Học'],
+  academy:['Thái Học','Tiền đường','Hậu đường','tầng dưới','tầng trên','Lầu Trống','Lầu Chuông','lối ra'],
+  square:['Hùng Vương','cột cờ','48 Hàng Ngang','1945','chuyển giao','Lăng'],
+  mausoleum:['bệ','cột','mái','thiết kế','thi công','vật liệu','hàng tre'],
+  'stilt-house':['Nhà 54','ao cá','mái ngói','gầm sàn','lên gác','vườn'],
+  'one-pillar':['Diên Hựu','Linh Chiểu','đài sen','chân cột','Quy Điền','lối ra'],
+  'tran-quoc':['Thanh Niên','Kim Ngư','tam quan','ba nếp nhà','vườn tháp','bồ đề'],
+  'hang-bac':['Hàng Mắm','tủ hàng','phố nghề','42 Hàng Bạc','Kim Ngân','Hàng Ngang'],
+  'hoan-kiem':['bờ đông','Lê Lợi','Tháp Rùa','đảo Ngọc','Hòa Phong','Báo Ân','lối vào đền'],
+  'ngoc-son':['Nghi môn','Tháp Bút','Long Môn','Hổ Bảng','Đài Nghiên','Thê Húc','Đắc Nguyệt','Trấn Ba','khu thờ','trưng bày']
+};
+function assertOrder(text,labels){
+  let pos=0;
+  for(const name of labels){
+    const at=text.toLowerCase().indexOf(name.toLowerCase(),pos);
+    assert(at>=0,'Missing or misplaced '+name);
+    pos=at+name.length;
+  }
+}
 async function run(){
+  assert.equal(talks.length,10);
+  const temple=guides.temple;
+  const entrance=['Hạ Mã','Tứ trụ','Văn Miếu Môn'];
+  assertOrder([temple[0].vi,...temple[0].more].join(' '),entrance);
+  assertOrder(temple.flatMap(p=>p.paras).join(' '),[...entrance,'Nhập Đạo','Đại Trung','Thành Đạt','Khuê Văn','Thiên Quang','Đại Thành','Đại Bái','Thái Học']);
+  assertOrder(talks[0].guide.brief,[...entrance,'Đại Trung','Khuê Văn','Thiên Quang','Đại Thành','Thái Học']);
   for(const s of talks){
     const parts=guides[s.id];
     assert.equal(parts.length,5);
+    assertOrder(parts.map(p=>p.place).join(' '),landmarks[s.id]);
+    assert.deepEqual(s.blocks.map(b=>b.title),parts.map(p=>p.place));
+    for(const p of parts)assert(p.lead && p.translation && (!p.more || p.more.every(Boolean)));
     assert(wordCount(parts)>=1500,s.id+' under 15 min at 100 words/min');
     const extra=parts.filter(p=>p.extra).map(p=>p.extra);
     assert.equal(extra.length,1);
@@ -99,6 +128,8 @@ async function run(){
       assert.match(await study.locator('.hn-mini p').innerText(),/Đúng rồi/);
       await advance('y-1');
       assert.equal(await study.locator('.hn-fact').innerText(),guides.temple[0].vi);
+      await study.locator('.hn-detour summary').click();
+      assert.match(await study.locator('.hn-detour blockquote').innerText(),/Phương Đình/);
       await study.locator('.hn-anchor button').click();
       assert.deepEqual(await study.locator('.hn-chunk b').allTextContents(),['Qui','si rende omaggio','ai maestri.']);
       await advance('nghe-1');
@@ -151,18 +182,30 @@ async function run(){
       await day.locator('.hn-picker>summary').click();
       await day.locator('.hn-list a[data-day="13"]').click();
       await step('xong');
-      await study.locator('.hn-finish a').click();await step('bat-dau');
+      await study.locator('.hn-finish a').first().click();await step('bat-dau');
       for(const [i,s] of talks.entries()){
         if(i)await show(14+i);
         await step('bat-dau');
         assert.equal(await day.locator('h1').innerText(),s.title);
         const parts=guides[s.id];
         assert.equal(await menu.locator('option').count(),20);
+        assert.match(await study.locator('.hn-place').innerText(),/Bắt đầu/);
+        assert.deepEqual(await study.locator('.hn-route a').allTextContents(),parts.map(p=>p.place));
+        if(i===0){
+          await study.locator('.hn-route>summary').click();
+          await study.locator('.hn-route a').last().click();await step('y-5');
+          assert.equal(await study.locator('.hn-route a[aria-current]').textContent(),parts[4].place);
+          await page.goBack();await step('bat-dau');
+        }
         await study.locator('.hn-mini button').nth(foundations.starts[s.id][6]).click();
         assert.match(await study.locator('.hn-mini p').innerText(),/Đúng rồi/);
         for(let k=0;k<5;k++){
           await advance('y-'+(k+1));
           assert.equal(await study.locator('.hn-fact').innerText(),parts[k].vi);
+          assert.deepEqual(await study.locator('.hn-context').allTextContents(),parts[k].more||[]);
+          assert.equal(await study.locator('.hn-direction blockquote').innerText(),parts[k].lead);
+          assert.equal(await study.locator('.hn-direction p').innerText(),parts[k].translation);
+          assert.equal(await study.locator('.hn-route a[aria-current]').textContent(),parts[k].place);
           assert.equal(await study.locator('.hn-anchor blockquote').innerText(),parts[k].anchor);
           assert.equal((await study.locator('.hn-chunk b').allTextContents()).join(' '),parts[k].anchor);
           assert.deepEqual(await study.locator('.hn-cite').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),parts[k].sources.map(key=>sources[key][2]));
@@ -181,13 +224,15 @@ async function run(){
           await jump('nghe-1');
         }
         await study.locator('details:has(> .hn-pace)>summary').click();
-        assert.match(await study.locator('.hn-pace strong').innerText(),/≈ 1[56] phút/);
+        assert((await study.locator('.hn-pace strong').innerText()).includes('≈ '+Math.floor(Math.round(wordCount(parts)*60/100)/60)+' phút'));
         if(i===0){
           await study.locator('.hn-pace select').selectOption('120');
-          assert.match(await study.locator('.hn-pace p').innerText(),/thiếu khoảng 274 từ/);
+          assert.match(await study.locator('.hn-pace p').innerText(),/chỉ là ước tính/);
+          await study.locator('.hn-pace select').selectOption('150');
+          assert((await study.locator('.hn-pace p').innerText()).includes('thiếu khoảng '+(15*150-wordCount(parts))+' từ'));
           await page.reload();await step('nghe-1');
           await study.locator('details:has(> .hn-pace)>summary').click();
-          assert.equal(await study.locator('.hn-pace select').inputValue(),'120');
+          assert.equal(await study.locator('.hn-pace select').inputValue(),'150');
           await study.locator('.hn-pace select').selectOption('100');
         }
         await study.getByText('Đọc liền cả 5 phần').click();
@@ -236,12 +281,16 @@ async function run(){
       await show(29);assert.match(await day.innerText(),/valigia/);
       await show(30);assert.equal(await day.locator('.hn-pocket').count(),10);
       assert.equal(await day.locator('.hn-story a').count(),30);
+      assert.deepEqual(await day.locator('.hn-walk a').evaluateAll(links=>links.map(a=>a.hash)),
+        talks.flatMap((s,i)=>guides[s.id].map((p,j)=>'#tour-ha-noi-3012/lich/'+(i+14)+'/y-'+(j+1))));
       assert.deepEqual(await day.locator('.hn-pocket>blockquote').allTextContents(),talks.map(s=>s.guide.brief));
       assert.equal(await day.locator('[data-ai-task]').count(),0);
       await page.evaluate(()=>navigator.serviceWorker.ready);
       await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
       await ctx.setOffline(true);await page.reload();
       await day.locator('.hn-pocket>summary').last().click();
+      await day.locator('.hn-pocket[open] .hn-walk summary').click();
+      assert.deepEqual(await day.locator('.hn-walk[open] blockquote').allTextContents(),guides['ngoc-son'].map(p=>p.lead));
       await day.locator('.hn-pocket[open] .hn-story summary').first().click();
       assert.match(await day.locator('.hn-story[open]').innerText(),/1865/);
       // A shared link can include a release query that this device has never visited.

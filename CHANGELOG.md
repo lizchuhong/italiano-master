@@ -1,5 +1,13 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-15 · Thuyết minh theo lối tham quan · v73
+
+Bài Văn Miếu bỏ qua bia Hạ Mã và cổng chính, dù bài nói vẫn đủ số từ. Người học yêu cầu kiểm tra thứ tự dẫn đoàn ở cả mười điểm, sửa nội dung và kiểm thử trước khi phát hành.
+
+- [Học Văn Miếu từ bia Hạ Mã](https://lizchuhong.github.io/italiano-master/?v=73#tour-ha-noi-3012/lich/14/y-1). Phần mở đầu phân biệt hai lớp nghi môn và hai loại bia. Đoạn Hồ Văn dành cho đoàn ghé Phương Đình. Từ vườn bia, bài dẫn qua Đại Thành Môn tới khu thờ rồi nối sang cổng Thái Học.
+- Mỗi điểm có năm chặng. Người học chọn mốc trên lộ trình, đọc kiến thức tiếng Việt, nghe câu dẫn rồi luyện thuyết minh. Dàn ý, bài tập 3 phút, phần ôn tuyến và [thẻ tại điểm](https://lizchuhong.github.io/italiano-master/?v=73#tour-ha-noi-3012/lich/30) cùng theo thứ tự này. Giữ lịch, bài đón khách, ghi chú và kết quả cũ.
+- Thêm [kiểm tra thứ tự, câu dẫn, điều hướng và thẻ ngoại tuyến](tests/hanoi-calendar.cjs). Xem [tuyến mẫu, nguồn và cách nghiệm thu](docs/BAN-GIAO.md). Bộ nhớ đệm chuyển sang v73.
+
 ## 2026-12-14 · Từ sân bay về khách sạn · v72
 
 Người học yêu cầu thêm một bài liền mạch về đón khách, nội dung nói trên đường về và bàn giao đoàn tại khách sạn. [Thay đổi so với v71](https://github.com/lizchuhong/italiano-master/compare/15cbd9b58718edb0e77d4ddcf1d6b179b7986fd0...62914e89bf288c525268ebbee75be742f153dc07) · [Bài mới](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/san-bay).

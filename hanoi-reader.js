@@ -109,10 +109,45 @@
       }
       node.append(refs);
     }
+    function route(){
+      const card=detail('Lộ trình tại điểm · 5 chặng');
+      card.className='hn-route';
+      card.append(el('small','Chọn mốc để học. Khi dẫn đoàn, điều chỉnh theo lối mở và hướng dẫn tại chỗ.'));
+      const list=el('ol');
+      all.forEach((p,j)=>{
+        const row=el('li'),target=path(trial&&j?14:day)+'/y-'+(j+1);
+        const a=link(p.place,target);
+        // Back should restore the opening step even when its URL was only the day.
+        a.addEventListener('click',event=>{
+          if(!inLesson&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)
+            history.replaceState(history.state,'',url(step));
+        });
+        if(j===step.part)a.setAttribute('aria-current','step');
+        row.append(a);list.append(row);
+      });
+      if(trial)card.append(el('small','Từ chặng 2, bạn sẽ sang bài đầy đủ ngày 14/12.'));
+      card.append(list);content.append(card);
+    }
+    function direction(node,p){
+      const cue=el('div',null,'hn-direction');
+      cue.append(el('b','Câu dẫn tại chỗ'));
+      speak(cue,p.lead);cue.append(el('p',p.translation));node.append(cue);
+    }
+    function knowledge(node,p){
+      node.append(el('p',p.vi,'hn-fact'));
+      for(const note of p.more||[])node.append(el('p',note,'hn-context'));
+      direction(node,p);
+      if(p.aside){
+        const detour=detail(p.aside.label);
+        detour.className='hn-detour';
+        detour.append(el('p',p.aside.vi));speak(detour,p.aside.it);node.append(detour);
+      }
+    }
     function opening(){
       const [a,va,b,vb,why,q,correct,one,two,explain]=start;
-      content.append(el('h2','Mở lời với khách'));
-      if(trial)content.append(el('p','Bạn sẽ chào đoàn, kể vì sao Văn Miếu được lập rồi thử nói trong 3 phút. Bắt đầu bằng hai câu sau. Nghe và nhắc lại từng câu.'));
+      content.append(el('h2','Mở lời với khách'),el('p','Bắt đầu · '+all[0].place,'hn-place'));
+      route();
+      if(trial)content.append(el('p','Chào đoàn trước hai bia Hạ Mã. Nghe và nhắc lại hai câu, rồi học cách dẫn khách qua cổng.'));
       else content.append(el('p','Mục tiêu hôm nay · '+item.goal+' Bắt đầu bằng hai câu ngắn. Nghe rồi nhắc lại từng câu.'));
       model(content,a,va);model(content,b,vb);
       content.append(el('p',why,'hn-tip'));
@@ -131,7 +166,9 @@
       forward('Hiểu ý đầu tiên');
     }
     function fact(){
-      content.append(el('h2',(trial?'':'Ý '+(step.part+1)+'/5 · ')+part.title),el('p',part.vi,'hn-fact'));
+      content.append(el('h2',(trial?'':'Ý '+(step.part+1)+'/5 · ')+part.title),el('p',part.place,'hn-place'));
+      route();
+      knowledge(content,part);
       content.append(el('h3','Nói từng cụm'),el('p','Đọc từ trên xuống. Ghép ba cụm lại rồi nghe cả câu để kiểm tra nhịp.'));
       const list=el('div',null,'hn-chunks');
       const status=el('span',null,'hn-status');status.setAttribute('role','status');
@@ -184,7 +221,7 @@
       full.ontoggle=()=>{
         if(!full.open||full.querySelector('h3'))return;
         all.forEach((p,j)=>{
-          full.append(el('h3',(j+1)+'. '+p.title));
+          full.append(el('h3',(j+1)+'. '+p.title),el('p',p.place,'hn-place'));
           for(const text of p.paras)paragraph(full,text);
           citations(full,p);
         });
@@ -193,11 +230,17 @@
       tools.append(full);extra(tools,bonus);content.append(tools);
     }
     function listenAlong(){
-      content.append(el('h2',trial?'Tập kể bằng ba câu ngắn':'Nghe ý '+(step.part+1)+'/5 · '+part.title),
+      content.append(el('h2',trial?'Nói từ bia Hạ Mã đến cổng chính':'Nghe ý '+(step.part+1)+'/5 · '+part.title),el('p',part.place,'hn-place'),
         el('p',trial?'Nhắc lại từng câu. Khi đã quen, nối câu chào với ba câu này.':'Nhắc câu chính trước. Nghe từng đoạn, dừng ở dấu chấm rồi nhắc lại bằng lời của bạn.'));
-      model(content,part.anchor,part.meaning);
-      if(stop.id==='temple'&&step.part===0){
-        const dates=trial?el('div'):detail('Cách kể hai mốc năm bằng câu ngắn');
+      route();
+      direction(content,part);
+      if(trial){
+        model(content,'Hạ Mã significa «scendere da cavallo». Era un gesto di rispetto.','Hạ Mã nghĩa là xuống ngựa. Đó là một cử chỉ tôn kính.');
+        model(content,'Oltre i quattro pilastri, ecco la porta Văn Miếu Môn.','Qua Tứ trụ là Văn Miếu Môn.');
+        model(content,'Il tempio risale al 1070 e l’accademia al 1076.','Văn Miếu có từ năm 1070, Quốc Tử Giám từ năm 1076.');
+      }else model(content,part.anchor,part.meaning);
+      if(!trial&&stop.id==='temple'&&step.part===0){
+        const dates=detail('Cách kể hai mốc năm bằng câu ngắn');
         model(dates,'Il tempio risale al 1070.','Ngôi đền có từ năm 1070 · millesettanta.');
         model(dates,'L’accademia fu fondata nel 1076.','Học viện được thành lập năm 1076 · millesettantasei.');
         content.append(dates);
@@ -212,6 +255,11 @@
         reader.replaceChildren(el('b','Đoạn '+(pos+1)+'/'+paragraphs.length));
         paragraph(reader,paragraphs[pos]);
         const controls=el('div',null,'hn-lines');
+        if(pos>1)controls.append(button('Nghe lại từ đầu',()=>{
+          window.speechSynthesis?.cancel();pos=0;
+          save({paragraphs:{...log().paragraphs,[key]:0}});show();
+          reader.scrollIntoView({block:'start'});
+        }));
         for(const delta of [-1,1]){
           const b=button(delta<0?'‹ Đoạn trước':'Đoạn sau ›',()=>{
             window.speechSynthesis?.cancel();pos+=delta;
@@ -241,7 +289,7 @@
       draft.value=log().recall?.[step.part]||'';
       draft.oninput=()=>{status.textContent=save({recall:{...log().recall,[step.part]:draft.value}})?'Đã lưu câu của bạn.':'Chưa lưu được. Hãy sao chép câu này.';};
       const solution=detail('Xem lại kiến thức và câu mẫu');
-      solution.append(el('p',part.vi,'hn-fact'));model(solution,part.anchor,part.meaning);citations(solution,part);
+      knowledge(solution,part);model(solution,part.anchor,part.meaning);citations(solution,part);
       content.append(draft,status,solution);
       const mark=button('',()=>{if(patch({done:{...record().done,[step.part]:!record().done?.[step.part]}}))sync();});
       function sync(){
@@ -268,18 +316,19 @@
       if(trial){
         content.append(el('p','Hãy thử từng phút. Nếu chưa nói liền được, dừng đồng hồ để xem gợi ý rồi tiếp tục.'),
           el('ol',null,'hn-prompts'));
-        for(const cue of ['Chào khách và mời nhìn dọc các sân.','Kể về ngôi đền năm 1070 và người được thờ.','Phân biệt với trường năm 1076, rồi hỏi khách về một người thầy.']){
+        for(const cue of ['Chào khách, chỉ hai bia Hạ Mã và giải thích vì sao phải xuống ngựa.','Nhìn lên Tứ trụ rồi tìm ba lối của Văn Miếu Môn.','Giới thiệu đền thờ Khổng Tử năm 1070 và trường học năm 1076.']){
           content.lastChild.append(el('li',cue));
         }
       }else{
         content.append(el('p','Dành khoảng 3 phút cho mỗi ý. Bắt đầu từ chi tiết nhìn thấy, kể ý nghĩa rồi đặt câu hỏi cho khách.'));
       }
+      route();
       const help=detail(trial?'Gợi ý từng phút bằng tiếng Ý':'Cần gợi ý để bắt đầu?');
       if(trial){
         const cues=[
-          ['Mời khách quan sát','Guardate i cortili davanti a noi. Che cosa vedete?','Mời cả đoàn nhìn các sân phía trước. Quý vị thấy gì?'],
-          ['Kể về ngôi đền','Nel 1070 il re Lý Thánh Tông fece fondare un tempio dedicato a Confucio.','Năm 1070, vua Lý Thánh Tông cho lập đền thờ Khổng Tử.'],
-          ['Nối với việc học','L’accademia era una scuola. Ricordate un insegnante importante per voi?','Học viện là một trường học. Quý vị có nhớ người thầy nào quan trọng với mình không?']
+          ['Bia Hạ Mã','Guardate le due stele Hạ Mã. Tutti dovevano scendere da cavallo per rispetto.','Mời nhìn hai bia Hạ Mã. Ai cũng phải xuống ngựa để tỏ lòng tôn kính.'],
+          ['Tứ trụ và cổng chính','Oltre i quattro pilastri c’è la porta Văn Miếu Môn. Vedete i tre passaggi?','Qua Tứ trụ là Văn Miếu Môn. Quý vị thấy ba lối qua cổng chứ?'],
+          ['Đền và trường','Il tempio fu fondato nel 1070 per onorare Confucio. L’accademia nacque nel 1076.','Đền được lập năm 1070 để thờ Khổng Tử. Trường ra đời năm 1076.']
         ];
         cues.forEach(([name,text,meaning],j)=>{
           help.append(el('b','Phút '+(j+1)+' · '+name));model(help,text,meaning);
@@ -287,7 +336,7 @@
         help.append(el('p','Các câu trên giúp mở ý. Hãy kể thêm chi tiết từ bài nghe để nói đủ thời gian.'));
       }else{
         help.append(it('p',start[0]),it('p',start[2]));
-        parts.forEach(p=>help.append(it('p',p.anchor)));
+        parts.forEach((p,j)=>help.append(el('b',(j+1)+'. '+p.place),it('p',p.lead),el('p',p.translation),it('p',p.anchor)));
       }
       content.append(help);
       box.append(practice);
@@ -321,6 +370,7 @@
         else finish.append(el('p','Chỉ đánh dấu những việc bạn đã làm. Bạn có thể dừng tại đây và quay lại sau.'));
         const a=link((finished()?'Học tiếp':'Xem trước')+' · '+(day+1)+'/12 →',path(day+1),finished()?'hn-next':'hn-more');
         finish.append(a);
+        finish.append(link('Học lại từ '+all[0].place,path(day)+'/y-1','hn-more'));
       }
       tasks.addEventListener('change',refresh);refresh();box.append(finish);
     }

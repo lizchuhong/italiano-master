@@ -44,7 +44,7 @@
         goal:'Học cách chào đoàn, phân biệt đền với trường và thử kể lại trong 3 phút.',
         sessions:[['8 phút','Tôi đã chào đoàn, hiểu ai lập Văn Miếu, đền thờ ai và khác với trường thế nào.'],
           ['9 phút','Tôi đã nhắc lại các câu ngắn và thử kể bằng tiếng Ý khi gấp mẫu.'],
-          ['3 phút','Tôi đã tự kể từ cổng vào sân và tìm ra một chỗ cần sửa.']]},
+          ['3 phút','Tôi đã tự kể từ hai bia Hạ Mã qua Tứ trụ đến cổng và tìm ra một chỗ cần sửa.']]},
       27:{phase:'Tổng duyệt',title:'Dẫn thử đủ 10 điểm',duration:'150 phút nói + nghỉ và hỏi đáp',stage:'rehearsal',
         goal:'Dành thêm ít nhất 65 phút ngoài lịch học thường ngày. Bấm giờ riêng từng điểm, tạm dừng khi khách nói hoặc khi nghỉ.',
         sessions:[['Lượt 1 · 45 phút','Mở tour rồi dẫn Văn Miếu, Quốc Tử Giám và Ba Đình.'],
@@ -287,7 +287,15 @@
       const box=panel(day===30?'Tra nhanh tại 10 điểm':'Nhớ lại từng điểm','hn-stops');
       for(const s of group){
         const card=detail(s.title);card.className='hn-pocket';
-        card.append(el('p',s.guide.titles.join(' · ')));guide(s,card,true);box.append(card);
+        const parts=window.HanoiGuides[s.id],walk=detail('5 chặng · nghe câu dẫn tại chỗ');
+        walk.className='hn-walk';
+        parts.forEach((p,j)=>{
+          const row=el('div',null,'hn-direction');
+          row.append(link((j+1)+'. '+p.place,path(stopDay(s.id))+'/y-'+(j+1)));
+          audio(row,p.lead);row.append(el('p',p.translation));walk.append(row);
+        });
+        card.append(el('p','Bắt đầu · '+parts[0].place,'hn-place'),walk);
+        guide(s,card,true);box.append(card);
       }
     }
     if(day===13){

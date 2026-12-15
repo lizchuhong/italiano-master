@@ -11,12 +11,12 @@ const hanoiHistoryCards = [
   },
   {
     stage:'literature', title:'Văn Miếu và Quốc Tử Giám · nơi thờ và nơi học',
-    fact:'Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc hiền triết. Sáu năm sau, năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám để đào tạo nhân tài. Nhớ theo thứ tự “đền trước, trường sau”.',
-    italian:'Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.',
+    fact:'Trước Văn Miếu Môn có hai bia Hạ Mã cạnh Tứ trụ. Xưa kia cả quan lẫn dân đều xuống ngựa để tỏ lòng tôn kính. Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc hiền triết. Sáu năm sau, năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám để đào tạo nhân tài. Nhớ theo thứ tự “đền trước, trường sau”.',
+    italian:'Le due stele invitavano tutti a scendere da cavallo. Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.',
     gloss:'il tempio = đền · sei anni dopo = sáu năm sau · l’accademia = học viện',
     question:'Khách hỏi “Il tempio e l’accademia furono fondati nello stesso anno?”. Bạn trả lời thế nào?',
     answer:'No. Prima il tempio, nel 1070. Poi l’accademia, nel 1076. Văn Miếu có trước Quốc Tử Giám sáu năm.',
-    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Nội tự','https://vanmieu.gov.vn/vi/inner-temple']]
+    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Nội tự','https://vanmieu.gov.vn/vi/inner-temple'],['Văn Miếu · Khu Tiền án','https://vanmieu.gov.vn/vi/front-court']]
   },
   {
     stage:'literature', title:'Bia tiến sĩ · đọc lịch sử từ hiện vật',
@@ -85,6 +85,24 @@ const hanoiHistoryCards = [
 
 // Vietnamese fact anchors for the longer stop-by-stop speaking exercises.
 const hanoiTalkSources = {
+  vmOuter: ["Sở Văn hóa và Thể thao Hà Nội · Hai lớp nghi môn", "Nghi môn ngoại là Tứ trụ, hai bia Hạ Mã ở hai bên. Nghi môn nội có ba cửa vòm, phía trên đề Văn Miếu Môn.", "https://sovhtt.hanoi.gov.vn/di-tich-lich-su-va-kien-truc-nghe-thuat-van-mieu-quoc-tu-giam-2/"],
+  vmLake: ["Văn Miếu · Phương Đình và Hồ Văn", "Phương Đình ở gò Kim Châu giữa Hồ Văn. Hồ gắn với sinh hoạt bình thơ văn của nho sĩ.", "https://www.vanmieu.gov.vn/vi/visit/architecture/phuong-dinh"],
+  vmMap: ["Văn Miếu · Sơ đồ di tích", "Theo trục nội tự từ bia Hạ Mã qua năm khu tới Thái Học. Hồ Văn là nhánh riêng.", "https://vanmieu.gov.vn/vi/visitor-information"],
+  vmFront: ["Văn Miếu · Khu Tiền án", "Hai bia Hạ Mã nhắc cả quan lẫn dân xuống ngựa. Hai trụ giữa có nghê, hai trụ ngoài có phượng.", "https://vanmieu.gov.vn/vi/front-court"],
+  vmGate: ["Văn Miếu · Cổng chính", "Văn Miếu Môn có ba lối, hai tầng và tám mái. Cổng lớn hiện nay được xây đầu thế kỷ XX.", "https://vanmieu.gov.vn/vi/van-mieu-gate"],
+  vmSuccess: ["Văn Miếu · Sân Thành Đạt", "Từ Đại Trung, trục chính hướng tới Khuê Văn Các. Đường bên dẫn tới Bí Văn và Súc Văn.", "https://vanmieu.gov.vn/vi/success-court"],
+  vmGreat: ["Văn Miếu · Cổng Đại Thành", "Hoành phi ghi Đại Thành Môn. Hai cổng Kim Thanh, Ngọc Chấn gợi tiếng chuông mở và tiếng khánh kết thúc bản nhạc.", "https://vanmieu.gov.vn/vi/dai-thanh-gate"],
+  vmCourt: ["Văn Miếu · Khu Đại Thành", "Sân Đại Bái, hai dãy nhà đông tây, Bái Đường rồi điện Đại Thành.", "https://vanmieu.gov.vn/vi/great-success-court"],
+  vmStudy: ["Văn Miếu · Cổng Thái Học", "Hai đường lát gạch bên điện Đại Thành dẫn tới cổng Thái Học, nối khu thờ với khu trường xưa.", "https://vanmieu.gov.vn/en/visit/architecture/thai-hoc-gate"],
+  bdView: ["Bộ Tư lệnh Lăng · Quảng trường", "Quảng trường trên đường Hùng Vương, trước Lăng, có cột cờ ở giữa.", "https://btllang.mod.gov.vn/tu-lieu/quang-truong-ba-dinh.html"],
+  house54: ["TTXVN · Khu di tích Phủ Chủ tịch", "Phân biệt Nhà 54, nhà sàn và các điểm khác trong khu vườn có ao cá.", "https://www.vietnamplus.vn/lang-tham-lam-dep-khu-di-tich-chu-tich-ho-chi-minh-tai-phu-chu-tich-post952200.vnp"],
+  lotusPool: ["Sở Văn hóa và Thể thao Hà Nội · Hồ Linh Chiểu", "Hồ Linh Chiểu gắn với chùa Một Cột trong quần thể Diên Hựu.", "https://sovhtt.hanoi.gov.vn/du-an-tu-bo-ton-tao-chua-mot-cot-dien-huu/"],
+  silverAxis: ["Người Hà Nội · Phố nghề và đình Kim Ngân", "Phố Hàng Bạc nối phía Hàng Mắm với nơi gặp Hàng Ngang và Hàng Đào.", "https://nguoihanoi.vn/co-dang-thanh-hoang-dinh-kim-ngan-95241.html"],
+  silverHall: ["Sở Văn hóa và Thể thao Hà Nội · Đình Kim Ngân", "Đình Kim Ngân ở số 42 Hàng Bạc.", "https://sovhtt.hanoi.gov.vn/dieu-hanh-co-phuc-khai-xuan-tren-pho-co-ha-noi/"],
+  lakeBank: ["Cổng thông tin Hà Nội · Chùa Báo Ân", "Tháp Hòa Phong bên bờ hồ từng nằm phía trước cổng chùa Báo Ân.", "https://hanoi.gov.vn/van-hien-thang-long/thang-long-ha-noi-thoi-nguyen-doi-song-xa-hoi-42727320.htm"],
+  jadeEntry: ["TTXVN · Cổng đền Ngọc Sơn", "Hai chữ Phúc và Lộc ở lối vào gửi gắm lời chúc tốt lành.", "https://en.vietnamplus.vn/ngoc-son-temple-an-unique-culture-experience-of-hanoi-post165151.vnp"],
+  jadeGates: ["36 phố · Toàn cảnh lối vào đền", "Từ Nghi môn và Tháp Bút qua Long Môn – Hổ Bảng, Đài Nghiên, cầu Thê Húc tới Đắc Nguyệt.", "https://36pho.com/den-ngoc-son-nghi-mon-thap-but-long-mon-ho-bang-dai-nghien-cau-the-huc-dac-nguyet-lau-360-1803.html"],
+  jadeExam: ["Tonkin Delta · Hình tượng rồng và hổ", "Long Môn và Hổ Bảng gắn với ước vọng đỗ đạt.", "https://360.hncity.org/%C4%90inh-quan/%C4%90inh-quan-noi-do/article/%C4%90en-Ngoc-Son"],
   temple: ['Văn Miếu · Nội tự', 'Văn Miếu lập năm 1070, Quốc Tử Giám năm 1076. Các sân của Nội tự nằm trên một trục.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple'],
   pavilion: ['Văn Miếu · Khuê Văn Các', 'Khuê Văn Các xây năm 1805; đế vuông, cửa sổ tròn ở tầng trên.', 'https://vanmieu.gov.vn/en/visit/architecture/khue-van-pavilion'],
   stelae: ['Văn Miếu · Vườn bia', 'Hai dãy bia ở hai bên giếng Thiên Quang. Có 82 bia ghi các khoa thi 1442–1779; đợt dựng bia đầu vào năm 1484.', 'https://vanmieu.gov.vn/en/introduction/areas/inner-temple/doctoral-stelae-garden'],

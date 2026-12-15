@@ -1,6 +1,6 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 14/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 15/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
 ## Yêu cầu của chủ dự án và cách nghiệm thu
 
@@ -16,6 +16,27 @@ Cập nhật ngày 14/12/2026. Đây là điểm bắt đầu cho người nhậ
 | Hạn mức và đổi khóa | Chỉ nhắc đổi khóa khi phản hồi xác nhận hết Free Tier theo ngày. Lỗi tạm thời không làm mất khóa. Không tự gửi lại hoặc tự xoay khóa. | `quotaError` trong `italian-ai-grader.js`, `tests/ai-grader.test.cjs` |
 | Phân biệt bằng chứng thật và mô phỏng | Trang hướng dẫn ghi riêng kết quả kiểm thử, các bước API/micro và giới hạn thẩm định giáo trình. | `#huong-dan` và bảng xác minh bên dưới |
 | Chạy công khai và lưu đầy đủ lịch sử | GitHub Pages dùng HTML/JS/CSS cùng origin, `.nojekyll` ở gốc. Repo có lịch sử nguồn, yêu cầu, các lỗi từng gặp, kiểm thử và tài liệu phát triển. | [CHANGELOG.md](../CHANGELOG.md), `git log`, `tests/pages-smoke.cjs` |
+
+## Dẫn khách theo lối tham quan · v73 ngày 15/12/2026
+
+Bản trước bắt đầu quá sâu trong Văn Miếu. Đã viết lại đoạn vào theo [sơ đồ tham quan](https://vanmieu.gov.vn/vi/visitor-information), [khu Tiền án](https://vanmieu.gov.vn/vi/front-court), [Văn Miếu Môn](https://vanmieu.gov.vn/vi/van-mieu-gate) và các nguồn đi kèm từng chặng. Bài 13/12 khởi động từ bia Hạ Mã. Bài 14–23/12 dùng năm chặng cho từng điểm. Trong mục **Lộ trình tại điểm**, chọn một mốc để bắt đầu. Thứ tự là phương án tập dẫn, có thể đổi theo nơi đón, lối tham quan mở và hướng dẫn tại chỗ.
+
+| Buổi | Tuyến mẫu hoặc thứ tự quan sát | Từ tiếng Ý ở bài chính |
+| --- | --- | ---: |
+| 14/12 | Hạ Mã, Tứ trụ, Văn Miếu Môn, Nhập Đạo, Đại Trung, Thành Đạt, Khuê Văn Các, giếng và bia, Đại Thành, cổng Thái Học | 1.930 |
+| 15/12 | Thái Học, Tiền đường, hai tầng Hậu đường, Lầu Trống, Lầu Chuông, lối ra | 1.753 |
+| 16/12 | Từ Hùng Vương nhìn cột cờ, hình dung năm 1945, nhìn về Lăng. Kể chuyện 48 Hàng Ngang tại chỗ | 1.645 |
+| 17/12 | Mặt ngoài Lăng, bệ, cột, mái, vật liệu và hàng tre. Dặn đoàn trước khi vào nếu được phép | 1.690 |
+| 18/12 | Liên hệ Nhà 54, tìm Nhà sàn bên ao, nhìn gầm sàn và hai phòng, trở lại góc nhìn vườn | 1.632 |
+| 19/12 | Sân Diên Hựu, hồ Linh Chiểu, cột, đài sen, chuyện chuông Quy Điền, lối ra | 1.677 |
+| 20/12 | Thanh Niên, đảo Kim Ngư, tam quan, trục ba tòa, vườn tháp, cây bồ đề | 1.745 |
+| 21/12 | Từ phía Hàng Mắm, biển phố và nghề bạc, đình Kim Ngân số 42, hướng Hàng Ngang – Hàng Đào | 1.654 |
+| 22/12 | Bờ đông, truyền thuyết trả gươm, Tháp Rùa, đảo Ngọc, Tháp Hòa Phong, hẹn trước Nghi môn | 1.638 |
+| 23/12 | Phúc – Lộc, Tháp Bút, Long Môn – Hổ Bảng, Đài Nghiên, Thê Húc, Đắc Nguyệt, Trấn Ba, khu thờ, tiêu bản nếu mở | 1.732 |
+
+- Chỉ tính lời dẫn trong `paras`. Cả 10 bài chính đủ 15 phút theo ước tính 100 từ/phút. Với chuyện mở rộng, mỗi bài có ít nhất 1.800 từ. Đồng hồ đo phần người học tự nói riêng.
+- Giữ thứ tự năm phần của từng điểm trong `hanoi-guides.js`. Mỗi phần có `place`, `lead`, `translation`, kiến thức `vi` và có thể có `more` hoặc đoạn rẽ tùy chọn `aside`. Mã nguồn tham khảo ở `hanoi-history.js`. Đồng bộ tiêu đề và tình huống trong `hanoi-talks.js`. Giữ nguyên khóa lưu và mã bài để đọc được dữ liệu cũ.
+- Kiểm thử cục bộ đạt trên Chromium với khung 390 và 1280 px. Đã thử thứ tự mốc, nhảy từ đầu đến chặng 5 và quay lại, 50 phần song ngữ, ghi chú cũ, lịch, bài sân bay, thẻ ngoại tuyến và các bài kiểm tra của bộ công cụ. 158 kiểm thử tự động đạt. Các tình huống gửi chấm dùng dữ liệu giả lập. Sau triển khai, thử lại liên kết trực tiếp và `tests/pages-smoke.cjs` trên GitHub Pages.
 
 ## Bài đón đoàn từ sân bay về khách sạn · v72 ngày 14/12/2026
 

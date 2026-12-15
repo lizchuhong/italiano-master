@@ -21,8 +21,8 @@
           'Đi từ sân Đại Bái qua Bái Đường đến điện Đại Thành. Khép chuyện phẩm chất ở cổng, rồi chuyển từ thờ các bậc thầy sang nơi đào tạo và con người cụ thể.')
       ],
       short: 'Viết 70–100 từ tiếng Ý cho một gia đình trước cổng Đại Trung. Chọn một cổng bên và một chi tiết trên mái, giải thích cách tìm cả hai, rồi hỏi trẻ em một câu.',
-      long: 'Viết 230–320 từ tiếng Ý thành ba đoạn dẫn từ cổng đến điện Đại Thành. Kể theo trình tự đoàn nhìn thấy, giải thích một tên cổng và một chi tiết chế tác, xử lý câu hỏi «Đây có phải trường học không?» rồi chuyển sang Quốc Tử Giám.',
-      speak: 'Vẽ ba ô cổng, mái và điện. Đầu tiên tả từng ô trong một phút. Sau đó bỏ ghi chú, nối cả ba trong năm phút và trả lời câu hỏi của một em nhỏ. Dùng lại một chi tiết ở phần cuối lượt tự dẫn 15 phút.'
+      long: 'Viết 230–320 từ tiếng Ý thành ba đoạn từ hai bia Hạ Mã qua Tứ trụ, Văn Miếu Môn, Đại Trung, Khuê Văn Các, giếng và bia đến điện Đại Thành. Kể theo trình tự đoàn nhìn thấy, giải thích một tên cổng và một chi tiết chế tác, xử lý câu hỏi «Đây có phải trường học không?» rồi chuyển sang Quốc Tử Giám.',
+      speak: 'Bắt đầu từ bia Hạ Mã và Tứ trụ. Vẽ ba ô cổng, mái và điện. Đầu tiên tả từng ô trong một phút. Sau đó bỏ ghi chú, nối cả ba trong năm phút và trả lời câu hỏi của một em nhỏ. Dùng lại một chi tiết ở phần cuối lượt tự dẫn 15 phút.'
     },
     academy: {
       title: 'Quốc Tử Giám · một thầy giáo, ba vị vua và hành trình tới Huế',

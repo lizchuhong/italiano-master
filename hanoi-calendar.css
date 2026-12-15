@@ -172,3 +172,17 @@ body[data-academy] .hn-transfer .hn-mini button[lang=it] {width:100%;text-align:
 .hn-transfer .hn-content small {display:block;margin:0 0 10px}
 .hn-transfer .hn-content .ai-task textarea {width:100%}
 .hn-transfer .hn-turn a {max-width:100%}
+
+/* Landmarks are shared by the daily lesson, listening practice and pocket cards. */
+.hn-day .hn-place {margin:6px 0;color:#1b513a;font-weight:700;line-height:1.45}
+.hn-day .hn-route,.hn-day .hn-walk {margin:4px 0 14px;border-bottom:1px solid #dce5da}
+.hn-day .hn-route summary,.hn-day .hn-walk summary {color:#295b43}
+.hn-day .hn-route small {display:block;color:#536454}
+.hn-day .hn-route ol {padding-left:24px;margin:6px 0 10px}
+.hn-day .hn-route a {display:block;padding:10px 8px;line-height:1.4;border-radius:6px}
+.hn-day .hn-route a[aria-current],.hn-day .hn-route a:hover {background:#eaf3e8;color:#164a35}
+.hn-day .hn-direction {padding:12px 16px;margin:12px 0;background:#fff8e7;border-left:3px solid #bc8830}
+.hn-day .hn-direction b {color:#785216;font-size:.92rem}
+.hn-day .hn-direction blockquote,.hn-day .hn-direction p {margin:6px 0}
+.hn-day .hn-direction p {color:#4e5549;font-size:.95rem}
+.hn-day .hn-context {margin:12px 0;line-height:1.65}
