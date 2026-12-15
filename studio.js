@@ -96,7 +96,7 @@
     '<div class="st-section-heading"><h2>Góc luyện tập</h2></div><div class="st-actions">'+activities.map(([path,i,title,it,desc,tone])=>'<a href="#'+path+'" class="st-action '+tone+'"><span class="st-icon">'+icon(i,23)+'</span><div class="st-action-name"><h3>'+title+'</h3><i lang="it">'+it+'</i></div><p>'+desc+'</p></a>').join('')+'</div>'+
     '<div class="st-section-heading"><h2>Tiến độ của bạn</h2>'+action('Xem lịch sử','#nhat-ky','st-textlink')+'</div><div class="st-stats">'+[[done+'/'+total,'Bài học hoàn thành','book'],[n,'Bài thực hành đã lưu','pen'],[pendingTopics().length,'Chủ đề cần ôn','review']].map(([v,t,i])=>'<div>'+icon(i,21)+'<span><b>'+v+'</b><small>'+t+'</small></span></div>').join('')+'</div>'+
       '<div class="st-section-heading"><h2>Thư viện giáo trình</h2></div><div class="st-library">'+
-      action('58 bài trong khóa gốc','#lo-trinh','st-outline')+action('City tour Hà Nội · 9 chặng','#tour-ha-noi-3012','st-outline')+action('Đón khách từ sân bay về khách sạn','#tour-ha-noi-3012/don-khach','st-outline')+action('Lịch sử tiếng Ý','#lich-su-tieng-y','st-outline')+'</div>';
+      action('58 bài trong khóa gốc','#lo-trinh','st-outline')+action('City tour Hà Nội · 9 chặng','#tour-ha-noi-3012','st-outline')+action('Lịch sử tiếng Ý','#lich-su-tieng-y','st-outline')+'</div>';
     root.querySelector('.st-heading').after(window.HanoiCalendar.banner());
   }
   function catalog(){

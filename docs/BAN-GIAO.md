@@ -2,6 +2,20 @@
 
 Cập nhật ngày 15/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Học từng đoạn và nhắc đọc lại · v74 ngày 15/12/2026
+
+Khi tiếp nhận repo, bắt đầu ở [quy tắc sửa](QUY-TAC-SUA-APP.md), rồi đọc [nhật ký](../CHANGELOG.md). Người học cần có lời Ý tương ứng ngay dưới từng đoạn Việt, nhận ra nút luyện tiếp, tìm được bài sân bay và biết khi nào cần đọc lại. Bản trước chỉ đặt một câu dẫn ngắn sau nhiều đoạn tiếng Việt. Các liên kết nguồn hiện được thu gọn và nằm sau thao tác học chính.
+
+| Vị trí | Cách kiểm tra sau khi kéo mã |
+| --- | --- |
+| [Văn Miếu](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/14/y-1) | Thấy ba cặp Việt – Ý riêng cho khu Tiền án, cổng chính và năm lập đền, lập trường. Thử nghe và che riêng từng đoạn. |
+| [Đón khách](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/don-khach/san-bay) | Trên trang chủ bấm Đón khách sân bay. Khi đã có tiến độ, dùng Học từ sảnh đến để quay về đầu. Không cần đợi tới 28/12. |
+| [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/doc-lai) | Chọn một trong 58 bài, tập từng câu, che mẫu, đọc xong và kiểm tra hẹn lần sau. Thử khi máy đặt múi giờ khác Việt Nam. |
+
+Trong `hanoi-reread.js`, dữ liệu tập đọc lấy trực tiếp từ 50 chặng và 8 tình huống. Nút Nhắc đọc lại hiện số bài đến lượt trên máy. Lịch giãn cách do ứng dụng tính theo ngày Việt Nam. Người học vẫn có thể mở bất kỳ bài nào, kể cả khi chưa tới lịch. Chưa có thông báo ngoài ứng dụng hay đồng bộ giữa các máy.
+
+Các ca kiểm tra ở [bộ bảo trì](../teaching-kit/README.md) dùng Chromium 390 và 1280 px, thử cả dữ liệu cũ, ngoại tuyến và ngày ôn. Kiểm tra truyền đúng văn bản cho bộ đọc bằng mô phỏng. Giọng thật phụ thuộc thiết bị. Duyệt bản dịch bằng cách đọc hai ngôn ngữ cạnh nhau vì kiểm tra số lượng không xác nhận được ý nghĩa.
+
 ## Yêu cầu của chủ dự án và cách nghiệm thu
 
 | Yêu cầu | Hành vi cần giữ | Nơi kiểm tra |

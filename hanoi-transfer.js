@@ -160,6 +160,10 @@
     const record=()=>read().transfer||{};
     const find=id=>steps.find(s=>s.id===id);
     const step=find(arg)||find(record().step)||steps[0],i=steps.indexOf(step);
+    const rr=window.HanoiReread;
+    // Keep visit tracking in the transfer record until the learner schedules a review.
+    if(step!==practice&&!record().opened?.[step.id])
+      writeStage('transfer',{opened:{...record().opened,[step.id]:true}});
     const page=el('article',null,'hn-day hn-transfer');page.dataset.guided='true';
     const hero=el('header',null,'hn-hero');
     hero.append(el('span','Đón đoàn · '+step.place),el('h1',title));
@@ -187,7 +191,7 @@
     top.append(progress,map);
     const content=el('div',null,'hn-content'),actions=el('div',null,'hn-turn');
     content.append(el('h2',step.name));
-    box.append(top,meter,content,status,actions);page.append(hero,box);root.replaceChildren(page);
+    box.append(top,meter,content,status,actions);page.append(rr.shortcuts(read(),'airport'),hero,box);root.replaceChildren(page);
     function refresh(){
       progress.textContent='Bước '+(i+1)+'/'+steps.length+' · Đã đáp đúng '+scenes.filter(s=>record().answers?.[s.id]===s.right).length+'/8';
     }
@@ -204,15 +208,15 @@
       if(i===0)content.append(el('p','Lượt mẫu dùng tên Linh, đoàn Aurora tám khách, lái xe Minh và khách sạn Aurora. Đây là tình huống giả định. Hãy dùng thông tin điều hành đã xác nhận khi đón đoàn thật.','hn-tip'));
       else if([1,2,6,7].includes(i))content.append(el('small','Tên, số lượng, giờ và dịch vụ trong bài là ví dụ luyện nói.'));
       for(const pair of step.lines)model(content,pair);
-      content.append(el('p',step.note,'hn-tip'));
+      content.append(link('Đọc lại tình huống này →',rr.url(rr.airport(step.id)),'hn-drill-link'),el('p',step.note,'hn-tip'));
       if(step.source){
-        const refs=detail('Nguồn để đối chiếu');
+        const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';
         for(const key of step.source==='silverTrades'?['streets','silverTrades']:['airportBridge','airportPylons']){
           const [name,fact,href]=window.HanoiWorkshopSources[key];
           const a=link(name+' ↗',href,'hn-cite');a.target='_blank';a.rel='noopener noreferrer';
-          refs.append(el('p',fact),a);
+          a.title=fact;refs.append(a);
         }
-        content.append(refs);
+        box.append(refs);
       }
       content.append(el('h3','Khách hỏi, bạn đáp thế nào?'));
       model(content,step.guest);
@@ -277,5 +281,5 @@
       actions.append(link('Về lịch đón đoàn', '#tour-ha-noi-3012/lich/29','hn-next'));
     }
   }
-  window.HanoiTransfer={render,task};
+  window.HanoiTransfer={render,task,scenes};
 })();

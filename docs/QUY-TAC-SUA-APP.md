@@ -1,0 +1,36 @@
+# Quy tắc sửa Italiano Master
+
+Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
+
+## Khi soạn bài dẫn tour
+
+1. Đứng ở vị trí của khách. Ghi rõ điểm bắt đầu, vật có thể nhìn thấy, câu chuyện, câu hỏi cho khách và đường sang điểm tiếp. Phân biệt chi tiết nhìn thấy với chuyện kể lại, truyền thuyết và tình huống giả định. Nếu có lối đóng, dạy cách kể từ bên ngoài.
+2. Mỗi đoạn kiến thức tiếng Việt có lời tiếng Ý cùng ý ngay bên dưới. Chuyển chỉ dẫn nghiệp vụ thành lời khách có thể nghe. Ví dụ, với lưu ý về niên đại Văn Miếu, hãy nói rõ 1070 là năm lập đền và cổng đang thấy có từ đầu thế kỷ XX. Đối chiếu tên người, vật, con số, mốc thời gian và thứ tự trong từng cặp.
+3. Trong `hanoi-guides.js`, ghép `[p.vi, ...(p.more || [])]` với `p.spoken` theo cùng chỉ số. Thêm một đoạn Việt thì thêm một đoạn Ý tương ứng. Dùng `extra.vi` và `extra.spoken` cho chuyện bổ sung, `aside.vi` và `aside.it` cho nhánh tùy chọn. Giữ câu dẫn nhanh `lead` cùng nghĩa `translation`, câu luyện cụm `anchor` và bài dài `paras` riêng. Đừng dùng một câu ngắn thay cho ba đoạn.
+4. Giữ 10 điểm, mỗi điểm 5 chặng. Kiểm tra ít nhất 1.500 từ tiếng Ý trong bài chính và 1.800 từ khi kể thêm. Chỉ tính `paras`, không cộng lại câu mẫu hay bản dịch. Đây là ước tính ở 100 và 120 từ/phút. Chỉ người học tự xác nhận lượt nói đủ giờ.
+5. Lưu nguồn với dữ kiện trong `hanoi-history.js`. Gắn nguồn đúng chặng, gom trong mục **Tài liệu tham khảo** đóng sẵn. Ở màn hình chính, đặt nguồn sau nút chuyển bước. Người học cần đọc, nghe, tự nói và đi tiếp mà không phải mở nguồn.
+6. Giữ bài **Đón khách sân bay** và **Nhắc đọc lại** dễ thấy ngay ở đầu trang chủ, lịch và mục Ôn tập. Trên màn hình khóa 58 bài, giữ ít nhất bốn thẻ trong màn hình đầu của ca kiểm thử. Kiểm tra lối vào trên giao diện, vì việc đường dẫn mở được chưa chứng minh người học tìm được bài.
+
+## Bản đồ mã nguồn
+
+| Công việc | Tệp | Cần giữ |
+| --- | --- | --- |
+| Đọc và nghe | `hanoi-reader.js`, `hanoi-reread.js`, `hanoi-calendar.css` | Nút nghe phát đúng đoạn Ý đang đọc. Che bản Ý vẫn thấy phần Việt. |
+| Luyện tại điểm | `hanoi-foundations.js`, `hanoi-talks.js`, `hanoi-lessons.js`, `hanoi-workshops.js` | Cụm ghép đúng câu, bài tập và thẻ nhanh đi cùng lộ trình. |
+| Sân bay | `hanoi-transfer.js` | Giữ 8 tình huống, 3 lượt tổng hợp. Mỗi phần tử của `lines` theo thứ tự Ý rồi Việt. |
+| Chuyển trang | `hanoi-roadmap.js`, `hanoi-calendar.js`, `guided-flow.js`, `studio.js` | Giữ liên kết cũ, nút Quay lại, tải lại giữa bài và mở thẳng từ trang chủ. |
+| Ngoại tuyến | `index.html`, `sw.js` | Cập nhật đồng thời tham số phiên bản, danh sách lưu ngoại tuyến và tên bộ nhớ đệm. |
+| Nhật ký | `CHANGELOG.md`, `docs/BAN-GIAO.md` và quy tắc này | Ghi yêu cầu, lỗi, thay đổi, cách kiểm tra, giới hạn và quyết định cần giữ ở lần sau. |
+
+## Dữ liệu và lịch nhắc
+
+- Giữ khóa `italiano-hanoi-tour-20261230-v1`, ID địa điểm, thứ tự năm phần và mã tình huống. Khi cần đổi, chuyển dữ liệu cũ và kiểm thử việc chuyển trước khi phát hành.
+- `#tour-ha-noi-3012/doc-lai` lấy bài tới lượt. Đường dẫn có đuôi như `/temple-1` hoặc `/airport-san-bay` chọn một bài cụ thể. `reread[id]` lưu `due` theo số ngày lịch ở Việt Nam tính từ 01/01/1970 và `level` cho khoảng cách kế tiếp. Giữ lượt mở sân bay ở `transfer.opened`. Bản cũ có `study.done` theo điểm hoặc `transfer.answers` vẫn đưa được bài vào danh sách ôn.
+- Lần mở phần học hoặc nghe tạo lượt ôn trong ngày. Nút **Đã đọc xong** hẹn sau 1 ngày, rồi 3 ngày, rồi mỗi 7 ngày. Đọc trước hạn giữ mốc cũ. **Cần ôn lại hôm nay** đưa bài về lượt hiện tại. Đây là lịch trong app, trên trình duyệt đang dùng.
+- Đọc lại không thay điểm, bản nháp, lượt nói 15 phút hoặc kết quả bài đón khách. Kiểm thử bằng dữ liệu giả. Không đưa khóa, tệp cá nhân, bài làm, bản ghi hay nhận xét riêng của người học vào Git.
+
+## Trước và sau khi cập nhật
+
+Dùng [bộ kiểm thử](../teaching-kit/README.md). Kiểm tra trực tiếp ba đoạn đầu ở Văn Miếu, đường tới sảnh đến, từng câu đọc lại, ngày ôn theo giờ Việt Nam, chế độ ngoại tuyến và tiến độ từ bản cũ. Chạy lại bộ kiểm thử liên quan sau khi sửa lỗi. Phân biệt mô phỏng khung điện thoại với kiểm tra trên máy thật.
+
+Cập nhật quy tắc khi hành vi cần giữ thay đổi. Thêm mục mới vào đầu nhật ký, giữ các mục cũ. Kiểm tra `git diff --cached --check`, danh sách tệp và nhánh đích. Khi phát hành, đối chiếu nhánh mới nhất, giữ lịch sử, kiểm tra kết quả Pages và thử lại bản công khai ở cửa sổ chưa đăng nhập. So khớp tệp công khai với commit và thử tải lại khi tắt mạng.

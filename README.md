@@ -2,7 +2,7 @@
 
 Học tiếng Ý bằng tiếng Việt với 58 bài trong giáo trình gốc, 9 chặng dẫn tour Hà Nội và 6 bài đọc–viết mở rộng A1–B1. Mở bằng trình duyệt trên máy tính hoặc điện thoại. Việc học, nhận góp ý cục bộ, lưu bài và ôn theo tiến độ đều dùng được mà không cần tài khoản ChatGPT, tài khoản GitHub hay API key.
 
-**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)** · [Bắt đầu buổi Văn Miếu 20 phút](https://lizchuhong.github.io/italiano-master/?v=71#tour-ha-noi-3012/lich/13/bat-dau)
+**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)** · [Bắt đầu buổi Văn Miếu 20 phút](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/13/bat-dau)
 
 Nếu mới tập dẫn tour, hãy bắt đầu với hai câu chào. Đi theo nút bên dưới mỗi bài để học một ý, ghép câu, nghe, tự nhớ, nói thử 3 phút rồi sửa một câu. Buổi đầu chỉ có một ý. Sang buổi tiếp theo bạn mới học đủ năm ý và luyện 15 phút.
 
@@ -10,6 +10,8 @@ Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang l
 
 | Muốn làm gì | Mở ở đâu |
 | --- | --- |
+| Học song ngữ từ bia Hạ Mã | [Ba đoạn Việt và Ý](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/14/y-1) |
+| Nghe từng câu, che mẫu, tự đọc và hẹn ôn | [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/doc-lai) |
 | Tiếp tục bài đang học | [Tổng quan](https://lizchuhong.github.io/italiano-master/#studio) |
 | Đọc bài dài hơn, xem từ vựng, đáp án và bài mẫu | [Giáo trình](https://lizchuhong.github.io/italiano-master/#giao-trinh) |
 | Đọc lịch sử tiếng Ý và đối chiếu từng nguồn | [Lịch sử tiếng Ý](https://lizchuhong.github.io/italiano-master/#lich-su-tieng-y) |
@@ -17,7 +19,7 @@ Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang l
 | Ghi âm, tải WebM hoặc thử với tệp mẫu | [Luyện nói](https://lizchuhong.github.io/italiano-master/#noi) |
 | Xem lại bài, nhận xét, điểm và chấm lại sau HTTP 503 | [Lịch sử học](https://lizchuhong.github.io/italiano-master/#nhat-ky) |
 | Luyện lại lỗi trong chính câu mình đã nộp | [Sổ ôn tập](https://lizchuhong.github.io/italiano-master/#on-rieng) |
-| Đón khách ở sân bay, giới thiệu Hà Nội trên xe, hỗ trợ nhận phòng | [Học từ câu chào](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/san-bay) · [Tiếp tục](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach) · [Ôn ba lượt nói](https://lizchuhong.github.io/italiano-master/?v=72#tour-ha-noi-3012/don-khach/thuc-hanh) |
+| Đón khách ở sân bay, giới thiệu Hà Nội trên xe, hỗ trợ nhận phòng | [Học từ câu chào](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/don-khach/san-bay) · [Tiếp tục](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/don-khach) · [Ôn ba lượt nói](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/don-khach/thuc-hanh) |
 | Tập dẫn tour theo từng chặng | [City tour Hà Nội](https://lizchuhong.github.io/italiano-master/#tour-ha-noi-3012) |
 | Xem giới hạn đã kiểm thử, cách dùng khóa và microphone | [Hướng dẫn](https://lizchuhong.github.io/italiano-master/#huong-dan) |
 
@@ -37,6 +39,7 @@ Tại thư mục có `index.html`, chạy `python -m http.server 8000` rồi m�
 
 ## Tiếp tục phát triển
 
+- [Quy tắc sửa bài, bảo toàn tiến độ và phát hành](docs/QUY-TAC-SUA-APP.md)
 - [Bàn giao yêu cầu, kiến trúc, kiểm thử và việc còn mở](docs/BAN-GIAO.md)
 - [Lịch sử nâng cấp và các lỗi cần tránh tái diễn](CHANGELOG.md)
 - [Bộ soạn bài và bảo trì](teaching-kit/README.md)

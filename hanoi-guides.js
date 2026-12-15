@@ -39,7 +39,12 @@
         "label": "Nếu đoàn ghé Hồ Văn · Phương Đình",
         "vi": "Hồ Văn nằm phía trước quần thể, tách với trục đi qua các sân. Giữa hồ là gò Kim Châu, nơi có Phương Đình. Xưa kia, các nho sĩ từng đến đây bình thơ văn. Nếu đoàn không ghé hồ, bạn có thể bắt đầu luôn ở bia Hạ Mã.",
         "it": "Davanti al complesso c’è un lago, Hồ Văn. Sul piccolo isolotto di Kim Châu sorge il padiglione Phương Đình. Un tempo gli studiosi si riunivano qui per discutere di poesia e letteratura. La nostra visita ai cortili inizia dalle due stele Hạ Mã."
-      }
+      },
+      "spoken": [
+        "Qui, nello spazio davanti al tempio, cercate le due stele Hạ Mã ai lati dei quattro pilastri, il Tứ trụ. I pilastri formano l’ingresso esterno, il Nghi môn ngoại. Hạ Mã significa «scendere da cavallo». In passato tutti, dagli alti funzionari alla gente comune, dovevano scendere da cavallo per rispetto. I due pilastri centrali sono più alti. In cima, due animali mitici chiamati nghê si guardano. Sui pilastri esterni potete vedere le fenici.",
+        "Oltre i quattro pilastri troviamo la porta interna, il Nghi môn nội. In alto cercate i tre caratteri che si leggono Văn Miếu Môn. La porta ha tre passaggi. La parte centrale ha due piani e un tetto a otto falde. Riuscite a vedere sul colmo i due draghi rivolti verso la luna? Passando, confrontate i draghi di pietra di epoca Lê all’esterno con quelli di epoca Nguyễn all’interno. La porta che vediamo oggi risale agli inizi del Novecento. Il 1070 è la data di fondazione del tempio.",
+        "Nel 1070 il re Lý Thánh Tông fece costruire il Tempio della Letteratura per onorare Confucio e altri saggi. Il Quốc Tử Giám, l’Accademia imperiale, fu fondato nel 1076 per formare gli studiosi. Le stele Hạ Mã all’esterno ricordavano come comportarsi. Le stele dei dottori, all’interno, conservano i nomi di chi superò gli esami."
+      ]
     },
     {
       "title": "Sân Nhập Đạo và cổng Đại Trung",
@@ -61,7 +66,10 @@
       ],
       "place": "Sân Nhập Đạo · cổng Đại Trung",
       "lead": "Seguiamo il sentiero di mattoni fino alla porta Đại Trung.",
-      "translation": "Ta theo lối gạch tới cổng Đại Trung."
+      "translation": "Ta theo lối gạch tới cổng Đại Trung.",
+      "spoken": [
+        "Superata la porta Văn Miếu Môn, entriamo nel cortile Nhập Đạo. Ai lati del sentiero ci sono due piccoli specchi d’acqua disposti simmetricamente. Seguiamo il vialetto di mattoni rossi fino alla porta Đại Trung, affiancata da Thành Đức e Đạt Tài. Sul tetto vedete due carpe rivolte verso un vaso. La decorazione è fatta di frammenti di ceramica e porcellana. Ricordate la differenza? Sulla porta principale c’erano i draghi, qui troviamo i pesci."
+      ]
     },
     {
       "title": "Qua sân Thành Đạt đến Khuê Văn Các",
@@ -86,6 +94,10 @@
       "translation": "Giữa hai cổng bên, hãy tìm ô cửa tròn.",
       "more": [
         "Khuê Văn Các do Nguyễn Văn Thành cho xây năm 1805, muộn hơn nhiều so với Văn Miếu. Bốn trụ gạch đỡ tầng gỗ có cửa sổ tròn và các thanh tỏa tia. Theo quan niệm xưa, sao Khuê gắn với văn chương. Năm 2012, công trình được chọn làm biểu tượng của Hà Nội."
+      ],
+      "spoken": [
+        "Attraversiamo la porta Đại Trung ed entriamo nel cortile Thành Đạt. Il viale centrale conduce al padiglione Khuê Văn. I due sentieri laterali portano alle porte Bí Văn e Súc Văn. Bí Văn evoca una scrittura chiara e curata. Súc Văn suggerisce la capacità di dire molto in poche parole. Secondo voi, è più difficile scrivere con chiarezza o con brevità?",
+        "Nguyễn Văn Thành fece costruire il padiglione Khuê Văn nel 1805, molti secoli dopo la fondazione del tempio. Quattro pilastri di mattoni sostengono il piano in legno. Guardate le finestre rotonde e le aste disposte a raggiera. Nella tradizione antica la stella Khuê era associata alla letteratura. Nel 2012 il padiglione è stato scelto come simbolo di Hanoi."
       ]
     },
     {
@@ -114,13 +126,18 @@
           "La scheda del Tempio della Letteratura ci presenta trentatré persone che superarono la prova. Prendiamo le prime tre e seguiamo i loro nomi come se dovessimo riportare a casa una lettera con la notizia del risultato. La prima lettera è per Nguyễn Trực e la portiamo a Bối Khê. La seconda è per Nguyễn Như Đổ e ha per destinazione Đại Lan. Per la terza dobbiamo trovare il paese di Hồng Liễu, da cui veniva Lương Như Hộc.",
           "Le prime due località si trovano in quello che oggi è il territorio di Hanoi. Immaginate la difficoltà di consegnare davvero le nostre lettere usando soltanto una carta stradale moderna. Nei documenti antichi, accanto al nome di una località, possiamo trovare anche i nomi dei distretti e delle circoscrizioni a cui apparteneva in quel momento. Nel corso dei secoli i confini cambiano. A volte cambia anche il nome che si usa per indicare un paese.",
           "Ecco una delle ragioni per cui queste iscrizioni interessano anche chi studia la geografia storica. Pensate a come scrivereste oggi l’indirizzo del luogo in cui sono nati i vostri nonni. Un documento della loro infanzia riporterebbe esattamente gli stessi nomi? Lasciamo per ora le nostre tre lettere a destinazione. Quando arriveremo nell’area dell’accademia vi racconterò che cosa accadde al primo di quei tre studiosi fra il giorno della prova e il momento in cui il suo nome fu inciso sulla pietra."
-        ]
+        ],
+        "spoken": "Nella sessione Nhâm Tuất del 1442 i primi tre classificati furono Nguyễn Trực, Nguyễn Như Đổ e Lương Như Hộc. Venivano rispettivamente da Bối Khê, Đại Lan e Hồng Liễu. Secondo le informazioni del tempio, i primi due villaggi oggi fanno parte del territorio di Hanoi."
       },
       "place": "Giếng Thiên Quang · vườn bia",
       "lead": "Oltre il padiglione, guardate le due file di stele ai lati dell’acqua.",
       "translation": "Qua gác, mời nhìn hai dãy bia hai bên mặt nước.",
       "more": [
         "Đối chiếu hai loại bia. Hai bia Hạ Mã ở lối vào nhắc người qua lại xuống ngựa. 82 bia trong khu này ghi danh người đỗ. Mời khách tìm hình rùa bằng mắt và tránh chạm vào hiện vật."
+      ],
+      "spoken": [
+        "Il pozzo Thiên Quang è un quadrato di 30 metri per lato. A est e a ovest si trovano 82 stele. Ricordano i 1.304 candidati che superarono gli esami in 82 sessioni tra il 1442 e il 1779. Le prime stele furono erette nel 1484. Osservate le forme delle tartarughe, la scrittura e le decorazioni. Ogni stele è sia un documento storico sia un’opera d’arte.",
+        "Vi ricordate le due stele Hạ Mã all’ingresso? Ricordavano a chi passava di scendere da cavallo. Qui, invece, le 82 stele riportano i nomi di chi superò gli esami. Provate a individuare le tartarughe sotto le pietre. Osserviamole senza toccarle."
       ]
     },
     {
@@ -149,6 +166,10 @@
       "translation": "Ta qua cổng Đại Thành. Bên kia sân là điện thờ. Để tới cổng Thái Học, ta đi theo lối bên điện.",
       "more": [
         "Hai dãy nhà đông và tây chạy dọc sân Đại Bái. Bái Đường ở phía trước là nơi làm lễ, điện Đại Thành phía sau thờ Khổng Tử, Tứ Phối và Thập Triết. Đi theo lối gạch được mở bên điện tới cổng Thái Học."
+      ],
+      "spoken": [
+        "Dal giardino delle stele raggiungiamo la porta Đại Thành. In alto c’è una targa orizzontale con tre caratteri. Le porte più piccole, Kim Thanh e Ngọc Chấn, evocano il suono della campana che apre la musica rituale e quello della pietra sonora che la conclude. Oltre la porta si apre il cortile Đại Bái. Più avanti troveremo il santuario, che porta lo stesso nome della porta, Đại Thành.",
+        "Due file di edifici delimitano il cortile Đại Bái a est e a ovest. Davanti c’è la sala delle cerimonie, il Bái Đường. Dietro, nel santuario Đại Thành, si onorano Confucio, i quattro saggi e i dieci discepoli illustri. Seguiamo il percorso di mattoni aperto ai visitatori a lato del santuario per raggiungere la porta Thái Học."
       ]
     }
   ],
@@ -174,7 +195,10 @@
       ],
       "place": "Cổng Thái Học · nền trường xưa",
       "lead": "Superata la porta, passiamo dal luogo di culto alla scuola.",
-      "translation": "Qua cổng, ta chuyển từ nơi thờ tự sang trường học."
+      "translation": "Qua cổng, ta chuyển từ nơi thờ tự sang trường học.",
+      "spoken": [
+        "Dietro il santuario Đại Thành, due vialetti di mattoni conducono alla porta Thái Học. Fermiamoci dove si vede il cortile. Finora abbiamo parlato del rispetto per i maestri. Ora vediamo come si formavano gli allievi. Il tempio fu fondato nel 1070. Nel 1075 si tenne il primo esame confuciano e nel 1076 il re Lý Nhân Tông fondò l’Accademia imperiale, il Quốc Tử Giám."
+      ]
     },
     {
       "title": "Từ sân Thái Học đến Tiền đường",
@@ -197,7 +221,10 @@
       ],
       "place": "Sân Thái Học · Tiền đường · nhìn về Hậu đường",
       "lead": "Dal cortile distinguiamo la sala anteriore da quella posteriore.",
-      "translation": "Từ sân, ta phân biệt tòa nhà trước với tòa nhà sau."
+      "translation": "Từ sân, ta phân biệt tòa nhà trước với tòa nhà sau.",
+      "spoken": [
+        "Dal cortile distinguiamo la sala anteriore, Tiền đường, da quella posteriore, Hậu đường. La prima ospita commemorazioni, mostre e attività culturali. Nel 1243 Trần Thái Tông fece restaurare la scuola. Nel 1483 Lê Thánh Tông la ampliò. Nel 1536, sotto i Mạc, ci furono altri restauri. L’attuale complesso Thái Học fu ricostruito sul sito della scuola tra il 1999 e il 2000. Cercate sulla pianta i padiglioni del tamburo e della campana. Li riconoscerete tornando nel cortile."
+      ]
     },
     {
       "title": "Tầng dưới Hậu đường · thầy Chu Văn An",
@@ -222,11 +249,15 @@
           "Ci sono due nomi che mi piace ricordare quando qualcuno mi chiede che cosa succedeva agli studenti di Chu Văn An dopo la fine degli studi. Phạm Sư Mạnh e Lê Quát furono suoi allievi e ricoprirono incarichi importanti alla corte dei Trần. Se avessimo voluto misurare il successo della sua scuola contando i posti raggiunti dai suoi studenti, avremmo potuto cominciare proprio da loro.",
           "Il racconto tramandato sulla vita del maestro ci propone però un’altra domanda. Che cosa accadeva se un ex allievo, una volta entrato al servizio della corte, si comportava in maniera disonesta? Secondo la tradizione, Chu Văn An poteva rifiutarsi perfino di riceverlo. Provate a immaginare la scena dal punto di vista di una persona abituata a essere accolta ovunque con grandi onori. Arriva davanti alla porta del proprio insegnante e scopre che il titolo ottenuto non basta per essere invitata a entrare.",
           "All’accademia Chu Văn An si occupava anche delle cerimonie del vicino tempio e preparò per i suoi allievi un testo chiamato Tứ thư thuyết ước, dedicato ai Quattro Libri della tradizione confuciana. Abbiamo dunque un maestro che scrive per facilitare lo studio, partecipa alla vita rituale e continua a interessarsi al comportamento degli allievi molto dopo l’ultima lezione. Quale di questi compiti affidereste oggi a chi dirige una scuola?"
-        ]
+        ],
+        "spoken": "Phạm Sư Mạnh e Lê Quát studiarono con Chu Văn An e diventarono funzionari. Secondo un racconto tramandato dal tempio, il maestro rifiutava di ricevere gli ex allievi che, diventati funzionari, non si comportavano con onestà. Scrisse anche il Tứ thư thuyết ước e si occupò delle cerimonie rituali."
       },
       "place": "Hậu đường · tầng dưới",
       "lead": "Al piano inferiore cerchiamo la statua del maestro Chu Văn An.",
-      "translation": "Ở tầng dưới, ta tìm tượng thầy Chu Văn An."
+      "translation": "Ở tầng dưới, ta tìm tượng thầy Chu Văn An.",
+      "spoken": [
+        "Al piano inferiore della sala posteriore troviamo la statua di Chu Văn An e una mostra sull’istruzione e sugli esami. Chu Văn An, vissuto dal 1292 al 1370, aprì la scuola Huỳnh Cung nella sua terra natale. Divenne poi Tư Nghiệp, responsabile degli studi al Quốc Tử Giám. Due suoi allievi, entrambi principi, diventarono i re Trần Hiến Tông e Trần Dụ Tông. Quando la sua petizione, nota come Thất trảm sớ, fu respinta, lasciò la vita pubblica. Dopo la morte fu onorato nel Tempio della Letteratura."
+      ]
     },
     {
       "title": "Tầng trên · ba vị vua và chuyện Nguyễn Trực",
@@ -251,6 +282,10 @@
       "translation": "Tầng trên tưởng niệm ba vị vua.",
       "more": [
         "Ghép từng vua với một việc để khỏi lẫn tên. Lý Thánh Tông lập đền năm 1070, Lý Nhân Tông lập trường năm 1076, Lê Thánh Tông cho dựng bia năm 1484. Chuyện Nguyễn Trực nhắc lại vườn bia đã đi qua, không yêu cầu đoàn quay lại."
+      ],
+      "spoken": [
+        "Al piano superiore si onorano Lý Thánh Tông, Lý Nhân Tông e Lê Thánh Tông. Nella sessione Nhâm Tuất del 1442 superarono l’esame 33 candidati. Il primo fu Nguyễn Trực, originario di Bối Khê. Morì nel 1474, dieci anni prima che la stele fosse eretta nel 1484.",
+        "Per distinguere i tre sovrani, ricordiamo un gesto di ciascuno. Lý Thánh Tông fondò il tempio nel 1070, Lý Nhân Tông fondò la scuola nel 1076 e Lê Thánh Tông fece erigere le prime stele nel 1484. La storia di Nguyễn Trực ci riporta con il pensiero al giardino delle stele che abbiamo già visitato. Possiamo proseguire da qui."
       ]
     },
     {
@@ -278,6 +313,10 @@
       "translation": "Trước khi ra, ta cùng tìm Lầu Trống và Lầu Chuông.",
       "more": [
         "Trên sơ đồ, sau Nhà Thái Học là Lầu Trống và Lầu Chuông. Xác định lối ra được mở trước khi hẹn khách. Sơ đồ có lối ra phố Văn Miếu và lối ra Vườn Giám."
+      ],
+      "spoken": [
+        "Nel 1802 Gia Long trasferì l’Accademia imperiale a Huế. Nel 1805 la sede di Thăng Long divenne la scuola della prefettura di Hoài Đức. Nel 1962 il tempio fu riconosciuto come monumento nazionale. Oggi l’area Thái Học ospita attività culturali ed educative. Ritroviamoci nel cortile e seguiamo le indicazioni per l’uscita aperta. Se proseguiamo verso Ba Đình, prima di muoverci confermiamo il punto d’incontro.",
+        "Sulla pianta, dopo l’edificio Thái Học, trovate i padiglioni del tamburo e della campana. Sono indicate un’uscita su via Văn Miếu e una verso il giardino Vườn Giám. Verifichiamo quale uscita è aperta prima di fissare il punto d’incontro."
       ]
     }
   ],
@@ -302,7 +341,10 @@
       ],
       "place": "Đường Hùng Vương · toàn cảnh",
       "lead": "Dalla piazza cercate l’asta della bandiera e la facciata del mausoleo.",
-      "translation": "Từ quảng trường hãy tìm cột cờ và mặt trước Lăng."
+      "translation": "Từ quảng trường hãy tìm cột cờ và mặt trước Lăng.",
+      "spoken": [
+        "Da via Hùng Vương guardate lo spazio davanti al mausoleo. Per orientarci usiamo l’asta della bandiera al centro della piazza e la facciata del mausoleo. In questa zona c’era la porta occidentale della cittadella di Thăng Long. All’inizio del Novecento i francesi crearono il Rond-Point Puginier. Nel 1945 il sindaco Trần Văn Lai scelse il nome Ba Đình. Ricorda una base della resistenza antifrancese guidata da Đinh Công Tráng a Nga Sơn, nella provincia di Thanh Hóa, alla fine dell’Ottocento."
+      ]
     },
     {
       "title": "Từ căn phòng đến quảng trường",
@@ -324,7 +366,10 @@
       ],
       "place": "Cột cờ · liên hệ 48 Hàng Ngang",
       "lead": "Restiamo qui e immaginiamo la stanza in cui fu scritto il testo.",
-      "translation": "Ta vẫn đứng đây và hình dung căn phòng nơi văn kiện được soạn."
+      "translation": "Ta vẫn đứng đây và hình dung căn phòng nơi văn kiện được soạn.",
+      "spoken": [
+        "Restiamo qui e immaginiamo una casa al numero 48 di via Hàng Ngang. Dopo la Rivoluzione d’agosto, Hồ Chí Minh tornò ad Hanoi. Dal 25 agosto ai primi di settembre del 1945 visse e lavorò in quella casa, che apparteneva alla famiglia di Trịnh Văn Bô. Fu lì che preparò la Dichiarazione d’indipendenza. Il governo provvisorio fu annunciato il 28 agosto."
+      ]
     },
     {
       "title": "Ngày 2 tháng 9 năm 1945",
@@ -346,7 +391,10 @@
       ],
       "place": "Khoảng sân · lễ đài năm 1945",
       "lead": "Immaginate una tribuna davanti alla folla riunita in questa piazza.",
-      "translation": "Hãy hình dung lễ đài trước đám đông tập trung ở quảng trường này."
+      "translation": "Hãy hình dung lễ đài trước đám đông tập trung ở quảng trường này.",
+      "spoken": [
+        "Immaginate la piazza nel 1945, quando il mausoleo ancora non esisteva. Il 2 settembre 1945, qui a Ba Đình, il presidente Hồ Chí Minh lesse la Dichiarazione d’indipendenza, segnando la nascita della Repubblica Democratica del Vietnam. Secondo lo storico Nguyễn Vinh Phúc, al centro della piazza c’era una tribuna rivestita di stoffa rossa. Dopo il saluto alla bandiera e la lettura della Dichiarazione, il governo provvisorio prestò giuramento."
+      ]
     },
     {
       "title": "Khi đồ vật kể chuyện chuyển giao",
@@ -373,11 +421,15 @@
           "C’è poi un pubblico che in quella giornata di settembre non era ancora nato e per il quale la memoria della piazza è arrivata attraverso altre persone. Sono le persone che conoscono la scena attraverso un filmato, una fotografia di famiglia o il racconto di qualcuno che era presente. Oggi, guardando la piazza, mi interessa molto capire come un luogo legato a un avvenimento nazionale possa entrare nel calendario di una singola famiglia.",
           "In un articolo pubblicato in occasione del settantasettesimo anniversario dell’indipendenza, una signora di Hanoi di nome Nguyễn Thị Huê ricordava l’abitudine di venire con la famiglia a rendere omaggio al presidente nel mausoleo. Era un appuntamento che avevano mantenuto per molti anni e che la pandemia aveva interrotto. È una testimonianza personale. Altre famiglie avranno un altro modo di trascorrere quella giornata.",
           "Se guardassimo soltanto la fotografia di un gruppo di persone che attraversa la piazza, forse ci sarebbe difficile distinguere chi viene qui per la prima volta da chi ritorna ogni anno. C’è nella vostra città una piazza in cui tornate per un anniversario o per ritrovare qualcuno? Pensate al ricordo che può portarvi lì anche quando conoscete già ogni particolare degli edifici che la circondano."
-        ]
+        ],
+        "spoken": "Secondo lo storico Dương Trung Quốc, il messaggio del 2 settembre era rivolto sia ai vietnamiti sia al mondo. In un articolo per il settantasettesimo anniversario dell’indipendenza, Nguyễn Thị Huê ha raccontato che la sua famiglia ha visitato per anni il mausoleo, con una pausa durante la pandemia. È il ricordo di una famiglia e le abitudini possono cambiare da una famiglia all’altra."
       },
       "place": "Cùng vị trí · lễ chuyển giao được thuật lại",
       "lead": "Da qui immaginiamo ciò che venne mostrato alla folla.",
-      "translation": "Từ đây, hãy hình dung những gì được đưa ra trước công chúng."
+      "translation": "Từ đây, hãy hình dung những gì được đưa ra trước công chúng.",
+      "spoken": [
+        "Dopo il giuramento, Võ Nguyên Giáp parlò della situazione del Paese e delle politiche del governo. Trần Huy Liệu raccontò come i rappresentanti della dinastia Nguyễn avevano consegnato il sigillo e la spada ai rappresentanti del nuovo governo. A Ba Đình il pubblico vide i due oggetti. La consegna era già avvenuta altrove."
+      ]
     },
     {
       "title": "Thảm cỏ, cột cờ và ký ức sau 1945",
@@ -403,6 +455,10 @@
       "translation": "Mời nhìn theo các hàng ô cỏ về phía Lăng.",
       "more": [
         "Nhìn theo ô cỏ về phía Lăng. Báo trước sẽ thuyết minh ở ngoài, chỉ vào viếng nếu được hướng dẫn tại chỗ."
+      ],
+      "spoken": [
+        "Il 2 settembre ricorre tre volte nella nostra storia. Nel 1945 fu letta la Dichiarazione, nel 1969 morì il presidente Hồ Chí Minh e nel 1973 iniziarono i lavori del mausoleo. La commemorazione funebre si tenne qui il 9 settembre 1969. Il portale turistico di Hanoi paragona la forma delle aiuole a quella delle stuoie stese nel cortile della casa comune di un villaggio. Riuscite a immaginarle?",
+        "Seguite con gli occhi le aiuole fino al mausoleo. Vi darò le spiegazioni qui all’esterno. Entreremo solo se il personale ci indicherà che è possibile."
       ]
     }
   ],
@@ -428,7 +484,10 @@
       ],
       "place": "Từ quảng trường · bệ, cột, mái",
       "lead": "Prima di avvicinarci, osserviamo l’edificio nel suo insieme.",
-      "translation": "Trước khi đến gần, ta ngắm toàn bộ công trình."
+      "translation": "Trước khi đến gần, ta ngắm toàn bộ công trình.",
+      "spoken": [
+        "Fermiamoci nel punto consentito sul lato della piazza, così tutti potremo vedere la facciata. Seguite con lo sguardo i tre gradoni della base, le colonne e infine il tetto. Secondo l’Agenzia di stampa vietnamita, il mausoleo è alto 21,6 metri e la facciata è larga 31 metri. Qui è custodita la salma del presidente Hồ Chí Minh. La sua abitazione e il museo sono due edifici distinti nelle vicinanze."
+      ]
     },
     {
       "title": "Hơn 200 phương án và một cuộc trưng bày",
@@ -450,7 +509,10 @@
       ],
       "place": "Mặt trước · hình dung bản thiết kế",
       "lead": "Guardate come le colonne dividono la facciata.",
-      "translation": "Hãy nhìn cách các cột chia mặt đứng thành từng khoảng."
+      "translation": "Hãy nhìn cách các cột chia mặt đứng thành từng khoảng.",
+      "spoken": [
+        "Nel 1970 arrivarono più di 200 proposte. Gli organizzatori ne scelsero 24 per una mostra ad Hanoi, Hải Phòng, Thái Nguyên, Sơn La e Nghệ An. Furono raccolti più di 34.000 pareri. Architetti vietnamiti ed esperti sovietici lavorarono insieme al progetto."
+      ]
     },
     {
       "title": "Từ ngày khởi công đến lúc khánh thành",
@@ -470,7 +532,10 @@
       ],
       "place": "Từ nền lên mái · mốc thi công",
       "lead": "Dalla base risaliamo con lo sguardo fino al tetto.",
-      "translation": "Từ phần đế, hãy đưa mắt dần lên mái."
+      "translation": "Từ phần đế, hãy đưa mắt dần lên mái.",
+      "spoken": [
+        "I lavori del mausoleo iniziarono il 2 settembre 1973. Lo scavo delle fondamenta richiese 60 giorni e 60 notti. L’ultima gettata di calcestruzzo per il tetto fu eseguita il 30 ottobre 1974. L’inaugurazione si tenne il 29 agosto 1975. Queste date riguardano il mausoleo. La Dichiarazione in piazza risale al 1945."
+      ]
     },
     {
       "title": "Đọc bản đồ Việt Nam qua vật liệu",
@@ -498,11 +563,15 @@
           "La ricostruzione pubblicata dall’Agenzia di stampa vietnamita ne indica duecento. Ricorda anche i falegnami di Nam Hà, Hà Bắc e Nghệ An. Uso i nomi delle province che compaiono nel racconto della costruzione. Sono indicazioni preziose per chi voglia risalire alle comunità di artigiani che contribuirono all’opera. A questo punto sulla nostra carta geografica possiamo tracciare anche i percorsi delle persone, oltre a quelli dei materiali.",
           "Un altro particolare interessante è il modo in cui venne disposto il marmo della zona di Hà Tây nella sala in cui riposa il presidente. Le lastre salgono in verticale dalla parte bassa della parete verso il soffitto. Provate a pensare a due fotografie della stessa pietra, una in cui le linee corrono lungo la parete e una in cui accompagnano gli occhi verso l’alto. Con la stessa materia si possono dare impressioni di altezza molto diverse.",
           "Se oggi possiamo osservare soltanto l’esterno, cerchiamo quel cambiamento di direzione nel passaggio fra i gradoni e le colonne. È un particolare che si può leggere anche dalla parte opposta della piazza."
-        ]
+        ],
+        "spoken": "Secondo l’Agenzia di stampa vietnamita, le 200 porte furono realizzate da falegnami di Nam Hà, Hà Bắc e Nghệ An. Pietra nera levigata riveste l’ingresso principale. Nella sala dove si trova la salma, il marmo di Hà Tây è disposto verticalmente. Uso i nomi delle località dell’epoca della costruzione."
       },
       "place": "Dòng chữ · vật liệu bên trong",
       "lead": "Cominciamo dalle lettere che vediamo da qui.",
-      "translation": "Hãy bắt đầu từ dòng chữ mà ta nhìn thấy ở đây."
+      "translation": "Hãy bắt đầu từ dòng chữ mà ta nhìn thấy ở đây.",
+      "spoken": [
+        "Guardate la scritta «Chủ tịch Hồ Chí Minh» sulla facciata. Le lettere sono in giada di Cao Bằng. Prima di entrare vi descrivo anche l’interno. Nella sala dove riposa il presidente, due bandiere sono composte da migliaia di frammenti di pietra rossa di Thanh Hóa. Per le porte fu usato legno pregiato inviato dal Sud. Conosciamo l’origine di questi materiali, ma per altre pietre o piante servirebbero informazioni specifiche."
+      ]
     },
     {
       "title": "Tưởng niệm và ứng xử khi viếng",
@@ -527,6 +596,10 @@
       "translation": "Tôi sẽ thuyết minh ở ngoài. Vào trong, chúng ta giữ im lặng.",
       "more": [
         "Hẹn nơi tập hợp trước khi xếp hàng. Nếu chỉ tham quan bên ngoài, kết ở hàng tre rồi giới thiệu chặng Nhà sàn."
+      ],
+      "spoken": [
+        "Ai lati del mausoleo vedete i bambù e davanti alle tribune le cicadee. Da molte località sono arrivati alberi e materiali in dono. Secondo le indicazioni di Hanoi Go, all’interno dobbiamo mantenere l’ordine, fare silenzio e non scattare fotografie. Verifichiamo con il personale le condizioni della visita di oggi.",
+        "Prima di metterci in fila, fissiamo il punto d’incontro per l’uscita. Se oggi la visita è solo esterna, concluderemo qui vicino ai bambù. Poi vi parlerò della casa su palafitte."
       ]
     }
   ],
@@ -551,7 +624,10 @@
       ],
       "place": "Khu Phủ Chủ tịch · Nhà 54 · ao cá",
       "lead": "Dalla parte dello stagno, cercate la casa di legno fra gli alberi.",
-      "translation": "Từ phía ao, mời tìm căn nhà gỗ giữa hàng cây."
+      "translation": "Từ phía ao, mời tìm căn nhà gỗ giữa hàng cây.",
+      "spoken": [
+        "Nel parco del Palazzo presidenziale distinguiamo la Casa 54 dalla casa su palafitte accanto allo stagno dei pesci. Anche se il percorso non passa dalla Casa 54, ve ne parlo da qui. Hồ Chí Minh vi abitò dalla fine del 1954 a metà maggio del 1958. Seguendo i suoi suggerimenti, l’architetto Nguyễn Văn Ninh progettò una casa ispirata alle abitazioni su palafitte che il presidente aveva conosciuto lavorando nel Việt Bắc. La casa di legno col tetto di tegole si affaccia sullo stagno. Qui il presidente visse e lavorò dal 1958 al 1969."
+      ]
     },
     {
       "title": "Lễ khánh thành qua lời người thợ",
@@ -571,7 +647,10 @@
       ],
       "place": "Mái ngói · chuyện người dựng nhà",
       "lead": "Davanti alla casa ricordiamo chi la costruì.",
-      "translation": "Trước căn nhà, ta cùng nhớ đến những người đã dựng nhà."
+      "translation": "Trước căn nhà, ta cùng nhớ đến những người đã dựng nhà.",
+      "spoken": [
+        "Il 17 maggio 1958 il presidente Hồ Chí Minh organizzò una piccola festa per ringraziare l’architetto e le persone che avevano costruito la casa. Mai Xuân Khiêm raccontò di aver ricevuto dolci e caramelle. Erano così tanti che mise in tasca quelli avanzati per portarli a casa. È un suo ricordo personale."
+      ]
     },
     {
       "title": "Phòng họp mở và mành tre",
@@ -591,7 +670,10 @@
       ],
       "place": "Gầm sàn · bàn họp và điện thoại",
       "lead": "Guardate lo spazio aperto sotto il pavimento.",
-      "translation": "Mời nhìn khoảng trống dưới sàn nhà."
+      "translation": "Mời nhìn khoảng trống dưới sàn nhà.",
+      "spoken": [
+        "Il piano inferiore è aperto, con stuoie di bambù per ripararsi dal sole. Il tavolo, le sedie e il telefono ci aiutano a immaginare come si lavorava, si ricevevano gli ospiti e si tenevano le riunioni nei mesi caldi. Gli oggetti ci suggeriscono la funzione dello spazio. Per sapere che cosa si discusse in una riunione precisa avremmo bisogno di documenti."
+      ]
     },
     {
       "title": "Chiếc giá sách và hai bức ảnh",
@@ -619,11 +701,15 @@
           "Nell’elenco degli oggetti di uso quotidiano troviamo anche un letto di legno per una persona, una stuoia di giunco, una coperta leggera e una bottiglia d’acqua. Sono cose di cui spesso ci accorgiamo soltanto quando ci mancano. Se doveste descrivere la vostra casa a un amico, vi verrebbe in mente di cominciare dalla bottiglia che tenete accanto al letto?",
           "C’è un’altra persona che guardò a questo ambiente con particolare attenzione, il poeta vietnamita Tố Hữu. Nel suo poema Theo chân Bác, un titolo che si potrebbe rendere con «Sulle orme dello zio Hồ», dedicò alcuni versi alla semplicità della casa nel giardino. Fra le immagini che scelse ci sono la stuoia e il piccolo armadio. Una descrizione degli oggetti ci aiuta a capire che cosa si trovava nelle stanze. Le immagini scelte da un poeta ci mostrano anche che cosa rimase nella memoria di chi volle raccontarle.",
           "Se dovessi scegliere io un solo oggetto da portare nel racconto, sceglierei quel ventaglio. È un modo molto concreto di ricordare il rapporto fra questa casa, il clima di Hanoi e i gesti di una giornata di lavoro. Fra poco vedremo quale immagine venne scelta per viaggiare anche fuori dal Vietnam."
-        ]
+        ],
+        "spoken": "Tra gli oggetti documentati figurano un letto singolo di legno, una stuoia di giunco, una coperta, un ventaglio di foglie di palma e una bottiglia d’acqua. Anche il poeta Tố Hữu ha descritto la semplicità di questo ambiente nel poema Theo chân Bác."
       },
       "place": "Nhìn lên gác · hai phòng và giá sách",
       "lead": "Seguiamo con lo sguardo la scala verso le due stanze.",
-      "translation": "Hãy nhìn theo cầu thang lên phía hai căn phòng."
+      "translation": "Hãy nhìn theo cầu thang lên phía hai căn phòng.",
+      "spoken": [
+        "Guardate la scala. Vi descrivo dal percorso di visita le due stanze al piano superiore, di circa 10 metri quadrati ciascuna. La libreria serviva anche da divisorio. Secondo il Museo Hồ Chí Minh, sul ripiano alto c’erano una foto della tomba di Nguyễn Sinh Sắc e una del battaglione 311 che si imbarcava per il Nord. L’accesso alle stanze dipende dal percorso consentito e le fotografie potrebbero non essere visibili da qui."
+      ]
     },
     {
       "title": "Căn nhà trên bộ tem năm 2023",
@@ -646,7 +732,10 @@
       ],
       "place": "Vườn và ao · nhìn lại toàn cảnh",
       "lead": "Ritroviamo nell’acqua il riflesso della casa.",
-      "translation": "Hãy tìm bóng căn nhà in dưới nước."
+      "translation": "Hãy tìm bóng căn nhà in dưới nước.",
+      "spoken": [
+        "Allarghiamo lo sguardo al giardino e allo stagno. La serie di francobolli disegnata da Lê Khánh Vượng uscì il 17 maggio 2023. Il francobollo mostra il presidente Hồ Chí Minh nello studio. Sul foglietto filatelico vediamo la casa, il giardino e lo stagno. Concludiamo con queste due immagini, una dall’interno e una dall’esterno. Prima di partire controlliamo che ci siano tutti."
+      ]
     }
   ],
   "one-pillar": [
@@ -672,7 +761,10 @@
       ],
       "place": "Sân Diên Hựu · hồ Linh Chiểu",
       "lead": "Dalla riva dello stagno cercate il sostegno di pietra.",
-      "translation": "Từ bờ hồ hãy tìm trụ đỡ bằng đá."
+      "translation": "Từ bờ hồ hãy tìm trụ đỡ bằng đá.",
+      "spoken": [
+        "Dal cortile di Diên Hựu scegliamo un punto vicino allo stagno Linh Chiểu da cui si vedano sia la base del pilastro sia il tetto. Lasciamo libera la scala. La forma della costruzione spiega il nome comune, Chùa Một Cột, la Pagoda a un solo pilastro. Liên Hoa Đài è il padiglione del loto nel complesso di Diên Hựu, un nome che evoca una benedizione duratura. Prima di parlare del simbolo, osserviamo il padiglione, il pilastro e l’acqua."
+      ]
     },
     {
       "title": "Giấc mơ của vua và hình tượng Quan Âm",
@@ -692,7 +784,10 @@
       ],
       "place": "Bên hồ · đài sen và giấc mơ",
       "lead": "Osservate la forma del loto sopra l’acqua.",
-      "translation": "Hãy nhìn hình dáng hoa sen trên mặt nước."
+      "translation": "Hãy nhìn hình dáng hoa sen trên mặt nước.",
+      "spoken": [
+        "Le origini della pagoda risalgono al 1049, sotto il re Lý Thái Tông. Secondo la leggenda, il re sognò che Quan Âm lo accompagnava a un padiglione di loto. In seguito gli fu consigliato di costruire una pagoda. Nella tradizione buddista il loto evoca la purezza."
+      ]
     },
     {
       "title": "Cách nhìn kết cấu từ dưới lên",
@@ -718,11 +813,15 @@
           "Se avete mai provato a disegnare un edificio durante un viaggio, questo è un posto interessante per aprire il taccuino. Vi propongo di fare due disegni molto semplici, anche solo con un dito nell’aria. Il primo è quello che farebbe un uccello passando sopra la pagoda. Il secondo è quello che possiamo fare noi dalla riva.",
           "Visto dall’alto, il piccolo edificio ha una pianta quadrata, con un lato di circa tre metri. Immaginate un quadrato di queste dimensioni tracciato sul terreno davanti a noi. Quante persone del nostro gruppo potrebbero starci comodamente? Al centro di quel quadrato provate ora a tracciare un cerchio del diametro di circa un metro e venti. È la sezione del pilastro. Dal basso ci sembrava sottile rispetto alla larghezza del tetto. Disegnato a terra accanto a noi, quel cerchio acquista una presenza sorprendente.",
           "Torniamo alla vista dalla riva. Se ci mettiamo di fronte a un lato, la costruzione ci appare quasi simmetrica. Spostandoci verso un angolo, possiamo invece vedere due lati nello stesso momento e capire meglio quanto spazio ci sia fra il bordo della parte superiore e il centro. La cosa che mi diverte è che, partendo da un quadrato e da un cerchio, siamo tornati a vedere proprio la sagoma di un fiore."
-        ]
+        ],
+        "spoken": "Il padiglione è quadrato e misura circa 3 metri per lato. Il pilastro è circolare, con un diametro di circa 1,2 metri. Provate a distinguere il cerchio del sostegno dal quadrato della costruzione che si apre sopra di esso."
       },
       "place": "Chân cột · khung gỗ · mái cong",
       "lead": "Ora guardate dove la pietra incontra il legno.",
-      "translation": "Bây giờ hãy nhìn nơi đá tiếp giáp với gỗ."
+      "translation": "Bây giờ hãy nhìn nơi đá tiếp giáp với gỗ.",
+      "spoken": [
+        "Due blocchi di pietra uniti formano un unico pilastro. Sopra, una struttura di legno sostiene la sala di culto quadrata, di circa 3 metri per lato. Dall’acqua seguite il pilastro con lo sguardo fino al tetto ricurvo. Riuscite a immaginare lo stelo e i petali di un loto?"
+      ]
     },
     {
       "title": "Ngôi chùa xưa và quả chuông Quy Điền",
@@ -743,7 +842,10 @@
       ],
       "place": "Cùng vị trí · chuông Quy Điền trong sử liệu",
       "lead": "Immaginiamo il complesso descritto nell’antica iscrizione.",
-      "translation": "Hãy hình dung quần thể được mô tả trong văn bia xưa."
+      "translation": "Hãy hình dung quần thể được mô tả trong văn bia xưa.",
+      "spoken": [
+        "Restiamo accanto allo stagno. La campana Quy Điền di cui vi parlo è nota attraverso le fonti storiche. Oggi non la vediamo qui. Un testo del XII secolo descrive un complesso più vasto di quello attuale. Nel 1080 Lý Nhân Tông fece fondere una grande campana. Secondo le cronache era difficile appenderla, così fu collocata in un campo basso dove vivevano molte tartarughe. Da qui il nome Quy Điền, «campo delle tartarughe»."
+      ]
     },
     {
       "title": "Phục dựng sau năm 1954",
@@ -763,7 +865,10 @@
       ],
       "place": "Góc nhìn toàn đài · lối ra",
       "lead": "Da qui possiamo vedere insieme l’acqua, il pilastro e il tetto.",
-      "translation": "Từ đây ta nhìn được cả mặt nước, cây cột và mái."
+      "translation": "Từ đây ta nhìn được cả mặt nước, cây cột và mái.",
+      "spoken": [
+        "Le fotografie esposte al Museo di Belle Arti documentano la distruzione della pagoda nel 1954 e la ricostruzione nel 1955 sotto la direzione dell’architetto Nguyễn Bá Lăng. Possiamo confrontare ciò che mostrano le fotografie con una ricostruzione virtuale che propone un’immagine della pagoda in epoca Lý. Ritroviamoci nello spazio libero lungo l’uscita, lasciando sgombra la scala."
+      ]
     }
   ],
   "tran-quoc": [
@@ -788,7 +893,10 @@
       ],
       "place": "Đường Thanh Niên · nhìn ra Hồ Tây",
       "lead": "Prima di entrare, osserviamo l’isola dalla strada.",
-      "translation": "Trước khi vào, ta hãy nhìn đảo từ phía đường."
+      "translation": "Trước khi vào, ta hãy nhìn đảo từ phía đường.",
+      "spoken": [
+        "Prima di avvicinarci alla porta, da via Thanh Niên guardate il Lago dell’Ovest e il riflesso della torre sull’acqua. La pagoda risale al VI secolo, al tempo di Lý Nam Đế. Il primo nome era Khai Quốc, «fondare il Paese». Poi fu chiamata An Quốc e, sotto Lê Hy Tông, Trấn Quốc, «proteggere il Paese». Il VI secolo indica le origini della pagoda. Molti edifici che vediamo sono di epoche successive."
+      ]
     },
     {
       "title": "Qua tam quan trên đảo Kim Ngư",
@@ -810,7 +918,10 @@
       ],
       "place": "Đảo Kim Ngư · tam quan",
       "lead": "Alla porta, guardiamo come il lago circonda la pagoda.",
-      "translation": "Đến cổng, hãy nhìn cách hồ bao quanh chùa."
+      "translation": "Đến cổng, hãy nhìn cách hồ bao quanh chùa.",
+      "spoken": [
+        "Siamo davanti al tam quan, la porta a tre ingressi sull’isolotto di Kim Ngư, nel Lago dell’Ovest. Immaginiamo ora la prima sede della pagoda a Yên Hoa, sulla riva del Fiume Rosso. Secondo l’Agenzia di stampa vietnamita, l’erosione della riva portò al trasferimento qui nel 1615. Kim Ngư significa «pesce d’oro». Questo luogo è legato anche al palazzo Thúy Hoa dei Lý e al palazzo Hàn Nguyên dei Trần."
+      ]
     },
     {
       "title": "Ba nếp nhà và vườn tháp",
@@ -837,11 +948,15 @@
           "Prima di soffermarci sulla torre, guardiamo ancora un momento verso l’ingresso. Avete incontrato la parola tam quan? Viene usata per una porta con tre passaggi. Quando si visita un complesso antico è facile concentrare tutta l’attenzione sulla sala principale. Eppure anche un ingresso o un corridoio laterale possono avere una data da raccontare.",
           "Nel mese di agosto del 2009 cominciò una campagna di lavori a Trấn Quốc. Fra gli interventi descritti dall’Agenzia di stampa vietnamita troviamo la costruzione della porta a tre passaggi e l’ampliamento dei corridoi sui due lati. Le persone che entrano oggi nel complesso e si spostano fra le sale seguono dunque anche una storia molto recente.",
           "I lavori furono ricordati fra le iniziative dedicate al millenario di Thăng Long, l’antico nome della capitale. Abbiamo incontrato un altro numero che può trarre in inganno chi visita per la prima volta Hanoi. A che cosa si riferiscono i mille anni? Alla storia della capitale celebrata in quell’occasione. Per ritrovare le origini della comunità religiosa dobbiamo risalire ancora più indietro nel tempo. Per conoscere l’età di una singola torre del giardino, invece, può essere necessario avvicinarsi molto di più ai nostri giorni. Ed è proprio quello che faremo adesso."
-        ]
+        ],
+        "spoken": "Durante i lavori iniziati nell’agosto del 2009 furono costruiti il portale a tre ingressi e i prolungamenti dei corridoi laterali. Una targa ricorda che l’intervento faceva parte delle celebrazioni per i mille anni di Thăng Long, l’odierna Hanoi."
       },
       "place": "Sân chùa · ba nếp nhà",
       "lead": "Dal cortile seguiamo l’asse delle tre sale.",
-      "translation": "Từ sân, ta nhìn theo trục ba tòa nhà."
+      "translation": "Từ sân, ta nhìn theo trục ba tòa nhà.",
+      "spoken": [
+        "La sala anteriore, quella dell’incenso e il santuario principale sono collegati e formano in pianta il carattere Công, simile a una I maiuscola. Ci sono anche la sala dei patriarchi, quella delle stele e un giardino con numerose torri del XVIII secolo. Durante il restauro iniziato nel 2009 furono aggiunte altre due torri. Ecco come edifici di epoche diverse convivono nello stesso spazio."
+      ]
     },
     {
       "title": "Bảo tháp và 66 pho tượng",
@@ -864,7 +979,10 @@
       ],
       "place": "Vườn tháp · bảo tháp 11 tầng",
       "lead": "Fra le torri cercate quella con il loto in cima.",
-      "translation": "Trong vườn tháp, hãy tìm tháp có đài sen trên đỉnh."
+      "translation": "Trong vườn tháp, hãy tìm tháp có đài sen trên đỉnh.",
+      "spoken": [
+        "Secondo l’Agenzia di stampa vietnamita, la torre a 11 piani fu costruita nel 1998 ed è alta circa 15 metri. Ospita 66 statue del Buddha Amitābha. Sulla sommità vedete un loto di pietra. Ricordate la Pagoda a un solo pilastro? Là il loto suggeriva la forma dell’intero padiglione, qui lo ritroviamo in cima alla torre."
+      ]
     },
     {
       "title": "Cây bồ đề và một món quà ngoại giao",
@@ -885,7 +1003,10 @@
       ],
       "place": "Cây bồ đề · ra lại cổng",
       "lead": "Prima di uscire, fermiamoci vicino all’albero della Bodhi.",
-      "translation": "Trước khi ra, ta dừng gần cây bồ đề."
+      "translation": "Trước khi ra, ta dừng gần cây bồ đề.",
+      "spoken": [
+        "Nel 1959 il presidente indiano Rajendra Prasad donò al presidente Hồ Chí Minh questo albero della Bodhi, originario di Bodh Gaya. Secondo la tradizione buddista è lì che il Buddha raggiunse l’illuminazione. Abbassiamo la voce e lasciamo libero il passaggio a chi viene a pregare. A seconda dell’accesso possiamo vedere prima l’albero o la torre. Per uscire seguiamo il percorso aperto e ritroviamoci nello spazio libero fuori dalla porta."
+      ]
     }
   ],
   "hang-bac": [
@@ -909,7 +1030,10 @@
       ],
       "place": "Phía Hàng Mắm · biển phố Hàng Bạc",
       "lead": "Cominciamo dalla targa con il nome della via.",
-      "translation": "Hãy bắt đầu từ tấm biển tên phố."
+      "translation": "Hãy bắt đầu từ tấm biển tên phố.",
+      "spoken": [
+        "Nel Quartiere Antico di Hanoi molte vie portano il nome di un prodotto o di un mestiere. Hàng Bạc ricorda l’argento, Hàng Đồng gli oggetti di rame e Lò Rèn il lavoro del fabbro. Il nostro percorso parte dal lato di Hàng Mắm, passa per la casa comune Kim Ngân al numero 42 e prosegue verso l’incrocio fra Hàng Ngang e Hàng Đào. Se percorriamo la via in senso inverso, cambieremo anche il punto di ritrovo. Oggi i negozi possono vendere prodotti diversi da quelli che hanno dato il nome alla via."
+      ]
     },
     {
       "title": "Đúc bạc, làm trang sức và đổi tiền",
@@ -929,7 +1053,10 @@
       ],
       "place": "Tủ hàng · ba nghề xưa",
       "lead": "Davanti alla vetrina pensiamo a tre usi dell’argento.",
-      "translation": "Trước tủ hàng, hãy nghĩ tới ba công dụng của bạc."
+      "translation": "Trước tủ hàng, hãy nghĩ tới ba công dụng của bạc.",
+      "spoken": [
+        "In questa via si fondeva l’argento, si producevano gioielli e si cambiava denaro. In epoca coloniale il nome francese della strada ricordava i cambiavalute. Immaginate tre clienti di allora. Uno cerca un lingotto, un altro un gioiello e il terzo vuole cambiare moneta. Parliamo della storia della via. Per i servizi di cambio disponibili oggi occorrono informazioni aggiornate."
+      ]
     },
     {
       "title": "Từ làng nghề vào kinh thành",
@@ -950,7 +1077,10 @@
       ],
       "place": "Mặt tiền phố nghề · quê người thợ",
       "lead": "Restiamo in questa via e seguiamo la storia degli artigiani.",
-      "translation": "Ta vẫn ở phố này và cùng tìm hiểu chuyện những người thợ."
+      "translation": "Ta vẫn ở phố này và cùng tìm hiểu chuyện những người thợ.",
+      "spoken": [
+        "Secondo la tradizione locale, Lưu Xuân Tín portò nella capitale gli artigiani di Châu Khê per lavorare alla fusione dell’argento. Anche gli artigiani di Đồng Xâm e Định Công sono legati a questa via. Alcuni gruppi erano particolarmente abili nel cesellare grandi oggetti d’argento, altri nel creare piccoli gioielli. Erano specializzazioni tradizionali e gli artigiani potevano padroneggiare più tecniche."
+      ]
     },
     {
       "title": "Từ tiếng búa đến đình Kim Ngân",
@@ -978,11 +1108,15 @@
           "Che cosa si decide di conservare quando lo spazio in casa è poco e la famiglia cresce? Nella sua testimonianza c’è un particolare che mi è rimasto impresso. Per quanto fosse difficile trovare spazio, la famiglia aveva voluto mantenere l’ambiente dedicato al culto degli antenati, conservando anche le decorazioni di un tempo. Era una scelta che riguardava il modo di abitare la casa e insieme il rapporto con le persone che l’avevano abitata prima.",
           "Poco fa abbiamo parlato di un luogo collettivo, la casa comune di Kim Ngân, e della memoria condivisa dalle famiglie del mestiere. Il racconto della signora Khuê ci apre invece per un momento la porta di una casa privata. Per rispetto di chi abita qui rimaniamo sullo spazio pubblico. La sua testimonianza ci permette già di immaginare una parte della vita del quartiere che una fotografia delle vetrine difficilmente riuscirebbe a mostrare.",
           "Se tornate in questa via quando si accendono le luci, cercate fra le gioiellerie anche le insegne dei negozi di abbigliamento, dei rivenditori di quadri e dei servizi per i viaggiatori. È la stessa strada in cui diverse generazioni hanno cercato di fare spazio ai propri ricordi."
-        ]
+        ],
+        "spoken": "Hoàng Thị Khuê racconta che la sua famiglia vive da generazioni in questo quartiere. Pur avendo poco spazio, ha conservato il luogo di culto degli antenati e l’arredamento tradizionale. In casa si onorano gli antenati della famiglia. Nella casa comune si riunisce la comunità degli artigiani."
       },
       "place": "Số 42 Hàng Bạc · đình Kim Ngân",
       "lead": "Al numero quarantadue cerchiamo la casa comune di Kim Ngân.",
-      "translation": "Ở số 42, hãy tìm đình Kim Ngân."
+      "translation": "Ở số 42, hãy tìm đình Kim Ngân.",
+      "spoken": [
+        "Al numero 42 di via Hàng Bạc cercate l’insegna della casa comune Kim Ngân. Se è chiusa possiamo parlarne da fuori, lasciando libero l’ingresso. Qui la comunità degli orafi ricorda i maestri che fondarono il mestiere. Pensate alla differenza tra cesellare un motivo, tirare un filo d’argento e lucidare un oggetto. Lungo la via ci sono case con tetti di tegole, case strette e profonde e facciate di stile occidentale. Quali riconoscete da qui?"
+      ]
     },
     {
       "title": "Hỏi người thợ và giữ đoàn khi đi bộ",
@@ -1005,7 +1139,10 @@
       ],
       "place": "Hướng Hàng Ngang – Hàng Đào · điểm hẹn",
       "lead": "Prima di separarci, scegliamo un punto d’incontro ben visibile.",
-      "translation": "Trước khi tách nhóm, ta chọn điểm hẹn dễ thấy."
+      "translation": "Trước khi tách nhóm, ta chọn điểm hẹn dễ thấy.",
+      "spoken": [
+        "Verso Hàng Ngang e Hàng Đào scegliamo un’insegna ben leggibile prima dell’incrocio per ritrovarci. L’artigiano Nguyễn Chí Thành ha raccontato come la sua famiglia abbia conservato il lavoro manuale anche con la diffusione delle macchine. Un oggetto esposto qui può essere stato prodotto altrove. Chiediamo il permesso prima di fotografare e informiamoci su quali fasi si svolgono in bottega. Prima di ripartire ritroviamoci all’insegna concordata e controlliamo che ci siano tutti."
+      ]
     }
   ],
   "hoan-kiem": [
@@ -1029,7 +1166,10 @@
       ],
       "place": "Bờ đông · nhìn màu nước",
       "lead": "Guardiamo l’acqua prima di parlare del nome del lago.",
-      "translation": "Ta nhìn màu nước trước khi nói về tên hồ."
+      "translation": "Ta nhìn màu nước trước khi nói về tên hồ.",
+      "spoken": [
+        "Cominciamo dalla riva orientale. Confrontate il colore dell’acqua sotto gli alberi con quello del punto in cui si riflette il cielo. L’antico nome Lục Thủy significa «acqua verde». Hoàn Kiếm significa «restituire la spada». A Hanoi sentirete chiamare lo stesso lago anche Hồ Gươm. E se oggi l’acqua non sembra verde? Il nome ci viene dal passato. Le ombre, le nuvole e la luce cambiano il colore che vediamo in questo momento."
+      ]
     },
     {
       "title": "Lê Lợi và lời hẹn trả gươm",
@@ -1050,7 +1190,10 @@
       ],
       "place": "Mặt hồ · chuyện Lê Lợi",
       "lead": "Immaginate una barca che si allontana dalla riva.",
-      "translation": "Hãy hình dung chiếc thuyền đang rời xa bờ."
+      "translation": "Hãy hình dung chiếc thuyền đang rời xa bờ.",
+      "spoken": [
+        "Lê Lợi è un personaggio storico. Una volta salito al trono fu conosciuto come Lê Thái Tổ. Secondo la leggenda, dopo la vittoria sui Ming, il sovrano uscì in barca sul lago e restituì la spada alla Tartaruga d’Oro. Personalmente vedo in quel gesto un desiderio di pace. È il mio modo di leggere la storia."
+      ]
     },
     {
       "title": "Tháp Rùa và hai hướng nhìn",
@@ -1070,7 +1213,10 @@
       ],
       "place": "Tháp Rùa · phân biệt đảo Ngọc",
       "lead": "Seguite il ponte rosso con gli occhi. Dove finisce?",
-      "translation": "Hãy nhìn theo cây cầu đỏ. Cầu dẫn tới đâu?"
+      "translation": "Hãy nhìn theo cây cầu đỏ. Cầu dẫn tới đâu?",
+      "spoken": [
+        "Dalla riva orientale possiamo vedere la Torre della Tartaruga, chiamata anche torre Quy Sơn, su un piccolo isolotto in mezzo al lago. Il ponte Thê Húc collega la riva a un’altra isola, l’isola di Ngọc, dove sorge il tempio Ngọc Sơn. Usiamo la torre e il ponte per orientarci. Se gli alberi coprono la torre, spostiamoci lungo la riva fino a un punto più aperto."
+      ]
     },
     {
       "title": "Tháp Hòa Phong và dấu tích chùa Báo Ân",
@@ -1098,13 +1244,18 @@
           "Nelle carte di quegli anni incontriamo due nomi che cambiano il modo di immaginare la riva. Il primo è quello della centrale elettrica di Bờ Hồ, legata ai lavori fra il 1899 e il 1902. Il secondo è quello della compagnia dei tram di Hanoi, che compare nel 1900. Pensate a che cosa poteva significare per una famiglia avere un nuovo mezzo per arrivare in centro o poter frequentare un luogo pubblico anche dopo il tramonto.",
           "La realizzazione delle nuove strade e del quartiere coloniale comportò anche la demolizione di alcune pagode. Le proteste per la perdita di edifici storici vennero dagli abitanti e perfino da alcuni funzionari francesi. Fra i documenti ricordati dagli archivisti ci sono due provvedimenti per la conservazione delle costruzioni storiche di Hanoi, uno del marzo del 1900 e l’altro dell’aprile del 1905.",
           "Trovo interessante che la data della compagnia dei tram e quella del primo di questi provvedimenti coincidano nello stesso anno. Quando pensiamo a una città che cambia, a volte immaginiamo che la domanda su che cosa conservare arrivi soltanto molto tempo dopo. Qui la troviamo già mentre si stanno costruendo le nuove strade. Se aveste potuto conservare una sola immagine della riva in quegli anni, che cosa avreste scelto?"
-        ]
+        ],
+        "spoken": "Dal 1897 si investì nella pavimentazione delle strade, nei marciapiedi, nelle fognature e nelle reti elettrica e idrica. Tra il 1899 e il 1902 sorse la centrale elettrica di Bờ Hồ. Nel 1900 nacque la compagnia tranviaria di Hanoi. Due decreti, del 1900 e del 1905, trattarono la conservazione degli edifici storici."
       },
       "place": "Trên bờ · Tháp Hòa Phong và chùa Báo Ân",
       "lead": "Ora distinguiamo la torre sulla riva da quella nell’acqua.",
       "translation": "Bây giờ ta phân biệt tháp trên bờ với tháp trên đảo nhỏ giữa hồ.",
       "more": [
         "Tư liệu của Trung tâm Lưu trữ quốc gia I cho thấy hồ từng mang dáng dấp ao hồ nông thôn. Từ năm 1884, chính quyền Pháp đặt hồ vào trung tâm quy hoạch, yêu cầu chừa dải ven hồ rộng ít nhất 20 m. Phân biệt quy định khi đó với bề rộng đường hiện nay. Ảnh xưa còn lưu chùa Báo Ân và đường tàu điện."
+      ],
+      "spoken": [
+        "Se il percorso passa vicino alla torre Hòa Phong, fermiamoci sulla passeggiata. Un tempo la torre si trovava davanti all’ingresso della pagoda Báo Ân. Anche se da qui non si vede bene, ricordate la sua posizione. Hòa Phong è sulla riva, la Torre della Tartaruga è in mezzo al lago e il ponte Thê Húc conduce all’isola di Ngọc.",
+        "I documenti del Centro nazionale degli archivi numero uno del Vietnam mostrano che un tempo il lago somigliava a uno specchio d’acqua di campagna. Dal 1884 l’amministrazione francese lo mise al centro del piano urbanistico, imponendo di lasciare libera lungo la riva una fascia di almeno 20 metri. Era una norma dell’epoca. Oggi la larghezza della strada può essere diversa. Nelle vecchie fotografie si vedono anche la pagoda Báo Ân e i binari del tram."
       ]
     },
     {
@@ -1126,7 +1277,10 @@
       ],
       "place": "Đường dạo · hẹn trước lối vào đền",
       "lead": "Ritroviamoci sulla riva, prima dell’ingresso del tempio.",
-      "translation": "Ta gặp lại nhau trên bờ, trước lối vào đền."
+      "translation": "Ta gặp lại nhau trên bờ, trước lối vào đền.",
+      "spoken": [
+        "L’area pedonale del lago Hồ Gươm entrò in funzione il primo settembre 2016 e comprendeva 16 strade intorno al lago e nelle vicinanze. Si possono incontrare giochi tradizionali e spettacoli di strada. Prima di fissare l’appuntamento controlliamo i percorsi, il programma e gli orari di oggi. Per iniziare la visita al tempio Ngọc Sơn ritroviamoci sulla riva, davanti alla prima porta, il Nghi môn."
+      ]
     }
   ],
   "ngoc-son": [
@@ -1154,6 +1308,10 @@
       "translation": "Trước khi tìm cây cầu, hãy nhìn các chữ ở lối vào.",
       "more": [
         "Đợt tu bổ năm 1865 gắn với danh sĩ Nguyễn Văn Siêu. Tháp Bút bằng đá có năm tầng, trên núi Độc Tôn, đỉnh tạo hình ngọn bút. Ba chữ Hán đọc theo âm Hán Việt là Tả Thanh Thiên, nghĩa là viết lên trời xanh. Dẫn khách nhìn từ chân lên ngọn rồi mới giải thích."
+      ],
+      "spoken": [
+        "Restiamo sulla riva, davanti alla prima porta, il Nghi môn. Cercate i due caratteri Phúc e Lộc. Sono un augurio di felicità e prosperità. Ora guardate il piccolo rilievo di Độc Tôn e seguite con gli occhi la Torre del Pennello dal basso verso l’alto. Attraverseremo il ponte fra poco.",
+        "Il restauro del 1865 è legato al letterato Nguyễn Văn Siêu. Sul rilievo di Độc Tôn sorge la Torre del Pennello, una torre di pietra a cinque piani. Guardate dalla base fino alla cima, che ha la forma della punta di un pennello. I tre caratteri cinesi si leggono in sino-vietnamita Tả Thanh Thiên, «scrivere sul cielo azzurro»."
       ]
     },
     {
@@ -1177,7 +1335,10 @@
       ],
       "place": "Long Môn – Hổ Bảng · Đài Nghiên",
       "lead": "Oltre il drago e la tigre, cercate la pietra da inchiostro.",
-      "translation": "Qua hình rồng và hổ, hãy tìm nghiên mực."
+      "translation": "Qua hình rồng và hổ, hãy tìm nghiên mực.",
+      "spoken": [
+        "Dopo la Torre del Pennello, cercate il drago e la tigre a Long Môn e Hổ Bảng. Richiamano la speranza di superare gli esami e di vedere il proprio nome fra i promossi. Poco oltre troviamo Đài Nghiên, legato al restauro del 1865. Il nghiên è la pietra su cui si strofina il bastoncino d’inchiostro. Qui ha la forma di una pesca ed è sorretta da tre rospi di pietra. L’iscrizione ricorda il ruolo della letteratura e della bellezza nell’educazione. I tre animali sono rospi. La tartaruga appartiene al racconto del lago."
+      ]
     },
     {
       "title": "Qua cầu đón nắng, đến cổng đón trăng",
@@ -1198,7 +1359,10 @@
       ],
       "place": "Cầu Thê Húc · cổng Đắc Nguyệt",
       "lead": "Attraversiamo il ponte e riuniamoci oltre la porta.",
-      "translation": "Ta đi qua cầu rồi tập trung phía sau cổng."
+      "translation": "Ta đi qua cầu rồi tập trung phía sau cổng.",
+      "spoken": [
+        "Il ponte Thê Húc è di legno, dipinto di rosso, con un profilo curvo e 15 campate. Fu costruito durante il restauro del 1865 ed è stato riparato più volte. Il suo nome richiama la luce del primo mattino. Dopo il ponte c’è la porta Đắc Nguyệt, il cui nome evoca l’accoglienza della luna. Attraversiamo senza fermarci a metà del ponte e ritroviamoci oltre la porta."
+      ]
     },
     {
       "title": "Hai nhân vật trong đền Ngọc Sơn",
@@ -1228,11 +1392,15 @@
           "Nel caso del tempio di Ngọc Sơn, una delle due linee orizzontali corrisponde alla parte anteriore, la sala in cui si svolgono le cerimonie. L’altra rappresenta il santuario nella parte posteriore. La linea che le unisce ci aiuta a ricordare come sono collegate. È uno schema per orientarsi nella disposizione degli ambienti. Da qui, restando fuori dal passaggio di chi si reca a pregare, possiamo già intuire una parte della profondità del complesso.",
           "Chi ha visitato con me la pagoda Trấn Quốc sul Lago dell’Ovest forse ricorderà una forma simile. In quel caso avevamo dato un nome a tre ambienti, compresa la sala dell’incenso che faceva da collegamento. È un confronto interessante fra due luoghi di culto situati su due laghi della stessa città. Possiamo riconoscere una parentela nel modo di organizzare lo spazio, mentre cambiano le figure che incontriamo nei rispettivi santuari.",
           "All’ingresso abbiamo visto tre caratteri scritti in verticale sulla torre. Qui un altro carattere ci ha permesso di immaginare una pianta vista dall’alto. In pochi passi la scrittura è passata dalla facciata di una costruzione al disegno di un intero edificio."
-        ]
+        ],
+        "spoken": "Secondo il portale turistico di Hanoi, la pianta del tempio ricorda il carattere Công, simile a una I maiuscola. La sala delle offerte è davanti, il santuario interno dietro e una struttura centrale li collega. Ricordate una disposizione simile a Trấn Quốc? Lì abbiamo visitato una pagoda buddista. Qui incontriamo anche Văn Xương e Trần Hưng Đạo."
       },
       "place": "Sân đền · đình Trấn Ba · khu thờ",
       "lead": "Fermiamoci in cortile prima di entrare nel luogo di culto.",
-      "translation": "Ta dừng ở sân trước khi vào nơi thờ tự."
+      "translation": "Ta dừng ở sân trước khi vào nơi thờ tự.",
+      "spoken": [
+        "Riuniamoci nel cortile. Prima di parlare degli altari, guardate il padiglione Trấn Ba verso il lago. Ngọc Sơn significa «montagna di giada» e il nome Trấn Ba evoca l’idea di fermare le onde. Văn Xương Đế Quân è associato alla letteratura e agli esami. Trần Quốc Tuấn, onorato col titolo di Hưng Đạo Đại Vương, è un personaggio storico della dinastia Trần, legato alla vittoria di Bạch Đằng del 1288. Il re che restituisce la spada nella leggenda del lago è invece Lê Lợi."
+      ]
     },
     {
       "title": "Từ tiêu bản rùa đến lời kết tour",
@@ -1253,7 +1421,10 @@
       ],
       "place": "Khu trưng bày rùa · hẹn đoàn và kết tour",
       "lead": "All’uscita controlliamo di essere tutti insieme.",
-      "translation": "Tới lối ra, ta kiểm lại xem cả đoàn đã đông đủ chưa."
+      "translation": "Tới lối ra, ta kiểm lại xem cả đoàn đã đông đủ chưa.",
+      "spoken": [
+        "Se la sala espositiva è aperta, possiamo vedere gli esemplari conservati delle tartarughe del lago Hồ Gươm. Ci testimoniano la presenza di animali che vivevano davvero nel lago. La Tartaruga d’Oro che ricevette la spada appartiene alla leggenda. Se la sala è chiusa concludiamo qui nel cortile. Portiamo con noi tre immagini, gli studi al Văn Miếu, il pennello e la pietra da inchiostro a Ngọc Sơn. Prima di salutarci controlliamo che ci siano tutti e confermiamo il luogo e l’ora del prossimo appuntamento."
+      ]
     }
   ]
 };

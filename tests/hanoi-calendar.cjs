@@ -203,6 +203,8 @@ async function run(){
           await advance('y-'+(k+1));
           assert.equal(await study.locator('.hn-fact').innerText(),parts[k].vi);
           assert.deepEqual(await study.locator('.hn-context').allTextContents(),parts[k].more||[]);
+          assert.deepEqual(await study.locator('.hn-pair .hn-spoken[lang=it]').allTextContents(),parts[k].spoken);
+          assert.equal(await study.locator('.hn-cite:visible').count(),0);
           assert.equal(await study.locator('.hn-direction blockquote').innerText(),parts[k].lead);
           assert.equal(await study.locator('.hn-direction p').innerText(),parts[k].translation);
           assert.equal(await study.locator('.hn-route a[aria-current]').textContent(),parts[k].place);
@@ -240,6 +242,7 @@ async function run(){
         assert.deepEqual(await study.locator('.hn-full .hn-para p').allTextContents(),parts.flatMap(p=>p.paras));
         await study.locator('.hn-bonus>summary').click();
         assert.equal(await study.locator('.hn-bonus-fact').innerText(),parts.find(p=>p.extra).extra.vi);
+        assert.equal(await study.locator('.hn-bonus[open] .hn-spoken').innerText(),parts.find(p=>p.extra).extra.spoken);
         assert.deepEqual(await study.locator('.hn-bonus[open] .hn-bonus-para p').allTextContents(),parts.find(p=>p.extra).extra.paras);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow reading '+s.id);
         await jump('nho-5');await advance('dap');

@@ -53,3 +53,18 @@ node tests/audit.mjs T5
 Mỗi địa điểm có ID riêng. Viết năm đoạn theo thứ tự người dẫn thật có thể kể. Trong mỗi đoạn, chuẩn bị một lời dẫn tiếng Ý, một việc cụ thể để người học tự triển khai, một câu khách hỏi và một gợi ý trả lời. Mỗi đoạn dành ba phút cho người học nói. Đặt nguồn và gợi nhớ tiếng Việt trong `HanoiTalkSources`. Lượt tập đi từ 3 lên 9 rồi 15 phút tại cùng một điểm. Ghi thời gian tự luyện riêng ở `longStops`; điểm AI chỉ phản ánh trích đoạn đã nộp.
 
 Khi dùng ở website khác, sao chép **mẫu + bộ kiểm tra + quy trình duyệt** trước. Chép từng phần giao diện hoặc lưu tiến độ khi đã xác định đường dẫn, khóa lưu trữ và cách phát hành của website đích.
+
+## Học song ngữ, sân bay và đọc lại
+
+Xem [quy tắc sửa](../docs/QUY-TAC-SUA-APP.md) trước khi cập nhật. Dùng môi trường kiểm thử đã cài ở trên. Chạy `python3 -m http.server 8000 --bind 127.0.0.1` tại gốc repo trong cửa sổ riêng. Các bài sau bổ sung cho ba vòng kiểm tra.
+
+```sh
+node --test tests/studio.test.cjs
+node tests/hanoi-calendar.cjs http://127.0.0.1:8000/
+node tests/hanoi-transfer.cjs http://127.0.0.1:8000/
+node tests/hanoi-reread.cjs http://127.0.0.1:8000/
+node tests/gemini-device.cjs http://127.0.0.1:8000/
+node tests/pages-smoke.cjs http://127.0.0.1:8000/
+```
+
+Sau khi Pages triển khai, chạy lại ba bài `hanoi-*` và `pages-smoke.cjs` với URL công khai có tham số phiên bản mới. Bài kiểm tra giọng đọc bắt văn bản chuyển tới bộ đọc, không đánh giá âm thanh thiết bị. Khi cập nhật nội dung, đọc soát bản Việt và Ý cạnh nhau, kể cả các đoạn bổ sung. Khi bổ sung tập lệnh, đồng bộ thứ tự nạp trong `index.html`, `sw.js` và bộ dựng trang thử ở `tests/ai-grader.test.cjs`.

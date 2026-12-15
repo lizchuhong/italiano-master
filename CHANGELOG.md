@@ -1,5 +1,14 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-15 · Học song ngữ và nhắc đọc lại · v74
+
+Bản v73 có ba đoạn tiếng Việt ở lối vào Văn Miếu nhưng chỉ kèm một câu dẫn ngắn. Bài đón đoàn ở cuối thư viện khó tìm, các nguồn làm gián đoạn việc học và chưa có danh sách nhắc đọc. Người học yêu cầu lưu cả cách sửa và lịch sử để có thể tiếp tục từ Git.
+
+- Ghép 61 đoạn kiến thức và 10 đoạn kể thêm với lời tiếng Ý. Đặt nguồn trong mục đóng ở cuối phần học. [Xem bài Văn Miếu](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/14/y-1).
+- Đưa [Đón khách sân bay](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/don-khach/san-bay) và [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/doc-lai) lên đầu trang. Dùng lại 50 chặng và 8 tình huống cho phần tự đọc. Có nghe từng câu, che mẫu, đánh dấu cần ôn và lịch nhắc 1, 3, 7 ngày.
+- Khi thử bản mới, hai lối tắt đẩy thẻ bài của khóa cũ xuống dưới và lượt xem sân bay ghi sang vùng dữ liệu chung. Đã đưa lối vào của khóa cũ sang Ôn tập và Thêm, giữ lượt xem sân bay trong dữ liệu đón đoàn.
+- Cập nhật [hướng dẫn cho người sửa](AGENTS.md), [quy tắc](docs/QUY-TAC-SUA-APP.md), [bàn giao](docs/BAN-GIAO.md) và [kiểm thử đọc lại](tests/hanoi-reread.cjs). Tăng bộ nhớ đệm lên v74. Các bài kiểm thử dùng dữ liệu giả và kiểm tra văn bản gửi tới bộ đọc.
+
 ## 2026-12-15 · Thuyết minh theo lối tham quan · v73
 
 Bài Văn Miếu bỏ qua bia Hạ Mã và cổng chính, dù bài nói vẫn đủ số từ. Người học yêu cầu kiểm tra thứ tự dẫn đoàn ở cả mười điểm, sửa nội dung và kiểm thử trước khi phát hành.

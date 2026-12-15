@@ -37,7 +37,8 @@
       const lesson=el('div'), fact=el('p',c.fact), model=italian('blockquote',c.italian);
       const refs=el('p');refs.className='history-sources';
       c.sources.forEach(([label,url],n)=>{const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(n)refs.append(' · ');refs.append(a);});
-      lesson.append(fact,model,el('p',c.gloss),refs);
+      const sources=details('Tài liệu tham khảo');sources.className='hn-refs';sources.append(refs);
+      lesson.append(fact,model,el('p',c.gloss),sources);
       const recall=el('div');recall.hidden=true;
       const answer=el('p',c.answer);answer.hidden=true;
       const reveal=action('Xem đáp án',()=>{answer.hidden=false;reveal.hidden=true;});

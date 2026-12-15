@@ -186,3 +186,40 @@ body[data-academy] .hn-transfer .hn-mini button[lang=it] {width:100%;text-align:
 .hn-day .hn-direction blockquote,.hn-day .hn-direction p {margin:6px 0}
 .hn-day .hn-direction p {color:#4e5549;font-size:.95rem}
 .hn-day .hn-context {margin:12px 0;line-height:1.65}
+
+/* Quick access and paired Vietnamese/Italian readings */
+.hn-quick {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;line-height:1.32}
+.hn-banner:has(+.hn-quick) {margin-bottom:8px!important}
+body[data-academy] .hn-quick a {display:flex;justify-content:center;align-items:center;min-height:46px;padding:9px 8px;margin:0;border:1px solid #c2d8c9;border-radius:11px;background:#e7f1e9;color:#184934;text-decoration:none;font-size:.93rem;font-weight:700;text-align:center}
+body[data-academy] .hn-quick a:hover {background:#cfe4d4}
+body[data-academy] .hn-quick a.hn-review-link {background:white}
+body[data-academy] .hn-quick a.hn-review-link:hover {background:#f5f9f3}
+.hn-day .hn-content .hn-pair {padding:14px 0 16px;border-top:1px solid #dbe5db;scroll-margin-top:14px}
+.hn-day .hn-content .hn-pair-label {display:block;margin:0 0 7px;color:#516658;font-weight:700;font-size:.82rem;letter-spacing:.025em}
+.hn-day .hn-content .hn-pair>p {margin:0 0 14px;line-height:1.64}
+.hn-day .hn-content .hn-pair>.hn-spoken {font-size:1.06rem;line-height:1.62;background:#f1f6ee;border-radius:10px;padding:12px 15px;margin-bottom:8px;color:#193e31}
+.hn-day .hn-pair [hidden] {display:none!important}
+.hn-pair-controls,.hn-review-footer {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body[data-academy] .hn-day .hn-pair-controls button.secondary {margin:0;padding:8px 12px;font-size:.91rem;min-height:42px}
+body[data-academy] .hn-day .hn-pair-controls button:first-child {background:#19553f;color:white}
+body[data-academy] .hn-day .hn-pair-controls button:first-child:hover {background:#103a2b}
+body[data-academy] a.hn-drill-link {display:block;padding:12px 16px;margin-bottom:16px;border-radius:10px;background:#205840;color:white;text-decoration:none;text-align:center;font-weight:700}
+.hn-day .hn-review-footer {margin:20px 0 10px;justify-content:space-between}
+.hn-day .hn-review-footer a {padding:8px 0}
+.hn-review .hn-content {scroll-margin-top:15px}
+.hn-review .hn-learn select {width:100%;max-width:100%}
+.hn-day .hn-review-footer+small {display:block;color:#536454}
+body[data-academy] .hn-day.hn-review .hn-turn {display:flex;flex-flow:row wrap;justify-content:flex-start}
+body[data-academy] .hn-day.hn-review .hn-turn .hn-next {margin:0}
+body[data-academy] .hn-review .hn-turn .hn-retry {padding:8px 0;color:#705322;background:none;text-decoration:underline;font-size:.91rem;margin:2px 0;box-shadow:none;border:none}
+body[data-academy] .hanoi-course details.hn-refs {background:none;border:0;border-top:1px solid #e0e8de;padding:0;margin:18px 0 0;border-radius:0}
+body[data-academy] .hanoi-course .hn-refs>summary {font-size:.84rem;color:#53665c;font-weight:500;cursor:pointer;padding:10px 0}
+body[data-academy] .hanoi-course .hn-refs a {display:block;font-size:.9rem;line-height:1.42;margin:0;padding:8px 0}
+@media(max-width:480px){
+  body[data-academy] .hn-day .hn-pair-controls button.secondary {font-size:.88rem;padding:8px 9px}
+  body[data-academy] .hn-quick a {font-size:.87rem;padding:9px 5px}
+}
+.hn-day .hn-instruction {display:block;margin:0 0 12px;color:#455f50;line-height:1.5;font-size:.91rem}
+.hn-day .hn-content .hn-echo {background:#fff5dc}
+.hn-day .hn-content .hn-echo summary {color:#694818}
+.hn-day .hn-content .hn-echo p {font-size:1.12rem;line-height:1.5;margin:8px 0}

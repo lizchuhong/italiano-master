@@ -89,7 +89,9 @@
     title.textContent=lesson(start).title+(resume&&data.calendar[saved]?.stepLabel?' · '+data.calendar[saved].stepLabel:'');
     cta.textContent=resume?'Học tiếp →':next?'Buổi tiếp theo →':start===13?'Bắt đầu từ đây →':'Mở buổi học →';
     a.append(label,title,cta);
-    return a;
+    const fragment=document.createDocumentFragment();
+    fragment.append(a,window.HanoiReread.shortcuts(data));
+    return fragment;
   }
   const airport = [
     ['Siamo appena usciti. È Lei la nostra guida?', 'Chào khách rồi xác nhận trưởng đoàn trước khi di chuyển.',
@@ -184,10 +186,6 @@
     }
     if(guided)tasks.prepend(el('h2','Tự kiểm tra cuối buổi'));
     page.append(tasks);
-    if(day===28||day===29){
-      headline.after(link(day===28?'Luyện từ sân bay về khách sạn →':'Ôn nhanh ba lượt đón đoàn →',
-        base+'/don-khach'+(day===29?'/thuc-hanh':''),'hn-transfer-link'));
-    }
     if(!arg)all.open=true;
     const shortcuts=el('div',null,'hn-shortcuts');
     function jump(label,selector){
@@ -242,11 +240,12 @@
         const story=detail(g.titles[i]);story.className='hn-story';
         story.append(el('p',vi));audio(story,text);
         const cite=link(sourceLabel+' ↗',source,'hn-cite');cite.target='_blank';cite.rel='noopener noreferrer';
-        story.append(cite);box.append(story);
+        const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';refs.append(cite);
+        story.append(refs);box.append(story);
       });
       if(!compact)box.append(el('p',w.speak,'hn-tip'));
       else {
-        const facts=detail('Dữ kiện chính và nguồn');
+        const facts=detail('Dữ kiện chính và nguồn');facts.className='hn-refs';
         for(const key of s.sources){
           const [name,fact,url]=window.HanoiTalkSources[key];
           const ref=link(name+' ↗',url,'hn-cite');ref.target='_blank';ref.rel='noopener noreferrer';
@@ -356,6 +355,13 @@
       page,day,headline,tasks,next,item,path,overview:!arg,log:()=>log(day),finished:()=>finished(read(),day),
       practiced:()=>practiced(read(),day)
     });
+    const quick=window.HanoiReread.shortcuts(read());
+    if(day===29){
+      const transfer=quick.querySelector('.hn-transfer-link');
+      transfer.textContent='Tập đón khách · 3 lượt';
+      transfer.href=base+'/don-khach/thuc-hanh';
+    }
+    page.prepend(quick);
     page.addEventListener('tour-speaking-updated',update);update();
   }
   window.HanoiCalendar={render,banner,stopDay,path,today,title:d=>lesson(d).title};

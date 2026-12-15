@@ -101,11 +101,11 @@
       const card=el('div',null,'hn-anchor');speak(card,text);card.append(el('p',vi));node.append(card);
     }
     function citations(node,p){
-      const refs=detail('Nguồn đối chiếu · '+p.sources.length);
+      const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';
       for(const key of p.sources){
         const [name,fact,url]=window.HanoiWorkshopSources[key];
         const cite=link(name+' ↗',url,'hn-cite');cite.target='_blank';cite.rel='noopener noreferrer';
-        refs.append(cite,el('p',fact));
+        cite.title=fact;refs.append(cite);
       }
       node.append(refs);
     }
@@ -134,8 +134,13 @@
       speak(cue,p.lead);cue.append(el('p',p.translation));node.append(cue);
     }
     function knowledge(node,p){
-      node.append(el('p',p.vi,'hn-fact'));
-      for(const note of p.more||[])node.append(el('p',note,'hn-context'));
+      const rr=window.HanoiReread;
+      const notes=[p.vi,...p.more||[]];
+      notes.forEach((vi,j)=>{
+        const label=notes.length===1?'Tiếng Việt':'Đoạn '+(j+1)+'/'+notes.length+' · Tiếng Việt';
+        node.append(rr.pair(api,vi,p.spoken[j],label,j?'hn-context':'hn-fact'));
+      });
+      node.append(link('Luyện đọc lại chặng này →',rr.url(rr.chapter(stop.id,step.part)),'hn-drill-link'));
       direction(node,p);
       if(p.aside){
         const detour=detail(p.aside.label);
@@ -166,8 +171,11 @@
       forward('Hiểu ý đầu tiên');
     }
     function fact(){
+      const rr=window.HanoiReread;
+      rr.track(rr.chapter(stop.id,step.part),api);
       content.append(el('h2',(trial?'':'Ý '+(step.part+1)+'/5 · ')+part.title),el('p',part.place,'hn-place'));
       route();
+      content.append(el('small','Đọc phần Việt, bấm Nghe mẫu rồi che tiếng Ý để tự nói.','hn-instruction'));
       knowledge(content,part);
       content.append(el('h3','Nói từng cụm'),el('p','Đọc từ trên xuống. Ghép ba cụm lại rồi nghe cả câu để kiểm tra nhịp.'));
       const list=el('div',null,'hn-chunks');
@@ -184,7 +192,7 @@
       if(stop.id==='temple'&&step.part===0){
         content.append(el('p','Rendere omaggio a nghĩa là tỏ lòng tôn kính với ai. Thêm si để nói chung “người ta”. Ghép a với i maestri thành ai maestri.','hn-tip'));
       }
-      citations(content,part);
+      citations(box,part);
       forward(step.part<parts.length-1?'Học ý '+(step.part+2):trial?'Nghe và nói theo':'Buổi tối · Nghe từ ý 1');
     }
     function paragraph(node,text,bonus=false){
@@ -193,7 +201,7 @@
     }
     function extra(node,p){
       const card=detail('Kể thêm · '+p.extra.title);card.className='hn-bonus';
-      card.append(el('p',p.extra.vi,'hn-bonus-fact'));
+      card.append(window.HanoiReread.pair(api,p.extra.vi,p.extra.spoken,'Tiếng Việt','hn-bonus-fact'));
       for(const text of p.extra.paras)paragraph(card,text,true);
       citations(card,p);node.append(card);return card;
     }
@@ -245,6 +253,9 @@
         model(dates,'L’accademia fu fondata nel 1076.','Học viện được thành lập năm 1076 · millesettantasei.');
         content.append(dates);
       }
+      const rr=window.HanoiReread;
+      rr.track(rr.chapter(stop.id,step.part),api);
+      content.append(link('Đọc lại song ngữ →',rr.url(rr.chapter(stop.id,step.part)),'hn-drill-link'));
       const key=step.key,paragraphs=part.paras;
       let pos=log().paragraphs?.[key]||0;
       if(!Number.isInteger(pos)||!paragraphs[pos])pos=0;
@@ -382,6 +393,7 @@
     else if(step.key==='noi')rehearse();
     else if(step.key==='sua')repair();
     else wrap();
-    box.append(actions);
+    const refs=box.querySelector(':scope > .hn-refs');
+    box.insertBefore(actions,refs);
   };
 })();

@@ -5,3 +5,9 @@ Before changing the studio, read [the project handoff](docs/BAN-GIAO.md) and [re
 For course design, navigation changes and deployment checks, start with [the teaching and maintenance kit](teaching-kit/README.md). It maps the curriculum, router, learner storage, grader and service worker to their source files.
 
 For the accelerated Hanoi course, edit the lessons in `hanoi-lessons.js`, the per-stop 15-minute speaking blocks in `hanoi-talks.js`, and keep historical source links with the corresponding facts in `hanoi-history.js`. Run the content, learner-flow and regression checks in the kit. Use synthetic records when testing grading or migration. Keep personal recordings, reviews and API keys out of repository fixtures.
+
+## Hanoi maintenance and release history
+
+Read [the editing rules](docs/QUY-TAC-SUA-APP.md) before editing. Preserve paragraph-level Vietnamese and Italian pairs in walking order, keep references collapsed below the primary action, and check that learners can find airport pickup and read-aloud review from the first screen. Keep review intervals independent of course, speaking and grading progress.
+
+Every change should leave a trace for the next maintainer. Record the learner request, previous behavior, fix, regression coverage and known limits in [CHANGELOG.md](CHANGELOG.md) and [the handoff](docs/BAN-GIAO.md). Update the editing rules when behavior changes. Preserve previous release entries. Include the relevant tests and offline asset versions in Git. Run the calendar, pickup and read-aloud tests in [the teaching kit](teaching-kit/README.md) before release and verify the published build.

@@ -893,7 +893,7 @@
     },
     '#danh-muc': showHome,
     '#kiem-tra-hang-ngay': window.DailyReview.show,
-    '#on-tap': window.LearningPlus.srsView, '#tien-do': progressView,
+    '#on-tap': () => { window.LearningPlus.srsView(); root.prepend(window.HanoiCalendar.banner()); }, '#tien-do': progressView,
     '#so-tay': notes, '#ke-hoach': () => { plan(); root.prepend(window.HanoiCalendar.banner()); }, '#cap-do': window.LearningPlus.readiness,
     '#diem-den': window.LearningPlus.trips, '#tot-nghiep': window.LearningPlus.capstones,
     '#sao-luu': window.LearningPlus.backup, '#lich-on': reviews, '#so-loi': errors
@@ -1005,6 +1005,7 @@
     const menu = node('div', 'focus-sheet-links');
     for (const [name, href] of [
       ['Góc học tập', '#studio'], ['Sổ bài đã nộp', '#nhat-ky'], ['Luyện viết đoạn', '#luyen-viet'], ['Sổ luyện viết cá nhân', '#viet'],
+      ['Đón khách sân bay', '#tour-ha-noi-3012/don-khach'], ['Nhắc đọc lại', '#tour-ha-noi-3012/doc-lai'],
       ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
       ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],
       ['Sao lưu và khôi phục', '#sao-luu'], ['Kế hoạch và phương pháp', '#ke-hoach'],

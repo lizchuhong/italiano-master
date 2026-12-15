@@ -188,8 +188,7 @@
       for(const s of window.HanoiTalks){
         guides.append(link(s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
       }
-      const transferLink=link('Đón khách · Từ sân bay về khách sạn →',base+'/don-khach','hn-transfer-link');
-      home.append(header,window.HanoiCalendar.banner(),transferLink,guides,card,menu,links,schedule);
+      home.append(header,window.HanoiCalendar.banner(),guides,card,menu,links,schedule);
     }
     function listen(text,status){
       return button('Nghe tiếng Ý',()=>window.say(text,.85,()=>{
@@ -245,7 +244,7 @@
           const prompts=mode==='daily'?detail('Bài tập mở rộng và nguồn tham khảo'):area;
           area.append(outline);
           prompts.append(el('h4',stop.title),el('p','Tập một ý trong 3 phút. Khi đã quen, nối ba ý thành 9 phút. Lượt cuối tự dẫn cả năm ý từ đầu, đủ ít nhất 15 phút ở riêng điểm này.'));
-          const sources=detail('Gợi nhớ lịch sử và xem nguồn');
+          const sources=detail('Tài liệu tham khảo');sources.className='hn-refs';
           for(const key of stop.sources){
             const [name,fact,url]=window.HanoiTalkSources[key];
             const ref=link(name,url);ref.target='_blank';ref.rel='noopener noreferrer';
@@ -362,8 +361,8 @@
         const list=el('dl');item.phrases.forEach(([phrase,meaning])=>list.append(it('dt',phrase),el('dd',meaning)));body.append(list);
         const facts=window.HanoiHistory.filter(c=>c.stage===id);
         if(facts.length){
-          const box=detail('Dữ kiện và nguồn tại điểm này');
-          facts.forEach(c=>{box.append(el('h4',c.title),el('p',c.fact));c.sources.forEach(([name,url])=>{const a=link(name,url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);});});body.append(box);
+          const box=detail('Dữ kiện và nguồn tại điểm này');box.className='hn-refs';
+          facts.forEach(c=>{box.append(el('h4',c.title),el('p',c.fact),it('p',c.italian));c.sources.forEach(([name,url])=>{const a=link(name,url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);});});body.append(box);
         }
       }else if(step===1){
         body.append(el('h2','Nói theo từng ý'));
@@ -445,11 +444,13 @@
       const item=view==='hoc' && lessons.find(l=>l.id===arg);
       const step=/^[1-4]$/.test(index)?Number(index)-1:0;
       const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',calendar=view==='lich',transfer=view==='don-khach';
-      const atHome=!transfer&&!calendar&&!item&&!review&&!hist&&!test;
-      home.hidden=!atHome;reader.hidden=!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
+      const reread=view==='doc-lai';
+      const atHome=!reread&&!transfer&&!calendar&&!item&&!review&&!hist&&!test;
+      home.hidden=!atHome;reader.hidden=!reread&&!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
       top.append(link(calendar?'Sổ học':'Lịch 13–30/12',calendar?'#studio':base+'/lich'));
+      if(reread)window.HanoiReread.render(reader,arg,{el,it,link,button,listen,read,writeStage});
       if(transfer)window.HanoiTransfer.render(reader,arg,{el,it,link,button,detail,listen,read,writeStage,grading:transferGrading});
       if(calendar)window.HanoiCalendar.render(reader,arg,{step:index,el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading:gradingFor});
       if(atHome)homeView();
@@ -457,7 +458,7 @@
       if(hist && arg)study.openHistory(arg);
       if(test){diagnostic.prepend(settingsHost);diagnostic.querySelector('#hanoi-entry-test').open=true;}
       if(focus){
-        const active=item||calendar||transfer?reader:review?plan:hist?history:test?diagnostic:home;
+        const active=item||calendar||transfer||reread?reader:review?plan:hist?history:test?diagnostic:home;
         const heading=active.querySelector('h1')||active.querySelector('h2,summary');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
         window.scrollTo(0,0);
       }
