@@ -84,9 +84,12 @@
       keyNotice=value?'Không lưu được khóa mới. Kiểm tra quyền lưu dữ liệu của trang.':'Không xóa được khóa trong trình duyệt. Hãy kiểm tra quyền lưu dữ liệu và thử lại.';
     }finally{finishKeyChange();}
   }
-  function dispose() { for(const stop of cleanups)stop();cleanups.clear();renderSettings=null;activeRequest?.abort(); }
+  // Retain one take per lesson while moving between screens in the Hanoi course.
+  const voiceTasks=new Map();
+  function dispose() { voiceTasks.clear();for(const stop of cleanups)stop();cleanups.clear();renderSettings=null;activeRequest?.abort(); }
   window.addEventListener('pagehide',event=>{
     if(!event.persisted)dispose();
+    else document.querySelectorAll('[data-ai-task]').forEach(t=>t.dispatchEvent(new Event('tour-leave-task')));
     useKey('',false);
     loadedKey=false;
     const field=document.getElementById('tour-gemini-key');
@@ -197,7 +200,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
   function quoteWords(text) {
     return (text.normalize('NFC').toLocaleLowerCase('it').match(/[\p{L}\p{M}\p{N}]+/gu) || []).join(' ');
   }
-  function audioResult(value) {
+  function audioResult(value,voice=false) {
     if(value?.kind!=='audio' || !['graded','insufficient_evidence'].includes(value.status) ||
        !Array.isArray(value.transcript) || !Array.isArray(value.criteria))
       throw Error('Gemini trả thiếu bản chép lời hoặc tiêu chí. Chưa ghi điểm.');
@@ -209,7 +212,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     const criteria=value.criteria.map(c=>{
       if(!criterionIds.includes(c?.id))throw Error('Gemini trả tiêu chí không hợp lệ. Chưa ghi điểm.');
       const segment=segments.find(s=>s.supports.includes(c.id) && quoteWords(s.words));
-      if(!segment && value.status==='graded' && Number.isInteger(c.score) && c.score>=1 && c.score<=4){
+      if(!segment && value.status==='graded' && Number.isInteger(c.score) && c.score>=(voice?0:1) && c.score<=4){
         status='partial';
         return {id:c.id,score:null,evidence:'',feedback:'Gemini chưa chỉ ra câu nói làm căn cứ cho tiêu chí này.'};
       }
@@ -256,12 +259,14 @@ Do not fact-check history using memory. Mark historical claims as needing source
   }
   function render(target,record,task) {
     target.replaceChildren();
+    if(!record.result&&task.pronunciation)return;
     if(!record.result){target.append(el('p','Chờ chấm · chưa có điểm AI cho bài hiện tại.'));return;}
     let r;try{r=validate(record.result,record.mode,record.text||'',true);}catch{target.append(el('p','Kết quả lưu không hợp lệ. Cần nộp lại để chấm.'));return;}
     const total=r.status==='graded'?r.criteria.reduce((n,c)=>n+c.score,0):null;
     let title='Chưa đủ bằng chứng để chấm';
     if(r.status==='partial')title='Bài nói · đã chấm '+r.criteria.filter(c=>c.score!==null).length+'/3 tiêu chí, chưa có điểm tổng';
     if(total!==null)title=(r.kind==='audio'?'Bài nói':'Bài viết')+' · AI chấm '+total+'/12';
+    if(task.pronunciation)title=title.replace('Bài nói','Phát âm');
     target.append(el('h4',title));
     target.append(el('p',`${record.model} · ${VERSION} · ${new Date(record.date).toLocaleString('vi-VN')}`,'muted'));
     if(r.kind==='text')target.append(el('p','Chỉ chấm bài viết; chưa đánh giá nói, nghe hoặc phát âm.'));
@@ -356,7 +361,9 @@ Do not fact-check history using memory. Mark historical claims as needing source
   async function request(task,kind,text,audio,signal,archived=false) {
     if(keyProblem())throw Error(keyProblem());
     if(navigator.onLine===false)throw Error('Đang offline. Đã giữ bài nháp; kết nối mạng để chấm AI.');
-    const parts=[{text:JSON.stringify({task:task.prompt,kind,criteria:task.criteria.map((description,i)=>({id:'c'+(i+1),description})),learner_text:kind==='text'?text:''})}];
+    const prompt=task.pronunciation?
+      'Assess Italian pronunciation from the sound of this recording only. Accept reading or spontaneous speech. Do not grade vocabulary, grammar, facts or completeness. For each score cite an audible example via supports, including score zero. Explain in Vietnamese how to practise the actual sounds, stressed syllables or pauses in the words heard. Give a short Italian phrase to retry. Do not infer pronunciation from spelling or penalize a foreign accent. If there is too little intelligible Italian speech, return insufficient_evidence.':task.prompt;
+    const parts=[{text:JSON.stringify({task:prompt,kind,criteria:task.criteria.map((description,i)=>({id:'c'+(i+1),description})),learner_text:kind==='text'?text:''})}];
     if(kind==='audio')parts.push({inlineData:audio});
     const response=await fetch(ENDPOINT,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal,headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents:[{role:'user',parts}],generationConfig:{temperature:0,maxOutputTokens:8192,responseMimeType:'application/json',responseSchema:kind==='audio'?audioSchema:schema}})});
     if(!response.ok){
@@ -370,7 +377,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
     if(!candidate||candidate.finishReason!=='STOP')throw Error('AI chưa trả kết quả đầy đủ hoặc đã chặn nội dung. Chưa ghi điểm.');
     const output=(candidate.content?.parts||[]).filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('');
     let parsed;try{parsed=JSON.parse(output);}catch{throw Error('AI trả kết quả không đọc được. Chưa ghi điểm.');}
-    return validate(kind==='audio'?audioResult(parsed):parsed,kind,text);
+    return validate(kind==='audio'?audioResult(parsed,task.pronunciation):parsed,kind,text);
   }
   function currentReview(record) {
     if(record.version!==VERSION || !['graded','partial'].includes(record.result?.status))return null;
@@ -391,28 +398,108 @@ Do not fact-check history using memory. Mark historical claims as needing source
     }
     return reviews;
   }
+  function pronunciation(id,title,lines=[]){
+    const key='voice-'+id, panel=el('details',null,'lesson-voice');
+    panel.dataset.voice=id;
+    const label=el('summary','Thu âm và chấm phát âm');
+    const mic=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    mic.setAttribute('viewBox','0 0 24 24');mic.setAttribute('aria-hidden','true');
+    mic.innerHTML='<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/>';
+    label.prepend(mic);panel.append(label);
+    let selected=null;
+    function showSample(box){
+      const samples=selected?[selected.text]:typeof lines==='function'?lines():lines;
+      box.querySelector('.voice-sample')?.remove();
+      if(!samples.length){panel.scrollIntoView?.({block:'start'});return;}
+      const sample=el('details',null,'voice-sample');
+      sample.append(el('summary','Xem lời Ý để đọc'));
+      for(const line of samples){
+        const p=el('p',line);p.lang='it';sample.append(p);
+      }
+      box.querySelector('.voice-download').after(sample);
+      if(selected){
+        sample.open=selected.visible;
+        const controls=box.querySelector('.voice-controls');
+        controls.scrollIntoView({block:'start'});
+        controls.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+        selected=null;
+      }else panel.scrollIntoView?.({block:'start'});
+    }
+    panel.readLine=(text,visible)=>{
+      selected={text,visible};
+      if(panel.open&&panel.querySelector('[data-ai-task]'))showSample(voiceTasks.get(key));
+      else panel.open=true;
+    };
+    panel.ontoggle=()=>{
+      if(!panel.isConnected)return;
+      if(!panel.open){
+        panel.querySelector('[data-ai-task]')?.dispatchEvent(new Event('tour-leave-task'));
+        return;
+      }
+      if(!voiceTasks.has(key)){
+        mountTask(panel,{id:key,title,pronunciation:true,
+          prompt:'Đọc vài câu tiếng Ý hoặc tự nói. Nghe lại rồi thu lại nếu cần. Mỗi lượt tối đa 3 phút.',
+          criteria:['Độ rõ của nguyên âm, phụ âm đơn và đôi','Trọng âm từ và ngữ điệu câu','Nhịp nói và cách ngắt cụm']});
+        voiceTasks.set(key,panel.querySelector('[data-ai-task]'));
+      }
+      const box=voiceTasks.get(key);
+      if(box.parentNode!==panel)panel.append(box);
+      box.querySelector('h4').textContent=title;
+      // Share the existing Gemini controls with the regular homework on this screen.
+      const slot=box.querySelector('.voice-settings');
+      const existing=document.getElementById('tour-ai-settings');
+      if(!existing){settings(slot);slot.firstElementChild.open=false;}
+      else if(!slot.contains(existing)){
+        const host=existing.parentNode;
+        if(host.parentElement?.tagName==='DETAILS')host.parentElement.open=false;
+        slot.append(existing);
+        box.addEventListener('tour-leave-task',()=>host.append(existing),{once:true});
+      }
+      showSample(box);
+    };
+    return panel;
+  }
   function mountTask(parent,task,onUpdate=()=>{}) {
-    const id=task.id,record=read(id);record.mode=record.mode==='text'?'text':'audio';record.text=typeof record.text==='string'?record.text:'';
-    if(record.version!==VERSION)record.result=null;
+    const voice=task.pronunciation,submitLabel=voice?'Gửi chấm phát âm':'Gửi AI chấm';
+    const id=task.id,record=read(id);
+    record.mode=!voice&&record.mode==='text'?'text':'audio';
+    record.text=!voice&&typeof record.text==='string'?record.text:'';
+    if(record.version!==VERSION||(voice&&record.result?.kind!=='audio'))record.result=null;
     let audio=null,previewURL='',recorder=null,stream=null,timer=null,recording=false,disposed=false,busy=false,revision=0,micPending=false;
     const box=el('section',null,'ai-task'),form=el('fieldset');form.style.cssText='border:0;padding:0;min-width:0';
-    box.dataset.aiTask=id;box.append(el('h3',task.title),el('p',task.prompt));
+    box.dataset.aiTask=id;box.append(el(voice?'h4':'h3',task.title),el('p',task.prompt));
     const rubric=el('details');rubric.append(el('summary','Tiêu chí chấm cố định · 0–4 điểm / tiêu chí'));
     task.criteria.forEach(c=>rubric.append(el('p',c)));rubric.append(el('p','0: chưa đáp ứng; 1: thiếu nhiều, khó hiểu; 2: đáp ứng một phần, còn lỗi lớn; 3: phần lớn đáp ứng, lỗi nhỏ; 4: đáp ứng rõ trong bài nộp. Không chấm khả năng chưa quan sát được.'));box.append(rubric);
     const modeLabel=el('label','Loại bài nộp'),mode=el('select');mode.id='ai-mode-'+id;modeLabel.htmlFor=mode.id;
     [['audio','Bài nói · ghi âm / tải âm thanh'],['text','Bài viết · chỉ chấm nội dung viết']].forEach(([v,t])=>{const o=el('option',t);o.value=v;mode.append(o);});mode.value=record.mode;
     const textLabel=el('label','Bài viết tiếng Ý'),text=el('textarea');text.id='ai-text-'+id;textLabel.htmlFor=text.id;text.maxLength=maxText;text.value=record.text;
     const audioBox=el('div'),uploadLabel=el('label','Chọn âm thanh · tối đa 8 MB / 3 phút'),upload=el('input');upload.type='file';upload.accept='audio/*,.webm,.weba';upload.id='ai-file-'+id;uploadLabel.htmlFor=upload.id;
-    const start=button('Ghi âm'),stop=button('Dừng ghi âm');stop.disabled=true;
+    const start=button(voice?'Bắt đầu thu':'Ghi âm'),stop=button(voice?'Dừng thu':'Dừng ghi âm');stop.disabled=true;
+    const clock=el('span','0:00','voice-time');clock.hidden=true;
+    let tick;
     const preview=el('audio');preview.controls=true;preview.preload='metadata';preview.hidden=true;
     const download=el('a','Tải bản ghi về máy');download.hidden=true;
     const audioNote=el('p','Âm thanh chỉ giữ trong phiên trang. Tải bản ghi về máy trước khi rời trang; bài viết và nhận xét AI được lưu riêng trên thiết bị.');
-    audioBox.append(uploadLabel,upload,start,stop,preview,download,audioNote);
+    const status=el('p',null,'audio-status');
+    if(voice){
+      const controls=el('div',null,'voice-controls'),files=el('details');
+      download.className='voice-download';controls.append(start,stop,clock);
+      files.append(el('summary','Dùng tệp có sẵn'),uploadLabel,upload);
+      preview.setAttribute('aria-label','Nghe lại bản thu');
+      audioNote.textContent='Thu và nghe lại trên máy, không cần khóa. Tải bản thu trước khi thu lại, rời khóa học hoặc tải lại trang. Chấm phát âm cần khóa Gemini cá nhân.';
+      rubric.querySelector('summary').textContent='AI nghe gì trong bản thu?';
+      rubric.lastElementChild.textContent='Mỗi mục tối đa 4 điểm. Hãy nghe lại từ được trích dẫn rồi thử đọc chậm hơn một lần. Nếu chưa nghe rõ, AI cần bạn thu lại.';
+      audioBox.append(controls,status,preview,download,files,rubric,audioNote,el('div',null,'voice-settings'));
+    }else audioBox.append(uploadLabel,upload,start,stop,preview,download,audioNote);
     const consentLabel=el('label',null,'ai-consent'),consent=el('input');consent.type='checkbox';consentLabel.append(consent,'Tôi đồng ý gửi bài đã chọn tới Google để chấm. Free Tier có thể dùng dữ liệu để cải thiện sản phẩm.');
-    const submit=button('Gửi AI chấm'),status=el('p'),result=el('div');status.setAttribute('role','status');result.setAttribute('aria-live','polite');
-    form.append(modeLabel,mode,textLabel,text,audioBox,consentLabel,submit);box.append(form,status,result);parent.append(box);
+    const submit=button(submitLabel),result=el('div');status.setAttribute('role','status');result.setAttribute('aria-live','polite');
+    if(!voice)form.append(modeLabel,mode,textLabel,text);
+    else {submit.disabled=true;submit.classList.add('voice-submit');result.className='voice-result';}
+    form.append(audioBox,consentLabel,submit);box.append(form);if(!voice)box.append(status);box.append(result);parent.append(box);
     const persist=()=>{if(!write(id,record))status.textContent='Không lưu được trên thiết bị. Sao chép kết quả trước khi rời trang.';};
-    const draw=()=>{text.hidden=textLabel.hidden=record.mode!=='text';audioBox.hidden=record.mode!=='audio';render(result,record,task);};
+    const draw=()=>{text.hidden=textLabel.hidden=record.mode!=='text';audioBox.hidden=record.mode!=='audio';render(result,record,task);
+      if(voice && record.result)result.prepend(el('strong','Lần gửi gần nhất'));
+    };
     const keepForStudy=()=>{
       const snapshot=currentReview(record);
       if(snapshot)record.previousReviews={...record.previousReviews,[record.mode]:snapshot};
@@ -425,51 +512,100 @@ Do not fact-check history using memory. Mark historical claims as needing source
     function clearPreview() { preview.pause();preview.removeAttribute('src');preview.hidden=true;download.hidden=true;if(previewURL)URL.revokeObjectURL(previewURL);previewURL=''; }
     async function chooseAudio(blob) {
       if(busy||disposed)return;
-      keepForStudy();invalidate();audio=null;clearPreview();
+      if(voice){
+        audioBox.querySelector('.voice-controls').after(status);
+        consent.checked=false;submit.disabled=true;submit.textContent=submitLabel;
+        start.textContent='Bắt đầu thu';revision++;
+      }else {keepForStudy();invalidate();}
+      audio=null;clearPreview();
       if(!blob)return;
       if(!blob.size||blob.size>MAX_AUDIO){status.textContent='Bản ghi phải không rỗng và không quá 8 MB. Hãy ghi tối đa 3 phút.';return;}
       audio=blob;previewURL=URL.createObjectURL(blob);preview.src=previewURL;preview.hidden=false;download.href=previewURL;download.download=blob.name||('italiano-'+id+(blob.type.includes('mp4')?'.m4a':blob.type.includes('webm')?'.webm':blob.type.includes('ogg')?'.ogg':'.wav'));download.hidden=false;
+      if(voice){start.textContent='Thu lại';submit.disabled=false;}
       status.textContent='Đã chọn âm thanh. Nghe lại trước khi gửi. Chưa tải lên Google.';
     }
     let micSession=0;
-    box.addEventListener('tour-leave-task',()=>{
+    function leaveTask(){
+      if(voice)consent.checked=false;
       micSession++;
       if(recording)stopRecording();
       if(!preview.paused)preview.pause();
-    });
+    }
+    box.addEventListener('tour-leave-task',leaveTask);
+    const onHide=()=>{if(document.hidden)leaveTask();};
+    document.addEventListener('visibilitychange',onHide);
     function stopTracks() {stream?.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(timer);timer=null;}
-    function stopRecording() {if(recorder?.state==='recording')recorder.stop();stopTracks();recording=false;stop.disabled=true;start.disabled=false;mode.disabled=false;upload.disabled=false;submit.disabled=false;}
+    function resetMic(){
+      stopTracks();clearInterval(tick);clock.hidden=true;
+      box.dataset.recording='false';recording=false;stop.disabled=true;
+      start.disabled=mode.disabled=upload.disabled=false;submit.disabled=Boolean(voice&&!audio);
+    }
+    function stopRecording(){
+      stop.disabled=true;stopTracks();clearInterval(tick);
+      if(recorder?.state==='recording')recorder.stop();
+      // Wait for the last dataavailable and stop events before allowing a retake.
+    }
     start.addEventListener('click',async()=>{
       if(recording||micPending||busy)return;
+      if(voice)audioBox.querySelector('.voice-controls').after(status);
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Trình duyệt chưa hỗ trợ ghi âm. Dùng Ghi âm của điện thoại rồi chọn tệp.';return;}
-      if([...document.querySelectorAll('[data-recording="true"]')].some(e=>e!==box)){status.textContent='Dừng bản ghi đang chạy trước.';return;}
-      const session=micSession;micPending=true;start.disabled=true;mode.disabled=upload.disabled=submit.disabled=true;
+      if([...document.querySelectorAll('[data-recording="true"],[data-mic-pending="true"]')].some(e=>e!==box)){status.textContent='Dừng bản ghi đang chạy trước.';return;}
+      window.speechSynthesis?.cancel();preview.pause();
+      const session=micSession;micPending=true;box.dataset.micPending='true';start.disabled=true;mode.disabled=upload.disabled=submit.disabled=true;
+      status.textContent='Đang chờ quyền dùng micro…';
       try{
         const input=await navigator.mediaDevices.getUserMedia({audio:true});
-        if(disposed || session!==micSession){input.getTracks().forEach(t=>t.stop());return;}stream=input;
+        if(disposed || session!==micSession){input.getTracks().forEach(t=>t.stop());status.textContent='Đã hủy mở micro.';return;}stream=input;
         const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
         recorder=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:64000}:undefined);
         recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-        recorder.onstop=()=>{box.dataset.recording='false';if(!disposed)chooseAudio(new Blob(chunks,{type:recorder.mimeType||type}));};
-        recorder.onerror=()=>{stopRecording();status.textContent='Ghi âm bị lỗi. Chọn tệp hoặc ghi lại; chưa gửi bài.';};
-        recording=true;box.dataset.recording='true';stop.disabled=false;mode.disabled=upload.disabled=submit.disabled=true;
-        recorder.start();timer=setTimeout(()=>stopRecording(),180000);status.textContent='Đang ghi âm · tự dừng sau 3 phút. Chưa gửi dữ liệu.';
-      }catch{stopTracks();status.textContent='Không mở được micro. Cho phép micro hoặc chọn tệp âm thanh có sẵn.';start.disabled=false;}
-      finally{micPending=false;if(!recording&&!disposed){mode.disabled=upload.disabled=submit.disabled=false;start.disabled=false;}}
+        let failed=false;
+        recorder.onstop=()=>{
+          resetMic();
+          if(disposed||failed)return;
+          const take=new Blob(chunks,{type:recorder.mimeType||type});
+          if(!take.size||take.size>MAX_AUDIO){status.textContent='Bản thu trống hoặc quá 8 MB. Hãy thu lại.';return;}
+          upload.value='';chooseAudio(take);
+        };
+        recorder.onerror=()=>{failed=true;stopRecording();status.textContent='Ghi âm bị lỗi. Chọn tệp hoặc ghi lại. Chưa gửi bài.';};
+        recorder.start();
+        recording=true;box.dataset.recording='true';stop.disabled=false;
+        if(voice){
+          consent.checked=false;clock.hidden=false;clock.textContent='0:00';
+          const since=Date.now();
+          tick=setInterval(()=>{
+            const n=Math.floor((Date.now()-since)/1000);
+            clock.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+          },500);
+        }
+        timer=setTimeout(stopRecording,180000);status.textContent='Đang ghi âm · tự dừng sau 3 phút. Chưa gửi dữ liệu.';
+      }catch{status.textContent='Không mở được micro. Cho phép micro hoặc chọn tệp âm thanh có sẵn.';}
+      finally{micPending=false;box.dataset.micPending='false';if(!recording&&!disposed)resetMic();}
     });
     stop.addEventListener('click',stopRecording);
     upload.addEventListener('change',()=>chooseAudio(upload.files?.[0]));
-    preview.addEventListener('loadedmetadata',()=>{if(Number.isFinite(preview.duration)&&preview.duration>181){audio=null;clearPreview();status.textContent='Bản ghi dài hơn 3 phút. Cắt ngắn hoặc ghi lại trước khi chấm.';}});
+    preview.addEventListener('loadedmetadata',()=>{if(Number.isFinite(preview.duration)&&preview.duration>181){audio=null;clearPreview();if(voice){submit.disabled=true;start.textContent='Bắt đầu thu';}status.textContent='Bản ghi dài hơn 3 phút. Cắt ngắn hoặc ghi lại trước khi chấm.';}});
     mode.addEventListener('change',()=>{keepForStudy();record.mode=mode.value;invalidate();});
     text.addEventListener('input',()=>{keepForStudy();record.text=text.value;invalidate();});
     submit.addEventListener('click',async()=>{
       if(busy||recording||micPending)return;
+      if(voice)form.after(status);
       if(activeRequest){status.textContent='Một bài đang được chấm. Chờ kết quả trước khi gửi bài khác.';return;}
-      if(keyProblem()){status.textContent=keyProblem();document.getElementById('tour-ai-settings')?.setAttribute('open','');return;}
+      if(keyProblem()){
+        status.textContent=keyProblem();
+        const panel=document.getElementById('tour-ai-settings');
+        if(panel){
+          const other=panel.closest('.lesson-voice');
+          if(other&&!other.contains(box))other.open=false;
+          panel.open=true;panel.scrollIntoView?.({block:'nearest'});
+        }
+        return;
+      }
       if(!consent.checked){status.textContent='Đọc và xác nhận việc gửi bài tới Google trước khi chấm.';return;}
       if(record.mode==='text'&&(!record.text.trim()||record.text.length>maxText)){status.textContent='Nhập bài viết, tối đa 100.000 ký tự.';return;}
       if(record.mode==='audio'&&!audio){status.textContent='Chọn hoặc ghi âm bài nói. Không dùng ghi chú thay cho âm thanh.';return;}
-      submit.textContent='Gửi AI chấm';
+      submit.textContent=submitLabel;
+      if(voice){consent.checked=false;preview.pause();}
       const currentRevision=revision,controller=new AbortController();activeRequest=controller;busy=true;form.disabled=true;
       const timeout=setTimeout(()=>controller.abort(),90000);status.textContent='Đang gửi bài đã chọn và chờ AI chấm…';
       try{
@@ -483,6 +619,7 @@ Do not fact-check history using memory. Mark historical claims as needing source
         status.textContent=graded.status==='graded'?'Đã nhận điểm AI. Đọc dẫn chứng và phần cần sửa.':'Chờ chấm lại: chưa đủ bằng chứng, chưa có điểm.';
         if(graded.status==='partial')status.textContent='Đã nhận bản chép lời. Xem điểm từng tiêu chí bên dưới.';
         persist();draw();onUpdate();
+        if(voice&&box.closest('.lesson-voice[open]')?.isConnected)result.scrollIntoView?.({block:'start'});
       }catch(error){
         if(disposed)return;
         if([429,503].includes(error.status) && !controller.signal.aborted)submit.textContent='Gửi AI chấm lại';
@@ -490,7 +627,11 @@ Do not fact-check history using memory. Mark historical claims as needing source
       }
       finally{clearTimeout(timeout);if(activeRequest===controller)activeRequest=null;busy=false;if(!disposed)form.disabled=false;}
     });
-    const cleanup=()=>{disposed=true;stopRecording();clearPreview();};cleanups.add(cleanup);
+    if(voice)preview.addEventListener('play',()=>{
+      if(recording||micPending)preview.pause();
+      else window.speechSynthesis?.cancel();
+    });
+    const cleanup=()=>{disposed=true;document.removeEventListener('visibilitychange',onHide);stopRecording();clearPreview();};cleanups.add(cleanup);
     draw();
   }
   function outcome(id) {const r=read(id);if(r.version!==VERSION||!r.result)return null;try{return validate(r.result,r.mode,r.text||'',true);}catch{return null;}}
@@ -510,5 +651,5 @@ Do not fact-check history using memory. Mark historical claims as needing source
       if (activeRequest === controller) activeRequest = null;
     }
   }
-  window.ItalianAIGrader={settings,mountTask,outcome,studyReviews,dispose,gradeStudio,keyProblem,hasKey:()=>!keyProblem(),audioPayload};
+  window.ItalianAIGrader={settings,mountTask,pronunciation,outcome,studyReviews,dispose,gradeStudio,keyProblem,hasKey:()=>!keyProblem(),audioPayload};
 })();

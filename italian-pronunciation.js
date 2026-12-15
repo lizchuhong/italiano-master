@@ -522,6 +522,6 @@
   }
 
   window.addEventListener('pagehide', () => active?.cancel());
-  window.ItalianPronunciation = { practicePanel, recorderPanel, progress, dispose };
+  window.ItalianPronunciation = { phraseFor, practicePanel, recorderPanel, progress, dispose };
 })();
 

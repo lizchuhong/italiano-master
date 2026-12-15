@@ -11,3 +11,7 @@ For the accelerated Hanoi course, edit the lessons in `hanoi-lessons.js`, the pe
 Read [the editing rules](docs/QUY-TAC-SUA-APP.md) before editing. Preserve paragraph-level Vietnamese and Italian pairs in walking order, keep references collapsed below the primary action, and check that learners can find airport pickup and read-aloud review from the first screen. Keep review intervals independent of course, speaking and grading progress.
 
 Every change should leave a trace for the next maintainer. Record the learner request, previous behavior, fix, regression coverage and known limits in [CHANGELOG.md](CHANGELOG.md) and [the handoff](docs/BAN-GIAO.md). Update the editing rules when behavior changes. Preserve previous release entries. Include the relevant tests and offline asset versions in Git. Run the calendar, pickup and read-aloud tests in [the teaching kit](teaching-kit/README.md) before release and verify the published build.
+
+## Pronunciation after each lesson
+
+Keep recording, playback and retakes available where the learner finishes, including after scheduling a reread. Reuse `ItalianAIGrader.pronunciation` and the same lesson ID across study and review. Keep the local recorder independent of Gemini. Require explicit consent for every audio submission and keep pronunciation feedback separate from writing, completion and timed practice. Run `tests/hanoi-voice.cjs` locally and against the published build using its synthetic microphone and intercepted responses.

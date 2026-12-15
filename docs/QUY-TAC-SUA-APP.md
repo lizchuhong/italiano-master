@@ -29,6 +29,13 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 - Lần mở phần học hoặc nghe tạo lượt ôn trong ngày. Nút **Đã đọc xong** hẹn sau 1 ngày, rồi 3 ngày, rồi mỗi 7 ngày. Đọc trước hạn giữ mốc cũ. **Cần ôn lại hôm nay** đưa bài về lượt hiện tại. Đây là lịch trong app, trên trình duyệt đang dùng.
 - Đọc lại không thay điểm, bản nháp, lượt nói 15 phút hoặc kết quả bài đón khách. Kiểm thử bằng dữ liệu giả. Không đưa khóa, tệp cá nhân, bài làm, bản ghi hay nhận xét riêng của người học vào Git.
 
+## Khi sửa bài nói và phát âm
+
+1. Giữ nút **Thu đoạn này** bên mẫu và **Thu âm và chấm phát âm** ngay trước khi sang bài khác. Kiểm tra cả màn hình sau **Đã đọc xong** và **Cần ôn lại hôm nay**. Giữ nút thu dễ thấy trên màn hình hẹp ngay cả khi đoạn mẫu dài. Khi che lời Ý, để mẫu trong khung thu đóng.
+2. Dùng lại `ItalianAIGrader.pronunciation` và ID ổn định của bài. Chỉ dùng âm thanh để chấm phát âm. Chấm riêng độ rõ của âm, trọng âm và ngữ điệu, nhịp và chỗ ngắt. Yêu cầu dẫn chứng cho từng mục, không tính tổng nếu thiếu. Không lấy điểm từ văn bản, tín hiệu mẫu hay đồng hồ.
+3. Cho thu, nghe, tải về và thu lại khi chưa kết nối AI. Việc mở bài, hẹn ôn, dừng thu hay tải tệp không gửi dữ liệu đi. Chỉ gửi bản đang chọn khi có khóa cá nhân, xác nhận và thao tác gửi. Xóa xác nhận cũ khi thay bản thu. Dừng micro và hủy yêu cầu quyền đến muộn khi đóng khung hay rời bài.
+4. Một bản thu tạm cho mỗi chặng trong phiên tour. Giữ đánh giá gần nhất có nhãn rõ để đọc khi thu lại. Không ghi đè bài tổng hợp, tiến độ, hẹn ôn hay bản thu câu mẫu của khóa gốc. Kiểm tra bằng `tests/hanoi-voice.cjs` với âm thanh tổng hợp, khóa giả và phản hồi chặn tại trình duyệt.
+
 ## Trước và sau khi cập nhật
 
 Dùng [bộ kiểm thử](../teaching-kit/README.md). Kiểm tra trực tiếp ba đoạn đầu ở Văn Miếu, đường tới sảnh đến, từng câu đọc lại, ngày ôn theo giờ Việt Nam, chế độ ngoại tuyến và tiến độ từ bản cũ. Chạy lại bộ kiểm thử liên quan sau khi sửa lỗi. Phân biệt mô phỏng khung điện thoại với kiểm tra trên máy thật.

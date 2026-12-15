@@ -203,7 +203,7 @@
     if(day===30)jump('Tra 10 điểm','.hn-stops');
     if(item.group||day===27)jump('Khách hỏi','.hn-deck');
     if(!guided&&day!==30)jump('Ghi âm và sửa câu','.hn-notes');
-    if(!guided)headline.append(shortcuts);
+    if(!guided){jump('Thu âm và chấm phát âm','.lesson-voice');headline.append(shortcuts);}
     const panel=(title,cls='')=>{
       const box=el('section',null,'hn-panel '+cls);
       box.append(el('h2',title));page.append(box);return box;
@@ -350,6 +350,11 @@
     const next=el('nav',null,'hn-bottom');
     next.append(link('9 chặng học',base),link('Lịch 18 ngày',base+'/lich'));
     if(day<last)next.append(link('Ngày '+(day+1)+'/12 →',path(day+1),'study-primary focus-cta'));
+    if(!guided){
+      const lines=item.group?item.group.map(s=>s.guide.intro):
+        Array.from(page.querySelectorAll('.hn-panel>blockquote[lang=it]'),q=>q.textContent);
+      page.append(window.ItalianAIGrader.pronunciation('day-'+day,item.title,lines));
+    }
     page.append(next);
     if(guided)window.HanoiReader(stop||stops[0],api,{
       page,day,headline,tasks,next,item,path,overview:!arg,log:()=>log(day),finished:()=>finished(read(),day),

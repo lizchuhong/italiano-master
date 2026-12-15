@@ -263,6 +263,7 @@
       const longer=detail('Nghe thêm lời dẫn dài · tùy chọn');longer.className='hn-long';
       if(trial){longer.append(reader);content.append(longer);}else content.append(reader);
       function show(){
+        box.querySelector('.lesson-voice')?.removeAttribute('open');
         reader.replaceChildren(el('b','Đoạn '+(pos+1)+'/'+paragraphs.length));
         paragraph(reader,paragraphs[pos]);
         const controls=el('div',null,'hn-lines');
@@ -394,6 +395,13 @@
     else if(step.key==='sua')repair();
     else wrap();
     const refs=box.querySelector(':scope > .hn-refs');
+    const id=part?window.HanoiReread.chapter(stop.id,step.part):'day-'+day;
+    const voice=window.ItalianAIGrader.pronunciation(id,part?part.place:stop.title,()=>{
+      if(step.key.startsWith('nghe-'))return [part.paras[log().paragraphs?.[step.key]]||part.paras[0]];
+      if(part)return part.spoken;
+      return parts.map(p=>p.lead);
+    });
+    box.insertBefore(voice,box.querySelector('.hn-finish')||refs);
     box.insertBefore(actions,refs);
   };
 })();

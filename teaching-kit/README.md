@@ -28,7 +28,7 @@ File mẫu là một bài hoàn chỉnh về đón khách ở bảo tàng. Thay 
 | Điều hướng chung và kiểu trình bày | [guided-flow.js](../guided-flow.js), [italian-ai-grader.css](../italian-ai-grader.css) |
 | Phiên bản tài nguyên trên web và ngoại tuyến | [index.html](../index.html), [sw.js](../sw.js) |
 
-Giữ ID bài ổn định khi sửa tiêu đề hoặc đổi thứ tự. Các khóa `italiano-hanoi-tour-20261230-v1` (ghi chú, tự luyện), hậu tố `-reader` (bước đang học), `-entry-test` (đầu vào) và `italiano-tour-ai-v1:<task-id>` (điểm, phản hồi) có nhiệm vụ riêng. Lộ trình chính dùng `italiano-intensive-2026-v1`. Khi chuyển màn hình trong tour, giữ nguyên phần tử ghi âm đang hoạt động. Khi sửa một tài nguyên đã có cache, cập nhật URL trong cả HTML và danh sách cache, rồi tăng phiên bản cache.
+Giữ ID bài ổn định khi sửa tiêu đề hoặc đổi thứ tự. Các khóa `italiano-hanoi-tour-20261230-v1` (ghi chú, tự luyện), hậu tố `-reader` (bước đang học), `-entry-test` (đầu vào) và `italiano-tour-ai-v1:<task-id>` (điểm, phản hồi) có nhiệm vụ riêng. Lộ trình chính dùng `italiano-intensive-2026-v1`. Khi chuyển màn hình trong tour, dừng micro và giữ bản thu để người học quay lại nghe. Khi sửa một tài nguyên đã có cache, cập nhật URL trong cả HTML và danh sách cache, rồi tăng phiên bản cache.
 
 ## Ba vòng kiểm tra trước khi phát hành
 
@@ -63,8 +63,11 @@ node --test tests/studio.test.cjs
 node tests/hanoi-calendar.cjs http://127.0.0.1:8000/
 node tests/hanoi-transfer.cjs http://127.0.0.1:8000/
 node tests/hanoi-reread.cjs http://127.0.0.1:8000/
+node tests/hanoi-voice.cjs http://127.0.0.1:8000/
 node tests/gemini-device.cjs http://127.0.0.1:8000/
 node tests/pages-smoke.cjs http://127.0.0.1:8000/
 ```
 
-Sau khi Pages triển khai, chạy lại ba bài `hanoi-*` và `pages-smoke.cjs` với URL công khai có tham số phiên bản mới. Bài kiểm tra giọng đọc bắt văn bản chuyển tới bộ đọc, không đánh giá âm thanh thiết bị. Khi cập nhật nội dung, đọc soát bản Việt và Ý cạnh nhau, kể cả các đoạn bổ sung. Khi bổ sung tập lệnh, đồng bộ thứ tự nạp trong `index.html`, `sw.js` và bộ dựng trang thử ở `tests/ai-grader.test.cjs`.
+Sau khi Pages triển khai, chạy lại bốn bài `hanoi-*` và `pages-smoke.cjs` với URL công khai có tham số phiên bản mới. Bài kiểm tra giọng đọc bắt văn bản chuyển tới bộ đọc, không đánh giá âm thanh thiết bị. Khi cập nhật nội dung, đọc soát bản Việt và Ý cạnh nhau, kể cả các đoạn bổ sung. Khi bổ sung tập lệnh, đồng bộ thứ tự nạp trong `index.html`, `sw.js` và bộ dựng trang thử ở `tests/ai-grader.test.cjs`.
+
+`tests/hanoi-voice.cjs` dùng bộ thu của Chromium với âm thanh do Web Audio tạo. Mọi yêu cầu chấm đều bị chặn và trả kết quả giả lập. Kiểm tra các lối vào khung thu ở chặng học, sân bay, đọc lại, cuối buổi, tổng kết khóa gốc và bài đọc. Thử cả khi từ chối quyền, rời màn hình lúc đang xin quyền, thay bản thu, nhận kết quả thiếu bằng chứng và tải lại ngoại tuyến. Không dùng khóa hay bản ghi cá nhân cho kiểm thử tự động.

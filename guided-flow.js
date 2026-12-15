@@ -636,6 +636,7 @@
     }
     if (speech) card.append(node('p', 'focus-hint', speech));
     if (tour) card.append(node('p', 'focus-hint', tour));
+    card.append(window.ItalianAIGrader.pronunciation('I'+n,item.title,[window.ItalianPronunciation.phraseFor(item)].filter(Boolean)));
     const msg = statusLine();
     if (done) {
       if (nextNumber !== undefined) {

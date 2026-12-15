@@ -71,13 +71,17 @@
     const pause=button('Dừng',()=>{stop();status.textContent='';});
     const hide=button('Che tiếng Ý',()=>{
       stop();spoken.hidden=!spoken.hidden;
+      if(spoken.hidden)section.closest('.hn-learn').querySelector('.voice-sample')?.removeAttribute('open');
       hide.setAttribute('aria-expanded',String(!spoken.hidden));
       if(section.getBoundingClientRect().top<0)section.scrollIntoView({block:'start'});
       hide.textContent=spoken.hidden?'Xem tiếng Ý':'Che tiếng Ý';
       status.textContent=spoken.hidden?'Nhìn phần tiếng Việt và nói lại. Mở tiếng Ý để đối chiếu.':'';
     });
     hide.setAttribute('aria-expanded','true');
-    controls.append(play,pause,hide);
+    const record=button('Thu đoạn này',()=>{
+      section.closest('.hn-learn').querySelector('.lesson-voice').readLine(text,!spoken.hidden);
+    });
+    controls.append(play,pause,record,hide);
     section.append(viLabel,vietnamese,el('small','Tiếng Ý · Nói với khách','hn-pair-label'),spoken,controls,status);
     return section;
   }
@@ -117,21 +121,27 @@
     const intro=due.length?'Đọc to theo mẫu, che tiếng Ý rồi nói lại bằng lời của bạn.':
       future.length?'Đã ôn hết lượt hôm nay. Lần tới vào '+date(future[0].due)+'. Bạn vẫn có thể tập thêm.':
       'Bắt đầu với bia Hạ Mã hoặc chọn một bài. Các chặng bạn mở sẽ được nhắc tại đây.';
-    body.append(el('p',intro),choose,stage);
+    const voice=window.ItalianAIGrader.pronunciation(lesson.id,lesson.title,lesson.pairs.map(p=>p[1]));
+    const controls=el('div',null,'hn-turn');
+    function leaveParagraph(){
+      stop();voice.open=false;
+      voice.querySelector('[data-ai-task]')?.dispatchEvent(new Event('tour-leave-task'));
+    }
+    body.append(el('p',intro),choose,stage,voice,controls);
     const footer=el('div',null,'hn-review-footer');
     footer.append(link('Về bài học này',lesson.source),link('Đón khách sân bay',base+'/don-khach'));
     body.append(footer,el('small','Lịch nhắc trên máy này dùng giờ Việt Nam. Sau mỗi lần ôn đúng hạn, bài sẽ trở lại sau 1, 3, rồi 7 ngày. Đọc sớm không đổi lịch.'));
     page.append(header,body);root.replaceChildren(page);
     let pos=0;
     function show(){
-      stop();
+      leaveParagraph();controls.replaceChildren();
       const [vi,text]=lesson.pairs[pos];
-      const controls=el('div',null,'hn-turn'),feedback=el('p',null,'hn-status');
+      const feedback=el('p',null,'hn-status');
       feedback.setAttribute('role','status');
-      stage.replaceChildren(el('h2',lesson.title),pair(api,vi,text,'Đoạn '+(pos+1)+'/'+lesson.pairs.length+' · Tiếng Việt'),controls,feedback);
+      stage.replaceChildren(el('h2',lesson.title),pair(api,vi,text,'Đoạn '+(pos+1)+'/'+lesson.pairs.length+' · Tiếng Việt'),feedback);
       const practice=echo(api,text);
       if(practice){
-        controls.before(practice);
+        feedback.before(practice);
         const hide=stage.querySelector('.hn-pair-controls button:last-child');
         hide.addEventListener('click',()=>{
           practice.hidden=stage.querySelector('.hn-spoken').hidden;
@@ -143,7 +153,7 @@
       else controls.append(button('Đã đọc xong',()=>finish(true),'hn-next'));
       controls.append(button('Cần ôn lại hôm nay',()=>finish(false),'hn-retry'));
       function finish(ok){
-        stop();
+        leaveParagraph();
         const now=today(),prev=read().reread?.[lesson.id],level=prev?.level||0;
         const next=ok?(prev?.due>now?prev:{due:now+intervals[Math.min(level,2)],level:Math.min(level+1,2)}):{due:now,level:0};
         if(!writeStage('reread',{[lesson.id]:next})){
@@ -159,7 +169,7 @@
         controls.replaceChildren(button('Đọc lại từ đầu',()=>{pos=0;show();focus();}));
         if(nextLesson)controls.append(link('Bài đến lượt tiếp theo →',url(nextLesson.id),'hn-next'));
         else if(ok)controls.append(link('Về sổ học →','#studio','hn-next'));
-        stage.replaceChildren(el('h2',lesson.title),result,controls);focus();
+        stage.replaceChildren(el('h2',lesson.title),result);focus();
       }
     }
     function focus(){

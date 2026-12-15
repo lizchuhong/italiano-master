@@ -1,5 +1,14 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-15 · Thu lại và chấm phát âm ngay cuối bài · v75
+
+Người học vừa đọc xong nhưng không thấy chỗ thu và nghe lại. Ở v74, bước đọc lại chỉ hẹn ngày ôn. Phần nộp bài nói nằm sâu trong bước sửa câu hoặc cuối bài đón đoàn và dùng tiêu chí diễn đạt chung.
+
+- Đặt **Thu đoạn này** cạnh mẫu Việt – Ý ở [Văn Miếu](https://lizchuhong.github.io/italiano-master/?v=75#tour-ha-noi-3012/lich/14/y-1) và các chặng khác. Giữ khung **Thu âm và chấm phát âm** ở [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=75#tour-ha-noi-3012/doc-lai/temple-1), kể cả sau khi hẹn ôn. Thêm khung này cho lịch 13–30/12, [đón đoàn](https://lizchuhong.github.io/italiano-master/?v=75#tour-ha-noi-3012/don-khach/san-bay), bước cuối 9 bài tour, trang tổng kết 58 bài gốc và 6 bài đọc mở rộng.
+- Cho phép thu nhiều lần, nghe, tải xuống và chọn tệp. Tắt micro khi gấp, chuyển bài hoặc ẩn trang. Dùng chung lượt thu giữa chặng học và bài đọc lại tương ứng trong phiên tour. Người học cần tải bản thu về nếu muốn giữ lâu hơn.
+- Chấm riêng âm, trọng âm và ngữ điệu, nhịp và cách ngắt cụm. Chỉ gửi âm thanh sau khi người học có khóa riêng, xác nhận và bấm gửi. Lưu lần phản hồi gần nhất theo bài, tách khỏi lịch nhắc, bài nộp tổng hợp và đồng hồ 15 phút.
+- [Kiểm thử](tests/hanoi-voice.cjs) ở 390 và 1280 px dùng bộ thu Chromium với tín hiệu tổng hợp và phản hồi Gemini giả lập. Có thử từ chối quyền, chuyển khi chờ quyền, thu lại, nghe lại, tệp, thiếu bằng chứng và ngoại tuyến. Chưa đo chất lượng nhận xét trên giọng người thật. Đồng bộ bộ nhớ đệm v75.
+
 ## 2026-12-15 · Học song ngữ và nhắc đọc lại · v74
 
 Bản v73 có ba đoạn tiếng Việt ở lối vào Văn Miếu nhưng chỉ kèm một câu dẫn ngắn. Bài đón đoàn ở cuối thư viện khó tìm, các nguồn làm gián đoạn việc học và chưa có danh sách nhắc đọc. Người học yêu cầu lưu cả cách sửa và lịch sử để có thể tiếp tục từ Git.

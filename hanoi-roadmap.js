@@ -191,9 +191,15 @@
       home.append(header,window.HanoiCalendar.banner(),guides,card,menu,links,schedule);
     }
     function listen(text,status){
-      return button('Nghe tiếng Ý',()=>window.say(text,.85,()=>{
-        status.textContent='Thiết bị chưa phát được giọng đọc. Bạn có thể đọc câu mẫu rồi tự nói lại.';
-      }));
+      return button('Nghe tiếng Ý',()=>{
+        if(reader.querySelector('[data-recording="true"]')){
+          status.textContent='Dừng thu trước khi nghe mẫu để tránh thu lẫn giọng đọc.';return;
+        }
+        reader.querySelector('.lesson-voice audio')?.pause();
+        window.say(text,.85,()=>{
+          status.textContent='Thiết bị chưa phát được giọng đọc. Bạn có thể đọc câu mẫu rồi tự nói lại.';
+        });
+      });
     }
     function interruptions(){
       const box=detail('Luyện khi khách ngắt lời'),cards=el('div');
@@ -307,7 +313,7 @@
 
         const bar=el('div',null,'hanoi-clock');bar.append(clockLabel,clock,toggle,certify,again);
         area.append(el('h4','Lượt tự dẫn đủ '+target+' phút'),el('p','Đồng hồ chỉ tính thời gian, không thu âm. Tạm dừng khi đọc mẫu, nghe khách hoặc nghỉ. Bấm “Bấm giờ lượt mới” trước lượt cuối nếu đã tập từng ý.'),bar,offline,result,feedback,
-          el('p',trial||mode==='daily'?'Bạn có thể dùng máy ghi âm riêng, hoặc nộp trích đoạn tối đa 3 phút ở bước sửa câu.':'Muốn nghe lại cả lượt, hãy dùng ứng dụng ghi âm trên thiết bị. Để nhận góp ý từ AI, gửi riêng một đoạn tối đa 3 phút ở mục ghi âm bên dưới.'));
+          el('p',trial||mode==='daily'?'Mở “Thu âm và chấm phát âm” bên dưới để tập một đoạn tối đa 3 phút. Dùng máy ghi âm riêng nếu muốn lưu cả lượt dài.':'Muốn nghe lại cả lượt, hãy dùng ứng dụng ghi âm trên thiết bị. Để nhận góp ý từ AI, gửi riêng một đoạn tối đa 3 phút ở mục ghi âm bên dưới.'));
         if(mode==='reader'){
           const cal=window.HanoiCalendar;
           box.querySelector('.hn-more')?.remove();
@@ -340,6 +346,13 @@
     }
     function gradingFor(id){
       const grading=grades.get(id);
+      grading.ontoggle=()=>{
+        if(grading.open&&grading.isConnected){
+          const voice=reader.querySelector('.lesson-voice[open]');
+          if(voice)voice.open=false;
+        }
+        if(!grading.open)grading.querySelector('[data-ai-task]').dispatchEvent(new Event('tour-leave-task'));
+      };
       grading.querySelector('summary').after(settingsHost);
       return grading;
     }
@@ -397,7 +410,7 @@
         const label=el('label','Ghi lại một lỗi và câu đã sửa'),note=el('textarea');note.id='hanoi-note-'+id;label.htmlFor=note.id;
         note.value=typeof data[id]?.note==='string'?data[id].note:'';note.rows=2;
         note.addEventListener('input',()=>writeStage(id,{note:note.value}));body.append(label,note);
-        body.append(gradingFor(id));
+        body.append(window.ItalianAIGrader.pronunciation('stage-'+id,item.title,item.model.map(line=>line[0])),gradingFor(id));
         const more=detail('Luyện mở rộng và bài chính liên quan');
         old.checks.forEach((text,i)=>{
           const row=el('label',null,'hanoi-check'),check=el('input');check.type='checkbox';check.checked=data[id]?.checks?.[i]===true;
@@ -437,7 +450,10 @@
       disposePractice?.();
       // Keep recordings and in-flight grades mounted while switching tour screens.
       for(const container of [reader,diagnostic])if(!container.hidden)
-        container.querySelectorAll('[data-ai-task]').forEach(task=>task.dispatchEvent(new Event('tour-leave-task')));
+        container.querySelectorAll('[data-ai-task]').forEach(task=>{
+          task.dispatchEvent(new Event('tour-leave-task'));
+          if(task.closest('.lesson-voice'))task.remove();
+        });
       for(const grading of grades.values())if(grading.parentElement!==bank)bank.append(grading);
       bank.append(settingsHost);status.textContent='';
       const [,view,arg,index,stopId]=hash.split('/');

@@ -2,6 +2,15 @@
 
 Cập nhật ngày 15/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Phát âm cuối bài · v75 ngày 15/12/2026
+
+Người học cần thu ngay khi đọc xong và tự chọn lượt gửi chấm. Trước đây, hoàn thành bài đọc chỉ đổi lịch nhắc, còn mục nộp bài dùng tiêu chí chung. Từ v75, mở [bài Văn Miếu](https://lizchuhong.github.io/italiano-master/?v=75#tour-ha-noi-3012/doc-lai/temple-1), bấm **Thu đoạn này** hoặc đọc hết ba đoạn rồi bấm **Thu âm và chấm phát âm**. Chọn **Bắt đầu thu**, **Dừng thu**, phát lại rồi **Thu lại** nếu cần. Mỗi lượt tối đa 3 phút, 8 MB. Nếu micro bị chặn, có thể chọn **Dùng tệp có sẵn**.
+
+- `ItalianAIGrader.pronunciation(id,title,lines)` tạo khung dùng chung trong `italian-ai-grader.js`. Chỉ khởi tạo máy thu khi mở khung, chỉ hỏi quyền micro khi bấm thu. Phần gợi ý trong `lines` chỉ dùng trên màn hình. Có thể đọc mẫu hoặc tự nói. Nút **Gửi chấm phát âm** gửi âm thanh đến Google qua khóa Gemini cá nhân đã cấu hình. Mỗi lần gửi cần xác nhận lại. Kết quả có thể sai, nên đối chiếu dẫn chứng với bản thu.
+- `hanoi-reader.js` và `hanoi-transfer.js` dùng lại ID của `hanoi-reread.js`. Ví dụ `voice-temple-1` và `voice-airport-san-bay`. Một chặng có thể có nhiều đoạn. Trong phiên tour, mỗi chặng giữ một bản thu gần nhất. Tải bản cũ trước khi thay, rời tour hoặc tải lại. Phản hồi gần nhất có nhãn riêng và được lưu trên trình duyệt dưới khóa `italiano-tour-ai-v1:voice-<id>`. Không gửi hay lưu tệp trong Git.
+- Buổi tổng hợp dùng `day-<ngày>`, bài tour dùng `stage-<mã>`, tổng kết khóa gốc dùng `I<số>` và bài đọc dùng `reading-<mã>` sau tiền tố `voice-`. Giữ nguyên cách lưu bản thu câu mẫu của khóa gốc. Phần chấm phát âm riêng không thay thế bài nộp ở bước sửa câu.
+- Chạy [kiểm thử thu âm](../tests/hanoi-voice.cjs) cùng các bài trong [bộ kiểm thử](../teaching-kit/README.md). Hai cỡ màn hình Chromium dùng tín hiệu tổng hợp và chặn yêu cầu Gemini để kiểm tra giao diện, dữ liệu gửi, phản hồi mẫu và trường hợp không có điểm. Cần giọng thật và thiết bị thật để đánh giá micro và độ chính xác của nhận xét.
+
 ## Học từng đoạn và nhắc đọc lại · v74 ngày 15/12/2026
 
 Khi tiếp nhận repo, bắt đầu ở [quy tắc sửa](QUY-TAC-SUA-APP.md), rồi đọc [nhật ký](../CHANGELOG.md). Người học cần có lời Ý tương ứng ngay dưới từng đoạn Việt, nhận ra nút luyện tiếp, tìm được bài sân bay và biết khi nào cần đọc lại. Bản trước chỉ đặt một câu dẫn ngắn sau nhiều đoạn tiếng Việt. Các liên kết nguồn hiện được thu gọn và nằm sau thao tác học chính.

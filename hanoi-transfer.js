@@ -192,6 +192,8 @@
     const content=el('div',null,'hn-content'),actions=el('div',null,'hn-turn');
     content.append(el('h2',step.name));
     box.append(top,meter,content,status,actions);page.append(rr.shortcuts(read(),'airport'),hero,box);root.replaceChildren(page);
+    actions.before(window.ItalianAIGrader.pronunciation(rr.airport(step.id),step.name,
+      (step===practice?shortModels:step.lines).map(line=>line[0])));
     function refresh(){
       progress.textContent='Bước '+(i+1)+'/'+steps.length+' · Đã đáp đúng '+scenes.filter(s=>record().answers?.[s.id]===s.right).length+'/8';
     }
