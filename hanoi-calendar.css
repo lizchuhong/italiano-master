@@ -223,3 +223,10 @@ body[data-academy] .hanoi-course .hn-refs a {display:block;font-size:.9rem;line-
 .hn-day .hn-content .hn-echo {background:#fff5dc}
 .hn-day .hn-content .hn-echo summary {color:#694818}
 .hn-day .hn-content .hn-echo p {font-size:1.12rem;line-height:1.5;margin:8px 0}
+
+/* Stay at one landmark through reading, listening and recall. */
+.hn-day .hn-at-stop {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 18px;border-radius:12px;padding:4px;background:#edf3ef}
+body[data-academy] .hn-day .hn-at-stop a {display:grid;place-items:center;padding:8px 3px;min-height:42px;border-radius:9px;color:#24503c;text-decoration:none;line-height:1.3;font-size:.95rem;font-weight:650}
+body[data-academy] .hn-day .hn-at-stop a[aria-current] {background:#19553f;color:#fff}
+body[data-academy] .hn-day .hn-map select {max-width:100%;width:100%;min-width:0}
+body[data-academy] .hn-day .hn-turn button {white-space:normal;overflow-wrap:anywhere;max-width:100%}

@@ -25,8 +25,8 @@
       phase:'Tại điểm '+(day-13)+'/10', title:stop.title, duration:'85 phút', stop, stage:stop.stage,
       goal:window.HanoiWorkshops[stop.id].title.split(' · ')[1]+'.',
       sessions:[
-        ['06:35–06:55','Tập mở lời, học 5 ý và nhắc lại câu chính của từng ý.'],
-        ['20:00–20:40','20 phút đọc và nghe lời dẫn theo phần. Dành 10 phút tự nhớ 5 ý, 10 phút tập đáp khách và nối ý.'],
+        ['06:35–06:55','Chào đoàn. Đi theo lộ trình, học rồi nghe và tự kể tại từng mốc. Dừng ở mốc đang học khi hết giờ.'],
+        ['20:00–20:40','Dành 30 phút học tiếp theo thứ tự các mốc. Dành 10 phút tập đáp khách và nối ý.'],
         ['20:50–21:15','Tự dẫn 15 phút từ dàn ý. Nghe lại 2 phút, dành 8 phút ghi một lỗi, sửa và nói lại.']
       ]
     };
@@ -41,8 +41,8 @@
     }
     return {
       13:{phase:'Khởi động', title:'Học Văn Miếu từ đầu',duration:'20 phút',stage:'literature',
-        goal:'Học cách chào đoàn, phân biệt đền với trường và thử kể lại trong 3 phút.',
-        sessions:[['8 phút','Tôi đã chào đoàn, hiểu ai lập Văn Miếu, đền thờ ai và khác với trường thế nào.'],
+        goal:'Chào khách và tập riêng từng mốc ở lối vào trước khi dẫn thử 3 phút.',
+        sessions:[['8 phút','Tôi đã chào đoàn, giải thích bia Hạ Mã và nhận ra hai cặp trụ.'],
           ['9 phút','Tôi đã nhắc lại các câu ngắn và thử kể bằng tiếng Ý khi gấp mẫu.'],
           ['3 phút','Tôi đã tự kể từ hai bia Hạ Mã qua Tứ trụ đến cổng và tìm ra một chỗ cần sửa.']]},
       27:{phase:'Tổng duyệt',title:'Dẫn thử đủ 10 điểm',duration:'150 phút nói + nghỉ và hỏi đáp',stage:'rehearsal',
@@ -257,7 +257,7 @@
       response(guest,g.guest,g.hint,g.short,g.full);box.append(guest);
       const bridge=detail(s===stops.at(-1)?'Khép lại hành trình':'Chuyển sang điểm tiếp theo');
       audio(bridge,g.bridge);box.append(bridge);
-      if(compact)box.append(link('Học 5 phần và đọc lời dẫn · '+s.title,path(stopDay(s.id)),'hn-more'));
+      if(compact)box.append(link('Học theo từng mốc · '+s.title,path(stopDay(s.id)),'hn-more'));
     }
     function deck(group) {
       const box=panel('Khi khách ngắt lời','hn-deck');
@@ -286,11 +286,11 @@
       const box=panel(day===30?'Tra nhanh tại 10 điểm':'Nhớ lại từng điểm','hn-stops');
       for(const s of group){
         const card=detail(s.title);card.className='hn-pocket';
-        const parts=window.HanoiGuides[s.id],walk=detail('5 chặng · nghe câu dẫn tại chỗ');
+        const parts=window.HanoiGuides[s.id],walk=detail(parts.length+' mốc · nghe câu dẫn tại chỗ');
         walk.className='hn-walk';
         parts.forEach((p,j)=>{
           const row=el('div',null,'hn-direction');
-          row.append(link((j+1)+'. '+p.place,path(stopDay(s.id))+'/y-'+(j+1)));
+          row.append(link((j+1)+'. '+p.place,path(stopDay(s.id))+'/y-'+p.key));
           audio(row,p.lead);row.append(el('p',p.translation));walk.append(row);
         });
         card.append(el('p','Bắt đầu · '+parts[0].place,'hn-place'),walk);

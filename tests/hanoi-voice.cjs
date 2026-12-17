@@ -106,6 +106,8 @@ async function run(){
       const stored=await page.evaluate(k=>localStorage.getItem(k),grade);
       assert(!stored.includes('blob:')&&!stored.includes('UklGR'));
       assert.equal(await page.evaluate(()=>localStorage.getItem('italiano-tour-ai-v1:stage-literature')),null);
+      await go(tour+'/lich/14/y-1b','temple-1b');await open();
+      assert(!await preview.isVisible());assert(!await voice.getByText(/9\/12/).count());
       await go(review,'temple-1');
       await open();await preview.waitFor();
       await btn('Thu lại').click();await btn('Dừng thu').waitFor();await page.waitForTimeout(350);
@@ -153,7 +155,9 @@ async function run(){
         const ids=Array.from(document.querySelectorAll('.hn-review select option'),o=>o.value);
         for(const id of ids)verify(base+'/doc-lai/'+id,id);
         for(const [j,stop] of HanoiTalks.entries()){
-          for(let k=1;k<=5;k++)verify(base+'/lich/'+(14+j)+'/y-'+k,stop.id+'-'+k);
+          for(const {key} of HanoiGuides[stop.id]){
+            for(const view of ['y','nghe','nho'])verify(base+'/lich/'+(14+j)+'/'+view+'-'+key,stop.id+'-'+key);
+          }
         }
         for(const scene of HanoiTransfer.scenes)verify(base+'/don-khach/'+scene.id,'airport-'+scene.id);
         for(let day=13;day<=30;day++)verify(base+'/lich/'+day+(day<=23?'/xong':''),'day-'+day);
@@ -162,7 +166,7 @@ async function run(){
         for(let n=1;n<=58;n++)verify('#bai/I'+n+'/tong-ket','I'+n);
         return [ids.length,HanoiTalks.length,HanoiTransfer.scenes.length,HanoiLessons.length,StudioLessons.length];
       },tour);
-      assert.deepEqual(counts,[58,10,8,9,6]);assert.deepEqual(errors,[]);
+      assert.deepEqual(counts,[82,10,8,9,6]);assert.deepEqual(errors,[]);
       await ctx.close();
       console.log('PASS '+width+'px · live MediaRecorder on synthetic audio, replay, retake, consent, mocked grading, silence, denial, navigation, review, airport, summary and offline');
     }

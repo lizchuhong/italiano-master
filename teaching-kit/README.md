@@ -50,7 +50,7 @@ node tests/audit.mjs T5
 3. **Hồi quy và bản công khai.** Chạy lại khóa chính, bản nháp, dữ liệu cũ, tuyến bài, cache. Sau khi Pages báo thành công, mở URL phát hành mới, kiểm tra HTML và phiên bản JS, rồi đi lại một bài trên chính bản đó. Có thể chạy `node tests/tour-reader.cjs https://<chu-repo>.github.io/<repo>/` từ máy truy cập được Pages.
 
 ## Soạn một điểm thuyết minh dài
-Mỗi địa điểm có ID riêng. Viết năm đoạn theo thứ tự người dẫn thật có thể kể. Trong mỗi đoạn, chuẩn bị một lời dẫn tiếng Ý, một việc cụ thể để người học tự triển khai, một câu khách hỏi và một gợi ý trả lời. Mỗi đoạn dành ba phút cho người học nói. Đặt nguồn và gợi nhớ tiếng Việt trong `HanoiTalkSources`. Lượt tập đi từ 3 lên 9 rồi 15 phút tại cùng một điểm. Ghi thời gian tự luyện riêng ở `longStops`; điểm AI chỉ phản ánh trích đoạn đã nộp.
+Mỗi địa điểm có ID riêng. Tách mốc theo vật khách đang nhìn, học và tự kể trọn một mốc rồi mới đi tiếp. Khi tổng duyệt, nhóm các mốc liên tiếp thành năm lượt. Trong mỗi lượt, chuẩn bị một lời dẫn tiếng Ý, một việc cụ thể để người học tự triển khai, một câu khách hỏi và một gợi ý trả lời. Mỗi lượt dành ba phút cho người học nói. Đặt nguồn và gợi nhớ tiếng Việt trong `HanoiTalkSources`. Lượt tập đi từ 3 lên 9 rồi 15 phút tại cùng một điểm. Ghi thời gian tự luyện riêng ở `longStops`; điểm AI chỉ phản ánh trích đoạn đã nộp.
 
 Khi dùng ở website khác, sao chép **mẫu + bộ kiểm tra + quy trình duyệt** trước. Chép từng phần giao diện hoặc lưu tiến độ khi đã xác định đường dẫn, khóa lưu trữ và cách phát hành của website đích.
 
@@ -71,3 +71,5 @@ node tests/pages-smoke.cjs http://127.0.0.1:8000/
 Sau khi Pages triển khai, chạy lại bốn bài `hanoi-*` và `pages-smoke.cjs` với URL công khai có tham số phiên bản mới. Bài kiểm tra giọng đọc bắt văn bản chuyển tới bộ đọc, không đánh giá âm thanh thiết bị. Khi cập nhật nội dung, đọc soát bản Việt và Ý cạnh nhau, kể cả các đoạn bổ sung. Khi bổ sung tập lệnh, đồng bộ thứ tự nạp trong `index.html`, `sw.js` và bộ dựng trang thử ở `tests/ai-grader.test.cjs`.
 
 `tests/hanoi-voice.cjs` dùng bộ thu của Chromium với âm thanh do Web Audio tạo. Mọi yêu cầu chấm đều bị chặn và trả kết quả giả lập. Kiểm tra các lối vào khung thu ở chặng học, sân bay, đọc lại, cuối buổi, tổng kết khóa gốc và bài đọc. Thử cả khi từ chối quyền, rời màn hình lúc đang xin quyền, thay bản thu, nhận kết quả thiếu bằng chứng và tải lại ngoại tuyến. Không dùng khóa hay bản ghi cá nhân cho kiểm thử tự động.
+
+Từ v76, `hanoi-calendar.cjs` duyệt ba bước của từng mốc theo lối đi và kiểm tra danh sách khóa của năm lượt tổng duyệt. `hanoi-reread.cjs` kiểm tra từng cặp Việt – Ý và phát hiện nếu bài Hạ Mã bị trộn lại với cổng. `hanoi-voice.cjs` kiểm tra tách bản thu khi đổi mốc. `tour-reader.cjs` kiểm tra mẫu nghe trong năm lượt tổng duyệt. Khi đổi tuyến, cập nhật các mốc đối chiếu theo sơ đồ có căn cứ trước khi thay số lượng trong kiểm thử.

@@ -15,3 +15,7 @@ Every change should leave a trace for the next maintainer. Record the learner re
 ## Pronunciation after each lesson
 
 Keep recording, playback and retakes available where the learner finishes, including after scheduling a reread. Reuse `ItalianAIGrader.pronunciation` and the same lesson ID across study and review. Keep the local recorder independent of Gemini. Require explicit consent for every audio submission and keep pronunciation feedback separate from writing, completion and timed practice. Run `tests/hanoi-voice.cjs` locally and against the published build using its synthetic microphone and intercepted responses.
+
+## Walking order in Hanoi
+
+Finish learning, listening and recall at one landmark before moving to the next. Keep Hạ Mã, Tứ trụ and the two sides of Văn Miếu Môn separate, including review and audio. Use stable guide keys for routes and storage. Follow array order for walking and group adjacent keys only for the five timed rehearsal blocks. Update the route checks, not just the counts. The per-site notes in the handoff and the editing rules describe how to preserve previous progress.

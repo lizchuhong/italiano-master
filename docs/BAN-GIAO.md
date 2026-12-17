@@ -1,6 +1,27 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 15/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 17/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Học theo từng mốc · v76 ngày 17/12/2026
+
+Bản cũ gộp bia Hạ Mã, Tứ trụ, cổng chính và niên đại trong một bài. Điểm bắt đầu cho kiểm thử là [Học tại bia Hạ Mã](https://lizchuhong.github.io/italiano-master/?v=76#tour-ha-noi-3012/lich/14/y-1). Học, nghe và tự kể xong tại bia thì mới chuyển sang Tứ trụ. Đây là hai hướng quan sát ở cùng khu Tiền án. Giới thiệu mặt ngoài của cổng trước khi đi qua, nhìn lại mặt trong sau khi đã qua. Xem [sơ đồ chính thức](https://vanmieu.gov.vn/vi/visitor-information), [khu Tiền án](https://vanmieu.gov.vn/vi/front-court), [cổng](https://vanmieu.gov.vn/vi/van-mieu-gate) và [sân đầu tiên](https://vanmieu.gov.vn/en/introduction/areas/inner-temple/entry-path).
+
+| Bài | Mốc | Cách kiểm tra |
+| --- | ---: | --- |
+| Văn Miếu | 15 | Tách bia, trụ, hai mặt cổng, từng sân, các cổng, gác, giếng, bia, nơi hành lễ, điện thờ và lối chuyển khu. |
+| Quốc Tử Giám | 9 | Cổng, sân, Tiền đường, hai tầng Hậu đường, câu chuyện khoa thi tại chỗ, trở ra sân, hai lầu và lối ra. |
+| Quảng trường Ba Đình | 5 | 48 Hàng Ngang là bối cảnh kể tại quảng trường. |
+| Lăng Chủ tịch Hồ Chí Minh | 5 | Thuyết minh ở phía ngoài. Không hứa sẽ được vào. |
+| Nhà sàn | 6 | Tách Nhà 54 khỏi góc nhìn từ ao. Tả tầng trên từ lối tham quan. |
+| Chùa Một Cột | 6 | Từ sân Diên Hựu tới bờ hồ rồi quan sát đài sen. Chuông Quy Điền là chuyện lịch sử. |
+| Trấn Quốc | 7 | Tuyến mẫu từ ngoài vào tam quan, vườn tháp, bảo tháp, sân, cây bồ đề rồi ra. Đổi thứ tự nếu lối bên đóng. |
+| Hàng Bạc | 5 | Chọn chiều từ Hàng Mắm về Hàng Ngang – Hàng Đào, dừng ở số 42 để nói về đình. |
+| Hoàn Kiếm | 6 | Bắt đầu phía nam bờ đông. Phân biệt tháp trên gò và tháp trên bờ. Chỉ dẫn tới đảo Ngọc ở cuối đường dạo. |
+| Ngọc Sơn | 10 | Tách Nghi môn, Tháp Bút, Long Môn và Hổ Bảng, Đài Nghiên, cầu, cổng, sân, khu thờ, phòng trưng bày và lời kết. |
+
+**Dữ liệu và đường dẫn.** Duyệt mảng `HanoiGuides[id]` theo thứ tự viết. Mỗi phần có `key` cố định cho ba đường dẫn `y-<key>`, `nghe-<key>`, `nho-<key>`. Mã số 1–5 tiếp tục dùng các ô lưu 0–4, kể cả khi đổi vị trí hiển thị. Mã có chữ như `1b` dùng chính mã đó làm ô lưu riêng. Ví dụ, ô 1 cũ ở Văn Miếu vẫn thuộc sân Nhập Đạo. Bài Tứ trụ vừa chèn ở vị trí hiển thị thứ hai có ô riêng `1b`. Hẹn ôn và thu âm dùng mã địa điểm kèm mã mốc. Dữ liệu nhóm cũ có thể còn lời tự kể hay nhận xét nói về nhiều vị trí. Giữ chúng cho người học, không sao chép sang mốc mới.
+
+**Cách duyệt.** Đọc [quy tắc sửa](QUY-TAC-SUA-APP.md). Chạy [bộ kiểm thử](../teaching-kit/README.md). Bộ lịch kiểm tra luồng liên tục qua cả 74 mốc, từng đoạn của lời dẫn dài, lượt 3/15/150 phút, thẻ tra nhanh và tải lại ngoại tuyến. Mỗi bài chính có hơn 1.500 từ tiếng Ý, mỗi bài có kể thêm đạt hơn 1.800 từ. Đây là ước tính cho toàn địa điểm. Các lượt thu chấm vẫn giới hạn 3 phút. Kiểm thử dùng âm thanh tổng hợp và phản hồi Gemini giả lập. Chưa đi thử tuyến ngoài thực địa.
 
 ## Phát âm cuối bài · v75 ngày 15/12/2026
 

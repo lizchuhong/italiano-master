@@ -11,12 +11,12 @@ const hanoiHistoryCards = [
   },
   {
     stage:'literature', title:'Văn Miếu và Quốc Tử Giám · nơi thờ và nơi học',
-    fact:'Trước Văn Miếu Môn có hai bia Hạ Mã cạnh Tứ trụ. Xưa kia cả quan lẫn dân đều xuống ngựa để tỏ lòng tôn kính. Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc hiền triết. Sáu năm sau, năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám để đào tạo nhân tài. Nhớ theo thứ tự “đền trước, trường sau”.',
-    italian:'Le due stele invitavano tutti a scendere da cavallo. Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.',
+    fact:'Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc hiền triết. Sáu năm sau, năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám để đào tạo nhân tài. Nhớ theo thứ tự “đền trước, trường sau”.',
+    italian:'Nel 1070 il re Lý Thánh Tông fondò il Tempio della Letteratura per onorare Confucio e altri saggi. Sei anni dopo, nel 1076, il re Lý Nhân Tông istituì l’Accademia imperiale per formare gli studiosi.',
     gloss:'il tempio = đền · sei anni dopo = sáu năm sau · l’accademia = học viện',
     question:'Khách hỏi “Il tempio e l’accademia furono fondati nello stesso anno?”. Bạn trả lời thế nào?',
     answer:'No. Prima il tempio, nel 1070. Poi l’accademia, nel 1076. Văn Miếu có trước Quốc Tử Giám sáu năm.',
-    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Nội tự','https://vanmieu.gov.vn/vi/inner-temple'],['Văn Miếu · Khu Tiền án','https://vanmieu.gov.vn/vi/front-court']]
+    sources:[['Trung tâm Văn Miếu – Quốc Tử Giám · Nội tự','https://vanmieu.gov.vn/vi/inner-temple'],['Văn Miếu · Lịch sử','https://vanmieu.gov.vn/en/introduction/site-history']]
   },
   {
     stage:'literature', title:'Bia tiến sĩ · đọc lịch sử từ hiện vật',

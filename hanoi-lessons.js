@@ -28,9 +28,19 @@ const hanoiLessons = [
   },
   {
     id:'literature', group:'Thuyết minh tại điểm', title:'Văn Miếu và Quốc Tử Giám', minutes:40,
-    goal:'Dẫn riêng Văn Miếu và khu Quốc Tử Giám, ít nhất 15 phút nói tiếng Ý ở mỗi điểm. Từ hiện vật, dẫn khách đến câu chuyện về giáo dục.', recall:'Vì sao có hai bia Hạ Mã trước cổng? Tìm Tứ trụ và ba lối Văn Miếu Môn.',
+    goal:'Dẫn riêng Văn Miếu và khu Quốc Tử Giám, ít nhất 15 phút nói tiếng Ý ở mỗi điểm. Từ hiện vật, dẫn khách đến câu chuyện về giáo dục.', recall:'Bắt đầu tại hai bia Hạ Mã. Ai phải xuống ngựa khi qua đây và vì sao?',
     phrases:[['Prima di entrare, guardate le due stele Hạ Mã.','Trước khi vào, hãy nhìn hai bia Hạ Mã.'],['Su queste pietre sono incisi…','Trên những phiến đá này có khắc…'],['Sei anni dopo…','Sáu năm sau…']],
-    model:[['Alle stele Hạ Mã tutti dovevano scendere da cavallo per rispetto. Oltre i quattro pilastri c’è la porta Văn Miếu Môn. Il Tempio della Letteratura fu fondato nel 1070. Sei anni dopo nacque l’Accademia imperiale.','Đến hai bia Hạ Mã, mọi người phải xuống ngựa để tỏ lòng tôn kính. Qua Tứ trụ là Văn Miếu Môn. Văn Miếu được dựng năm 1070. Sáu năm sau, Quốc Tử Giám được thành lập.'],['Oltre la porta Đại Trung e il padiglione Khuê Văn, guardate le 82 stele accanto al pozzo Thiên Quang. Vi sono incisi i nomi di chi superò gli esami. Perché, secondo voi, si sceglieva la pietra per conservare quei nomi?','Qua cổng Đại Trung và Khuê Văn Các, mời quý khách nhìn 82 bia bên giếng Thiên Quang. Trên bia có khắc tên người đỗ. Theo quý khách, vì sao người ta chọn đá để lưu lại những cái tên ấy?']],
+    model:[
+      ['Guardate le due stele Hạ Mã. Tutti, anche gli alti funzionari, dovevano scendere da cavallo per rispetto.','Mời quý vị nhìn hai bia Hạ Mã. Mọi người, kể cả quan chức cấp cao, đều phải xuống ngựa để tỏ lòng tôn kính.'],
+      ['Ora guardiamo i quattro pilastri, Tứ trụ. I due centrali sono più alti. Su quelli esterni cercate le fenici.','Bây giờ ta nhìn Tứ trụ. Hai trụ giữa cao hơn. Hãy tìm hình chim phượng trên hai trụ ngoài.'],
+      ['Siamo davanti alla porta Văn Miếu Môn. Contate i tre passaggi e cercate i due draghi sul tetto.','Đây là Văn Miếu Môn. Mời quý vị đếm ba lối đi rồi tìm đôi rồng trên mái.'],
+      ['Dopo la porta, fermiamoci nel cortile Nhập Đạo. Il sentiero di mattoni rossi passa fra due specchi d’acqua.','Qua cổng, ta dừng ở sân Nhập Đạo. Lối gạch đỏ nằm giữa hai mặt nước.'],
+      ['Davanti alla porta Đại Trung, alzate lo sguardo. Vedete le due carpe sul tetto?','Trước cổng Đại Trung, mời quý vị nhìn lên. Quý vị thấy đôi cá chép trên mái chứ?'],
+      ['Dal cortile Thành Đạt osservate il padiglione Khuê Văn e la sua finestra circolare.','Từ sân Thành Đạt, mời quý vị nhìn Khuê Văn Các và ô cửa tròn.'],
+      ['Ai lati del pozzo Thiên Quang ci sono 82 stele. Vi sono incisi i nomi di chi superò gli esami.','Hai bên giếng Thiên Quang có 82 bia ghi tên người đỗ.'],
+      ['Il santuario Đại Thành è dedicato a Confucio e ai suoi discepoli.','Điện Đại Thành là nơi thờ Khổng Tử và các học trò.'],
+      ['Alla porta Thái Học ricordiamo due date. Il tempio fu fondato nel 1070. Sei anni dopo, nel 1076, nacque l’Accademia imperiale.','Đến cổng Thái Học, ta nhớ hai mốc. Văn Miếu được lập năm 1070. Sáu năm sau, năm 1076, Quốc Tử Giám ra đời.']
+    ],
     guest:'Il tempio e l’accademia nacquero nello stesso anno?', choices:['Sì, entrambi nel 1070.','No. Prima il tempio, nel 1070, e poi l’accademia, nel 1076.'], right:1,
     why:'1070 là mốc dựng Văn Miếu. Quốc Tử Giám được lập sau đó sáu năm. Các bia ghi tên người đỗ là một ý riêng để chỉ cho khách.',
     variation:'Khách chỉ có 30 giây ở vườn bia. Bỏ bớt niên đại và giải thích điều họ có thể nhìn thấy.',

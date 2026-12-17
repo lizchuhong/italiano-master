@@ -1,8 +1,8 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v75';
+const CACHE = PREFIX + 'v76';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
-  './hanoi-calendar.css?v=6', './hanoi-workshops.js?v=3', './hanoi-guides.js?v=3', './hanoi-foundations.js?v=1', './hanoi-reader.js?v=5', './hanoi-calendar.js?v=7', './hanoi-transfer.js?v=3',
+  './hanoi-calendar.css?v=7', './hanoi-workshops.js?v=3', './hanoi-guides.js?v=4', './hanoi-foundations.js?v=2', './hanoi-reader.js?v=6', './hanoi-calendar.js?v=8', './hanoi-transfer.js?v=3',
   './studio.css?v=3', './studio.js?v=10', './course-expansions.js?v=1', './firenze.webp', './mau.webm',
   './patches/vocab-examples-batch-5.json',
   './patches/vocab-examples-batch-4.json',
@@ -11,7 +11,7 @@ const ASSETS = [
   './data/depth-extras.json', './data/answers-extra.json', './patches/vocab-examples-batch-1.json',
   './', './index.html', './curriculum.js?v=2', './italian-deep-practice.js?v=1',
   './study-style.css', './manifest.webmanifest', './icon.svg', './travel-atlas.js',
-  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=28', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=5', './italian-ai-grader.js?v=9', './italian-ai-grader.css?v=6', './hanoi-history.js?v=7', './hanoi-study.js?v=3', './hanoi-lessons.js?v=3', './hanoi-talks.js?v=3', './hanoi-reread.js?v=2', './hanoi-roadmap.js?v=15', './guided-flow.js?v=44',
+  './depth-data.js?v=7', './depth-runtime.js?v=3', './data/vocab-meta.json', './data/grammar-tables.json', './learning-plus.js?v=28', './learning-plus.css', './guided-flow.css?v=19', './focus-flow.css?v=5', './answer-alternatives.js?v=2', './depth-pages.js?v=1', './lesson-steps.js?v=5', './italian-ai-grader.js?v=9', './italian-ai-grader.css?v=6', './hanoi-history.js?v=8', './hanoi-study.js?v=3', './hanoi-lessons.js?v=4', './hanoi-talks.js?v=4', './hanoi-reread.js?v=3', './hanoi-roadmap.js?v=16', './guided-flow.js?v=44',
   './daily-review.js?v=4',
   './italian-tour-day.js?v=23', './italian-pronunciation.js?v=26',
   './italian-study-lessons.js?v=23',

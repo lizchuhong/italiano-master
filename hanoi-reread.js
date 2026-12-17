@@ -14,14 +14,16 @@
   function date(day){
     return new Date(day*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC',day:'2-digit',month:'2-digit'});
   }
-  const chapter=(id,j)=>id+'-'+(j+1);
+  // Display order may change. Numeric keys keep the original zero-based progress slots.
+  const slot=p=>/^\d+$/.test(p.key)?Number(p.key)-1:p.key;
+  const chapter=(id,j)=>id+'-'+window.HanoiGuides[id][j].key;
   const airport=id=>'airport-'+id;
   const url=id=>path+'/'+id;
   function lessons(){
     const parts=window.HanoiTalks.flatMap((s,i)=>window.HanoiGuides[s.id].map((p,j)=>({
-      id:chapter(s.id,j),title:s.title+' · '+p.place,stop:s.id,index:j,
+      id:chapter(s.id,j),title:s.title+' · '+p.place,stop:s.id,index:slot(p),
       pairs:[p.vi,...p.more||[]].map((vi,k)=>[vi,p.spoken[k]]),
-      source:base+'/lich/'+(14+i)+'/y-'+(j+1)
+      source:base+'/lich/'+(14+i)+'/y-'+p.key
     })));
     return parts.concat(window.HanoiTransfer.scenes.map(s=>({
       id:airport(s.id),title:'Đón khách · '+s.name,scene:s.id,
@@ -160,15 +162,18 @@
           feedback.textContent='Chưa lưu được lịch nhắc trên máy này. Bạn vẫn có thể đọc tiếp.';return;
         }
         const remaining=queue(read()).due;
-        const nextLesson=remaining.find(l=>l.id!==lesson.id);
+        const adjacent=all[all.indexOf(lesson)+1];
+        const following=lesson.stop&&adjacent?.stop===lesson.stop?adjacent:null;
+        const nextLesson=remaining.find(l=>l.id!==lesson.id&&l.id!==following?.id);
         header.querySelector('span').textContent='Luyện nói · '+remaining.length+' bài đến lượt';
         const result=el('p',ok?'Đã đọc xong. Hẹn bạn đọc lại ngày '+date(next.due)+'.':'Bài này vẫn ở danh sách cần ôn hôm nay.','hn-tip');
         result.setAttribute('role','status');
         const option=choose.selectedOptions[0];
         option.textContent=(ok?'Hẹn '+date(next.due):'Đến lượt')+' · '+lesson.title;
         controls.replaceChildren(button('Đọc lại từ đầu',()=>{pos=0;show();focus();}));
-        if(nextLesson)controls.append(link('Bài đến lượt tiếp theo →',url(nextLesson.id),'hn-next'));
-        else if(ok)controls.append(link('Về sổ học →','#studio','hn-next'));
+        if(following)controls.append(link('Mốc kế · '+following.title,url(following.id),'hn-next'));
+        if(nextLesson)controls.append(link('Bài đến lượt tiếp theo →',url(nextLesson.id),following?'hn-more':'hn-next'));
+        else if(ok&&!following)controls.append(link('Về sổ học →','#studio','hn-next'));
         stage.replaceChildren(el('h2',lesson.title),result);focus();
       }
     }
@@ -178,5 +183,5 @@
     }
     show();
   }
-  window.HanoiReread={render,shortcuts,pair,chapter,airport,url,track};
+  window.HanoiReread={slot,render,shortcuts,pair,chapter,airport,url,track};
 })();

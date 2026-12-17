@@ -6,6 +6,7 @@ const path=require('node:path');
 const runtime=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
 const {chromium}=require(runtime?path.join(runtime,'playwright'):'playwright');
 const data=require('../hanoi-lessons.js');
+const guides=require('../hanoi-guides.js');
 const talks=require('../hanoi-talks.js');
 const check=require('../teaching-kit/check-lessons.cjs');
 const prefix='#tour-ha-noi-3012',key='italiano-hanoi-tour-20261230-v1';
@@ -74,7 +75,13 @@ async function run(){
               if(localStops.length>1)await pick.selectOption(t.id);
               await practice.getByRole('heading',{name:t.title,exact:true}).waitFor();
               const panels=practice.locator('.hanoi-speaking-block');assert.equal(await panels.count(),5);
-              assert.equal(await panels.locator('blockquote[lang=it]').count(),10);
+              assert.equal(await panels.locator('blockquote[lang=it]').count(),t.blocks.reduce((n,b)=>n+1+b.keys.length,0));
+              assert.deepEqual(t.blocks.flatMap(b=>b.keys),guides[t.id].map(p=>p.key));
+              if(t.id==='temple'){
+                const first=panels.first().locator('blockquote').first();
+                assert.equal(await first.textContent(),guides.temple[0].lead);
+                assert.doesNotMatch(await first.textContent(),/pilastri|porta|1070/);
+              }
               assert.equal(await panels.last().locator('summary').first().textContent(),'12–15 phút · '+t.blocks[4].title);
               assert.equal(await practice.locator('a[href^="https://"]').count(),t.sources.length);
               assert.equal(await practice.locator('.hn-more').getAttribute('href'),prefix+'/lich/'+(14+talks.indexOf(t)));

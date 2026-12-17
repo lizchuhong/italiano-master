@@ -23,11 +23,15 @@ function content(){
     if(p.extra)pair(p.extra.vi,p.extra.spoken);
     if(p.aside)assert(p.aside.vi&&p.aside.it);
   }
-  assert.equal(texts.size,71);
-  for(const [j,terms] of [['Hạ Mã','Tứ trụ','scendere da cavallo','nghê','fenici'],
-    ['Văn Miếu Môn','tre passaggi','otto falde','Lê','Nguyễn','Novecento'],
-    ['1070','Confucio','1076','esami']].entries()){
-    for(const word of terms)assert(facts.spoken[j].includes(word),word);
+  assert.equal(texts.size,90);
+  const [haMa,pillars,outside,inside]=guides.temple;
+  const allText=p=>[p.title,p.place,p.question,p.vi,...p.more||[],...p.spoken,p.anchor,p.meaning,p.lead,p.translation,...p.paras].join(' ');
+  assert.doesNotMatch(allText(haMa),/Tứ trụ|trụ giữa|cổng|pilastr|porta |Văn Miếu Môn|1070|1076|Khổng Tử|Confucio/i);
+  assert.doesNotMatch(allText(pillars),/Văn Miếu Môn|rồng|draghi|1070|1076/i);
+  for(const [p,terms] of [[haMa,['Hạ Mã','scendere da cavallo','funzionario','rispetto']],
+    [pillars,['nghê','fenici','pilastri']],[outside,['Văn Miếu Môn','tre passaggi','otto falde','Lê']],
+    [inside,['Nguyễn','Novecento','1070','Confucio']]]){
+    for(const word of terms)assert(p.spoken.join(' ').includes(word),word);
   }
 }
 async function run(){
@@ -85,13 +89,13 @@ async function run(){
       const before=await state();
       await day.locator('.hn-drill-link').click();
       await body.waitFor();
-      assert.equal(await body.locator('option').count(),58);
+      assert.equal(await body.locator('option').count(),82);
       await body.locator('.hn-echo summary').click();
       const echo=body.locator('.hn-echo');
       await echo.getByText('Nghe câu này',{exact:true}).click();
       assert.equal(await page.evaluate(()=>window.spoken.at(-1)),facts.spoken[0].split('. ')[0]+'.');
       await echo.getByText('Câu sau →',{exact:true}).click();
-      assert.match(await echo.locator('[lang=it]').innerText(),/pilastri/);
+      assert.match(await echo.locator('[lang=it]').innerText(),/l’altra/);
       await body.getByText('Che tiếng Ý',{exact:true}).click();assert(await echo.isHidden());
       await body.getByText('Xem tiếng Ý',{exact:true}).click();
       const complete=async()=>{
@@ -129,10 +133,20 @@ async function run(){
       assert.match(await body.locator('.hn-spoken').innerText(),/Aurora/);
       await body.locator('select').selectOption('ngoc-son-5');
       await page.locator('[data-review=ngoc-son-5]').waitFor();
-      assert.equal(await body.locator('.hn-spoken').innerText(),guides['ngoc-son'][4].spoken[0]);
+      assert.equal(await body.locator('.hn-spoken').innerText(),guides['ngoc-son'].find(p=>p.key==='5').spoken[0]);
+      await body.locator('select').selectOption('temple-1');
+      await page.locator('[data-review=temple-1]').waitFor();
+      await complete();
+      await body.getByText(/Mốc kế · Văn Miếu · Tứ trụ/).click();
+      await page.locator('[data-review=temple-1b]').waitFor();
+      assert.equal(await body.locator('.hn-spoken').innerText(),guides.temple[1].spoken[0]);
+      assert.equal((await state()).reread['temple-1b'],undefined);
+      await body.locator('.hn-review-footer a').first().click();
+      await page.locator('[data-step=y-1b]').waitFor();
+      assert.equal(await day.locator('.hn-fact').innerText(),guides.temple[1].vi);
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log('PASS '+width+'px · paired readings · sources below navigation · replay and hide · 58 drills · 1/3/7 day reminders · no credit changes · offline');
+      console.log('PASS '+width+'px · paired readings · sources below navigation · replay and hide · 82 drills · 1/3/7 day reminders · no credit changes · offline');
     }
   }finally{await browser.close();}
 }

@@ -1,5 +1,14 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-17 · Học đến đâu, kể tại đó · v76
+
+Người học mở bài Hạ Mã nhưng gặp ngay kiến trúc cổng, niên đại lập đền và trường. V75 gộp nhiều vị trí để vừa năm phần, sau đó yêu cầu học hết các phần mới vòng về đầu để nghe.
+
+- Đổi 50 phần thành 74 mốc tại 10 địa điểm. [Bia Hạ Mã](https://lizchuhong.github.io/italiano-master/?v=76#tour-ha-noi-3012/lich/14/y-1), [Tứ trụ](https://lizchuhong.github.io/italiano-master/?v=76#tour-ha-noi-3012/lich/14/y-1b), mặt ngoài và mặt trong Văn Miếu Môn có bài riêng. Đưa nhánh Hồ Văn ra phần mở đầu. Tách cả các vị trí ở Thái Học, Nhà sàn, chùa Một Cột, Trấn Quốc, hồ Hoàn Kiếm và đền Ngọc Sơn. Các đoạn kể lịch sử tại chỗ ghi rõ vị trí đứng.
+- Mỗi mốc đi liền ba bước **Học → Nghe → Tự kể**. Mỗi bước có thể mở trực tiếp. Sau khi tự kể, nút đi tiếp ghi tên mốc kế. Chỉ mở bài nói cả tuyến ở phần ghép bài. Năm lượt luyện ba phút vẫn dùng cho tổng duyệt 15 phút, các mẫu trong lượt có nhiều mốc được phát riêng.
+- Cập nhật bài khởi động, bài ngắn, thẻ ngày 30, 82 bài đọc lại gồm 74 mốc và 8 tình huống đón đoàn, ghi âm và bộ nhớ đệm v76. Giữ đường dẫn số, lịch ôn và dữ liệu đã lưu ở mốc đầu của nhóm cũ. Mốc mới có mã riêng, không tự nhận dấu hoàn thành hay điểm của nhóm.
+- Mở rộng kiểm thử trên Chromium ở 390 và 1280 px. Kiểm tra thứ tự, bản Việt – Ý, từng đoạn nghe, câu tự kể, lời dẫn Hạ Mã không lẫn cổng, thu âm riêng từng mốc, lịch ôn, ngoại tuyến và thời lượng ước tính. Lộ trình là tuyến mẫu có thể đổi theo lối mở thực tế. [Đọc bàn giao](docs/BAN-GIAO.md).
+
 ## 2026-12-15 · Thu lại và chấm phát âm ngay cuối bài · v75
 
 Người học vừa đọc xong nhưng không thấy chỗ thu và nghe lại. Ở v74, bước đọc lại chỉ hẹn ngày ôn. Phần nộp bài nói nằm sâu trong bước sửa câu hoặc cuối bài đón đoàn và dùng tiêu chí diễn đạt chung.

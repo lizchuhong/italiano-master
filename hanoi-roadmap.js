@@ -245,11 +245,11 @@
             cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.place).join(' → ')));area.append(cues);
           }
         }else{
-          const outline=detail('Dàn ý 5 phần đã học');
+          const outline=detail('Dàn ý theo lối tham quan');
           window.HanoiGuides[stop.id].forEach((p,i)=>outline.append(el('p',(i+1)+'. '+p.place),it('p',p.lead),el('small',p.translation)));
           const prompts=mode==='daily'?detail('Bài tập mở rộng và nguồn tham khảo'):area;
           area.append(outline);
-          prompts.append(el('h4',stop.title),el('p','Tập một ý trong 3 phút. Khi đã quen, nối ba ý thành 9 phút. Lượt cuối tự dẫn cả năm ý từ đầu, đủ ít nhất 15 phút ở riêng điểm này.'));
+          prompts.append(el('h4',stop.title),el('p','Năm lượt 3 phút dưới đây dùng để ghép các mốc sau khi học. Lượt cuối tự dẫn theo đúng thứ tự, đủ ít nhất 15 phút ở riêng điểm này.'));
           const sources=detail('Tài liệu tham khảo');sources.className='hn-refs';
           for(const key of stop.sources){
             const [name,fact,url]=window.HanoiTalkSources[key];
@@ -262,7 +262,17 @@
             panel.className='hanoi-speaking-block';panel.open=i===0&&mode==='reader';
             const sample=detail('Xem và nghe đoạn mẫu tiếng Ý');
             const voiceStatus=el('p');voiceStatus.setAttribute('role','status');
-            sample.append(it('blockquote',block.model),listen(block.model,voiceStatus),voiceStatus);
+            if(block.keys.length>1){
+              // The timer groups several landmarks. Never play them as a single example.
+              for(const key of block.keys){
+                const p=window.HanoiGuides[stop.id].find(part=>part.key===key);
+                const segment=detail(p.place);
+                segment.append(it('blockquote',p.lead),el('p',p.translation),listen(p.lead,voiceStatus),
+                  link('Học riêng mốc này',window.HanoiCalendar.path(window.HanoiCalendar.stopDay(stop.id))+'/y-'+p.key));
+                sample.append(segment);
+              }
+            }else sample.append(it('blockquote',block.model),listen(block.model,voiceStatus));
+            sample.append(voiceStatus);
             const reply=detail('Gợi ý mở lời đáp');reply.append(it('p',block.reply));
             panel.append(el('p','1. Tự giới thiệu ý “'+block.title+'” cho một khách mới đến.'),sample,
               el('p','2. '+block.develop),el('p','3. Trả lời khách, thêm một ví dụ rồi nối sang ý tiếp theo.'),it('blockquote',block.guest),reply);
@@ -317,7 +327,7 @@
         if(mode==='reader'){
           const cal=window.HanoiCalendar;
           box.querySelector('.hn-more')?.remove();
-          box.insertBefore(link('Học kiến thức và đọc 5 phần lời dẫn · '+stop.title,cal.path(cal.stopDay(stop.id)),'hn-more'),area);
+          box.insertBefore(link('Học kiến thức và lời dẫn theo từng mốc · '+stop.title,cal.path(cal.stopDay(stop.id)),'hn-more'),area);
         }
         paint();showResult();
       }
@@ -385,7 +395,7 @@
           phrase.append(it('blockquote',line),listen(line,audioStatus),gloss);body.append(phrase);
         }
         body.append(audioStatus,el('p','Lời chuyển sau phần này'),it('blockquote',item.bridge));
-        if(stopsFor(id).length)body.append(link('Mở năm ý và bài nói 15 phút tại từng điểm',href(id,3)));
+        if(stopsFor(id).length)body.append(link('Mở lộ trình và bài nói 15 phút tại từng điểm',href(id,3)));
       }else if(step===2){
         body.append(el('h2','Khách hỏi'),it('blockquote',item.guest));
         const answer=el('p');answer.setAttribute('role','status');body.append(listen(item.guest,answer));
