@@ -53,15 +53,15 @@
       const a=document.createElement('a');
       a.href=href;a.textContent=title;a.className=cls;nav.append(a);
     }
-    if(mode==='airport')add('Học từ sảnh đến',base+'/don-khach/san-bay','hn-start-airport');
-    else add('Đón khách sân bay',base+'/don-khach','hn-transfer-link');
+    if(mode==='airport')add('Tạm dừng',base+'/don-khach/nghi','hn-pause');
+    else add(window.HanoiTransfer.resumeLabel(data.transfer),base+'/don-khach','hn-transfer-link');
     const count=queue(data).due.length;
     add('Nhắc đọc lại'+(count?' · '+count:''),path,'hn-review-link');
     return nav;
   }
   function stop(){window.speechSynthesis?.cancel();}
   // The same text is spoken, hidden and shown again. No mic or server is required.
-  function pair(api,vi,text,label,kind='hn-fact'){
+  function pair(api,vi,text,label,kind='hn-fact',audience='Nói với khách'){
     const {el,it,button,listen}=api;
     const section=el('section',null,'hn-pair');
     const viLabel=el('small',label,'hn-pair-label');
@@ -84,7 +84,7 @@
       section.closest('.hn-learn').querySelector('.lesson-voice').readLine(text,!spoken.hidden);
     });
     controls.append(play,pause,record,hide);
-    section.append(viLabel,vietnamese,el('small','Tiếng Ý · Nói với khách','hn-pair-label'),spoken,controls,status);
+    section.append(viLabel,vietnamese,el('small','Tiếng Ý · '+audience,'hn-pair-label'),spoken,controls,status);
     return section;
   }
   // Keep a number such as 1.304 intact when practising a sentence at a time.
@@ -140,7 +140,8 @@
       const [vi,text]=lesson.pairs[pos];
       const feedback=el('p',null,'hn-status');
       feedback.setAttribute('role','status');
-      stage.replaceChildren(el('h2',lesson.title),pair(api,vi,text,'Đoạn '+(pos+1)+'/'+lesson.pairs.length+' · Tiếng Việt'),feedback);
+      stage.replaceChildren(el('h2',lesson.title),pair(api,vi,text,'Đoạn '+(pos+1)+'/'+lesson.pairs.length+' · Tiếng Việt','hn-fact',
+        lesson.scene==='le-tan'&&pos===0?'Nói với lễ tân':undefined),feedback);
       const practice=echo(api,text);
       if(practice){
         feedback.before(practice);

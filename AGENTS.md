@@ -19,3 +19,7 @@ Keep recording, playback and retakes available where the learner finishes, inclu
 ## Walking order in Hanoi
 
 Finish learning, listening and recall at one landmark before moving to the next. Keep Hạ Mã, Tứ trụ and the two sides of Văn Miếu Môn separate, including review and audio. Use stable guide keys for routes and storage. Follow array order for walking and group adjacent keys only for the five timed rehearsal blocks. Update the route checks, not just the counts. The per-site notes in the handoff and the editing rules describe how to preserve previous progress.
+
+## Airport pickup in short sessions
+
+Use the unqualified `#tour-ha-noi-3012/don-khach` link to resume on the same browser. Keep one short bilingual cue visible with playback, recall and recording. Preserve full dialogues, optional guest responses and three independent rehearsal rounds. Offer both guest choices on the bus. Skipping the story must leave its answers and review status untouched. Never infer a step from a learner’s estimate. Test a record from v76, pause, quota failure, offline reload, returning from the calendar and recording across cues. See [the editing rules](docs/QUY-TAC-SUA-APP.md).

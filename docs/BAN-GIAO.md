@@ -1,6 +1,15 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 17/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 18/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Học tiếp bài đón khách · v77 ngày 18/12/2026
+
+Người học mới đi được một phần bài đón sân bay và muốn nghỉ đến ngày hôm sau. Trước đây một trang hiện cả lời dẫn, giải thích và câu hỏi. Trang chủ ưu tiên lịch dù học viên đang ở giữa bài sân bay. Mở [học tiếp đón khách](https://lizchuhong.github.io/italiano-master/?v=77#tour-ha-noi-3012/don-khach) để dùng vị trí của trình duyệt hiện tại.
+
+- `hanoi-transfer.js` có 16 cặp lời ngắn trong tám tình huống. Mỗi lượt khoảng năm phút là gợi ý cho phần ngắn. Người học có thể che lời Ý, nghe, thu, mở kịch bản đầy đủ hoặc tập đáp. Cuối mỗi lượt có gợi ý tự kể 30 giây. Chọn khách nghỉ sẽ đi từ 4 sang 6. Chọn khách muốn nghe sẽ qua 5. Bước 9 vẫn có ba lượt nói và phần nộp riêng.
+- `transfer.cards` lưu câu gần nhất của từng tình huống. `transfer.afterRest` giữ hướng quay lại ở bước 6. `transfer.home` cho thẻ học tiếp lên đầu khi đang học bài đón khách. Khi vào lịch, vị trí lịch được ưu tiên trở lại. Lối vào bài đón khách vẫn ở ngay dưới. `transfer.opened` vẫn chỉ đánh dấu tình huống đã mở. Giữ câu trả lời, lần hẹn, bản nháp và số lượt đã tự luyện.
+- Nếu chỉ có dữ liệu v76, ứng dụng nối ở câu đầu của tình huống cũ. Không có dữ liệu thì bắt đầu ở sảnh đến và cho chọn chỗ khác. Lưu cục bộ trên cùng trình duyệt. Không đồng bộ giữa thiết bị. Bản thu tạm gần nhất của mỗi tình huống chỉ ở trong phiên tour. Cần tải bản thu về trước khi rời phiên hoặc tải lại nếu muốn giữ.
+- Xem [quy tắc](QUY-TAC-SUA-APP.md) và [bộ kiểm thử](../teaching-kit/README.md). Dùng Chromium ở 390 và 1280 px với dữ liệu giả. Tải lại cả khi tắt mạng. Thử micro tổng hợp và chặn lời gọi chấm điểm. Không kết luận về giọng thật hoặc mức sẵn sàng dẫn tour từ kiểm thử này.
 
 ## Học theo từng mốc · v76 ngày 17/12/2026
 

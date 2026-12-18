@@ -1,5 +1,13 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-18 · Tạm nghỉ và học tiếp bài đón sân bay · v77
+
+Người học muốn chia nhỏ bài để dễ quay lại hôm sau. Bản cũ chỉ lưu tình huống, hiện toàn bộ hội thoại cùng lúc và đưa bài theo lịch lên đầu trang chủ.
+
+- [Học tiếp đón khách](https://lizchuhong.github.io/italiano-master/?v=77#tour-ha-noi-3012/don-khach) mở đúng bước đã lưu. Thêm 16 cặp lời Việt – Ý ngắn theo ba lượt ở sảnh đến, trên xe và tại khách sạn. Giữ bản đầy đủ, câu hỏi, nguồn thu gọn, thu âm, nhắc đọc lại và ba lượt tổng hợp. Tách tình huống khách muốn nghỉ khỏi phần kể chuyện phố cổ.
+- Lưu câu đang học và cho chọn lại chỗ học. V76 tiếp tục ở đầu tình huống cũ. Bản mới lưu đến từng câu ngắn trên trình duyệt hiện tại. Thẻ đầu trang theo bài đón khách hoặc lịch vừa mở. Không tự tính hoàn thành. Đồng bộ tệp ngoại tuyến v77.
+- Mở rộng kiểm thử chuyển câu, tạm nghỉ, cả hai nhánh trên xe, quay lại, lưu thất bại, bản nháp và tải lại ngoại tuyến. Kiểm tra ở Chromium 390 và 1280 px với âm thanh tổng hợp, giữ bản thu trong phiên và chặn các yêu cầu chấm. Chưa thử micro điện thoại thật. [Cách duy trì](docs/BAN-GIAO.md).
+
 ## 2026-12-17 · Học đến đâu, kể tại đó · v76
 
 Người học mở bài Hạ Mã nhưng gặp ngay kiến trúc cổng, niên đại lập đền và trường. V75 gộp nhiều vị trí để vừa năm phần, sau đó yêu cầu học hết các phần mới vòng về đầu để nghe.

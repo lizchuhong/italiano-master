@@ -90,7 +90,20 @@
     cta.textContent=resume?'Học tiếp →':next?'Buổi tiếp theo →':start===13?'Bắt đầu từ đây →':'Mở buổi học →';
     a.append(label,title,cta);
     const fragment=document.createDocumentFragment();
-    fragment.append(a,window.HanoiReread.shortcuts(data));
+    const shortcuts=window.HanoiReread.shortcuts(data);
+    // The most recently opened lesson leads. Keep both paths on the first screen.
+    const pickup=window.HanoiTransfer.homeTitle(data.transfer);
+    if(pickup){
+      const calendar=shortcuts.querySelector('.hn-transfer-link');
+      const pickupPath=calendar.getAttribute('href');
+      calendar.className='hn-calendar-link';
+      calendar.textContent='Lịch tour · '+lesson(start).title;
+      calendar.href=path(start);
+      a.href=pickupPath;a.classList.add('hn-transfer-link');
+      label.textContent=window.HanoiTransfer.resumeLabel(data.transfer);
+      title.textContent=pickup;cta.textContent='Mở bài →';
+    }
+    fragment.append(a,shortcuts);
     return fragment;
   }
   const airport = [
@@ -112,6 +125,8 @@
   ];
   function render(container,arg,api) {
     const {el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading}=api;
+    const transferState=read().transfer;
+    if(transferState?.step&&transferState.home!==false)writeStage('transfer',{home:false});
     const now=today(), day=days.includes(+arg)?+arg:now||first;
     const item=lesson(day), {stop,stage}=item;
     const guided=day===13||Boolean(stop);
@@ -361,7 +376,7 @@
       practiced:()=>practiced(read(),day)
     });
     const quick=window.HanoiReread.shortcuts(read());
-    if(day===29){
+    if(day===29&&!transferState?.step){
       const transfer=quick.querySelector('.hn-transfer-link');
       transfer.textContent='Tập đón khách · 3 lượt';
       transfer.href=base+'/don-khach/thuc-hanh';

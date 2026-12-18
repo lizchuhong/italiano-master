@@ -12,6 +12,10 @@
     {
       id:'san-bay',place:'Sảnh đến',name:'Chào và nhận đúng đoàn',
       cue:'Trước khi khách ra, đối chiếu chuyến bay, điểm gặp, biển đón, số khách và liên lạc với lái xe. Khi gặp khách, chào một người, xác nhận đúng đoàn rồi mới giới thiệu với mọi người.',
+      quick:[
+        ['Xác nhận với trưởng đoàn','Buongiorno! È Lei la responsabile del gruppo Aurora?','Xin chào! Chị là trưởng đoàn Aurora phải không ạ?'],
+        ['Quay sang chào cả đoàn','Benvenuti in Vietnam! Sono Linh, la vostra guida.','Chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn.']
+      ],
       lines:[
         ['Buongiorno! È Lei la responsabile del gruppo Aurora?','Xin chào! Chị là trưởng đoàn Aurora phải không ạ?'],
         ['Benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida ad Hanoi.','Chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn tại Hà Nội.'],
@@ -27,6 +31,10 @@
     {
       id:'hanh-ly',place:'Trước khi ra xe',name:'Kiểm người, hành lý và nhu cầu',
       cue:'Đếm người cùng trưởng đoàn, hỏi xem ai còn chờ hành lý. Cho khách thời gian đi vệ sinh hoặc lấy nước. Hẹn rõ chỗ tập trung trước khi đi.',
+      quick:[
+        ['Kiểm đủ người và hành lý','Ci siamo tutti? Avete tutti i bagagli?','Đoàn mình đủ người chưa ạ? Quý vị đã lấy đủ hành lý chưa?'],
+        ['Chỉ vào quầy và hẹn lại','Ci ritroviamo qui, al banco informazioni, tra cinque minuti.','Năm phút nữa mình gặp lại ở đây, tại quầy thông tin nhé.']
+      ],
       lines:[
         ['Siete in otto, giusto? Ci siamo tutti?','Đoàn có tám người, đúng không ạ? Chúng ta đã đủ người chưa?'],
         ['Avete ritirato tutti i bagagli? Qualcuno ha bisogno di aiuto con le valigie?','Quý vị đã lấy đủ hành lý chưa? Có ai cần giúp mang va li không?'],
@@ -43,6 +51,10 @@
     {
       id:'len-xe',place:'Vừa lên xe',name:'Giới thiệu tài xế và đường đi',
       cue:'Khi khách đã ngồi ổn định, kiểm lại số người. Nói tên lái xe, tên khách sạn, thời gian dự kiến và cách báo nếu khách cần hỗ trợ. Hỏi thăm trước khi bắt đầu kể chuyện.',
+      quick:[
+        ['Giới thiệu và nhắc cài dây','Vi presento Minh, il nostro autista. Allacciate le cinture, per favore.','Xin giới thiệu anh Minh, lái xe của đoàn. Mời quý vị cài dây an toàn.'],
+        ['Nêu thời gian dự kiến','Per arrivare in hotel ci vorranno circa quaranta minuti, traffico permettendo.','Dự kiến khoảng bốn mươi phút nữa mình sẽ đến khách sạn, nếu giao thông thuận lợi.']
+      ],
       lines:[
         ['Ora che ci siamo tutti, vi presento Minh, il nostro autista.','Giờ chúng ta đã đủ người, xin giới thiệu anh Minh, lái xe của đoàn.'],
         ['Dall’aeroporto di Nội Bài andiamo direttamente all’hotel Aurora.','Từ sân bay Nội Bài, chúng ta đi thẳng đến khách sạn Aurora.'],
@@ -57,8 +69,12 @@
       try:'Giả sử lái xe báo mất khoảng một tiếng. Hãy thay quaranta minuti bằng un’ora rồi nói lại cả đoạn.'
     },
     {
-      id:'tren-duong',place:'Trên xe · mở chuyện',name:'Kể về Hà Nội từ cửa kính',
+      id:'tren-duong',place:'Trên xe · mở chuyện',name:'Trò chuyện trên xe',
       cue:'Hỏi xem khách muốn nghe hay nghỉ. Nếu khách muốn nghe, chỉ một chi tiết họ thật sự nhìn thấy, kể một ý ngắn rồi đặt câu hỏi. Chỉ dùng ví dụ cầu Nhật Tân khi xe đang qua đúng cầu.',
+      quick:[
+        ['Hỏi trước khi kể chuyện','Preferite riposarvi o vi va di sentire qualcosa su Hanoi?','Quý vị muốn nghỉ hay muốn nghe đôi điều về Hà Nội ạ?'],
+        ['Nếu khách muốn nghỉ','Certo, vi lascio riposare. Vi avviso poco prima di arrivare.','Vâng, tôi để quý vị nghỉ nhé. Khi gần đến nơi tôi sẽ báo.']
+      ],
       lines:[
         ['È la prima volta che venite in Vietnam? Preferite riposarvi un po’ o vi va di sentire qualcosa su Hanoi?','Đây là lần đầu quý vị đến Việt Nam phải không? Quý vị muốn nghỉ một chút hay nghe vài điều về Hà Nội?'],
         ['Stiamo attraversando il ponte Nhật Tân. Guardate i piloni a forma di A.','Chúng ta đang qua cầu Nhật Tân. Mời quý vị nhìn những trụ tháp hình chữ A.'],
@@ -74,8 +90,12 @@
       try:'Tập cả hai cách. Nếu khách hào hứng, giới thiệu cầu trong 30 giây. Nếu khách mệt, kết thúc bằng đúng một câu.'
     },
     {
-      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Từ tên phố đến câu chuyện nghề bạc',
+      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Kể chuyện phố Hàng Bạc',
       cue:'Chọn một câu chuyện thay vì đọc danh sách điểm đến. Ví dụ này dùng được khi xe chưa vào phố cổ. Kết thúc bằng một câu hỏi rồi chờ khách trả lời.',
+      quick:[
+        ['Kể khi khách muốn nghe','Nel Quartiere Antico, molti nomi di vie ricordano i mestieri di un tempo.','Ở phố cổ, nhiều tên phố gợi lại những nghề xưa.'],
+        ['Gợi khách đoán tên phố','Hàng Bạc significa “via dell’argento”. Secondo voi, che cosa si vendeva lì?','Hàng Bạc nghĩa là “phố bạc”. Theo quý vị, ngày xưa người ta bán gì ở đó?']
+      ],
       lines:[
         ['Vi faccio una domanda. Secondo voi, che cosa si vendeva in una strada il cui nome significa “via dell’argento”?','Tôi hỏi quý vị một câu nhé. Theo quý vị, ngày xưa người ta bán gì trên con phố có tên nghĩa là “phố bạc”?'],
         ['Nel Quartiere Antico di Hanoi, i nomi di molte vie ricordano i mestieri di un tempo. Un esempio è via Hàng Bạc.','Ở phố cổ Hà Nội, tên nhiều con phố gợi lại nghề xưa. Phố Hàng Bạc là một ví dụ.'],
@@ -93,6 +113,10 @@
     {
       id:'sap-den',place:'Sắp tới khách sạn',name:'Báo sắp xuống xe và kiểm đồ',
       cue:'Nói lại tên khách sạn, chỉ điểm tập trung và nhắc cách lấy hành lý. Chờ xe dừng hẳn. Trước khi xe đi, kiểm người, đối chiếu hành lý và cùng lái xe kiểm tra ghế.',
+      quick:[
+        ['Nhắc khách trước khi xuống','Tra poco arriviamo. Controllate di avere con voi il telefono e i documenti.','Chúng ta sắp đến rồi. Quý vị nhớ kiểm tra xem đã mang theo điện thoại và giấy tờ chưa.'],
+        ['Hẹn cả đoàn trong sảnh','Aspettate che il pulmino si fermi. Ci troviamo davanti alla reception.','Xin chờ xe dừng hẳn. Mình gặp nhau trước quầy lễ tân nhé.']
+      ],
       lines:[
         ['Tra poco arriveremo all’hotel Aurora. Vi spiego come faremo il check-in.','Chúng ta sắp tới khách sạn Aurora. Tôi xin nói qua cách nhận phòng.'],
         ['Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile.','Trước khi xuống, hãy kiểm tra điện thoại, túi và giấy tờ. Nhớ nhìn cả dưới ghế.'],
@@ -109,6 +133,10 @@
     {
       id:'le-tan',place:'Tại quầy lễ tân',name:'Bàn giao đoàn và hỗ trợ nhận phòng',
       cue:'Chào lễ tân, xác nhận đặt phòng và hỏi tình trạng phòng. Giải thích cho khách việc tiếp theo. Để từng khách trực tiếp xuất trình giấy tờ theo hướng dẫn của lễ tân.',
+      quick:[
+        ['Nói với lễ tân','Buongiorno, siamo il gruppo Aurora. Le camere sono già pronte?','Xin chào, chúng tôi là đoàn Aurora. Phòng đã sẵn sàng chưa ạ?'],
+        ['Quay lại nói với đoàn','Vi aiuto con il check-in. Tenete i documenti a portata di mano.','Tôi sẽ hỗ trợ quý vị nhận phòng. Xin chuẩn bị sẵn giấy tờ.']
+      ],
       lines:[
         ['Buongiorno, accompagno il gruppo Aurora. Potrebbe verificare la prenotazione e dirmi se le camere sono pronte?','Xin chào, tôi đưa đoàn Aurora đến. Anh/chị kiểm tra đặt phòng và cho biết phòng đã sẵn sàng chưa được không?'],
         ['Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare alla reception.','Tôi sẽ hỗ trợ nhận phòng. Quý vị chuẩn bị sẵn giấy tờ để xuất trình cho lễ tân.'],
@@ -125,6 +153,10 @@
     {
       id:'hen-gap',place:'Trước khi rời khách sạn',name:'Chốt lịch, cách liên lạc và chào khách',
       cue:'Chỉ thông báo dịch vụ đã xác nhận. Nhắc giờ, địa điểm và người sẽ đón tiếp. Cho khách nhắc lại. Trước khi rời sảnh, kiểm tra các vấn đề còn chờ đã có người nhận xử lý.',
+      quick:[
+        ['Phân biệt giờ hẹn và giờ đi','Domani ci vediamo qui alle otto e un quarto. Partiamo alle otto e mezza.','Ngày mai mình gặp ở đây lúc 8 giờ 15. Đoàn khởi hành lúc 8 giờ 30.'],
+        ['Đợi khách trả lời rồi chào','Avete altre domande? Buon riposo e a domani!','Quý vị còn câu hỏi nào không? Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
+      ],
       lines:[
         ['La reception mi ha confermato che la colazione viene servita dalle sei e mezza alle nove, al primo piano.','Lễ tân vừa xác nhận bữa sáng phục vụ từ 6 giờ 30 đến 9 giờ tại tầng một.'],
         ['Domani ci ritroviamo alle otto e un quarto qui nella hall, davanti alla reception. Partiamo alle otto e mezza.','Ngày mai gặp lúc 8 giờ 15 tại sảnh này, trước quầy lễ tân. Chúng ta khởi hành lúc 8 giờ 30.'],
@@ -155,50 +187,90 @@
       'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Tôi sẽ hỗ trợ nhận phòng. Mọi người nhận chìa khóa cả rồi chứ? Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
   ];
   const url=step=>base+'/'+step.id;
+  const find=id=>steps.find(s=>s.id===id);
+  // A bookmark is a position in the short conversation, never a completion mark.
+  function position(step,data){
+    const n=data?.cards?.[step.id];
+    return Number.isInteger(n)&&step.quick?.[n]?n:0;
+  }
+  function resumeLabel(data){
+    const s=find(data?.step);
+    if(!s)return 'Đón khách sân bay';
+    if(s===practice)return 'Đón khách · Tập nói 3 lượt';
+    return 'Học tiếp đón khách · Bước '+(steps.indexOf(s)+1)+' · Câu '+(position(s,data)+1);
+  }
   function render(root,arg,api){
     const {el,it,button,detail,link,listen,read,writeStage,grading}=api;
     const record=()=>read().transfer||{};
-    const find=id=>steps.find(s=>s.id===id);
-    const step=find(arg)||find(record().step)||steps[0],i=steps.indexOf(step);
+    const saved=record();
+    const step=find(arg)||find(saved.step)||steps[0],i=steps.indexOf(step);
+    const afterRest=step.id==='sap-den'&&(saved.step==='tren-duong'||(saved.step!=='ha-noi'&&saved.afterRest));
+    const round=summary.findIndex(row=>row[2].includes(i));
+    let current=position(step,saved);
     const rr=window.HanoiReread;
-    // Keep visit tracking in the transfer record until the learner schedules a review.
-    if(step!==practice&&!record().opened?.[step.id])
-      writeStage('transfer',{opened:{...record().opened,[step.id]:true}});
     const page=el('article',null,'hn-day hn-transfer');page.dataset.guided='true';
     const hero=el('header',null,'hn-hero');
-    hero.append(el('span','Đón đoàn · '+step.place),el('h1',title));
     const box=el('section',null,'hn-learn');box.dataset.step=step.id;
-    const top=el('div',null,'hn-learn-top'),map=detail('Đổi bước'),select=el('select');
+    if(arg==='nghi'){
+      hero.append(el('span',title),el('h1','Tạm nghỉ'));
+      const card=step.quick?.[current];
+      box.append(el('h2',resumeLabel(saved)),el('p',step.name));
+      if(card)box.append(el('p','Lần tới, dành 5 phút cho lượt đang học. Thử nói câu này bằng tiếng Ý trước khi mở mẫu.'),
+        el('p',card[2],'hn-tip'));
+      const links=el('nav',null,'hn-turn');
+      links.append(link('Về sổ học','#studio'),link('Học tiếp →',base,'hn-next'));
+      box.append(el('small','Vị trí học được lưu trên trình duyệt này. Bản thu tạm chỉ giữ trong phiên học tour.'),links);
+      page.append(hero,box);root.replaceChildren(page);return;
+    }
+    hero.append(el('span',round<0?title:'Đón khách · Lượt '+(round+1)+'/3 · '+summary[round][0]+' · ~5 phút'),el('h1',step.name));
+    const top=el('div',null,'hn-learn-top'),map=detail('Chọn chỗ học'),select=el('select');
     const progress=el('span'),meter=el('div',null,'hn-meter');
     map.className='hn-map';select.setAttribute('aria-label','Chọn tình huống');
     for(const [n,s] of steps.entries()){
       select.add(new Option((n+1)+'. '+s.name,s.id,false,s===step));
-      meter.append(el('span',null,n<=i?'filled':''));
+      meter.append(el('span',null,n<i?'passed':n===i?'filled':''));
     }
-    const status=el('small');status.setAttribute('role','status');
+    const status=el('small',null,'hn-bookmark');status.setAttribute('role','status');
     function save(patch){
-      const ok=writeStage('transfer',{step:step.id,...patch});
-      status.textContent=ok?'':'Chưa lưu được. Hãy giữ lại liên kết của bước này.';
+      const cards=step.quick?{cards:{...record().cards,[step.id]:current}}:{};
+      const ok=writeStage('transfer',{step:step.id,home:true,...cards,...patch});
+      status.textContent=ok?'':'Chưa lưu được. Hãy ghi lại bước và câu trước khi rời trang.';
       return ok;
     }
     function navigate(target){
       if(!find(arg))history.replaceState(history.state,'',url(step));
       location.hash=url(target);
     }
-    save({});
+    // Only put scenes actually visited into the read-aloud queue.
+    const visit={};
+    if(step!==practice&&!saved.opened?.[step.id])visit.opened={...saved.opened,[step.id]:true};
+    if(step.id==='sap-den')visit.afterRest=Boolean(afterRest);
+    save(visit);
     select.onchange=()=>navigate(find(select.value));
-    map.append(select,el('p','Bước 1–2 ở sân bay, 3–5 trên xe, 6–8 tại khách sạn. Bước cuối tập nói liền mạch.'));
+    const jumps=el('div',null,'hn-at-stop');
+    for(const [name,,indices] of summary){
+      const jump=link(name,url(scenes[indices[0]]));
+      if(indices.includes(i))jump.setAttribute('aria-current','step');
+      jumps.append(jump);
+    }
+    map.append(el('p','Chọn một lượt hoặc tìm đúng tình huống bên dưới.'),jumps,select,
+      el('p','Mỗi bước có hai câu ngắn. Nghe, che tiếng Ý rồi nói lại. Bước 9 ghép cả hành trình.'));
     top.append(progress,map);
     const content=el('div',null,'hn-content'),actions=el('div',null,'hn-turn');
-    content.append(el('h2',step.name));
-    box.append(top,meter,content,status,actions);page.append(rr.shortcuts(read(),'airport'),hero,box);root.replaceChildren(page);
-    actions.before(window.ItalianAIGrader.pronunciation(rr.airport(step.id),step.name,
-      (step===practice?shortModels:step.lines).map(line=>line[0])));
+    const quick=rr.shortcuts(read(),'airport');
+    const pause=quick.querySelector('.hn-pause');
+    pause.onclick=e=>{if(!save({}))e.preventDefault();};
+    box.append(top,meter,status,content,actions);page.append(quick,hero,box);root.replaceChildren(page);
+    let activeLine;
+    const voice=window.ItalianAIGrader.pronunciation(rr.airport(step.id),step.name,
+      ()=>step===practice?shortModels.map(line=>line[0]):[activeLine]);
+    actions.before(voice);
+    const score=el('small');
     function refresh(){
-      progress.textContent='Bước '+(i+1)+'/'+steps.length+' · Đã đáp đúng '+scenes.filter(s=>record().answers?.[s.id]===s.right).length+'/8';
+      score.textContent='Đã đáp đúng '+scenes.filter(s=>record().answers?.[s.id]===s.right).length+'/8';
     }
     refresh();
-    if(i)actions.append(button('‹ Quay lại',()=>navigate(steps[i-1])));
+    if(step===practice)actions.append(button('‹ Bước trước',()=>navigate(steps[i-1])));
     const message=el('span',null,'hn-status');message.setAttribute('role','status');
     function model(parent,[text,vi]){
       const sample=el('div',null,'hn-anchor'),msg=el('span',null,'hn-status');msg.setAttribute('role','status');
@@ -206,11 +278,17 @@
       parent.append(sample);
     }
     if(step!==practice){
-      content.append(el('p',step.cue));
-      if(i===0)content.append(el('p','Lượt mẫu dùng tên Linh, đoàn Aurora tám khách, lái xe Minh và khách sạn Aurora. Đây là tình huống giả định. Hãy dùng thông tin điều hành đã xác nhận khi đón đoàn thật.','hn-tip'));
-      else if([1,2,6,7].includes(i))content.append(el('small','Tên, số lượng, giờ và dịch vụ trong bài là ví dụ luyện nói.'));
-      for(const pair of step.lines)model(content,pair);
-      content.append(link('Đọc lại tình huống này →',rr.url(rr.airport(step.id)),'hn-drill-link'),el('p',step.note,'hn-tip'));
+      const full=detail(step.id==='tren-duong'?'Bản đầy đủ · Kể chuyện cầu Nhật Tân':'Bản đầy đủ · '+step.lines.length+' đoạn và cách dùng');
+      full.className='hn-full';
+      full.append(el('p',step.cue));
+      if(i===0)full.append(el('p','Tên Linh, đoàn Aurora tám khách, lái xe Minh và khách sạn Aurora đều là ví dụ. Khi đón đoàn thật, hãy đối chiếu thông tin với điều hành.','hn-tip'));
+      for(const pair of step.lines)model(full,pair);
+      full.append(el('p',step.note,'hn-tip'));
+      const quizBox=detail('Tập đáp lời khách');
+      quizBox.className='hn-quiz';
+      const more=el('div',null,'hn-content hn-more-practice');
+      more.append(full,quizBox,link('Đọc lại bản đầy đủ →',rr.url(rr.airport(step.id)),'hn-drill-link'));
+      box.append(more);
       if(step.source){
         const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';
         for(const key of step.source==='silverTrades'?['streets','silverTrades']:['airportBridge','airportPylons']){
@@ -220,8 +298,8 @@
         }
         box.append(refs);
       }
-      content.append(el('h3','Khách hỏi, bạn đáp thế nào?'));
-      model(content,step.guest);
+      quizBox.append(el('h3','Khách hỏi, bạn đáp thế nào?'));
+      model(quizBox,step.guest);
       const quiz=el('div',null,'hn-mini'),answer=el('p');
       answer.setAttribute('role','status');
       const options=step.options.map((line,j)=>{
@@ -242,9 +320,61 @@
       quiz.append(answer,hear,message);
       const old=record().answers?.[step.id];
       if(old===0||old===1)showAnswer(old);
-      content.append(quiz,el('h3','Đổi vai và nói lại'),el('p',step.try));
-      actions.append(button(steps[i+1].name+' →',()=>navigate(steps[i+1]),'hn-next'));
+      quizBox.append(quiz,el('h3','Đổi vai và nói lại'),el('p',step.try),score);
+      const card=el('div',null,'hn-card');
+      content.append(card);
+      const tip=el('small','Tên, số khách và giờ trong bài là ví dụ luyện nói.','hn-examples');
+      if([0,1,2,6,7].includes(i))more.prepend(tip);
+      const recall=el('div',null,'hn-recall-tip');
+      actions.after(recall);
+      function display(n,move=false){
+        if(move){
+          window.speechSynthesis?.cancel();
+          voice.open=false;
+          voice.querySelector('[data-ai-task]')?.dispatchEvent(new Event('tour-leave-task'));
+          current=n;save({});
+          full.open=quizBox.open=map.open=false;
+        }
+        const [cue,text,vi]=step.quick[n];
+        activeLine=text;
+        card.dataset.card=String(n+1);
+        progress.textContent='Bước '+(i+1)+'/8 · Câu '+(n+1)+'/'+step.quick.length;
+        const pair=rr.pair(api,vi,text,cue,'hn-fact',step.id==='le-tan'&&!n?'Nói với lễ tân':undefined);
+        card.replaceChildren(pair);
+        recall.replaceChildren();
+        actions.replaceChildren();
+        if(n)actions.append(button('‹ Câu trước',()=>display(n-1,true)));
+        else if(i)actions.append(button('‹ Bước trước',()=>navigate(afterRest?find('tren-duong'):steps[i-1])));
+        const atEnd=n===step.quick.length-1;
+        if(!atEnd){
+          actions.append(button(step.id==='tren-duong'?'Khách muốn nghỉ':'Câu sau →',()=>display(n+1,true),'hn-next'));
+        }else{
+          const next=step.id==='tren-duong'?find('sap-den'):steps[i+1];
+          const last=summary[round][2].at(-1)===i;
+          const label=step.id==='tren-duong'?'Bước 6 · Sắp đến khách sạn':next===practice?'Tập nói 3 lượt':
+            last?'Lượt '+(round+2)+' · '+summary[round+1][0]:'Bước '+(i+2)+' · '+next.place;
+          actions.append(button(label+' →',()=>navigate(next),'hn-next'));
+          if(last||step.id==='tren-duong'){
+            const prompts=['Chào đúng đoàn, kiểm người và hành lý, rồi hẹn lại ở quầy thông tin.',
+              'Giới thiệu lái xe, báo thời gian dự kiến và hỏi khách muốn nghe hay nghỉ.',
+              'Nhắc kiểm đồ, giúp nhận phòng rồi phân biệt giờ hẹn với giờ khởi hành.'];
+            recall.append(el('p','Thử nói 30 giây trước khi nghỉ. '+prompts[round],'hn-tip'));
+          }
+        }
+        if(step.id==='tren-duong'){
+          const story=button(atEnd?'Tập phương án khách muốn nghe':'Khách muốn nghe',()=>navigate(find('ha-noi')),'hn-story-option');
+          actions.append(story);
+          actions.classList.toggle('hn-choice',!atEnd);
+        }
+        if(move){
+          card.tabIndex=-1;card.focus({preventScroll:true});
+          if(top.getBoundingClientRect().top<0)top.scrollIntoView({block:'start'});
+        }
+      }
+      display(current);
     }else{
+      progress.textContent='Bước 9 · Thực hành';
+      content.append(score);
       content.append(el('p','Hãy đóng vai hướng dẫn viên và nói ba lượt, mỗi lượt khoảng 30–60 giây. Lần đầu chỉ nhìn gợi ý. Lần hai đổi số khách, tên khách sạn và giờ hẹn. Tên và giờ trong bài là giả định. Dùng dữ liệu giả khi luyện.'));
       const report=el('p',null,'hn-tip');report.setAttribute('role','status');
       const update=()=>{
@@ -283,5 +413,9 @@
       actions.append(link('Về lịch đón đoàn', '#tour-ha-noi-3012/lich/29','hn-next'));
     }
   }
-  window.HanoiTransfer={render,task,scenes};
+  function homeTitle(data){
+    if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
+    return find(data?.step)?.name;
+  }
+  window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle};
 })();

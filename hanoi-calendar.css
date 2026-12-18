@@ -163,8 +163,6 @@ body[data-academy] .hn-day .hn-learn .hn-next:hover {background:#123d30}
 }
 
 /* Airport transfer role-play */
-body[data-academy] a.hn-transfer-link {display:block;padding:14px 18px;margin:8px 0 16px;color:#194c35;background:#edf5eb;border:1px solid #c6dbc9;border-radius:12px;font-weight:700;text-decoration:none}
-body[data-academy] a.hn-transfer-link:hover {background:#dcecd9}
 .hn-transfer .hn-transfer-round {padding:16px 0;border-top:1px solid #dae3da}
 .hn-transfer .hn-transfer-round label {display:flex;align-items:center;gap:10px;cursor:pointer}
 .hn-transfer .hn-transfer-round input {appearance:auto;width:20px;min-height:0;height:20px;margin:0;accent-color:#18553e}
@@ -230,3 +228,31 @@ body[data-academy] .hn-day .hn-at-stop a {display:grid;place-items:center;paddin
 body[data-academy] .hn-day .hn-at-stop a[aria-current] {background:#19553f;color:#fff}
 body[data-academy] .hn-day .hn-map select {max-width:100%;width:100%;min-width:0}
 body[data-academy] .hn-day .hn-turn button {white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+/* Airport pickup. One short exchange is visible before the optional script. */
+.hn-transfer .hn-meter {margin:0 0 10px}
+.hn-transfer .hn-meter .passed {background:#99bba9}
+.hn-transfer .hn-content .hn-card .hn-pair {border:0;padding:2px 0 8px}
+.hn-transfer .hn-card:focus {outline:none}
+.hn-transfer .hn-bookmark:not(:empty) {display:block;color:#9c3d16;margin:8px 0}
+.hn-transfer .hn-content .hn-examples {margin:12px 0 4px;font-size:.82rem}
+.hn-transfer .hn-content .hn-pair-label {margin:0 0 5px}
+.hn-transfer .hn-content .hn-pair>p {margin:0 0 8px}
+.hn-transfer .hn-content .hn-status:empty {display:none}
+.hn-transfer .hn-content .hn-full .hn-anchor {margin:8px 0;background:white}
+.hn-transfer .hn-learn-top {scroll-margin-top:12px}
+.hn-transfer .hn-learn .hn-turn {margin-top:8px;padding:10px 0 0}
+body[data-academy] .hn-day.hn-transfer .hn-story-option {grid-column:1/-1;flex-basis:100%;min-height:42px;margin:0;border:1px solid #a7c5b5;background:#f3f8f4;color:#17543e;border-radius:10px;font:inherit;font-weight:650;padding:8px}
+.hn-day.hn-transfer .hn-learn>.lesson-voice {margin:6px 0 10px}
+@media(max-width:600px){
+  .hn-day.hn-transfer .hn-hero h1 {font-size:1.24rem}
+  .hn-day.hn-transfer[data-guided] .hn-hero {padding:10px 14px}
+  .hn-day.hn-transfer .hn-learn .hn-turn.hn-choice {grid-template-columns:1fr 1fr}
+  .hn-day.hn-transfer .hn-learn .hn-choice .secondary {grid-area:2/1/3/3}
+  body[data-academy] .hn-day.hn-transfer .hn-choice .hn-story-option {grid-column:2;font-size:1rem;padding:8px 4px}
+  .hn-transfer .hn-card .hn-pair-controls {display:grid;grid-template-columns:1fr 1fr}
+  .hn-day.hn-transfer .hn-learn .hn-turn {display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .hn-day.hn-transfer .hn-learn .hn-turn>:only-child {grid-column:1/-1}
+  .hn-day.hn-transfer .hn-learn .hn-turn button.secondary {width:auto;margin:0;padding:8px}
+  body[data-academy] .hn-day.hn-transfer .hn-learn .hn-next {padding:11px 9px;width:100%}
+}
