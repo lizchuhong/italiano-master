@@ -1,0 +1,370 @@
+// A continuous bilingual script. Each paragraph covers adjacent guide or transfer keys in walking order.
+// [source keys, scene, Vietnamese, spoken Italian]. Timings, group and service details are examples.
+(() => {
+  'use strict';
+  const chapters=[
+    {id:'airport',title:'Đón khách từ sân bay về khách sạn',parts:[
+      ['san-bay hanh-ly','Ở sảnh đến',
+       'Xin chào! Chị là trưởng đoàn Aurora phải không ạ? Chào mừng cả đoàn đến Việt Nam! Tôi là Linh, hướng dẫn viên của quý vị tại Hà Nội. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra một chút nhé. Đoàn mình có tám người, đã có mặt đông đủ và lấy hết hành lý chưa ạ? Ai cần tôi giúp mang va li không? Nếu muốn đi vệ sinh hoặc mua nước, quý vị cứ thong thả. Năm phút nữa mình gặp lại ngay đây, cạnh quầy thông tin.',
+       'Buongiorno! È Lei la responsabile del gruppo Aurora? Benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida ad Hanoi. Com’è andato il volo? Prima di raggiungere il pulmino, facciamo un controllo. Siete in otto, giusto? Ci siamo tutti? Avete ritirato tutti i bagagli? Qualcuno ha bisogno di una mano con le valigie? Se volete andare in bagno o comprare dell’acqua, fate pure con calma. Ci ritroviamo qui, accanto al banco informazioni, tra cinque minuti.'],
+      ['len-xe','Khi mọi người đã lên xe',
+       'Mọi người đã ngồi ổn cả rồi chứ ạ? Xin giới thiệu anh Minh, lái xe của đoàn. Từ sân bay Nội Bài, chúng ta sẽ đi thẳng về khách sạn Aurora. Tùy giao thông, dự kiến khoảng bốn mươi phút nữa sẽ đến nơi. Mời quý vị cài dây an toàn. Nhiệt độ trong xe ổn chứ ạ? Nếu cần gì, cứ nói với tôi nhé. Đây có phải lần đầu quý vị đến Hà Nội không? Quý vị thích nghỉ một lát hay muốn nghe đôi điều về thành phố?',
+       'Siete tutti comodi? Vi presento Minh, il nostro autista. Dall’aeroporto di Nội Bài andremo direttamente all’hotel Aurora. Il tragitto dovrebbe durare circa quaranta minuti, a seconda del traffico. Allacciate le cinture, per favore. La temperatura va bene? Se avete bisogno di qualcosa, ditemelo pure. È la prima volta che venite ad Hanoi? Preferite riposarvi un po’ o vi va di sentire qualcosa sulla città?'],
+      ['tren-duong','Nếu khách muốn nghỉ',
+       'Tất nhiên rồi, sau một chuyến bay dài ai cũng cần nghỉ một chút. Quý vị cứ nghỉ nhé. Khi gần đến khách sạn, tôi sẽ báo để mọi người có thời gian chuẩn bị đồ đạc.',
+       'Certo, dopo un lungo volo ci vuole un po’ di riposo. Vi lascio riposare. Vi avviso poco prima di arrivare in hotel, così avrete il tempo di preparare le vostre cose.'],
+      ['ha-noi','Nếu khách muốn nghe chuyện',
+       'Tôi đố quý vị một câu nhé. Ở phố cổ Hà Nội có một con phố tên là Hàng Bạc. Nghe tên ấy, quý vị đoán ngày xưa người ta làm gì ở đó? Thợ thủ công đúc bạc và chế tác đồ trang sức, nhưng người ta cũng đến đây để đổi tiền. Thế nên, chỉ cần đọc biển tên phố, ta đã biết được đôi điều về công việc của những người từng sống ở đó. Ở thành phố của quý vị có con phố nào như vậy không?',
+       'Vi faccio un indovinello. Nel Quartiere Antico di Hanoi c’è una strada che si chiama Hàng Bạc, la «via dell’argento». Secondo voi, che cosa si faceva lì un tempo? Gli artigiani fondevano l’argento e realizzavano gioielli, ma si veniva qui anche per cambiare denaro. Basta leggere il nome di una via per scoprire qualcosa sul lavoro di chi ci abitava. Anche nella vostra città ci sono strade così?'],
+      ['sap-den le-tan','Từ xe đến quầy lễ tân',
+       'Chúng ta sắp đến khách sạn Aurora. Trước khi xuống, quý vị nhớ kiểm tra điện thoại, túi xách và giấy tờ, nhìn cả dưới ghế nhé. Xin chờ xe dừng hẳn, rồi kiểm tra thẻ va li và gặp tôi trước quầy lễ tân. Tôi sẽ hỗ trợ đoàn nhận phòng. Mời quý vị chuẩn bị sẵn giấy tờ để xuất trình. Trong lúc chờ, tôi sẽ hỏi lễ tân về giờ ăn sáng và cách kết nối Wi-Fi.',
+       'Tra poco arriveremo all’hotel Aurora. Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile. Aspettate che il pulmino si fermi, poi controllate l’etichetta della valigia e raggiungetemi davanti alla reception. Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare al personale. Intanto chiedo gli orari della colazione e come collegarsi al Wi-Fi.'],
+      ['hen-gap','Trước khi chia tay ở khách sạn',
+       'Mọi người đã nhận chìa khóa phòng cả rồi chứ ạ? Lễ tân vừa xác nhận bữa sáng được phục vụ từ sáu giờ rưỡi đến chín giờ. Sáng mai mình gặp nhau lúc tám giờ mười lăm ngay tại sảnh này, trước quầy lễ tân. Tám giờ rưỡi xe chạy. Nếu đến muộn, quý vị báo tôi nhé. Vậy mình gặp nhau lúc mấy giờ nhỉ? Đúng rồi, tám giờ mười lăm. Chúc quý vị nghỉ ngơi và hẹn gặp lại ngày mai!',
+       'Avete ricevuto tutti la chiave della camera? Alla reception mi hanno confermato che la colazione viene servita dalle sei e mezza alle nove. Domani ci ritroviamo alle otto e un quarto qui nella hall, davanti alla reception. Alle otto e mezza partiamo. Se siete in ritardo, avvisatemi, per favore. Allora, a che ora ci vediamo? Esatto, alle otto e un quarto. Buon riposo e a domani!'],
+      ['welcome','Sáng hôm sau · Trước khi khởi hành',
+       'Chào buổi sáng, quý vị ngủ ngon chứ ạ? Hôm nay chúng ta sẽ bắt đầu ở Văn Miếu, nơi kể câu chuyện học hành của người Việt. Sau đó chúng ta sẽ đến Ba Đình, thăm các ngôi chùa rồi đi bộ qua phố cổ đến hồ Hoàn Kiếm. Dọc đường, nếu quý vị có câu hỏi hoặc muốn tôi nói chậm hơn, cứ ngắt lời tôi nhé. Trước khi đi, mình cùng kiểm tra xem đã đủ cả đoàn chưa nào.',
+       'Buongiorno a tutti, avete dormito bene? Oggi inizieremo dal Tempio della Letteratura, dove scopriremo la storia dell’istruzione in Vietnam. Poi andremo a Ba Đình, visiteremo alcune pagode e attraverseremo a piedi il Quartiere Antico fino al lago Hoàn Kiếm. Se avete domande o volete che parli più lentamente, interrompetemi pure. Prima di partire, vediamo se ci siamo tutti.']
+    ]},
+    {id:'temple',title:'Văn Miếu',parts:[
+      ['1','Bia Hạ Mã',
+       'Chào mừng quý vị đến Văn Miếu! Mời quý vị dừng lại bên tấm bia đá này. Ai tìm thấy tấm thứ hai rồi ạ? Trên bia có hai chữ đọc là Hạ Mã. “Hạ” nghĩa là xuống, “mã” nghĩa là ngựa. Ngày xưa, bất cứ ai cưỡi ngựa đến đây, dù là một vị quan lớn hay một người dân bình thường, đều phải xuống ngựa. Chỉ một cử chỉ nhỏ ấy đã thể hiện sự kính trọng đối với nơi này.',
+       'Benvenuti al Văn Miếu, il Tempio della Letteratura! Fermiamoci accanto a questa stele di pietra. Chi ha già trovato la seconda? I due caratteri incisi si leggono «Hạ Mã». «Hạ» significa scendere e «mã» cavallo. Un tempo chiunque arrivasse qui a cavallo, che fosse un alto funzionario o una persona comune, doveva scendere. Bastava quel piccolo gesto per mostrare rispetto verso questo luogo.'],
+      ['1b 1c 1d','Từ Tứ trụ qua Văn Miếu Môn',
+       'Bây giờ mời quý vị nhìn lên bốn trụ gạch của Nghi môn ngoại. Trên hai trụ cao ở giữa là đôi nghê quay mặt vào nhau, còn hai trụ bên có chim phượng. Đi tiếp, ta gặp ba chữ Văn Miếu Môn trên cổng chính. Cổng có ba lối, phần giữa hai tầng tám mái, trên nóc có đôi rồng chầu mặt nguyệt. Hãy nhớ đôi rồng đá thời Lê ở phía ngoài. Qua cổng rồi, mời quý vị quay lại nhìn đôi rồng phía trong, thuộc thời Nguyễn. Cổng hiện nay có từ đầu thế kỷ XX. Văn Miếu ra đời sớm hơn nhiều, năm 1070, khi vua Lý Thánh Tông lập đền thờ Khổng Tử và các bậc hiền triết.',
+       'Ora alzate lo sguardo verso i quattro pilastri di mattoni che segnano l’ingresso esterno. Sui due più alti, al centro, si fronteggiano due animali mitici chiamati nghê. Sui pilastri laterali vediamo le fenici. Più avanti leggiamo «Văn Miếu Môn» sulla porta principale. Ha tre passaggi. La parte centrale ha due piani, otto falde e due draghi rivolti verso la luna sul tetto. Osservate i draghi di pietra all’esterno, di epoca Lê. Una volta entrati, voltatevi. Quelli all’interno risalgono alla dinastia Nguyễn. La porta attuale è dei primi del Novecento. Il tempio è molto più antico. Nel 1070 il re Lý Thánh Tông lo fondò in onore di Confucio e dei saggi.'],
+      ['2 2b 3 3b','Từ sân Nhập Đạo tới Khuê Văn Các',
+       'Theo con đường gạch đỏ giữa hai hồ nhỏ của sân Nhập Đạo, ta đến cổng Đại Trung. Trên nóc, hai con cá chép hướng về chiếc bình ghép mảnh gốm. Hai cổng bên, Thành Đức và Đạt Tài, nhắc đến đức và tài. Sang sân Thành Đạt, hai cửa Bí Văn và Súc Văn lại gợi cách viết sáng rõ và hàm súc. Theo quý vị, viết rõ hay viết gọn khó hơn? Phía trước là Khuê Văn Các, do Nguyễn Văn Thành cho xây năm 1805. Bốn trụ gạch đỡ tầng gỗ với những cửa sổ tròn tỏa tia. Tên gác nhắc đến sao Khuê, ngôi sao gắn với văn chương.',
+       'Seguiamo il sentiero di mattoni rossi fra i due specchi d’acqua del cortile Nhập Đạo. Sul tetto della porta Đại Trung due carpe sono rivolte verso un vaso decorato con frammenti di ceramica. Le porte laterali, Thành Đức e Đạt Tài, richiamano la virtù e il talento. Nel cortile Thành Đạt, i nomi Bí Văn e Súc Văn evocano invece la chiarezza e la concisione nello scrivere. Secondo voi, è più difficile essere chiari o essere brevi? Davanti a noi c’è il Khuê Văn Các, fatto costruire da Nguyễn Văn Thành nel 1805. Quattro pilastri di mattoni sorreggono il piano in legno dalle finestre circolari a raggiera. Il nome ricorda la stella Khuê, associata alla letteratura.'],
+      ['4 4b','Giếng Thiên Quang và vườn bia',
+       'Rời những ô cửa tròn, ta gặp một mặt nước vuông, mỗi cạnh dài ba mươi mét. Quý vị có thấy bầu trời phản chiếu trong giếng Thiên Quang không? Tên giếng gợi ánh sáng của trời. Hai bên là 82 bia đá trên lưng rùa, ghi tên và quê quán của 1.304 người đỗ trong 82 khoa thi từ năm 1442 đến năm 1779. Đợt dựng bia đầu tiên diễn ra năm 1484. Còn nhớ hai bia ở ngoài không ạ? Bia Hạ Mã nhắc người đến đây phải làm gì, còn những bia này giúp ta biết ai đã đỗ đạt.',
+       'Dopo le finestre rotonde, ecco uno specchio d’acqua quadrato, di trenta metri per lato. Vedete il cielo riflesso nel pozzo Thiên Quang? Il nome evoca la luce del cielo. Ai due lati, 82 stele di pietra poggiano sul dorso di tartarughe. Riportano i nomi e i luoghi d’origine delle 1.304 persone che superarono gli esami in 82 sessioni tra il 1442 e il 1779. Le prime stele furono erette nel 1484. Ricordate le due all’ingresso? Le stele Hạ Mã indicavano come comportarsi. Queste ci dicono chi superò gli esami.'],
+      ['5 5b 5c 5d 5e','Từ cổng Đại Thành đến lối sang Thái Học',
+       'Hai cửa nhỏ cạnh cổng Đại Thành mang tên Kim Thanh và Ngọc Chấn, gợi tiếng chuông mở đầu và tiếng khánh ngọc khép lại một bản nhạc lễ. Qua cổng, sân Đại Bái mở rộng giữa hai dãy nhà. Phía trước là Bái Đường, nơi hành lễ. Một nếp nhà nối sang điện Đại Thành ở phía sau, nơi tượng Khổng Tử nhìn về hướng nam. Mời quý vị nói nhỏ và nhường lối cho người vào lễ. Ta sẽ theo lối gạch đang mở bên điện và gặp lại nhau trước cổng Thái Học.',
+       'Le due porte accanto alla porta Đại Thành si chiamano Kim Thanh e Ngọc Chấn. I nomi evocano la campana che apre un brano di musica rituale e la pietra sonora di giada che lo conclude. Oltre la porta si apre il cortile Đại Bái, fra due file di edifici. Di fronte a noi c’è la sala delle cerimonie, il Bái Đường. Un passaggio coperto la collega al santuario Đại Thành, dove la statua di Confucio guarda verso sud. Parliamo a bassa voce e lasciamo passare chi viene a pregare. Seguiamo il vialetto aperto accanto al santuario e ritroviamoci davanti alla porta del Thái Học.']
+    ]},
+    {id:'academy',title:'Quốc Tử Giám và khu Thái Học',parts:[
+      ['1 2 2b','Từ nơi thờ thầy đến trường học',
+       'Qua cổng Thái Học, câu chuyện chuyển từ những người được tôn kính sang những người từng đến đây học tập. Quý vị còn nhớ năm 1070, khi Văn Miếu được lập chứ ạ? Năm năm sau diễn ra khoa thi Nho học đầu tiên. Năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám. Từ sân nhìn vào, ta thấy một quần thể được xây lại trên nền cũ từ năm 1999 đến năm 2000. Ngôi nhà phía trước là Tiền đường, nơi tổ chức triển lãm và các hoạt động văn hóa.',
+       'Varcata la porta del Thái Học, passiamo dai maestri che venivano onorati agli allievi che venivano qui a studiare. Ricordate il 1070, l’anno di fondazione del tempio? Cinque anni dopo si tenne il primo esame confuciano. Nel 1076 il re Lý Nhân Tông fondò il Quốc Tử Giám, l’Accademia imperiale. Dal cortile vediamo il complesso ricostruito sul sito dell’antica scuola tra il 1999 e il 2000. Il primo edificio, il Tiền đường, ospita mostre e attività culturali.'],
+      ['3','Thầy Chu Văn An',
+       'Ở tầng dưới Hậu đường, ta gặp tượng một người thầy. Trước khi phụ trách việc học ở Quốc Tử Giám, Chu Văn An đã mở trường Huỳnh Cung tại quê nhà. Hai học trò của ông sau này trở thành vua. Điều khiến tôi nhớ nhất về ông lại là một lần ông từ quan. Khi bản tấu nổi tiếng mang tên Thất trảm sớ không được chấp thuận, ông rời triều đình. Theo quý vị, một người thầy dạy học trò điều gì qua chính cách mình sống?',
+       'Al piano terra dell’edificio posteriore, il Hậu đường, incontriamo la statua di un maestro. Prima di dirigere gli studi all’Accademia, Chu Văn An aveva aperto la scuola Huỳnh Cung nel suo villaggio. Due suoi allievi sarebbero diventati re. Di lui mi colpisce soprattutto la decisione di lasciare l’incarico. Quando la sua celebre petizione, nota come Thất trảm sớ, fu respinta, lasciò la corte. Secondo voi, che cosa può insegnare un maestro con il proprio esempio?'],
+      ['4 4b','Ba vị vua và tấm bia dựng muộn',
+       'Tầng trên thờ ba vị vua. Lý Thánh Tông lập đền, Lý Nhân Tông lập trường, còn Lê Thánh Tông cho dựng bia năm 1484. Có một chi tiết thú vị về khoảng cách giữa ngày thi và ngày dựng bia. Năm 1442 có 33 người đỗ. Người đứng đầu là Nguyễn Trực, quê ở Bối Khê. Ông mất năm 1474, tức là mười năm trước khi tấm bia ghi tên ông được dựng lên.',
+       'Al piano superiore si rende omaggio a tre sovrani. Lý Thánh Tông fondò il tempio, Lý Nhân Tông l’Accademia e Lê Thánh Tông ordinò di erigere le stele nel 1484. Quanto tempo poteva passare fra l’esame e la posa della stele? Nel 1442 superarono la prova 33 candidati. Il primo in graduatoria fu Nguyễn Trực, originario di Bối Khê. Morì nel 1474, dieci anni prima che venisse eretta la stele con il suo nome.'],
+      ['5 5b 5c','Trở lại sân trường',
+       'Trở lại sân, ta có thể hình dung ngôi trường đã thay đổi ra sao. Năm 1802, vua Gia Long chuyển Quốc Tử Giám vào Huế. Ba năm sau, nơi đây trở thành trường của phủ Hoài Đức. Trên sơ đồ phía sau nhà Thái Học có Lầu Trống và Lầu Chuông. Quý vị thử tìm xem hai công trình ấy nằm ở đâu nhé. Ta sẽ theo biển chỉ dẫn đến lối ra đang mở và đợi đủ đoàn trước khi đi tiếp.',
+       'Tornati nel cortile, proviamo a immaginare come sia cambiata la scuola. Nel 1802 il re Gia Long trasferì l’Accademia a Huế. Tre anni dopo qui fu aperta la scuola della prefettura di Hoài Đức. Sulla pianta, dietro l’edificio del Thái Học, cercate il padiglione del tamburo e quello della campana. Riuscite a individuarli? Seguiamo le indicazioni per l’uscita aperta e aspettiamo che ci siano tutti prima di proseguire.']
+    ]},
+    {id:'square',title:'Quảng trường Ba Đình',parts:[
+      ['1','Nhìn từ đường Hùng Vương',
+       'Từ đường Hùng Vương, mời quý vị nhìn qua cột cờ tới mặt trước của Lăng. Ở khu vực này từng có cửa phía tây thành Thăng Long. Đầu thế kỷ XX, người Pháp mở một vòng xuyến gọi là Rond-Point Puginier. Vậy tên Ba Đình từ đâu đến? Năm 1945, Thị trưởng Trần Văn Lai chọn cái tên ấy để gợi nhớ căn cứ của nghĩa quân Đinh Công Tráng ở Nga Sơn, Thanh Hóa, trong cuộc kháng chiến chống Pháp cuối thế kỷ XIX.',
+       'Da via Hùng Vương, guardate oltre l’asta della bandiera, verso la facciata del mausoleo. In questa zona si trovava la porta occidentale della cittadella di Thăng Long. All’inizio del Novecento i francesi crearono una rotonda chiamata Rond-Point Puginier. Da dove viene allora il nome Ba Đình? Nel 1945 il sindaco Trần Văn Lai lo scelse per ricordare la base degli insorti guidati da Đinh Công Tráng a Nga Sơn, nella provincia di Thanh Hóa, durante la resistenza contro i francesi alla fine dell’Ottocento.'],
+      ['2 3','Từ một căn nhà phố cổ đến lễ đài',
+       'Để hình dung chuyện đã xảy ra trên quảng trường này, trước hết hãy nghĩ đến một căn nhà trong phố cổ. Cuối tháng Tám năm 1945, tại số 48 Hàng Ngang, nhà của gia đình Trịnh Văn Bô, Chủ tịch Hồ Chí Minh soạn Tuyên ngôn Độc lập. Bây giờ, mời quý vị nhìn lại khoảng sân trước mặt và hình dung một lễ đài phủ vải đỏ khi chưa có Lăng. Chính tại Ba Đình, ngày 2 tháng 9 năm 1945, Người đọc bản Tuyên ngôn, khai sinh nước Việt Nam Dân chủ Cộng hòa. Sau đó Chính phủ lâm thời tuyên thệ.',
+       'Per capire che cosa accadde in questa piazza, immaginiamo prima una casa del Quartiere Antico. Alla fine di agosto del 1945, al numero 48 di via Hàng Ngang, nella casa della famiglia di Trịnh Văn Bô, Hồ Chí Minh scrisse la Dichiarazione d’indipendenza. Ora guardate di nuovo lo spazio davanti a noi. Immaginate un palco rivestito di stoffa rossa, quando il mausoleo ancora non c’era. Proprio qui, a Ba Đình, il 2 settembre 1945 Hồ Chí Minh lesse la Dichiarazione, proclamando la nascita della Repubblica Democratica del Vietnam. Seguì il giuramento del governo provvisorio.'],
+      ['4 5','Ấn, kiếm và ba ngày 2 tháng 9',
+       'Sau lễ tuyên thệ, Võ Nguyên Giáp trình bày về tình hình đất nước. Trần Huy Liệu kể lại việc đại diện triều Nguyễn đã trao ấn và kiếm cho đại diện chính quyền mới. Tại quảng trường, công chúng được xem hai hiện vật ấy. Giờ hãy nhìn dọc theo những ô cỏ về phía Lăng. Ngày 2 tháng 9 còn trở lại hai lần trong câu chuyện ở đây. Chủ tịch Hồ Chí Minh mất vào ngày ấy năm 1969. Đúng bốn năm sau, công trình trước mặt chúng ta được khởi công.',
+       'Dopo il giuramento, Võ Nguyên Giáp parlò della situazione del paese. Trần Huy Liệu raccontò come i rappresentanti della dinastia Nguyễn avessero consegnato il sigillo e la spada ai rappresentanti del nuovo governo. Qui in piazza i due oggetti furono mostrati al pubblico. Ora seguite con lo sguardo i riquadri d’erba fino al mausoleo. La data del 2 settembre ritorna altre due volte in questa storia. Quel giorno, nel 1969, morì Hồ Chí Minh. Esattamente quattro anni dopo iniziarono i lavori dell’edificio che abbiamo davanti.']
+    ]},
+    {id:'mausoleum',title:'Lăng Chủ tịch Hồ Chí Minh',parts:[
+      ['1 2','Từ bệ đá lên mái',
+       'Mời quý vị nhìn từ bệ ba cấp lên hàng cột, rồi tới phần mái. Công trình cao 21,6 mét, mặt trước rộng 31 mét. Đây là nơi lưu giữ thi hài Chủ tịch Hồ Chí Minh. Trước khi có hình dáng như hôm nay, hơn hai trăm phương án đã được gửi tới ban tổ chức vào năm 1970. Trong số ấy, 24 phương án được đưa đi trưng bày để lấy ý kiến. Quý vị thử đoán xem ban tổ chức nhận được bao nhiêu phản hồi? Hơn 34 nghìn ý kiến.',
+       'Seguite con lo sguardo il basamento a tre livelli, poi le colonne e infine il tetto. L’edificio è alto 21,6 metri e la facciata è larga 31 metri. Qui è conservata la salma del presidente Hồ Chí Minh. Prima che il mausoleo assumesse la forma che vedete, nel 1970 furono presentati più di duecento progetti. Di questi, 24 furono esposti per raccogliere i pareri dei cittadini. Secondo voi, quante risposte arrivarono? Più di 34 mila.'],
+      ['3 4','Thời gian xây dựng và vật liệu',
+       'Các kiến trúc sư Việt Nam và chuyên gia Liên Xô cùng nghiên cứu thiết kế. Lăng được khởi công ngày 2 tháng 9 năm 1973 và khánh thành ngày 29 tháng 8 năm 1975. Nhìn lên dòng chữ “Chủ tịch Hồ Chí Minh”, quý vị có thể thấy một phần đóng góp của các địa phương. Chữ trên mặt trước được làm bằng đá ngọc Cao Bằng. Bên trong, hai lá cờ ở phòng đặt thi hài được ghép từ hàng nghìn mảnh đá đỏ Thanh Hóa. Gỗ quý từ miền Nam được dùng làm cửa.',
+       'Architetti vietnamiti e specialisti sovietici lavorarono insieme al progetto. I lavori iniziarono il 2 settembre 1973 e il mausoleo fu inaugurato il 29 agosto 1975. Guardate la scritta «Chủ tịch Hồ Chí Minh». Già qui possiamo riconoscere il contributo di diverse regioni. Le lettere sulla facciata sono in pietra pregiata di Cao Bằng. All’interno, nella sala che custodisce la salma, le due bandiere sono composte da migliaia di frammenti di pietra rossa di Thanh Hóa. Per le porte si usò legno pregiato proveniente dal sud.'],
+      ['5','Bên hàng tre',
+       'Hai bên Lăng là những hàng tre. Cả cây xanh lẫn vật liệu xây dựng đều có sự đóng góp của người dân nhiều nơi. Chúng ta sẽ nghe hướng dẫn tại chỗ và thống nhất điểm tập trung trước khi xếp hàng. Nếu được vào viếng, xin quý vị giữ im lặng và không chụp ảnh bên trong. Nếu hôm nay chỉ tham quan bên ngoài, ta sẽ từ đây đi tìm hiểu một góc khác trong cuộc đời của Chủ tịch Hồ Chí Minh, nơi Người từng ở và làm việc.',
+       'Ai lati del mausoleo vediamo filari di bambù. Persone di tante regioni hanno donato sia piante sia materiali da costruzione. Prima di metterci in fila, ascoltiamo le indicazioni del personale e concordiamo un punto d’incontro. Se possiamo entrare, vi prego di rimanere in silenzio e di non scattare fotografie all’interno. Se oggi la visita si limita all’esterno, proseguiremo da qui per scoprire un altro aspetto della vita di Hồ Chí Minh, il luogo in cui abitava e lavorava.']
+    ]},
+    {id:'stilt-house',title:'Nhà sàn Bác Hồ',parts:[
+      ['1 1b','Từ Nhà 54 đến bên ao cá',
+       'Trong khu Phủ Chủ tịch có hai ngôi nhà giúp ta hình dung cuộc sống của Chủ tịch Hồ Chí Minh qua hai giai đoạn. Từ cuối năm 1954 đến giữa tháng 5 năm 1958, Người ở Nhà 54. Bây giờ, từ bên ao cá, mời quý vị nhìn ngôi nhà gỗ mái ngói hướng ra mặt nước. Đây là nơi Người sống và làm việc từ năm 1958 đến năm 1969. Theo gợi ý của Người, kiến trúc sư Nguyễn Văn Ninh đã thiết kế căn nhà gợi nhớ những nếp nhà sàn ở Việt Bắc.',
+       'Nel complesso del Palazzo presidenziale ci sono due case che raccontano due periodi della vita di Hồ Chí Minh. Dalla fine del 1954 alla metà di maggio del 1958 abitò nella Casa 54. Ora, dalla riva dello stagno, guardate la casa di legno con il tetto di tegole rivolta verso l’acqua. Qui visse e lavorò dal 1958 al 1969. Seguendo i suoi suggerimenti, l’architetto Nguyễn Văn Ninh progettò una casa che ricordava le abitazioni su palafitte della regione del Việt Bắc.'],
+      ['2 3','Người dựng nhà và khoảng trống dưới sàn',
+       'Ngày 17 tháng 5 năm 1958, Chủ tịch Hồ Chí Minh tổ chức một buổi gặp nhỏ để cảm ơn kiến trúc sư và những người dựng nhà. Ông Mai Xuân Khiêm nhớ rằng hôm ấy mình được chia bánh kẹo, ăn không hết nên bỏ túi mang về. Bây giờ mời quý vị nhìn xuống dưới sàn. Không gian này để thoáng, có mành tre che nắng. Chiếc bàn, những chiếc ghế và điện thoại gợi cho ta hình dung những buổi làm việc và tiếp khách vào ngày nóng.',
+       'Il 17 maggio 1958 Hồ Chí Minh organizzò un piccolo ricevimento per ringraziare l’architetto e chi aveva costruito la casa. Mai Xuân Khiêm ricordava che quel giorno gli offrirono tanti dolci che ne mise alcuni in tasca per portarli a casa. Ora guardate lo spazio sotto il pavimento rialzato. È aperto, con tende di bambù per ripararsi dal sole. Il tavolo, le sedie e il telefono ci aiutano a immaginare come si lavorava e si ricevevano gli ospiti nelle giornate calde.'],
+      ['4 5','Hai căn phòng và khu vườn',
+       'Theo hướng cầu thang, hãy nhìn lên tầng trên từ lối tham quan. Có hai phòng, mỗi phòng chỉ khoảng mười mét vuông. Theo quý vị, món đồ nào vừa đựng sách vừa chia đôi không gian? Đó là chiếc giá sách. Bây giờ hãy lùi tầm mắt ra xa để thấy cả ngôi nhà, khu vườn và mặt ao. Bộ tem phát hành ngày 17 tháng 5 năm 2023 cũng chọn hai góc nhìn ấy, một góc trong phòng làm việc và một góc bao quát cả khu vườn.',
+       'Dal percorso di visita seguite con lo sguardo la scala fino al piano superiore. Ci sono due stanze di appena dieci metri quadrati ciascuna. Quale mobile poteva contenere i libri e allo stesso tempo separare i due ambienti? La libreria. Ora allarghiamo lo sguardo alla casa, al giardino e allo stagno. Anche l’emissione filatelica del 17 maggio 2023 ha scelto queste due prospettive, una dall’interno dello studio e l’altra con una vista d’insieme del giardino.']
+    ]},
+    {id:'one-pillar',title:'Chùa Một Cột',parts:[
+      ['1 1b 2','Một bông sen trên hồ Linh Chiểu',
+       'Chúng ta đang ở sân chùa Diên Hựu. Tên của cả quần thể gợi lời chúc phúc lành dài lâu. Mời quý vị đến bên hồ Linh Chiểu, nơi ta nhìn thấy cả chân cột lẫn mái cong. Công trình quen gọi là chùa Một Cột chính là Liên Hoa Đài, nghĩa là đài sen. Chùa được khởi dựng năm 1049 dưới thời Lý Thái Tông. Theo truyền thuyết, nhà vua mơ thấy Quan Âm dẫn mình đến một đài sen. Khi tỉnh dậy, vua được khuyên dựng chùa.',
+       'Siamo nel cortile della pagoda Diên Hựu. Il nome dell’intero complesso esprime un augurio di felicità duratura. Avviciniamoci allo stagno Linh Chiểu, da dove si vedono sia la base della colonna sia il tetto ricurvo. Quella che chiamiamo Pagoda a una colonna è il Liên Hoa Đài, il padiglione del loto. La fondazione risale al 1049, durante il regno di Lý Thái Tông. Secondo la leggenda, il re sognò che Quan Âm lo conduceva a un padiglione a forma di loto. Al risveglio gli fu consigliato di costruire una pagoda.'],
+      ['3 4','Từ chân cột đến câu chuyện quả chuông',
+       'Từ mặt nước, hãy nhìn dọc theo chiếc cột đá ghép từ hai phần. Phía trên, bộ khung gỗ đỡ một gian thờ vuông, mỗi cạnh khoảng ba mét. Quý vị có thấy chiếc cột giống cuống sen, còn mái cong như những cánh hoa không? Sử liệu còn kể về một quả chuông lớn được đúc năm 1080 theo lệnh vua Lý Nhân Tông. Chuông quá lớn, khó treo, nên được đặt ở một thửa ruộng thấp có nhiều rùa. Vì thế mới có tên Quy Điền, ruộng rùa.',
+       'Dalla superficie dell’acqua seguite la colonna di pietra formata da due elementi. In alto, una struttura di legno sostiene una sala di culto quadrata di circa tre metri per lato. La colonna vi ricorda lo stelo del loto e il tetto ricurvo i petali del fiore? Le cronache raccontano anche di una grande campana fusa nel 1080 per ordine del re Lý Nhân Tông. Era così grande che fu difficile appenderla e venne lasciata in un campo basso popolato di tartarughe. Da qui il nome Quy Điền, il campo delle tartarughe.'],
+      ['5','Nhìn lại trước khi rời chùa',
+       'Trước khi đi, mời quý vị nhìn lại toàn bộ đài sen. Hình ảnh mà ta thấy hôm nay đã trải qua một lần dựng lại rất quan trọng. Công trình bị phá năm 1954 và được dựng lại năm 1955 dưới sự phụ trách của kiến trúc sư Nguyễn Bá Lăng. Xin nhớ hình bông sen này nhé. Ở chùa Trấn Quốc, ta sẽ gặp lại nó ở một vị trí khác hẳn.',
+       'Prima di andare, guardiamo ancora una volta il padiglione del loto nel suo insieme. La forma che vediamo oggi è frutto di una ricostruzione importante. Il padiglione fu distrutto nel 1954 e ricostruito nel 1955 sotto la direzione dell’architetto Nguyễn Bá Lăng. Tenete a mente l’immagine di questo fiore. Alla pagoda Trấn Quốc ritroveremo il loto in una posizione del tutto diversa.']
+    ]},
+    {id:'tran-quoc',title:'Chùa Trấn Quốc',parts:[
+      ['1 2','Từ Hồ Tây đến cổng chùa',
+       'Từ đường Thanh Niên, quý vị nhìn ra Hồ Tây sẽ thấy bóng tháp trên đảo. Ngôi chùa có nguồn gốc từ thế kỷ VI, thời Lý Nam Đế. Tên đầu tiên là Khai Quốc, nghĩa là mở nước, sau đổi thành An Quốc rồi Trấn Quốc, nghĩa là giữ nước. Đến tam quan, hãy nhớ rằng thuở đầu chùa nằm ở Yên Hoa, bên sông Hồng. Do bờ sông bị xói lở, năm 1615 chùa được chuyển đến hòn đảo này. Tên đảo Kim Ngư có nghĩa là cá vàng.',
+       'Da via Thanh Niên guardate verso il Lago dell’Ovest. Sull’isola si distingue il profilo della torre. Le origini della pagoda risalgono al VI secolo, all’epoca di Lý Nam Đế. Il primo nome era Khai Quốc, «fondare il paese». Poi si chiamò An Quốc e infine Trấn Quốc, «proteggere il paese». Ora che siamo alla porta a tre passaggi, immaginate la pagoda nel suo sito originario, a Yên Hoa, sulla riva del Fiume Rosso. A causa dell’erosione della sponda, nel 1615 fu trasferita su quest’isola. Il nome Kim Ngư significa «pesce d’oro».'],
+      ['4a 4','Đâu là bông sen thứ hai?',
+       'Từ lối tham quan, quý vị thử so sánh chiều cao và màu sắc của các tháp trong vườn. Nhiều tháp có từ thế kỷ XVIII. Riêng bảo tháp mười một tầng được xây năm 1998, cao khoảng mười lăm mét và có 66 tượng Phật A Di Đà. Bây giờ hãy nhìn lên đỉnh tháp. Quý vị có nhận ra đài sen bằng đá không? Ở chùa Một Cột, cả công trình gợi hình một bông sen. Ở đây, bông sen nằm tận trên đỉnh.',
+       'Dal percorso di visita provate a confrontare le altezze e i colori delle torri del giardino. Molte risalgono al Settecento. La torre a undici piani, invece, fu costruita nel 1998. È alta circa quindici metri e ospita 66 statue del Buddha Amitābha. Ora guardate la cima. Riconoscete il fiore di loto in pietra? Alla Pagoda a una colonna era l’intera costruzione a ricordare un loto. Qui il fiore si trova proprio in cima alla torre.'],
+      ['3 5 5b','Qua sân chùa đến cây bồ đề',
+       'Từ sân, ta nhìn lần lượt Tiền đường, nhà thiêu hương và thượng điện. Ba nếp nhà nối với nhau tạo thành mặt bằng chữ Công. Mời quý vị hạ giọng khi đi qua khu hành lễ. Cây bồ đề trong chùa là món quà Tổng thống Ấn Độ Rajendra Prasad tặng Chủ tịch Hồ Chí Minh năm 1959. Cây có nguồn gốc từ Bồ Đề Đạo Tràng, nơi theo truyền thống Phật giáo, Đức Phật đạt giác ngộ. Ta sẽ theo biển chỉ dẫn trở ra và gặp nhau ở khoảng trống ngoài tam quan.',
+       'Dal cortile vediamo in successione la sala anteriore, la sala dell’incenso e il santuario principale. In pianta i tre edifici collegati disegnano il carattere cinese che in vietnamita si legge «Công». Abbassiamo la voce passando accanto a chi prega. L’albero della Bodhi fu donato a Hồ Chí Minh nel 1959 dal presidente indiano Rajendra Prasad. Proviene da Bodh Gaya, dove secondo la tradizione buddhista il Buddha raggiunse l’illuminazione. Seguiamo le indicazioni per l’uscita e ritroviamoci nello spazio libero fuori dalla porta.']
+    ]},
+    {id:'hang-bac',title:'Phố cổ và phố Hàng Bạc',parts:[
+      ['1 2','Đọc biển phố từ phía Hàng Mắm',
+       'Quý vị có biết con phố nào ở Hà Nội mang tên một kim loại không? Từ phía Hàng Mắm, ta đã có thể đọc được biển Hàng Bạc. Tên phố là một cách để đọc lịch sử Hà Nội. Hàng Đồng gợi đồ đồng, Lò Rèn gợi nghề rèn. Còn ở Hàng Bạc, hãy tưởng tượng ba người cùng làm việc với bạc. Một người đúc bạc, người thứ hai làm đồ trang sức và người thứ ba đổi tiền. Tên tiếng Pháp của con phố thời thuộc địa cũng gợi nghề đổi bạc.',
+       'Conoscete una via di Hanoi che porta il nome di un metallo? Arrivando da Hàng Mắm possiamo leggere la targa di Hàng Bạc. I nomi delle strade ci raccontano la storia di Hanoi. Hàng Đồng ricorda gli oggetti di rame e Lò Rèn il lavoro dei fabbri. Qui a Hàng Bạc immaginate tre persone che lavorano con l’argento. Una lo fonde, la seconda crea gioielli e la terza cambia denaro. Anche il nome francese della strada in epoca coloniale richiamava il mestiere dei cambiavalute.'],
+      ['3 4','Từ làng nghề tới đình Kim Ngân',
+       'Những người thợ ấy đến từ đâu? Theo lời kể địa phương, Lưu Xuân Tín đã đưa thợ làng Châu Khê về kinh thành để đúc bạc. Thợ Đồng Xâm và Định Công cũng góp phần tạo nên phố nghề này. Bây giờ mời quý vị tìm số 42. Biển đình Kim Ngân cho ta biết đã đến nơi cộng đồng thợ kim hoàn tưởng nhớ tổ nghề. Hãy hình dung sự khéo léo cần có để kéo bạc thành sợi, chạm từng nét hoa văn rồi đánh bóng món đồ.',
+       'Da dove venivano quegli artigiani? Secondo la tradizione locale, Lưu Xuân Tín portò nella capitale alcuni artigiani del villaggio di Châu Khê per fondere l’argento. Anche gli artigiani di Đồng Xâm e Định Công contribuirono alla vita della strada. Ora cercate il numero 42. L’insegna della casa comunale Kim Ngân ci indica il luogo in cui gli orafi rendono omaggio ai fondatori del loro mestiere. Immaginate la precisione necessaria per ridurre l’argento in fili, cesellare i motivi decorativi e infine lucidare l’oggetto.'],
+      ['5','Về phía Hàng Ngang và Hàng Đào',
+       'Trên đường đi, quý vị thử chọn một món đồ trong tủ kính. Nếu gặp người thợ, quý vị có thể hỏi xem những công đoạn nào vẫn được làm bằng tay. Nghệ nhân Nguyễn Chí Thành từng kể về việc gia đình ông giữ nghề thủ công khi máy móc đã phổ biến. Món đồ bày ở đây có thể được làm ở một nơi khác. Ta hãy hỏi chủ cửa hàng và xin phép trước khi chụp ảnh. Trước chỗ giao phố, mình cùng chọn một biển hiệu dễ nhận để hẹn nhau nhé.',
+       'Mentre camminiamo, scegliete un oggetto in vetrina. Se incontrate l’artigiano, potete chiedergli quali fasi della lavorazione si fanno ancora a mano. L’artigiano Nguyễn Chí Thành ha raccontato come la sua famiglia abbia conservato il lavoro manuale anche con la diffusione delle macchine. Un oggetto esposto qui può essere stato realizzato altrove. Chiediamolo al negoziante e chiediamo il permesso prima di fotografare. Prima dell’incrocio scegliamo insieme un’insegna ben visibile come punto d’incontro.']
+    ]},
+    {id:'hoan-kiem',title:'Hồ Hoàn Kiếm',parts:[
+      ['1 2','Đi từ phía nam dọc bờ đông',
+       'Mời quý vị nhìn màu nước dưới tán cây rồi so với chỗ phản chiếu bầu trời. Một tên xưa của hồ là Lục Thủy, gợi màu nước xanh. Người Hà Nội thường gọi là Hồ Gươm. Còn Hoàn Kiếm nghĩa là trả lại gươm. Ai đã trả gươm cho ai? Lê Lợi là một nhân vật lịch sử, sau khi lên ngôi được biết đến với tên Lê Thái Tổ. Theo truyền thuyết, sau chiến thắng quân Minh, trong một lần đi thuyền trên hồ, nhà vua đã trả gươm cho Rùa Vàng.',
+       'Guardate il colore dell’acqua sotto gli alberi e confrontatelo con quello del tratto in cui si riflette il cielo. Un antico nome del lago, Lục Thủy, evoca l’acqua verde. Gli abitanti di Hanoi lo chiamano spesso Hồ Gươm. Hoàn Kiếm significa «restituire la spada». Chi la restituì e a chi? Lê Lợi è un personaggio storico, conosciuto dopo la sua ascesa al trono come Lê Thái Tổ. Secondo la leggenda, dopo la vittoria sui Ming, mentre era in barca sul lago, il sovrano restituì la spada alla Tartaruga d’Oro.'],
+      ['3 4','Hai ngọn tháp ở hai vị trí',
+       'Nhìn qua mặt nước, quý vị có thấy ngọn tháp trên gò nhỏ giữa hồ không? Đó là Tháp Rùa, còn gọi là tháp Quy Sơn. Dọc đường dạo bên bờ đông còn có Tháp Hòa Phong, dấu tích của chùa Báo Ân. Một tháp nằm giữa hồ, một tháp nằm ngay trên bờ. Ảnh cũ cho thấy vùng ven hồ đã thay đổi nhiều. Từ năm 1884, chính quyền Pháp đưa hồ vào trung tâm quy hoạch và yêu cầu dành một dải đất rộng ít nhất hai mươi mét dọc bờ hồ.',
+       'Guardate oltre la superficie dell’acqua. Vedete la torre su un piccolo isolotto in mezzo al lago? È la Torre della Tartaruga, chiamata anche Quy Sơn. Lungo la passeggiata sulla riva orientale c’è un’altra torre, Hòa Phong, ciò che resta della pagoda Báo Ân. Una si trova in mezzo al lago e l’altra proprio sulla riva. Le vecchie fotografie mostrano quanto sia cambiata questa zona. A partire dal 1884 l’amministrazione francese mise il lago al centro del piano urbanistico e richiese una fascia libera larga almeno venti metri lungo la riva.'],
+      ['5 5b','Đường dạo và cây cầu đỏ',
+       'Ngày 1 tháng 9 năm 2016, không gian đi bộ quanh hồ và vùng lân cận bắt đầu hoạt động với mười sáu tuyến phố. Tùy hôm, quý vị có thể bắt gặp trò chơi dân gian hoặc một buổi biểu diễn ngoài trời. Giờ hãy nhìn theo cây cầu đỏ trước mặt. Cầu Thê Húc dẫn đến đảo Ngọc, nơi có đền Ngọc Sơn. Quý vị còn thấy gò có Tháp Rùa không? Đó là hai vị trí khác nhau. Ta sẽ đợi đủ đoàn ở phía bờ này trước khi vào đền.',
+       'Il primo settembre 2016 fu inaugurata l’area pedonale che comprendeva sedici strade intorno al lago e nelle vicinanze. A seconda del giorno, potreste vedere giochi tradizionali o uno spettacolo di strada. Ora seguite con lo sguardo il ponte rosso davanti a noi. Il ponte Thê Húc porta all’Isola di Giada, dove sorge il tempio Ngọc Sơn. Vedete ancora l’isolotto della Torre della Tartaruga? Sono due luoghi distinti. Aspettiamo il resto del gruppo su questa riva prima di entrare nel tempio.']
+    ]},
+    {id:'ngoc-son',title:'Đền Ngọc Sơn',parts:[
+      ['1 1b','Nghi môn và ngọn bút viết lên trời',
+       'Ngay bên lối vào, mời quý vị tìm hai chữ lớn, mỗi bên một chữ. Phúc gợi hạnh phúc, Lộc gợi sự sung túc. Tôi xin mượn hai chữ ấy để chúc quý vị những điều tốt lành. Tiếp theo, hãy nhìn từ chân núi Độc Tôn lên Tháp Bút bằng đá, cao năm tầng. Trên đỉnh là hình ngọn bút. Ba chữ “Tả Thanh Thiên” có nghĩa là viết lên trời xanh. Công trình gắn với đợt tu bổ năm 1865 của danh sĩ Nguyễn Văn Siêu.',
+       'Ai lati dell’ingresso cercate due grandi caratteri. Phúc evoca la felicità e Lộc la prosperità. Prendo in prestito queste due parole per farvi i miei auguri. Ora alzate lo sguardo dalla base della collina Độc Tôn verso la Torre del Pennello, una costruzione in pietra di cinque piani. In cima si distingue la punta di un pennello. I tre caratteri «Tả Thanh Thiên» significano «scrivere sul cielo azzurro». La torre è legata ai lavori di restauro del 1865 promossi dal letterato Nguyễn Văn Siêu.'],
+      ['2 2b','Con rồng, con hổ và nghiên mực',
+       'Đi tiếp, quý vị thử tìm hình rồng ở Long Môn và hình hổ ở Hổ Bảng. Cả hai đều gợi ước mong thi đỗ và được ghi tên trên bảng. Đã có bút rồi, ta còn cần gì để viết? Phía trước là Đài Nghiên. Nghiên là dụng cụ dùng để mài mực. Quý vị hãy nhìn kỹ khối đá hình quả đào và tìm ba con cóc đá đỡ bên dưới. Chỉ trong một quãng đường ngắn, ta đã gặp cả một câu chuyện về việc học và thi.',
+       'Proseguendo, cercate il drago a Long Môn e la tigre a Hổ Bảng. Entrambi evocano il desiderio di superare gli esami e vedere il proprio nome nell’elenco dei promossi. Abbiamo già il pennello. Che altro ci serve per scrivere? Davanti a noi c’è il Đài Nghiên. Il nghiên è la pietra su cui si strofina il bastoncino d’inchiostro. Guardate il blocco di pietra a forma di pesca e cercate i tre rospi di pietra che lo sorreggono. In pochi passi abbiamo ritrovato il tema dello studio e degli esami.'],
+      ['3 3b 4','Qua cầu Thê Húc đến sân đền',
+       'Từ bờ, quý vị có thể ngắm trọn đường cong của cây cầu gỗ màu đỏ. Cầu Thê Húc có mười lăm nhịp, được dựng năm 1865 và đã qua nhiều lần sửa chữa. Tên cầu gợi ánh nắng ban mai. Mời quý vị đi thành hàng và qua hết cầu rồi mới dừng. Trên đảo, ta gặp cổng Đắc Nguyệt, cái tên gợi hình ảnh đón trăng. Vậy là ta vừa đi từ nắng sớm đến ánh trăng! Từ sân đền nhìn ra hồ, quý vị sẽ thấy đình Trấn Ba. Tên đình gợi ý chắn sóng.',
+       'Dalla riva possiamo ammirare tutta la curva del ponte di legno rosso. Il ponte Thê Húc ha quindici campate. Fu costruito nel 1865 e restaurato più volte. Il nome evoca la luce del primo mattino. Attraversiamolo in fila e fermiamoci solo quando saremo dall’altra parte. Sull’isola troviamo la porta Đắc Nguyệt, il cui nome suggerisce l’immagine di accogliere la luna. Siamo passati dalla luce dell’alba a quella della luna! Dal cortile, guardando verso il lago, vediamo il padiglione Trấn Ba. Il nome evoca l’idea di fermare le onde.'],
+      ['4b 5 5b','Nơi thờ và câu chuyện khép lại bên hồ',
+       'Mời quý vị nói nhỏ khi vào khu thờ. Văn Xương Đế Quân gắn với văn chương và khoa cử. Hưng Đạo Đại Vương Trần Quốc Tuấn gắn với chiến thắng Bạch Đằng năm 1288. Còn vị vua trong chuyện trả gươm là Lê Lợi. Nếu phòng trưng bày mở cửa, ta có thể xem tiêu bản rùa từng sống trong hồ. Rùa Vàng nhận gươm thuộc về truyền thuyết. Trước khi ra, quý vị còn nhớ những tấm bia ghi danh ở Văn Miếu không? Đến cuối hành trình, cây bút và nghiên mực lại đưa ta trở về với câu chuyện học hành.',
+       'Abbassiamo la voce nella zona di culto. Văn Xương Đế Quân è associato alla letteratura e agli esami. Il principe Trần Quốc Tuấn, noto come Hưng Đạo Đại Vương, è legato alla vittoria di Bạch Đằng del 1288. Il sovrano della leggenda della spada era invece Lê Lợi. Se la sala è aperta, possiamo vedere gli esemplari conservati delle tartarughe che vivevano nel lago. La Tartaruga d’Oro che ricevette la spada appartiene alla leggenda. Prima di uscire, ricordate le stele con i nomi degli studiosi al Văn Miếu? Alla fine del percorso il pennello e la pietra da inchiostro ci riportano al tema dello studio.']
+    ]},
+    {id:'closing',title:'Xử lý thay đổi và chào đoàn',parts:[
+      ['logistics','Khi một khách gọi báo lạc đoàn',
+       'Anh chị đang ở đâu ạ? Anh chị có thể đọc giúp tôi tên con phố hoặc tên cửa hiệu ngay bên cạnh không? Xin cho tôi một lát để đối chiếu vị trí và thống nhất một điểm gặp dễ nhận ra. Tôi sẽ nhắc lại thật chậm. Anh chị nhắc lại giúp tôi tên điểm hẹn và giờ gặp nhé, để mình chắc chắn đã hiểu đúng ý nhau.',
+       'Dove si trova in questo momento? Mi può leggere il nome della strada o l’insegna del negozio accanto a Lei? Mi dia un momento per verificare la posizione e concordare un punto d’incontro facile da riconoscere. Glielo ripeto lentamente. Mi può ripetere il nome del posto e l’ora dell’appuntamento, così siamo sicuri di esserci capiti?'],
+      ['closing','Nếu đoàn hỏi về phố đường tàu',
+       'Trước khi quyết định có đến khu phố đường tàu hay không, tôi cần kiểm tra xem hôm nay có được phép tham quan không. Nếu không thể vào, tôi xin đề xuất một vòng đi dạo bên hồ. Nếu quý vị muốn dừng uống nước, tôi sẽ kiểm tra lại chương trình và báo rõ đồ uống có nằm trong giá tour hay không. Quý vị thích phương án nào hơn?',
+       'Prima di decidere se andare nella zona della ferrovia, devo verificare se oggi la visita è consentita. Se non possiamo entrare, vi propongo una passeggiata lungo il lago. Se preferite fermarvi a bere qualcosa, controllo il programma e vi confermo se le bevande sono comprese nel prezzo del tour. Quale soluzione preferite?'],
+      ['rehearsal','Chốt điểm trả khách và kết thúc',
+       'Trước khi về, mình cùng xác nhận lại điểm trả khách nhé. Đã đủ cả đoàn chưa ạ? Quý vị nhớ kiểm tra điện thoại, túi và giấy tờ. Trước khi chia tay, tôi muốn hỏi một câu. Nếu chỉ được chọn một hình ảnh của Hà Nội để kể với bạn bè, quý vị sẽ chọn hình ảnh nào? Cảm ơn quý vị đã dành ngày hôm nay cùng tôi và đã chia sẻ những câu chuyện của mình. Chúc quý vị thượng lộ bình an và hẹn gặp lại!',
+       'Prima di ripartire, confermiamo insieme dove vi lasceremo. Ci siamo tutti? Ricordatevi di controllare telefoni, borse e documenti. Prima di salutarci vorrei farvi una domanda. Se poteste scegliere una sola immagine di Hanoi da raccontare agli amici, quale scegliereste? Grazie per aver trascorso questa giornata con me e per aver condiviso le vostre storie. Buon proseguimento di viaggio e arrivederci!']
+    ]}
+  ];
+  if(typeof module!=='undefined')module.exports=chapters;
+  if(typeof window==='undefined')return;
+
+  const base='#tour-ha-noi-3012',path=base+'/doc-lien';
+  const key='italiano-hanoi-tour-20261230-v1-continuous';
+  const matches=(part,id)=>part[0].split(' ').includes(id);
+  function start(data,arg,part){
+    const explicit=chapters.find(c=>c.id===arg);
+    if(explicit)return [explicit,part];
+    try{
+      const saved=JSON.parse(localStorage.getItem(key));
+      const chapter=chapters.find(c=>c.id===saved?.id);
+      if(chapter)return [chapter,saved.part];
+    }catch{}
+    if(window.HanoiTransfer.homeTitle(data.transfer))return [chapters[0],data.transfer.step];
+    const d=data.calendar?.resumeDay;
+    if(Number.isInteger(d)&&d>=13&&d<=23){
+      const stop=window.HanoiTalks[Math.max(0,d-14)];
+      return [chapters.find(c=>c.id===stop.id),data.calendar[d]?.step?.split('-')[1]];
+    }
+    return [chapters[0]];
+  }
+  // Offer the corresponding passage from an old deep link, without moving its original bookmark.
+  function from(view,arg,index,stopId,data){
+    if(view==='doc-lai'&&arg){
+      const chapter=chapters.find(c=>arg.startsWith(c.id+'-'));
+      if(chapter)return path+'/'+chapter.id+'/'+arg.slice(chapter.id.length+1);
+    }
+    if(view==='don-khach')return path+'/airport/'+(!arg||arg==='nghi'?data.transfer?.step||'san-bay':arg);
+    if(view==='lich'&&Number(arg)>=13&&Number(arg)<=23){
+      return path+'/'+window.HanoiTalks[Math.max(0,Number(arg)-14)].id+(index?'/'+index.split('-').at(-1):'');
+    }
+    if(view==='lich'&&['28','29'].includes(arg))return path+'/airport';
+    if(view==='hoc'&&arg==='welcome')return path+'/airport/welcome';
+    if(view==='hoc'&&arg==='logistics')return path+'/closing/logistics';
+    if(view==='hoc'){
+      const stop=window.HanoiTalks.find(s=>s.id===stopId)||window.HanoiTalks.find(s=>s.stage===arg);
+      return path+'/'+(stop?.id||'closing');
+    }
+    return path;
+  }
+  function render(root,arg,part,api){
+    const {read,el,link,detail,button,it}=api;
+    const [first,anchor]=start(read(),arg,part);
+    const restoration=history.scrollRestoration;
+    if(restoration)history.scrollRestoration='manual';
+    const page=el('article',null,'hn-book');
+    const bar=el('div',null,'hn-book-bar');
+    const menu=el('select');menu.setAttribute('aria-label','Chuyển đến bài');
+    const play=button('Nghe từ đây',listen,'hn-book-play');
+    const status=el('small',null,'hn-book-status');status.setAttribute('role','status');
+    bar.append(menu,play,status);page.append(bar);
+    const passages=[];
+    const sources=detail('Tài liệu tham khảo theo địa điểm');
+    sources.className='hn-refs';
+    for(const [n,c] of chapters.entries()){
+      const number=n===0?'Đón đoàn':n===chapters.length-1?'Kết tour':'Điểm '+n;
+      const title=n===0?'Đón khách và mở tour':c.id==='closing'?'Kết tour và tình huống':number+' · '+c.title;
+      menu.add(new Option(title,c.id,false,c===first));
+      const chapter=el('section',null,'hn-chapter');chapter.dataset.chapter=c.id;
+      const heading=el(n===0?'h1':'h2',c.title);
+      chapter.append(el('small',number+'  /  Hà Nội · Việt – Ý'),heading);
+      if(!n)chapter.append(el('p','Tên, giờ và dịch vụ là ví dụ. Trên xe, chọn lời theo câu trả lời của khách.','hn-fiction'));
+      for(const [k,p] of c.parts.entries()){
+        const section=el('section',null,'hn-paragraph');
+        const vi=el('p',p[2]);vi.lang='vi';
+        section.dataset.part=p[0].split(' ')[0];
+        section.append(el('h3',p[1]),vi,it('p',p[3]));
+        chapter.append(section);
+        passages.push({c,k,section,target:k?section:chapter,p,text:p[3]});
+      }
+      const site=window.HanoiTalks.find(s=>s.id===c.id);
+      const day=n+13;
+      const id=site?'day-'+day:n?'stage-closing':'airport-thuc-hanh';
+      const voice=window.ItalianAIGrader.pronunciation(id,c.title,c.parts.map(p=>p[3]));
+      voice.querySelector('summary').addEventListener('click',()=>{
+        if(!voice.open)for(const panel of page.querySelectorAll('.lesson-voice[open]')){
+          panel.open=false;
+          panel.querySelector('[data-ai-task]')?.dispatchEvent(new Event('tour-leave-task'));
+        }
+      });
+      const footer=el('footer');
+      footer.append(voice);
+      if(site){
+        const full=detail('Bài nói dài · 15 phút');
+        full.className='hn-book-long';
+        full.ontoggle=()=>{
+          if(!full.open){if(full.contains(speaking?.section))stop();return;}
+          if(full.querySelector('h3'))return;
+          full.append(link('Bấm giờ tự dẫn',base+'/lich/'+day+'/noi'));
+          for(const point of window.HanoiGuides[site.id]){
+            full.append(el('h3',point.place));
+            for(const line of point.paras)full.append(it('p',line));
+          }
+        };
+        footer.append(full);
+      }else footer.append(n?link('Tổng duyệt',base+'/lich/27'):link('Luyện từng câu',base+'/don-khach'));
+      chapter.append(footer);page.append(chapter);
+      const refs=site?window.HanoiGuides[c.id].flatMap(p=>p.sources):n?[]:['streets','silverTrades'];
+      if(refs.length){
+        sources.append(el('h3',c.title));
+        for(const ref of new Set(refs)){
+          const [name,,url]=window.HanoiWorkshopSources[ref];
+          const a=link(name,url);a.target='_blank';a.rel='noopener noreferrer';sources.append(a);
+        }
+      }
+    }
+    page.append(sources);root.replaceChildren(page);
+    const find=(c,a)=>passages.find(x=>x.c===c&&matches(x.p,a))||passages.find(x=>x.c===c);
+    let current=find(first,anchor),speaking,run=0,frame,ready=false;
+    function remember(x){
+      if(!x)return;
+      current=x;menu.value=x.c.id;
+      try{localStorage.setItem(key,JSON.stringify({id:x.c.id,part:x.section.dataset.part}));}
+      catch{status.textContent='Trình duyệt chưa lưu được chỗ đọc.';}
+    }
+    function jump(x){
+      remember(x);
+      x.target.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    function locate(){
+      if(!ready||!page.isConnected)return;
+      const line=bar.getBoundingClientRect().bottom+Math.min(125,innerHeight*.16);
+      const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+      const x=bottom?passages.at(-1):passages.findLast(p=>p.target.getBoundingClientRect().top<=line)||passages[0];
+      if(x!==current)remember(x);
+    }
+    function scroll(){
+      cancelAnimationFrame(frame);frame=requestAnimationFrame(locate);
+    }
+    function stop(){
+      run++;
+      if(speaking)window.speechSynthesis?.cancel();
+      speaking?.section.classList.remove('hn-speaking');
+      speaking=null;play.textContent='Nghe từ đây';
+    }
+    // Speak one chapter at a time, skipping the alternative story on the quiet ride.
+    function listen(){
+      if(speaking){stop();return;}
+      if(page.querySelector('[data-recording=true],[data-mic-pending=true]')){
+        status.textContent='Dừng thu trước khi nghe mẫu.';return;
+      }
+      page.querySelectorAll('audio').forEach(a=>a.pause());
+      status.textContent='';locate();
+      const ticket=++run,chapter=current.c;
+      const full=current.section.closest('.hn-chapter').querySelector('.hn-book-long[open]');
+      const long=full&&full.getBoundingClientRect().top<innerHeight/2&&full.getBoundingClientRect().bottom>bar.getBoundingClientRect().bottom;
+      const queue=long?Array.from(full.querySelectorAll('p[lang=it]')).filter(p=>p.getBoundingClientRect().bottom>bar.getBoundingClientRect().bottom)
+        .map(section=>({section,target:section,text:section.textContent})):passages.filter(x=>{
+        if(x.c!==chapter||x.k<current.k)return false;
+        if(chapter.id==='closing')return x===current;
+        if(chapter.id==='airport'){
+          if(matches(x.p,'welcome'))return x===current;
+          if(matches(x.p,'ha-noi'))return x===current;
+        }
+        return true;
+      });
+      play.textContent='Dừng nghe';
+      function next(){
+        if(ticket!==run||!page.isConnected)return;
+        speaking?.section.classList.remove('hn-speaking');
+        const x=queue.shift();
+        if(!x){stop();return;}
+        if(speaking){
+          if(long)x.target.scrollIntoView({block:'start',behavior:'instant'});
+          else jump(x);
+        }
+        speaking=x;x.section.classList.add('hn-speaking');
+        // A full stop inside a number such as 1.304 is not a boundary.
+        const lines=x.text.split(/(?<=[.?!])\s+(?=[\p{Lu}«])/u);
+        function say(){
+          if(ticket!==run||!page.isConnected)return;
+          if(!lines.length){next();return;}
+          window.say(lines.shift(),.87,()=>{
+            if(ticket===run){stop();status.textContent='Chưa phát được giọng đọc trên thiết bị này.';}
+          },say);
+        }
+        say();
+      }
+      next();
+    }
+    const hidden=()=>{if(document.hidden)stop();};
+    page.addEventListener('click',e=>{if(!play.contains(e.target)&&e.target.closest('.lesson-voice'))stop();},true);
+    menu.onchange=()=>{stop();jump(find(chapters.find(c=>c.id===menu.value)));};
+    window.addEventListener('scroll',scroll,{passive:true});
+    document.addEventListener('visibilitychange',hidden);
+    // Run after the shell has reset scroll on a route change.
+    let init;
+    function restore(){
+      init=requestAnimationFrame(()=>{
+        if(!page.isConnected)return;
+        if(current!==passages[0])jump(current);
+        else remember(current);
+        ready=true;
+      });
+    }
+    if(document.readyState==='complete')restore();
+    else window.addEventListener('load',restore,{once:true});
+    return ()=>{
+      ready=false;stop();cancelAnimationFrame(init);cancelAnimationFrame(frame);
+      if(restoration)history.scrollRestoration=restoration;
+      window.removeEventListener('load',restore);
+      window.removeEventListener('scroll',scroll);
+      document.removeEventListener('visibilitychange',hidden);
+    };
+  }
+  window.HanoiContinuous={render,from,path};
+})();

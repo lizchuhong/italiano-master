@@ -254,7 +254,7 @@
     const practiceLinks = node('div', 'focus-sheet-links');
     const day=window.HanoiCalendar.today();
     practiceLinks.append(link(day?'Lịch tour · '+day+'/12':'Lịch tour 13–30/12',day?window.HanoiCalendar.path(day):'#tour-ha-noi-3012/lich','focus-sheet-link hn-schedule'),
-      link('City tour Hà Nội 30/12', '#tour-ha-noi-3012', 'focus-sheet-link'),
+      link('Đọc liền · Tour Hà Nội', window.HanoiContinuous.path, 'focus-sheet-link'),
       link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'),
       link('Sổ luyện viết cá nhân', '#viet', 'focus-sheet-link'));
     shell.append(course, card, practiceLinks, catalog(n));
@@ -1006,6 +1006,7 @@
     const menu = node('div', 'focus-sheet-links');
     for (const [name, href] of [
       ['Góc học tập', '#studio'], ['Sổ bài đã nộp', '#nhat-ky'], ['Luyện viết đoạn', '#luyen-viet'], ['Sổ luyện viết cá nhân', '#viet'],
+      ['Đọc liền · Tour Hà Nội', window.HanoiContinuous.path], ['City tour · 9 chặng', '#tour-ha-noi-3012'],
       ['Đón khách sân bay', '#tour-ha-noi-3012/don-khach'], ['Nhắc đọc lại', '#tour-ha-noi-3012/doc-lai'],
       ['Kiểm tra bài đã học', '#kiem-tra-hang-ngay'], ['Lịch ôn D1–D30', '#lich-on'],
       ['Danh mục bài học', '#danh-muc'], ['Tiến độ', '#tien-do'],

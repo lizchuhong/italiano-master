@@ -1,6 +1,16 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 18/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 19/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Lời dẫn liên tục Việt – Ý · v78 ngày 19/12/2026
+
+Bản trước tách từng câu sân bay và từng bước ở di tích, khiến việc đọc hết một chặng tốn nhiều thao tác. Dùng [Đọc liền](https://lizchuhong.github.io/italiano-master/?v=78#tour-ha-noi-3012/doc-lien) hoặc [đến ngay Văn Miếu](https://lizchuhong.github.io/italiano-master/?v=78#tour-ha-noi-3012/doc-lien/temple). Trên trang chủ, chọn thẻ xanh **Đọc liền**. Cả tuyến có sẵn để cuộn. Chọn điểm ở đầu trang nếu muốn nhảy tới nơi cụ thể.
+
+- `hanoi-continuous.js` chứa 12 phần với 44 đoạn song ngữ và giao diện đọc. Dùng dữ kiện đã có trong bài sân bay và mười điểm theo lối đi, viết lại thành lời nói trực tiếp với đoàn. Tám tình huống sân bay trải từ lúc gặp khách ở sân bay đến lời hẹn, kèm lời mở tour sáng hôm sau. Phần cuối có khách lạc, phương án nếu chưa được vào phố đường tàu và lời chào. Đây là bài tổng hợp. Bản luyện 15 phút lấy nguyên văn từ `HanoiGuides`, mở ngay cuối từng điểm.
+- `hanoi-calendar.js` đặt lối đọc lên đầu. `hanoi-roadmap.js` gắn và dọn trình đọc, kể cả khi chuyển trong cùng trang. `guided-flow.js` giữ đường dẫn từ lộ trình chính và mục Thêm. `#tour-ha-noi-3012/doc-lien/<id>/<mốc>` chọn thẳng đoạn có mốc đó. Đường dẫn chung ưu tiên dấu đọc riêng, sau đó lấy gợi ý từ tình huống đón khách hoặc bài lịch dở. Nếu không có dữ liệu thì mở sảnh đến.
+- Khóa riêng `italiano-hanoi-tour-20261230-v1-continuous` lưu mã phần và mốc đầu của đoạn tóm tắt. Khi tải lại, lấy vị trí theo văn bản sau khi trang tải. Việc cuộn không thay tiến độ luyện, hẹn đọc lại, bài nộp hay số phút nói. Vị trí không đồng bộ giữa máy. Mở lời dài và cuộn trong đó không tạo dấu riêng cho từng dòng của bản dài.
+- **Nghe từ đây** dùng giọng Ý của trình duyệt, lần lượt từng câu đến hết điểm. Lượt mặc định trên xe dùng lời để khách nghỉ. Cuộn đến đoạn khách muốn nghe để tập phương án kể chuyện. Phần chào sáng và các tình huống cuối tour nghe riêng. Thu âm dùng lại mã tổng hợp ngày 14–23, `airport-thuc-hanh` và `stage-closing`. Bản ghi tạm và việc gửi chấm vẫn theo quy tắc đã có.
+- Dùng [bộ kiểm thử](../teaching-kit/README.md) với `tests/hanoi-continuous.cjs`. Kiểm tra phản hồi điều hướng, các đoạn mẫu, trường hợp ngày tháng trùng mẫu điểm, giọng giả lập, ngoại tuyến và dữ liệu cũ. Chưa đo chất lượng giọng đọc hay micro trên máy thật.
 
 ## Học tiếp bài đón khách · v77 ngày 18/12/2026
 

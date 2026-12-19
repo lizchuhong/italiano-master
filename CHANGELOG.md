@@ -1,5 +1,13 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-19 · Đọc liền từ sảnh đến tới cuối tour · v78
+
+Người học mất nhiều thời gian bấm chuyển từng câu và từng mốc. [Đọc liền](https://lizchuhong.github.io/italiano-master/?v=78#tour-ha-noi-3012/doc-lien) mở ngay lời dẫn. Vào từ trang chủ hoặc lộ trình tour bằng một lần bấm. Giữ nguyên toàn bộ bài luyện chi tiết.
+
+- Viết 44 đoạn Việt – Ý liên tục cho đón khách, mở buổi sáng, 10 địa điểm, tình huống và kết tour. Trình tự bao gồm 74 mốc. Bia Hạ Mã đứng riêng, rồi tới Tứ trụ và hai phía cổng. Tách lời cho khách muốn nghe và khách muốn nghỉ.
+- Thêm mục chọn nhanh, nghe tiếng Ý từ đoạn hiện tại, lưu chỗ đọc trên trình duyệt và mở thẳng đoạn liên quan từ bài cũ. Để thu âm và bài nói dài ở cuối điểm. Thu gọn nguồn sau toàn bài. Đọc không tự cộng điểm hoặc xác nhận thời lượng.
+- Thêm kiểm thử trình đọc, cập nhật kiểm thử điểm giọng nói để khỏi nhầm ngày tháng với điểm 9/12, đồng bộ bộ nhớ đệm v78. Kiểm tra Chromium 390 và 1280 px, kể cả khi mất mạng. Giọng đọc phụ thuộc thiết bị. [Chi tiết bàn giao](docs/BAN-GIAO.md).
+
 ## 2026-12-18 · Tạm nghỉ và học tiếp bài đón sân bay · v77
 
 Người học muốn chia nhỏ bài để dễ quay lại hôm sau. Bản cũ chỉ lưu tình huống, hiện toàn bộ hội thoại cùng lúc và đưa bài theo lịch lên đầu trang chủ.

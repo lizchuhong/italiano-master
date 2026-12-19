@@ -103,7 +103,11 @@
       label.textContent=window.HanoiTransfer.resumeLabel(data.transfer);
       title.textContent=pickup;cta.textContent='Mở bài →';
     }
-    fragment.append(a,shortcuts);
+    const book=document.createElement('a');
+    book.href=window.HanoiContinuous.path;
+    book.className='hn-open-book';
+    book.textContent='Đọc liền · Đón khách và 10 điểm Hà Nội';
+    fragment.append(book,a,shortcuts);
     return fragment;
   }
   const airport = [

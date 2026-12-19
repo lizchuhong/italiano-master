@@ -25,6 +25,13 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 - Dùng liên kết `#tour-ha-noi-3012/don-khach` để học tiếp. Chỉ dùng đường dẫn có mã tình huống khi muốn mở đích cụ thể. Ưu tiên `transfer.step` và `transfer.cards[id]`, chỉ số câu bắt đầu từ 0. Bản cũ có bước mà thiếu câu thì mở câu đầu của bước đó. Máy mới cho chọn lại bằng **Chọn chỗ học**. Không suy ra vị trí từ phần trăm người học tự ước lượng.
 - Lưu khi đổi câu. **Tạm dừng** chỉ đến màn hình nghỉ nếu ghi thành công. Học tiếp hoặc tạm dừng không tự chấm, tích lượt luyện hay thay lịch hẹn đọc lại. Đổi câu và nghỉ phải dừng micro. Ghi rõ giới hạn của bản thu tạm và phần lưu trên trình duyệt.
 
+## Khi viết bài đọc liền
+
+- Giữ một lần bấm từ trang chủ và lộ trình cấp tốc. Mở đường dẫn trực tiếp phải đọc được ngay. Không đặt nút bắt buộc, câu hỏi kiểm tra hoặc bước xác nhận giữa các đoạn. Tài liệu tham khảo thu gọn cuối bài. Luyện thu âm, bài dài và các bài chi tiết vẫn truy cập riêng.
+- Mỗi phần tử `parts` của `hanoi-continuous.js` gồm chuỗi mã mốc cách nhau bằng khoảng trắng, tiêu đề ngắn, lời Việt và lời Ý. Cả hai bản đều là lời hướng dẫn viên có thể nói với khách. Viết câu chuyển để người học biết lúc nào nhìn, lúc nào đi, lúc nào đã qua cổng. Không ghép hướng dẫn nghiệp vụ hoặc các câu rời thành bài để đọc.
+- Các mã khi trải phẳng phải trùng thứ tự của `hanoi-guides.js`. Giữ Hạ Mã riêng. Phân biệt thời điểm lập và xây lại, nhân vật lịch sử và truyền thuyết, các phương án khách có thể chọn. Kiểm tra đủ số liệu và tên riêng trong cả hai bản. Nếu sửa kiến thức gốc, đối chiếu lại phần tổng hợp và nguồn cùng lúc.
+- Giữ dấu đọc độc lập. Chuyển bài, đóng bài dài hoặc mở thu âm phải dừng lời đang phát. Kiểm tra cả khi đổi điểm bằng danh sách, khi mở từ đường dẫn cũ và khi tắt mạng. Đừng dùng việc đọc bản tóm tắt để xác nhận đã tự nói 15 phút.
+
 ## Bản đồ mã nguồn
 
 | Công việc | Tệp | Cần giữ |

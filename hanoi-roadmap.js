@@ -119,7 +119,7 @@
     if(needed.length)return data[id]?.spokenLong===true && needed.every(s=>completeStop(data,s));
     return data[id]?.spoken===true || legacy.get(id).checks.every((_,i)=>data[id]?.checks?.[i]===true);
   }
-  let renderRoute,disposePractice;
+  let renderRoute,disposePractice,disposeBook;
   function show(hash=location.hash) {
     const root=document.getElementById('root'),shell=el('div',null,'focus-home hanoi-course');
     root.append(shell);
@@ -457,7 +457,7 @@
       card.append(body,footer);reader.append(card);
     }
     renderRoute=(hash,focus=false)=>{
-      disposePractice?.();
+      disposePractice?.();disposeBook?.();disposeBook=null;
       // Keep recordings and in-flight grades mounted while switching tour screens.
       for(const container of [reader,diagnostic])if(!container.hidden)
         container.querySelectorAll('[data-ai-task]').forEach(task=>{
@@ -470,12 +470,16 @@
       const item=view==='hoc' && lessons.find(l=>l.id===arg);
       const step=/^[1-4]$/.test(index)?Number(index)-1:0;
       const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',calendar=view==='lich',transfer=view==='don-khach';
-      const reread=view==='doc-lai';
-      const atHome=!reread&&!transfer&&!calendar&&!item&&!review&&!hist&&!test;
-      home.hidden=!atHome;reader.hidden=!reread&&!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
+      const reread=view==='doc-lai',book=view==='doc-lien';
+      const atHome=!book&&!reread&&!transfer&&!calendar&&!item&&!review&&!hist&&!test;
+      home.hidden=!atHome;reader.hidden=!book&&!reread&&!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
       top.append(link(calendar?'Sổ học':'Lịch 13–30/12',calendar?'#studio':base+'/lich'));
+      if(!atHome&&!book){
+        top.append(link('Đọc liền',window.HanoiContinuous.from(view,arg,index,stopId,read()),'hn-open-text'));
+      }
+      if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read});
       if(reread)window.HanoiReread.render(reader,arg,{el,it,link,button,listen,read,writeStage});
       if(transfer)window.HanoiTransfer.render(reader,arg,{el,it,link,button,detail,listen,read,writeStage,grading:transferGrading});
       if(calendar)window.HanoiCalendar.render(reader,arg,{step:index,el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading:gradingFor});
@@ -484,12 +488,12 @@
       if(hist && arg)study.openHistory(arg);
       if(test){diagnostic.prepend(settingsHost);diagnostic.querySelector('#hanoi-entry-test').open=true;}
       if(focus){
-        const active=item||calendar||transfer||reread?reader:review?plan:hist?history:test?diagnostic:home;
+        const active=item||calendar||transfer||reread||book?reader:review?plan:hist?history:test?diagnostic:home;
         const heading=active.querySelector('h1')||active.querySelector('h2,summary');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
         window.scrollTo(0,0);
       }
     };
     renderRoute(hash);
   }
-  window.HanoiRoadmap={show,route:(hash,focus)=>renderRoute?.(hash,focus),dispose:()=>{disposePractice?.();renderRoute=null;}};
+  window.HanoiRoadmap={show,route:(hash,focus)=>renderRoute?.(hash,focus),dispose:()=>{disposePractice?.();disposeBook?.();disposeBook=null;renderRoute=null;}};
 })();

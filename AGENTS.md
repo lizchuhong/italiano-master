@@ -23,3 +23,7 @@ Finish learning, listening and recall at one landmark before moving to the next.
 ## Airport pickup in short sessions
 
 Use the unqualified `#tour-ha-noi-3012/don-khach` link to resume on the same browser. Keep one short bilingual cue visible with playback, recall and recording. Preserve full dialogues, optional guest responses and three independent rehearsal rounds. Offer both guest choices on the bus. Skipping the story must leave its answers and review status untouched. Never infer a step from a learner’s estimate. Test a record from v76, pause, quota failure, offline reload, returning from the calendar and recording across cues. See [the editing rules](docs/QUY-TAC-SUA-APP.md).
+
+## Continuous Hanoi reading
+
+Make continuous reading available in one click from the studio and the accelerated course. Keep the entire bilingual script visible without expanding sections or completing drills. In `hanoi-continuous.js`, synthesize full spoken paragraphs from adjacent source keys, in order. Give Hạ Mã its own opening. Preserve alternatives, stable links, reading position, optional recording and the long practice text. Run `tests/hanoi-continuous.cjs` locally and against the published release with the existing Hanoi suites.
