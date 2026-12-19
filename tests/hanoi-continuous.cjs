@@ -7,20 +7,51 @@ const stops=require('../hanoi-talks.js');
 const root=process.argv[2]||'http://127.0.0.1:8000/';
 const tour='#tour-ha-noi-3012',book=tour+'/doc-lien',key='italiano-hanoi-tour-20261230-v1';
 const savedKey=key+'-continuous';
-const ids=c=>c.parts.flatMap(p=>p[0].split(' '));
+const ids=c=>c.parts.flatMap(p=>p[0].split(' ')).filter(k=>!/[~+]/.test(k));
+const translations=require('../hanoi-narration.js');
+const {brief}=chapters;
+const spoken=c=>c.parts.map(p=>p[3]).join(' ');
+const story=c=>c.parts.filter(p=>p[0].startsWith('ha-noi')).map(p=>p[3]).join(' ');
+const dates=s=>s.replaceAll('milletrecentoquattro','1.304').replaceAll('trecentoundici','311')
+  .replace('negli anni Settanta di quel secolo','1870').match(/\d{3,4}/g);
 assert.deepEqual(chapters.map(c=>c.id),['airport',...stops.map(s=>s.id),'closing']);
-for(const c of chapters){
+for(const c of [...chapters,...brief]){
   if(guides[c.id])assert.deepEqual(ids(c),guides[c.id].map(p=>p.key));
   for(const [,title,vi,it] of c.parts){
     assert(vi.length>90&&it.length>90&&vi!==it,title);
-    assert.deepEqual(vi.match(/\d{3,4}/g),it.match(/\d{3,4}/g),title);
+    assert.deepEqual(dates(vi),dates(it),c.id+title);
   }
 }
-assert.equal(chapters.flatMap(c=>c.parts).length,44);
+assert.equal(brief.flatMap(c=>c.parts).length,47);
+assert.equal(chapters.flatMap(c=>c.parts).length,228);
+for(const c of chapters.slice(1,-1)){
+  const pairs=[],v=translations[c.id];
+  for(const g of guides[c.id]){
+    const collect=(k,src)=>{
+      assert.equal(src.length,v[k].length);
+      return src.map((it,i)=>[v[k][i],it]);
+    };
+    const main=collect(g.key,g.paras);
+    const extra=g.extra?collect(g.key+'+',g.extra.paras):[];
+    if(c.id==='academy'&&g.key==='3')extra.push(main.pop());
+    pairs.push(...main,...extra);
+  }
+  for(const idx of [0,1]){
+    assert.equal(c.parts.map(p=>p[2+idx]).join(' '),pairs.map(p=>p[idx]).join(' '),c.id);
+    assert.equal(new Set(pairs.map(p=>p[idx])).size,pairs.length);
+  }
+  assert.equal(c.count,spoken(c).trim().split(/\s+/u).length);
+  assert(c.count>=15*120,c.id);
+  assert.equal(new Set(c.parts.map(p=>p[0])).size,c.parts.length);
+}
+assert.match(story(chapters[0]),/Hoàn Kiếm.*1010.*leggenda.*Thăng Long.*1831.*phở.*caffè all’uovo/);
+assert.doesNotMatch(chapters[0].parts.flat().join(' '),/argento|Hàng Bạc/);
+assert.equal(story(brief[0]),story(chapters[0]));
+assert.deepEqual(chapters[1].parts.slice(0,4).map(p=>p[0]),['1','1b','1c','1d']);
 assert.doesNotMatch(chapters[1].parts[0].join(' '),/Tứ trụ|cổng|pilastri|porta |1070|1076/i);
-assert.match(chapters[1].parts[1][3],/pilastri.*Văn Miếu Môn.*Lê.*Nguyễn.*1070/);
-assert.match(chapters[2].parts[0][3],/1070.*1076.*1999.*2000/);
-assert.match(chapters[9].parts[0][3],/Secondo la leggenda/);
+assert.match(brief[1].parts[1][3],/pilastri.*Văn Miếu Môn.*Lê.*Nguyễn.*1070/);
+assert.match(brief[2].parts[0][3],/1070.*1076.*1999.*2000/);
+assert.match(brief[9].parts[0][3],/Secondo la leggenda/);
 async function run(){
   const browser=await chromium.launch({
     executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -45,11 +76,11 @@ async function run(){
       assert((await link.boundingBox()).y<500);
       await link.click();await focus('airport');
       assert.equal(await article.locator('.hn-chapter').count(),12);
-      assert.equal(await article.locator('.hn-paragraph:visible').count(),44);
+      assert.equal(await article.locator('.hn-paragraph:visible').count(),228);
       assert.equal(await article.locator('.hn-paragraph button').count(),0);
       assert.equal(await article.locator('.lesson-voice').count(),12);
       assert.equal(await article.locator('.hn-refs a:visible').count(),0);
-      assert.equal(await article.locator('.hn-book-long[open]').count(),0);
+      assert.equal(await article.locator('.hn-book-long').count(),0);
       assert.deepEqual(await article.locator('.hn-paragraph p').allTextContents(),chapters.flatMap(c=>c.parts.flatMap(p=>p.slice(2))));
       assert.deepEqual(await p.evaluate(()=>HanoiTransfer.scenes.map(s=>s.id)),ids(chapters[0]).slice(0,-1));
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -64,9 +95,13 @@ async function run(){
       const listen=article.locator('.hn-book-play');
       await listen.click();
       assert.equal(await p.evaluate(()=>spoken.join(' ')),chapters[1].parts.map(a=>a[3]).join(' '));
-      await pos('temple','5');
+      await pos('temple','5e');
       await go('airport');await p.evaluate(()=>spoken.length=0);await listen.click();
-      assert.deepEqual(await p.evaluate(()=>spoken.join(' ')),[0,1,2,4,5].map(i=>chapters[0].parts[i][3]).join(' '));
+      assert.deepEqual(await p.evaluate(()=>spoken.join(' ')),[0,1,2,7,8].map(i=>chapters[0].parts[i][3]).join(' '));
+      await p.goto(root+book+'/airport/ha-noi');await pos('airport','ha-noi');
+      await p.evaluate(()=>spoken.length=0);await listen.click();
+      assert.equal(await p.evaluate(()=>spoken.join(' ')),story(chapters[0]));
+      assert.equal(await p.evaluate(()=>HanoiTransfer.scenes.find(s=>s.id==='ha-noi').lines.map(l=>l[0]).join(' ')),story(chapters[0]));
       await go('temple');
       await p.evaluate(()=>{window.say=(text,r,err,done)=>{window.last=text;window.finish=done;};});
       await listen.click();await listen.click();
@@ -74,16 +109,17 @@ async function run(){
       for(const c of chapters.slice(1,-1)){
         await go(c.id);
         const section=article.locator('[data-chapter="'+c.id+'"]');
-        const full=section.locator('.hn-book-long');
-        await full.locator('summary').click();await full.locator('h3').first().waitFor();
-        assert.deepEqual(await full.locator('p[lang=it]').allTextContents(),guides[c.id].flatMap(p=>p.paras));
+        assert.deepEqual(await section.locator('.hn-paragraph p[lang=it]:visible').allTextContents(),c.parts.map(p=>p[3]));
+        assert.deepEqual(await section.locator('.hn-paragraph p[lang=vi]:visible').allTextContents(),c.parts.map(p=>p[2]));
+        assert.equal(await section.locator('.hn-book-info span').textContent(),c.duration);
         if(c.id==='temple'){
-          await full.locator('p').first().evaluate(p=>p.scrollIntoView());
-          await listen.click();
-          assert(guides.temple[0].paras[0].startsWith(await p.evaluate(()=>window.last)));
-          await full.locator('summary').click();
-          await article.getByRole('button',{name:'Nghe từ đây'}).waitFor();
-        }else await full.locator('summary').click();
+          await section.locator('.hn-book-info a').click();await focus('temple');
+          await article.locator('[data-chapter=temple] .hn-book-info a').getByText('Đọc đủ 15 phút').waitFor();
+          assert.equal(await article.locator('.hn-paragraph:visible').count(),47);
+          assert.deepEqual(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),savedKey),{id:'temple',part:'1'});
+          await section.locator('.hn-book-info a').click();await focus('temple');
+          await section.getByText(c.duration).waitFor();
+        }
       }
       await go('square');
       const voice=article.locator('[data-chapter=square] .lesson-voice');
@@ -94,20 +130,21 @@ async function run(){
       await other.locator(':scope>summary').click();await other.locator('#tour-ai-settings').waitFor();
       assert.equal(await article.locator('.lesson-voice[open]').count(),1);
       await other.locator(':scope>summary').click();
+      await p.goto(root+book);await focus('mausoleum');
       await article.locator('[data-chapter=temple] [data-part="4"]').evaluate(el=>el.scrollIntoView());
       await pos('temple','4');assert.deepEqual(await read(),saved);
       await p.reload();await focus('temple');
       await p.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter=temple] [data-part="4"]').getBoundingClientRect().top-72)<3);
       await p.goto(root+tour+'/lich/14/y-1c');await p.locator('.hn-open-text').click();
-      await focus('temple');await pos('temple','1b');
+      await focus('temple');await pos('temple','1c');
       await p.goto(root+tour+'/don-khach/hen-gap');await p.locator('.hn-open-text').click();
       await focus('airport');await pos('airport','hen-gap');
       await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
       await ctx.setOffline(true);await p.goto(root+book+'/ngoc-son');await pos('ngoc-son','1');await p.reload();await focus('ngoc-son');
       await pos('ngoc-son','1');
-      assert(await article.locator('[data-chapter=ngoc-son]').getByText(/Phúc evoca/).isVisible());
+      assert(await article.locator('[data-chapter=ngoc-son]').getByText(chapters[10].parts[0][3],{exact:true}).first().isVisible());
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · one entry · 44 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
+      console.log('PASS '+width+'px · one entry · 228 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
     }
   }finally{await browser.close();}
 }

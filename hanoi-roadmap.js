@@ -470,7 +470,7 @@
       const item=view==='hoc' && lessons.find(l=>l.id===arg);
       const step=/^[1-4]$/.test(index)?Number(index)-1:0;
       const review=view==='on',hist=view==='lich-su',test=view==='dau-vao',calendar=view==='lich',transfer=view==='don-khach';
-      const reread=view==='doc-lai',book=view==='doc-lien';
+      const reread=view==='doc-lai',book=view==='doc-lien'||view==='tom-tat';
       const atHome=!book&&!reread&&!transfer&&!calendar&&!item&&!review&&!hist&&!test;
       home.hidden=!atHome;reader.hidden=!book&&!reread&&!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
       plan.hidden=!review;history.hidden=!hist;
@@ -479,7 +479,7 @@
       if(!atHome&&!book){
         top.append(link('Đọc liền',window.HanoiContinuous.from(view,arg,index,stopId,read()),'hn-open-text'));
       }
-      if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read});
+      if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read},view==='tom-tat');
       if(reread)window.HanoiReread.render(reader,arg,{el,it,link,button,listen,read,writeStage});
       if(transfer)window.HanoiTransfer.render(reader,arg,{el,it,link,button,detail,listen,read,writeStage,grading:transferGrading});
       if(calendar)window.HanoiCalendar.render(reader,arg,{step:index,el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading:gradingFor});

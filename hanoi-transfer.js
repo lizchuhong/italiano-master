@@ -3,6 +3,30 @@
   'use strict';
   const base='#tour-ha-noi-3012/don-khach';
   const title='Từ sân bay về khách sạn';
+  // The same guest-facing story is read in the coach lesson, the continuous script and the PDF.
+  const storySources=['hanoiDragon','hanoiName','hanoiMorning','hanoiKitchen'];
+  const story=[
+    [
+      "Nếu khách muốn nghe · Hà Nội thức giấc",
+      "Nếu sáng mai quý vị thức dậy lúc sáu giờ vì lệch múi giờ, quý vị sẽ làm gì? Tôi có một gợi ý. Mời quý vị ra hồ Hoàn Kiếm. Giờ ấy, ở nhiều thành phố, có khi ta vẫn đang tìm một quán cà phê mở cửa. Ở Hà Nội, quý vị có thể thấy mình là người đến muộn. Đã có người đi bộ quanh hồ, có người tập thể dục dưới hàng cây. Nếu một người Hà Nội rủ quý vị “đi một vòng hồ”, vậy là quý vị đã có cuộc hẹn đầu tiên với thành phố.",
+      "Se domattina il fuso orario vi svegliasse alle sei, che cosa fareste? Ho un’idea per voi. Andate al lago Hoàn Kiếm. A quell’ora, in tante città, magari si cerca ancora un bar aperto. Ad Hanoi potreste avere l’impressione di essere arrivati tardi. C’è già chi cammina intorno al lago e chi fa ginnastica sotto gli alberi. Se qualcuno di Hanoi vi propone di fare un giro del lago, «đi một vòng hồ», avete già il vostro primo appuntamento con la città."
+    ],
+    [
+      "Từ sông Hồng đến tên Thăng Long",
+      "Còn nếu được nhìn Hà Nội từ trên cao, quý vị thử tìm một dải nước lớn hơn nhiều, sông Hồng. Để kể chuyện kinh đô, tôi muốn mời quý vị lên một con thuyền. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La. Theo truyền thuyết, khi thuyền vua tới nơi, một con rồng vàng bay lên. Nhà vua đặt tên kinh đô là Thăng Long, nghĩa là “rồng bay lên”. Quý vị thấy đấy, ta vừa đi từ một buổi sáng bên hồ về một chuyến đi bằng thuyền cách đây hơn nghìn năm.",
+      "Se vi capita di vedere Hanoi dall’alto, cercate un corso d’acqua molto più grande, il Fiume Rosso. Per raccontarvi la storia della capitale vorrei invitarvi a salire su una barca. Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La. Secondo la leggenda, all’arrivo della barca reale, un drago d’oro si levò in volo. Il re chiamò la capitale Thăng Long, «il drago che si alza in volo». Da una mattina in riva al lago siamo passati a un viaggio in barca di oltre mille anni fa."
+    ],
+    [
+      "Một thành phố, hai cái tên",
+      "Vậy khi nào xuất hiện tên Hà Nội? Ta phải đi thêm hơn tám thế kỷ. Năm 1831, vua Minh Mạng lập tỉnh Hà Nội, lấy vùng kinh thành Thăng Long cũ làm tỉnh lỵ. Thế nên, nếu trên đường đi quý vị gặp lại hai chữ Thăng Long, hãy nhớ đến con rồng ấy. Còn bây giờ ta trở về bên hồ. Sau một vòng đi bộ, có ai bắt đầu đói chưa ạ?",
+      "E quando compare il nome Hanoi? Dobbiamo fare un salto di oltre otto secoli. Nel 1831 l’imperatore Minh Mạng istituì la provincia di Hà Nội, con l’antica capitale Thăng Long come capoluogo. Così, se durante il viaggio ritrovate il nome Thăng Long, ricordatevi di quel drago. Ora torniamo al lago. Dopo tutta questa passeggiata, a qualcuno è venuta fame?"
+    ],
+    [
+      "Bữa sáng và một tách cà phê",
+      "Thử tưởng tượng bữa sáng đầu tiên của quý vị ở Hà Nội. Trước mặt là một bát phở nóng. Dưới làn hơi là bánh phở làm từ gạo, thịt và nước dùng thơm. Còn nếu gọi cà phê trứng, quý vị sẽ cần cả một chiếc thìa. Bên trên là lớp kem trứng ngọt mịn, bên dưới là cà phê đậm. Tôi thích nếm một chút kem trước rồi mới đưa thìa xuống tận lớp cà phê. Còn quý vị, sáng mai muốn bắt đầu bằng một vòng hồ, một bát phở hay một tách cà phê trứng?",
+      "Immaginate la vostra prima colazione ad Hanoi. Davanti a voi c’è una ciotola di phở fumante. Sotto il vapore trovate tagliatelle di riso, carne e un brodo profumato. Se poi ordinate un caffè all’uovo, vi servirà anche un cucchiaino. Sopra c’è una crema dolce e soffice a base di uovo, sotto un caffè intenso. A me piace assaggiare prima un po’ di crema e poi affondare il cucchiaino fino al caffè. E voi, domattina da dove vorreste cominciare? Da un giro del lago, da una ciotola di phở o da un caffè all’uovo?"
+    ]
+  ];
   const task={
     id:'airport-transfer',title,stage:'transfer',
     prompt:'Đánh giá đoạn thực hành đón khách bằng tiếng Ý. Có thể là một tình huống riêng hoặc cả ba lượt ở sân bay, trên xe và tại khách sạn. Chỉ chấm phần đã gửi. Tên, giờ, khách sạn và số khách là ví dụ luyện tập. Không suy diễn dịch vụ hay yêu cầu thông tin cá nhân.',
@@ -81,7 +105,7 @@
         ['Sotto di noi scorre il Fiume Rosso. Questo ponte fa parte del collegamento tra l’aeroporto e il centro di Hanoi.','Bên dưới chúng ta là sông Hồng. Cây cầu này nằm trên tuyến kết nối sân bay với trung tâm Hà Nội.'],
         ['Anche nella vostra città c’è un fiume che vi aiuta a orientarvi?','Ở thành phố của quý vị cũng có một con sông giúp mọi người định hướng chứ?']
       ],
-      note:'Stiamo attraversando diễn tả việc đang diễn ra. Nếu đi tuyến khác hoặc trời tối khó nhìn, chuyển sang chuyện phố cổ ở bước tiếp theo.',
+      note:'Stiamo attraversando diễn tả việc đang diễn ra. Nếu đi tuyến khác hoặc trời tối khó nhìn, chuyển sang chuyện Hà Nội ở bước tiếp theo.',
       source:'airportBridge',
       guest:['Abbiamo dormito poco. Possiamo riposarci?','Chúng tôi ngủ được ít. Chúng tôi nghỉ một chút được không?'],
       options:['Certo. Vi lascio riposare e vi avviso poco prima dell’arrivo.','Prima vi racconto tutta la storia di Hanoi.'],right:0,
@@ -90,25 +114,20 @@
       try:'Tập cả hai cách. Nếu khách hào hứng, giới thiệu cầu trong 30 giây. Nếu khách mệt, kết thúc bằng đúng một câu.'
     },
     {
-      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Kể chuyện phố Hàng Bạc',
-      cue:'Chọn một câu chuyện thay vì đọc danh sách điểm đến. Ví dụ này dùng được khi xe chưa vào phố cổ. Kết thúc bằng một câu hỏi rồi chờ khách trả lời.',
+      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Hà Nội thức giấc',
+      cue:'Nếu khách còn hứng thú sau chuyến bay, mở bằng một câu hỏi về sáng mai. Đợi khách trả lời rồi chọn chuyện lịch sử hoặc món ăn.',
       quick:[
-        ['Kể khi khách muốn nghe','Nel Quartiere Antico, molti nomi di vie ricordano i mestieri di un tempo.','Ở phố cổ, nhiều tên phố gợi lại những nghề xưa.'],
-        ['Gợi khách đoán tên phố','Hàng Bạc significa “via dell’argento”. Secondo voi, che cosa si vendeva lì?','Hàng Bạc nghĩa là “phố bạc”. Theo quý vị, ngày xưa người ta bán gì ở đó?']
+        ['Hỏi về buổi sáng đầu tiên','Se domattina il fuso orario vi svegliasse alle sei, che cosa fareste?','Nếu sáng mai quý vị thức dậy lúc sáu giờ vì lệch múi giờ, quý vị sẽ làm gì?'],
+        ['Rủ khách chọn trải nghiệm','Preferite fare un giro del lago Hoàn Kiếm o provare un caffè all’uovo?','Quý vị thích đi một vòng hồ Hoàn Kiếm hay thử cà phê trứng?']
       ],
-      lines:[
-        ['Vi faccio una domanda. Secondo voi, che cosa si vendeva in una strada il cui nome significa “via dell’argento”?','Tôi hỏi quý vị một câu nhé. Theo quý vị, ngày xưa người ta bán gì trên con phố có tên nghĩa là “phố bạc”?'],
-        ['Nel Quartiere Antico di Hanoi, i nomi di molte vie ricordano i mestieri di un tempo. Un esempio è via Hàng Bạc.','Ở phố cổ Hà Nội, tên nhiều con phố gợi lại nghề xưa. Phố Hàng Bạc là một ví dụ.'],
-        ['Qui gli artigiani lavoravano l’argento e realizzavano gioielli. Si cambiava anche denaro.','Tại đây, những người thợ chế tác bạc và làm trang sức. Người ta còn đổi tiền nữa.'],
-        ['Quando passeggiate per una città nuova, preferite scoprire le botteghe o assaggiare le specialità locali?','Khi đi dạo ở một thành phố mới, quý vị thích khám phá các cửa hiệu nhỏ hay nếm đặc sản địa phương hơn?']
-      ],
-      note:'Un tempo nghĩa là ngày xưa. Lavoravano nói về công việc thường làm trong quá khứ. Dừng một nhịp sau câu hỏi để khách có thời gian góp chuyện.',
-      source:'silverTrades',
-      guest:['Allora oggi tutti i negozi di quella via vendono argento?','Vậy bây giờ tất cả cửa hàng ở phố đó đều bán bạc à?'],
-      options:['Sì, tutti, senza eccezioni.','Il nome ricorda un mestiere del passato. Oggi si trovano anche altre attività.'],right:1,
-      reply:'Tên phố gợi lại một nghề trong quá khứ. Ngày nay cũng có những hoạt động khác.',
-      why:'Phân biệt nguồn gốc của tên phố với hoạt động của từng cửa hàng hiện nay.',
-      try:'Khách thích ẩm thực. Hãy hỏi “Quale piatto vietnamita vorreste provare?” rồi mời họ nghỉ trước khi đến khách sạn.'
+      lines:story.map(([,vi,it])=>[it,vi]),
+      note:'Se … vi svegliasse, che cosa fareste? là cách rủ khách tưởng tượng. Dùng secondo la leggenda khi kể về rồng vàng. Nếu khách thích món ăn, chuyển thẳng đến bữa sáng.',
+      source:'hanoiMorning',
+      guest:['E che cosa c’è sotto la crema del caffè all’uovo?','Dưới lớp kem của cà phê trứng có gì vậy?'],
+      options:['C’è solo acqua calda.','Sotto la crema dolce c’è un caffè intenso.'],right:1,
+      reply:'Dưới lớp kem ngọt là cà phê đậm.',
+      why:'Trả lời đúng điều khách hỏi về hai lớp của tách cà phê.',
+      try:'Khách muốn đi bộ rồi ăn sáng. Dùng prima và poi để gợi ý đi một vòng hồ rồi thử phở.'
     },
     {
       id:'sap-den',place:'Sắp tới khách sạn',name:'Báo sắp xuống xe và kiểm đồ',
@@ -181,8 +200,8 @@
   const shortModels=[
     ['Buongiorno, benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida. Com’è andato il volo? Prima di andare al pulmino controlliamo insieme che ci siano tutti. Siete in otto, giusto? Avete tutti i bagagli? Se qualcuno vuole andare in bagno, ci ritroviamo qui tra cinque minuti.',
       'Xin chào, chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra đã đủ người chưa nhé. Đoàn tám người đúng không ạ? Đã đủ hành lý chưa? Nếu có ai muốn đi vệ sinh, mình gặp lại ngay đây sau năm phút.'],
-    ['Vi presento Minh, il nostro autista. Andiamo all’hotel Aurora. Con il traffico di oggi ci vorranno circa quaranta minuti. Vi prego di allacciare le cinture. È la prima volta che venite ad Hanoi? Se vi va, vi racconto una curiosità sul Quartiere Antico. Se invece siete stanchi, potete riposarvi. Vi avviso io quando siamo quasi arrivati.',
-      'Xin giới thiệu anh Minh, lái xe của đoàn. Mình đang đến khách sạn Aurora. Với giao thông hôm nay, dự kiến mất khoảng bốn mươi phút. Xin quý vị cài dây an toàn. Đây có phải lần đầu quý vị đến Hà Nội? Nếu thích, tôi xin kể một điều thú vị về phố cổ. Nếu mệt, quý vị cứ nghỉ. Khi gần đến nơi tôi sẽ báo.'],
+    ['Vi presento Minh, il nostro autista. Andiamo all’hotel Aurora. Con il traffico di oggi ci vorranno circa quaranta minuti. Vi prego di allacciare le cinture. È la prima volta che venite ad Hanoi? Se vi va, vi racconto qualcosa su Hanoi. Se invece siete stanchi, potete riposarvi. Vi avviso io quando siamo quasi arrivati.',
+      'Xin giới thiệu anh Minh, lái xe của đoàn. Mình đang đến khách sạn Aurora. Với giao thông hôm nay, dự kiến mất khoảng bốn mươi phút. Xin quý vị cài dây an toàn. Đây có phải lần đầu quý vị đến Hà Nội? Nếu thích, tôi xin kể đôi điều về Hà Nội. Nếu mệt, quý vị cứ nghỉ. Khi gần đến nơi tôi sẽ báo.'],
     ['Eccoci in hotel! Controllate di non aver lasciato nulla sul pulmino, poi ci vediamo alla reception. Vi aiuto con il check-in. Avete tutti la chiave? Prima di salutarci, vi ricordo che domani ci incontriamo qui alle otto e un quarto e partiamo alle otto e mezza. Se avete bisogno di me, potete scrivermi. Buon riposo e a domani!',
       'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Tôi sẽ hỗ trợ nhận phòng. Mọi người nhận chìa khóa cả rồi chứ? Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
   ];
@@ -291,7 +310,7 @@
       box.append(more);
       if(step.source){
         const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';
-        for(const key of step.source==='silverTrades'?['streets','silverTrades']:['airportBridge','airportPylons']){
+        for(const key of step.id==='ha-noi'?storySources:['airportBridge','airportPylons']){
           const [name,fact,href]=window.HanoiWorkshopSources[key];
           const a=link(name+' ↗',href,'hn-cite');a.target='_blank';a.rel='noopener noreferrer';
           a.title=fact;refs.append(a);
@@ -397,7 +416,7 @@
           const s=scenes[n];
           sample.append(el('h3',s.place));
           if(n===3)sample.append(el('p','Chỉ nhắc cầu khi đi đúng tuyến và khách muốn nghe.'));
-          if(n===4)sample.append(el('p','Có thể chọn chuyện phố cổ thay cho cầu Nhật Tân.'));
+          if(n===4)sample.append(el('p','Có thể chọn chuyện Hà Nội thay cho cầu Nhật Tân.'));
           for(const line of s.lines)model(sample,line);
         }
         row.append(label,el('p',cue),brief,sample);content.append(row);
@@ -417,5 +436,6 @@
     if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
     return find(data?.step)?.name;
   }
-  window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle};
+  if(typeof module!=='undefined')module.exports={story,storySources};
+  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources};
 })();

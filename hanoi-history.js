@@ -154,6 +154,10 @@ const hanoiWorkshopSources = {
   bodhiLeaf: ['Đài Tiếng nói Việt Nam · Lá bồ đề ở chùa Trấn Quốc', 'Trong chuyến thăm của Hoàng hậu Bhutan, trụ trì giới thiệu chùa và tặng khách lá bồ đề.', 'https://english.vov.vn/en/politics/presidents-spouse-bhutanese-queen-tour-tran-quoc-pagoda-post1223745.vov'],
   airportPylons: ['JICA · Ảnh cầu Nhật Tân, trang 2 (PDF)', 'Các trụ tháp trên cầu có dạng chữ A.', 'https://www2.jica.go.jp/en/evaluation/pdf/2019_VNXIII-2_4_f.pdf#page=2'],
   airportBridge: ['VOV · Cầu Nhật Tân và đường nối sân bay', 'Cầu Nhật Tân vượt sông Hồng, thuộc tuyến kết nối sân bay Nội Bài với nội thành Hà Nội.', 'https://english.vov.vn/en/photos/overview-of-nhat-tan-bridge-and-hanois-most-modern-road-286571.vov'],
+  hanoiDragon: ['Cổng Thông tin Chính phủ · Các thời kỳ của Thăng Long – Hà Nội', 'Năm 1010, Lý Thái Tổ dời đô về Đại La. Chuyện rồng vàng bay lên thuộc phần truyền thuyết.', 'https://thanglong.chinhphu.vn/english/historical-stages-of-thang-long-ha-noi-110136.htm'],
+  hanoiName: ['Cổng Thông tin Chính phủ · Những tên gọi của Hà Nội', 'Năm 1831, vua Minh Mạng lập tỉnh Hà Nội với tỉnh lỵ ở kinh thành Thăng Long cũ.', 'https://thanglong.chinhphu.vn/english/the-changing-names-of-ha-noi-110137.htm'],
+  hanoiMorning: ['Du lịch Việt Nam · Một buổi sáng bên hồ Hoàn Kiếm', 'Thói quen đi bộ và tập thể dục buổi sáng quanh hồ.', 'https://vietnam.travel/things-to-do/explore-old-quarter-your-way/'],
+  hanoiKitchen: ['Du lịch Việt Nam · Hương vị Hà Nội', 'Phở và cà phê trứng là hai gợi ý cho khách muốn thử hương vị địa phương.', 'https://vietnam.travel/things-to-do/10-must-try-hanoi-dishes/'],
   silverTrades: ['Đài Tiếng nói Việt Nam · Ba nghề trên phố Hàng Bạc', 'Ba hoạt động trong lịch sử phố gồm đúc bạc, làm đồ trang sức và đổi tiền.', 'https://english.vov.vn/en/places/hang-bac-the-core-street-of-the-old-quarter-381058.vov']
 };
 if (typeof window !== 'undefined') {

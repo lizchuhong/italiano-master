@@ -2,7 +2,11 @@
 // [source keys, scene, Vietnamese, spoken Italian]. Timings, group and service details are examples.
 (() => {
   'use strict';
-  const chapters=[
+  const node=typeof module!=='undefined';
+  const {story,storySources}=node?require('./hanoi-transfer.js'):window.HanoiTransfer;
+  const guides=node?require('./hanoi-guides.js'):window.HanoiGuides;
+  const translations=node?require('./hanoi-narration.js'):window.HanoiNarration;
+  const brief=[
     {id:'airport',title:'Đón khách từ sân bay về khách sạn',parts:[
       ['san-bay hanh-ly','Ở sảnh đến',
        'Xin chào! Chị là trưởng đoàn Aurora phải không ạ? Chào mừng cả đoàn đến Việt Nam! Tôi là Linh, hướng dẫn viên của quý vị tại Hà Nội. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra một chút nhé. Đoàn mình có tám người, đã có mặt đông đủ và lấy hết hành lý chưa ạ? Ai cần tôi giúp mang va li không? Nếu muốn đi vệ sinh hoặc mua nước, quý vị cứ thong thả. Năm phút nữa mình gặp lại ngay đây, cạnh quầy thông tin.',
@@ -13,9 +17,7 @@
       ['tren-duong','Nếu khách muốn nghỉ',
        'Tất nhiên rồi, sau một chuyến bay dài ai cũng cần nghỉ một chút. Quý vị cứ nghỉ nhé. Khi gần đến khách sạn, tôi sẽ báo để mọi người có thời gian chuẩn bị đồ đạc.',
        'Certo, dopo un lungo volo ci vuole un po’ di riposo. Vi lascio riposare. Vi avviso poco prima di arrivare in hotel, così avrete il tempo di preparare le vostre cose.'],
-      ['ha-noi','Nếu khách muốn nghe chuyện',
-       'Tôi đố quý vị một câu nhé. Ở phố cổ Hà Nội có một con phố tên là Hàng Bạc. Nghe tên ấy, quý vị đoán ngày xưa người ta làm gì ở đó? Thợ thủ công đúc bạc và chế tác đồ trang sức, nhưng người ta cũng đến đây để đổi tiền. Thế nên, chỉ cần đọc biển tên phố, ta đã biết được đôi điều về công việc của những người từng sống ở đó. Ở thành phố của quý vị có con phố nào như vậy không?',
-       'Vi faccio un indovinello. Nel Quartiere Antico di Hanoi c’è una strada che si chiama Hàng Bạc, la «via dell’argento». Secondo voi, che cosa si faceva lì un tempo? Gli artigiani fondevano l’argento e realizzavano gioielli, ma si veniva qui anche per cambiare denaro. Basta leggere il nome di una via per scoprire qualcosa sul lavoro di chi ci abitava. Anche nella vostra città ci sono strade così?'],
+      ...story.map((row,i)=>[i?'ha-noi~'+i:'ha-noi',...row]),
       ['sap-den le-tan','Từ xe đến quầy lễ tân',
        'Chúng ta sắp đến khách sạn Aurora. Trước khi xuống, quý vị nhớ kiểm tra điện thoại, túi xách và giấy tờ, nhìn cả dưới ghế nhé. Xin chờ xe dừng hẳn, rồi kiểm tra thẻ va li và gặp tôi trước quầy lễ tân. Tôi sẽ hỗ trợ đoàn nhận phòng. Mời quý vị chuẩn bị sẵn giấy tờ để xuất trình. Trong lúc chờ, tôi sẽ hỏi lễ tân về giờ ăn sáng và cách kết nối Wi-Fi.',
        'Tra poco arriveremo all’hotel Aurora. Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile. Aspettate che il pulmino si fermi, poi controllate l’etichetta della valigia e raggiungetemi davanti alla reception. Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare al personale. Intanto chiedo gli orari della colazione e come collegarsi al Wi-Fi.'],
@@ -160,13 +162,45 @@
        'Prima di ripartire, confermiamo insieme dove vi lasceremo. Ci siamo tutti? Ricordatevi di controllare telefoni, borse e documenti. Prima di salutarci vorrei farvi una domanda. Se poteste scegliere una sola immagine di Hanoi da raccontare agli amici, quale scegliereste? Grazie per aver trascorso questa giornata con me e per aver condiviso le vostre storie. Buon proseguimento di viaggio e arrivederci!']
     ]}
   ];
-  if(typeof module!=='undefined')module.exports=chapters;
+  const words=text=>text.trim().split(/\s+/u).length;
+  // Pair first, then join adjacent paragraphs at the same landmark. A page,
+  // audio playback and the exported PDF must all have the same running order.
+  function expand(c){
+    if(!guides[c.id])return c;
+    const parts=[];
+    for(const point of guides[c.id]){
+      const key=point.key;
+      const pairs=(id,lines)=>lines.map((it,i)=>[translations[c.id][id][i],it]);
+      const main=pairs(key,point.paras);
+      const extra=point.extra?pairs(key+'+',point.extra.paras):[];
+      // In the academy the invitation upstairs belongs after the teacher story.
+      if(c.id==='academy'&&key==='3')extra.push(main.pop());
+      function add(id,title,rows){
+        let block;
+        for(const [i,[vi,it]] of rows.entries()){
+          if(!block||words(block[3])+words(it)>135){
+            block=[i?id+'~'+i:id,i?'':title,vi,it];parts.push(block);
+          }else{
+            block[2]+=' '+vi;block[3]+=' '+it;
+          }
+        }
+      }
+      add(key,point.place,main);
+      if(extra.length)add(key+'+',point.extra.title,extra);
+    }
+    const count=parts.reduce((sum,p)=>sum+words(p[3]),0);
+    const seconds=Math.round(count/2);
+    const duration=count.toLocaleString('vi-VN')+' từ tiếng Ý · khoảng '+Math.floor(seconds/60)+' phút '+seconds%60+' giây ở 120 từ/phút';
+    return {...c,parts,count,duration};
+  }
+  const chapters=brief.map(expand);
+  if(node){module.exports=chapters;module.exports.brief=brief;}
   if(typeof window==='undefined')return;
 
   const base='#tour-ha-noi-3012',path=base+'/doc-lien';
-  const key='italiano-hanoi-tour-20261230-v1-continuous';
+  const bookmark='italiano-hanoi-tour-20261230-v1-continuous';
   const matches=(part,id)=>part[0].split(' ').includes(id);
-  function start(data,arg,part){
+  function start(data,arg,part,chapters,key){
     const explicit=chapters.find(c=>c.id===arg);
     if(explicit)return [explicit,part];
     try{
@@ -201,9 +235,13 @@
     }
     return path;
   }
-  function render(root,arg,part,api){
+  function render(root,arg,part,api,compact=false){
+    return renderBook(root,arg,part,api,compact?brief:chapters,compact);
+  }
+  function renderBook(root,arg,part,api,chapters,compact){
+    const key=bookmark+(compact?'-brief':'');
     const {read,el,link,detail,button,it}=api;
-    const [first,anchor]=start(read(),arg,part);
+    const [first,anchor]=start(read(),arg,part,chapters,key);
     const restoration=history.scrollRestoration;
     if(restoration)history.scrollRestoration='manual';
     const page=el('article',null,'hn-book');
@@ -223,11 +261,18 @@
       const heading=el(n===0?'h1':'h2',c.title);
       chapter.append(el('small',number+'  /  Hà Nội · Việt – Ý'),heading);
       if(!n)chapter.append(el('p','Tên, giờ và dịch vụ là ví dụ. Trên xe, chọn lời theo câu trả lời của khách.','hn-fiction'));
+      if(guides[c.id]){
+        const info=el('div',null,'hn-book-info');
+        info.append(el('span',compact?'Ôn nhanh':c.duration),
+          link(compact?'Đọc đủ 15 phút':'Ôn nhanh',(compact?path:base+'/tom-tat')+'/'+c.id));
+        chapter.append(info);
+      }
       for(const [k,p] of c.parts.entries()){
         const section=el('section',null,'hn-paragraph');
         const vi=el('p',p[2]);vi.lang='vi';
         section.dataset.part=p[0].split(' ')[0];
-        section.append(el('h3',p[1]),vi,it('p',p[3]));
+        if(p[1])section.append(el('h3',p[1]));
+        section.append(vi,it('p',p[3]));
         chapter.append(section);
         passages.push({c,k,section,target:k?section:chapter,p,text:p[3]});
       }
@@ -244,21 +289,10 @@
       const footer=el('footer');
       footer.append(voice);
       if(site){
-        const full=detail('Bài nói dài · 15 phút');
-        full.className='hn-book-long';
-        full.ontoggle=()=>{
-          if(!full.open){if(full.contains(speaking?.section))stop();return;}
-          if(full.querySelector('h3'))return;
-          full.append(link('Bấm giờ tự dẫn',base+'/lich/'+day+'/noi'));
-          for(const point of window.HanoiGuides[site.id]){
-            full.append(el('h3',point.place));
-            for(const line of point.paras)full.append(it('p',line));
-          }
-        };
-        footer.append(full);
+        footer.append(link('Bấm giờ tự dẫn',base+'/lich/'+day+'/noi'));
       }else footer.append(n?link('Tổng duyệt',base+'/lich/27'):link('Luyện từng câu',base+'/don-khach'));
       chapter.append(footer);page.append(chapter);
-      const refs=site?window.HanoiGuides[c.id].flatMap(p=>p.sources):n?[]:['streets','silverTrades'];
+      const refs=site?window.HanoiGuides[c.id].flatMap(p=>p.sources):n?[]:storySources;
       if(refs.length){
         sources.append(el('h3',c.title));
         for(const ref of new Set(refs)){
@@ -305,15 +339,13 @@
       page.querySelectorAll('audio').forEach(a=>a.pause());
       status.textContent='';locate();
       const ticket=++run,chapter=current.c;
-      const full=current.section.closest('.hn-chapter').querySelector('.hn-book-long[open]');
-      const long=full&&full.getBoundingClientRect().top<innerHeight/2&&full.getBoundingClientRect().bottom>bar.getBoundingClientRect().bottom;
-      const queue=long?Array.from(full.querySelectorAll('p[lang=it]')).filter(p=>p.getBoundingClientRect().bottom>bar.getBoundingClientRect().bottom)
-        .map(section=>({section,target:section,text:section.textContent})):passages.filter(x=>{
+      const isStory=x=>x.p[0].split('~')[0]==='ha-noi';
+      const queue=passages.filter(x=>{
         if(x.c!==chapter||x.k<current.k)return false;
         if(chapter.id==='closing')return x===current;
         if(chapter.id==='airport'){
           if(matches(x.p,'welcome'))return x===current;
-          if(matches(x.p,'ha-noi'))return x===current;
+          if(isStory(x)||isStory(current))return isStory(x)&&isStory(current);
         }
         return true;
       });
@@ -323,9 +355,12 @@
         speaking?.section.classList.remove('hn-speaking');
         const x=queue.shift();
         if(!x){stop();return;}
-        if(speaking){
-          if(long)x.target.scrollIntoView({block:'start',behavior:'instant'});
-          else jump(x);
+        if(speaking)remember(x);
+        // Keep the spoken text in view even if the Vietnamese fills a phone screen.
+        const spoken=x.section.querySelector('[lang=it]');
+        if(spoken.getBoundingClientRect().bottom>innerHeight-64||
+           spoken.getBoundingClientRect().top<bar.getBoundingClientRect().bottom){
+          spoken.scrollIntoView({block:'start',behavior:'instant'});
         }
         speaking=x;x.section.classList.add('hn-speaking');
         // A full stop inside a number such as 1.304 is not a boundary.

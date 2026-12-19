@@ -1,5 +1,12 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-20 · Đọc liền 15 phút mỗi điểm và chuyện Hà Nội trên xe · v79
+
+- Ở v78 bản chính có 237–484 từ Ý mỗi điểm. Bài dài nằm trong phần mở thêm, mới có tiếng Ý. [Đọc liền](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien) nay mở thẳng bài dài song ngữ theo 74 mốc. Mười câu chuyện mở rộng nằm ngay tại mốc tương ứng. Bản ngắn vẫn có ở **Ôn nhanh**.
+- Mỗi điểm có 1.869–2.240 từ tiếng Ý. Dự tính 15 phút 35 giây đến 18 phút 40 giây ở 120 từ/phút, tính riêng lời nói mẫu. Nhịp thực tế tùy người dẫn. Đồng hồ tự dẫn và đánh giá phát âm vẫn tách riêng.
+- [Hà Nội thức giấc](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien/airport/ha-noi) đưa khách từ một sáng bên hồ về sông Hồng, chuyện Thăng Long, tên Hà Nội và bữa sáng. Dùng chung lời Việt – Ý cho đón đoàn, đọc liền và đọc lại. Giữ chuyện nghề Hàng Bạc trong điểm phố cổ.
+- Đã kiểm tra cặp đoạn, số từ, luồng nghe theo ý khách, đường dẫn, dấu đọc, thu âm với âm thanh mô phỏng và ngoại tuyến trên Chromium ở 390 và 1280 px. Bộ đệm v79. Xem [bàn giao](docs/BAN-GIAO.md).
+
 ## 2026-12-19 · Đọc liền từ sảnh đến tới cuối tour · v78
 
 Người học mất nhiều thời gian bấm chuyển từng câu và từng mốc. [Đọc liền](https://lizchuhong.github.io/italiano-master/?v=78#tour-ha-noi-3012/doc-lien) mở ngay lời dẫn. Vào từ trang chủ hoặc lộ trình tour bằng một lần bấm. Giữ nguyên toàn bộ bài luyện chi tiết.

@@ -27,10 +27,13 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 
 ## Khi viết bài đọc liền
 
-- Giữ một lần bấm từ trang chủ và lộ trình cấp tốc. Mở đường dẫn trực tiếp phải đọc được ngay. Không đặt nút bắt buộc, câu hỏi kiểm tra hoặc bước xác nhận giữa các đoạn. Tài liệu tham khảo thu gọn cuối bài. Luyện thu âm, bài dài và các bài chi tiết vẫn truy cập riêng.
+- Giữ một lần bấm từ trang chủ và lộ trình cấp tốc. Mở đường dẫn trực tiếp phải đọc được ngay. Không đặt nút bắt buộc, câu hỏi kiểm tra hoặc bước xác nhận giữa các đoạn. Tài liệu tham khảo thu gọn cuối bài. Hiển thị bài dài song ngữ mặc định. Thu âm, ôn nhanh và bài chi tiết là tùy chọn.
 - Mỗi phần tử `parts` của `hanoi-continuous.js` gồm chuỗi mã mốc cách nhau bằng khoảng trắng, tiêu đề ngắn, lời Việt và lời Ý. Cả hai bản đều là lời hướng dẫn viên có thể nói với khách. Viết câu chuyển để người học biết lúc nào nhìn, lúc nào đi, lúc nào đã qua cổng. Không ghép hướng dẫn nghiệp vụ hoặc các câu rời thành bài để đọc.
 - Các mã khi trải phẳng phải trùng thứ tự của `hanoi-guides.js`. Giữ Hạ Mã riêng. Phân biệt thời điểm lập và xây lại, nhân vật lịch sử và truyền thuyết, các phương án khách có thể chọn. Kiểm tra đủ số liệu và tên riêng trong cả hai bản. Nếu sửa kiến thức gốc, đối chiếu lại phần tổng hợp và nguồn cùng lúc.
-- Giữ dấu đọc độc lập. Chuyển bài, đóng bài dài hoặc mở thu âm phải dừng lời đang phát. Kiểm tra cả khi đổi điểm bằng danh sách, khi mở từ đường dẫn cũ và khi tắt mạng. Đừng dùng việc đọc bản tóm tắt để xác nhận đã tự nói 15 phút.
+- Giữ dấu đọc độc lập. Chuyển bài, đổi bản đọc hoặc mở thu âm phải dừng lời đang phát. Kiểm tra cả khi đổi điểm bằng danh sách, khi mở từ đường dẫn cũ và khi tắt mạng. Đừng dùng việc đọc bản tóm tắt để xác nhận đã tự nói 15 phút.
+
+- Đối chiếu từng đoạn `paras` với lời Việt ở `hanoi-narration.js`, kể cả `extra.paras` ở ngay mốc có chuyện. Khi trích mã mốc, bỏ các phần tiếp có hậu tố `~` và phần mở rộng `+`. Mỗi bài chính phải có tối thiểu 1.800 từ tiếng Ý có thể nói với khách, không tính tiêu đề, tiếng Việt, bản gọn, thời gian nghỉ, câu trả lời của khách hoặc lời lặp. Ghi rõ ước tính ở 120 từ/phút.
+- Viết câu chuyện về Hà Nội dùng chung trong `hanoi-transfer.js`. Giữ tách biệt hai phương án khách muốn nghe và muốn nghỉ. Đừng chuyển bài nghề Hàng Bạc sang bài trên xe. Chạy thử nghe từ cả hai vị trí, xem lại nguồn cuối trang, kiểm tra hai dấu đọc độc lập và đường dẫn đến từng mốc.
 
 ## Bản đồ mã nguồn
 

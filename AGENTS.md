@@ -27,3 +27,5 @@ Use the unqualified `#tour-ha-noi-3012/don-khach` link to resume on the same bro
 ## Continuous Hanoi reading
 
 Make continuous reading available in one click from the studio and the accelerated course. Keep the entire bilingual script visible without expanding sections or completing drills. In `hanoi-continuous.js`, synthesize full spoken paragraphs from adjacent source keys, in order. Give Hạ Mã its own opening. Preserve alternatives, stable links, reading position, optional recording and the long practice text. Run `tests/hanoi-continuous.cjs` locally and against the published release with the existing Hanoi suites.
+
+For v79 onward, show the full script by default. Pair each Italian guide paragraph, including in-place extras, with its Vietnamese counterpart in `hanoi-narration.js`. Keep at least 1,800 spoken Italian words at each stop, with a clearly labelled estimate at 120 words per minute. Keep the compact edition and its bookmark separate. Share the coach introduction to Hanoi across pickup, continuous reading and review. Keep the Hàng Bạc craft narrative at the Old Quarter stop. Check both guest choices and playback from the story link.

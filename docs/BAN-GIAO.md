@@ -1,6 +1,17 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 19/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 20/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Bản đủ 15 phút và câu chuyện chung về Hà Nội · v79 ngày 20/12/2026
+
+Người học cần tự dẫn 15 phút mỗi điểm ngay trong [bản đọc liền](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien). Bản gọn v78 có 237–484 từ Ý mỗi điểm. Chín trong mười bài dài cũ cũng chưa đạt 1.800 từ nếu bỏ chuyện mở rộng.
+
+- `hanoi-guides.js` cung cấp 292 đoạn Ý trong `paras` và `extra.paras`. `hanoi-narration.js` cung cấp lời Việt cho từng đoạn. `hanoi-continuous.js` ghép theo khóa, chỉ nối các đoạn ngắn trong cùng một mốc. Riêng ở Quốc Tử Giám, kể chuyện học trò Chu Văn An xong mới mời khách lên tầng. Cả hai ngôn ngữ cùng chuyển vị trí.
+- 12 chương, 228 cặp đoạn hiển thị sẵn gồm 215 cặp của 10 điểm, 10 cặp đón khách và 3 tình huống cuối. Riêng mười điểm có 19.423 từ Ý. Kết quả đếm khi chia theo khoảng trắng nằm ở `count`. Thời lượng làm tròn đến giây ở 120 từ/phút, chưa cộng thời gian đi, dịch, dừng ngắm hoặc chờ khách. Không đảm bảo đủ 15 phút nếu nói nhanh hơn hoặc lược bớt lời.
+- `#tour-ha-noi-3012/doc-lien/airport/ha-noi` mở [Hà Nội thức giấc](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien/airport/ha-noi). Khi bắt đầu nghe từ đầu phần đón đoàn, máy đọc phương án nghỉ rồi tới khách sạn. Khi bắt đầu từ câu chuyện, máy chỉ đọc các đoạn chuyện còn lại. Hàng Bạc ở điểm 8. Bốn nguồn của chuyện nằm trong `hanoi-history.js`.
+- Đọc liền giữ dấu đọc của v78. Mỗi mốc dùng mã gốc cho đoạn đầu, sau đó thêm `~` và chỉ số. Chuyện bổ sung dùng hậu tố `+`. Ôn nhanh giữ 47 cặp tại `#tour-ha-noi-3012/tom-tat` với khóa lưu riêng. Đường dẫn chỉ rõ mốc được ưu tiên hơn dấu đọc. Giữ nguyên dữ liệu khóa học, nhắc ôn và bài thu.
+- Cần nạp `hanoi-guides.js`, `hanoi-transfer.js` và `hanoi-narration.js` trước `hanoi-continuous.js`. Dùng `node -p 'JSON.stringify(require("./hanoi-continuous.js"))'` để lấy đúng nội dung song ngữ dùng cho PDF. Giữ chung phiên bản tệp ở `index.html` và `sw.js`.
+- Đã thử bằng Chromium trên máy hẹp và rộng với giọng nói giả lập, micro tổng hợp và phản hồi chấm mẫu. Chạy lại bộ kiểm thử trong teaching-kit trên Pages sau khi phát hành. Chất lượng giọng thật, thời gian người học tự nói và cách trình duyệt đọc tên Việt cần được đánh giá trên thiết bị sử dụng.
 
 ## Lời dẫn liên tục Việt – Ý · v78 ngày 19/12/2026
 
