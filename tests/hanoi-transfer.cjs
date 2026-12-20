@@ -38,7 +38,7 @@ async function run(){
       const previous={...saved,transfer:{step:'tren-duong',opened:{'len-xe':true},answers:{'len-xe':1},checks:{0:true}}};
       await p.evaluate(([k,data])=>localStorage.setItem(k,JSON.stringify(data)),[tour,previous]);
       await p.goto(root+'#studio');
-      const banner=p.locator('.hn-banner');
+      const banner=p.locator('.hn-quick .hn-transfer-link');
       assert.match(await banner.innerText(),/Học tiếp đón khách · Bước 4 · Câu 1/);
       await banner.click();await step('tren-duong');await card(1);
       await next.click();await card(2);
@@ -63,7 +63,8 @@ async function run(){
       await p.goto(root+'#tour-ha-noi-3012/lich/13');
       await p.locator('.hn-day[data-day="13"]').waitFor();
       await p.goto(root+'#studio');
-      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/13');
+      assert.equal(await banner.getAttribute('href'),route);
+      assert.match(await p.locator('.hn-banner').getAttribute('href'),/lich\/(2\d|30)$/);
       await p.locator('.hn-quick .hn-transfer-link').click();await step('sap-den');
       await view.locator('.hn-map summary').click();
       await view.locator('.hn-map select').selectOption('tren-duong');await step('tren-duong');await card(2);

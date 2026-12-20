@@ -290,7 +290,7 @@
       footer.append(voice);
       if(site){
         footer.append(link('Bấm giờ tự dẫn',base+'/lich/'+day+'/noi'));
-      }else footer.append(n?link('Tổng duyệt',base+'/lich/27'):link('Luyện từng câu',base+'/don-khach'));
+      }else footer.append(n?link('Tổng duyệt cả tuyến',base+'/lich/27/tiep'):link('Luyện từng câu',base+'/don-khach'));
       chapter.append(footer);page.append(chapter);
       const refs=site?window.HanoiGuides[c.id].flatMap(p=>p.sources):n?[]:storySources;
       if(refs.length){

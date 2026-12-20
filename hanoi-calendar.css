@@ -294,3 +294,44 @@ body[data-academy] button.hn-book-play {border-color:#174932;background:#174932;
 .hn-book-info {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:#526359;font-size:.9rem;line-height:1.55}
 .hn-book-info a {font-weight:650;color:#195b45;text-underline-offset:3px}
 .hn-book .hn-paragraph p[lang=it] {scroll-margin-top:78px}
+/* The daily plan and the stop reader share material, never their checkboxes. */
+.hn-plan {max-width:780px;margin:0 auto}
+.hn-plan .hn-nav {align-items:center;padding-bottom:4px}
+.hn-plan-top {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;margin:0 0 12px}
+.hn-plan-top .hn-picker {flex:1 1 auto;margin:0}
+.hn-plan-top .hn-picker[open] {flex-basis:100%}
+.hn-plan-top .hn-picker summary {color:#214d37}
+.hn-plan-top .hn-list a {align-items:baseline;gap:8px;font-size:.93rem}
+.hn-plan-top .hn-list a span small {display:block;line-height:1.4;margin:2px 0}
+body[data-academy] .hn-plan-top select {width:auto;max-width:100%;min-height:40px;margin:0;padding:7px 8px;border:1px solid #b4cbbe;border-radius:10px;background:white;color:#174330;font-size:.91rem;font-weight:600}
+.hn-plan .hn-hero {padding:18px 21px}
+.hn-plan .hn-hero h1 {font-family:Georgia,serif;font-weight:650;letter-spacing:-.018em}
+.hn-plan .hn-hero p {line-height:1.52}
+.hn-plan-tasks {border:1px solid #d5e3d9;background:#fff;margin:0 0 16px;padding:0 20px 12px;border-radius:0 0 15px 15px}
+.hn-plan-part {padding:15px 0;border-bottom:1px solid #dfe9e2}
+.hn-plan-part .hn-part-header {display:flex;align-items:center;gap:10px;line-height:1.35;color:#174330;font-size:1.03rem;margin:0}
+.hn-plan-part .hn-part-header:has(input) {cursor:pointer}
+.hn-plan-part .hn-part-header b {margin-left:auto;white-space:nowrap;font-size:.93rem;color:#855612;font-weight:650}
+body[data-academy] .hn-plan-part input {appearance:auto;width:20px;height:20px;min-height:0;flex-shrink:0;accent-color:#196247;margin:0}
+.hn-plan-part p {margin:7px 0 0;line-height:1.52;color:#33463c}
+.hn-plan-links {display:flex;gap:0 16px;flex-wrap:wrap;margin-top:4px}
+.hn-plan-links a,.hn-plan-review a {font-weight:650;font-size:.95rem;padding:7px 0;color:#14593c;text-underline-offset:3px}
+.hn-plan .hn-plan-review a {display:block}
+.hn-plan-part details summary,.hn-plan-tasks>details summary {font-size:.92rem;color:#4c6255;padding:6px 0}
+.hn-plan .hn-plan-recall {border-left:3px solid #e6b65b;padding:6px 10px;background:#fff8ea}
+.hn-plan-review,.hn-plan-note {display:block;border-radius:12px;border:1px solid #d5e3d9;background:#fff;padding:6px 16px;margin:12px 0;color:#164432}
+.hn-plan-note {font-weight:600;padding:14px 16px}
+.hn-plan-note textarea {display:block;width:100%;margin:7px 0 0;font:inherit;font-weight:400}
+body[data-academy] .hn-plan .hn-clock-link,body[data-academy] .hn-plan .hn-field-lookup {display:inline-block;width:auto;padding:10px 18px;margin:10px 0 0;border:0;border-radius:10px;background:#184934;color:white;font-weight:650}
+body[data-academy] .hn-plan .hn-field-lookup {background:#fff0c8;color:#184934}
+@media(max-width:540px){
+  .hn-plan .hn-hero {padding:15px 16px}
+  .hn-plan-tasks {padding:0 15px 10px}
+  .hn-plan-top .hn-picker summary {font-size:.87rem}
+  body[data-academy] .hn-plan-top select {font-size:.85rem;padding:6px 5px}
+  .hn-plan .hn-nav {font-size:.93rem}
+  .hn-plan-links {column-gap:13px}
+  .hn-plan .hn-plan-part .hn-part-header {gap:8px;font-size:1rem}
+}
+.hn-plan .hn-pages {display:block;margin:4px 0;color:#54695c}
+.hn-plan .hn-hero>span {display:block;letter-spacing:.025em;text-transform:none;font-size:.9rem}

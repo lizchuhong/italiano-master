@@ -37,7 +37,7 @@
     const i=steps.indexOf(step),part=parts[step.part];
     const posKey=part&&slot(part);
     const url=s=>path(day)+'/'+s.key;
-    const inLesson=location.hash.startsWith(path(day)+'/');
+    const inLesson=location.hash.startsWith(path(day)+'/')&&api.step!=='tiep';
     const saved=ctx.overview||save({step:step.key,stepLabel:part?step.title+' · '+part.place:step.title});
     if(!ctx.overview&&part&&!trial&&record().part!==posKey)patch({part:posKey});
     function go(to){
@@ -383,9 +383,9 @@
       function refresh(){
         finish.replaceChildren();
         if(!practiced())finish.append(button('Trở lại lượt nói '+(trial?3:15)+' phút',()=>go(find('noi')),'hn-next'));
-        if(finished())finish.append(el('p','Bạn đã hoàn thành buổi '+day+'/12. Buổi kế tiếp học '+window.HanoiCalendar.title(day+1)+'.'));
+        if(finished())finish.append(el('p','Bạn đã hoàn thành bài này. Bài kế tiếp là '+window.HanoiCalendar.title(day+1)+'.'));
         else finish.append(el('p','Chỉ đánh dấu những việc bạn đã làm. Bạn có thể dừng tại đây và quay lại sau.'));
-        const a=link((finished()?'Học tiếp':'Xem trước')+' · '+(day+1)+'/12 →',path(day+1),finished()?'hn-next':'hn-more');
+        const a=link((finished()?'Học tiếp':'Xem trước')+' · '+window.HanoiCalendar.title(day+1)+' →',window.HanoiCalendar.lessonPath(day+1),finished()?'hn-next':'hn-more');
         finish.append(a);
         finish.append(link('Học lại từ '+all[0].place,path(day)+'/y-1','hn-more'));
       }

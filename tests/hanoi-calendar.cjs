@@ -9,7 +9,7 @@ const wordCount=parts=>parts.flatMap(p=>p.paras).join(' ').split(/\s+/).filter(w
 const workshops=require('../hanoi-workshops.js');
 const root=process.argv[2] || 'http://127.0.0.1:8000/';
 const tour='italiano-hanoi-tour-20261230-v1';
-const url=day=>root+'#tour-ha-noi-3012/lich/'+day;
+const url=day=>root+'#tour-ha-noi-3012/lich/'+day+(day===30?'':'/tiep');
 
 const landmarks={
   temple:['Hạ Mã','Tứ trụ','Văn Miếu Môn','Nhập Đạo','Đại Trung','Thành Đạt','Khuê Văn Các','Thiên Quang','vườn bia','cổng Đại Thành','Đại Bái','Bái Đường','điện thờ','Thái Học'],
@@ -87,12 +87,12 @@ async function run(){
       await page.clock.install({time:new Date('2026-12-12T17:15:00Z')});
       await page.goto(root);
       const banner=page.locator('.hn-banner');
-      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/13');
+      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/20');
       const original=await page.evaluate(k=>{
         localStorage.setItem(k,JSON.stringify({study:{temple:{part:3}},literature:{note:'old',longStops:{academy:{done:true}}}}));
         return localStorage.getItem('italiano-intensive-2026-v1');
       },tour);
-      await banner.click();
+      await banner.click();await page.locator('.hn-resume-lesson').click();
       const day=page.locator('.hn-day'),read=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),tour);
       const show=async d=>{
         await page.goto(url(d));
@@ -159,8 +159,9 @@ async function run(){
       assert.equal((await read()).study.temple.done[0],true);
       assert(!(await read()).calendar?.trialStops);
       await page.goto(root+'#studio');
-      assert.match(await banner.innerText(),/Tự nhớ/);
-      await banner.click();await step('nho-1');
+      await banner.click();
+      assert.match(await day.locator('.hn-resume-lesson').innerText(),/Tự nhớ/);
+      await day.locator('.hn-resume-lesson').click();await step('nho-1');
       assert.equal(await study.locator('.hn-content textarea').inputValue(),'Una frase di prova');
       for(const k of ['1b','1c']){
         await advance('y-'+k);await advance('nghe-'+k);await advance('nho-'+k);
@@ -186,8 +187,9 @@ async function run(){
       await advance('xong');await checkAll();
       assert.match(await day.locator('.hn-progress').textContent(),/✓/);
       await page.goto(root+'#studio');
-      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/14');
-      await banner.click();await step('bat-dau');
+      await banner.click();
+      assert.equal(await day.locator('.hn-resume-lesson').getAttribute('href'),'#tour-ha-noi-3012/lich/14/tiep');
+      await day.locator('.hn-resume-lesson').click();await step('bat-dau');
       assert.match(await study.locator('.hn-map').textContent(),/Về mốc đã mở/);
       await day.locator('.hn-picker>summary').click();
       await day.locator('.hn-list a[data-day="13"]').click();

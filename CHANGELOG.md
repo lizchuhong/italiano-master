@@ -1,5 +1,12 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-20 · Lịch học lại từ nửa bài đón sân bay · v80
+
+- Người học mới học một phần bài đón đoàn. Lịch cũ tính từ 13/12, gắn mỗi điểm với một ngày và dồn cả 150 phút tổng duyệt vào 27/12. [Lịch 20–30/12](https://lizchuhong.github.io/italiano-master/?v=80#tour-ha-noi-3012/lich) nay mở buổi theo ngày Việt Nam. Giữ đường vào Đọc liền, ôn theo hẹn và học tiếp đón sân bay.
+- Từ 20 đến 28/12, mỗi ngày có giờ ôn, học hoặc bù, tự nói và thu lại đoạn khó. Mặc định 85 phút, có thể đổi sang 60, 90 hoặc 120 phút. Bản gọn giúp nhớ tuyến, bản đầy đủ và trang PDF để tra khi thiếu ý. 27–28/12 không thêm điểm mới. 29/12 ôn 20 phút khi đón đoàn, 30/12 khởi động 10 phút trước tour.
+- Chia 10 lượt 15 phút từ 22 đến 28/12. Lưu riêng thời lượng, xác nhận, ghi chú và các mục tự đánh dấu. Giữ bài cũ, dữ liệu cũ, bản thu, hệ thống nhắc lại và đường dẫn từng mốc. Đồng hồ đo thời gian do người dùng tự xác nhận, không đánh giá khả năng dẫn khách thực tế.
+- Đã thử cục bộ 11 ngày, 4 quỹ giờ, việc lưu và quay lại bài, các đồng hồ, 74 mốc, micro mô phỏng và ngoại tuyến ở 390 và 1280 px. Phiên bản bộ đệm v80. Xem [bàn giao](docs/BAN-GIAO.md).
+
 ## 2026-12-20 · Đọc liền 15 phút mỗi điểm và chuyện Hà Nội trên xe · v79
 
 - Ở v78 bản chính có 237–484 từ Ý mỗi điểm. Bài dài nằm trong phần mở thêm, mới có tiếng Ý. [Đọc liền](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien) nay mở thẳng bài dài song ngữ theo 74 mốc. Mười câu chuyện mở rộng nằm ngay tại mốc tương ứng. Bản ngắn vẫn có ở **Ôn nhanh**.

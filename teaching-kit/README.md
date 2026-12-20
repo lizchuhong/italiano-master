@@ -81,3 +81,7 @@ Từ v78, chạy thêm `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` 
 ### Từ v79 · Bản đọc đủ 15 phút
 
 Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 228 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
+
+### Từ v80 · Lịch 20–30/12
+
+Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lại với URL Pages. Kiểm tra 11 ngày, các mức 60, 85, 90 và 120 phút, thứ tự học trước rồi mới tự dẫn, hai ngày ôn nhẹ, dữ liệu dở dang ở sân bay, lượt tự xác nhận và chế độ ngoại tuyến. Khi sửa lịch, giữ `tests/hanoi-calendar.cjs` để kiểm tra kho bài cũ và mọi liên kết có mã mốc.

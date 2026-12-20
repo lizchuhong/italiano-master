@@ -178,7 +178,7 @@
       const links=el('nav',null,'hanoi-links');links.setAttribute('aria-label','Ôn tập và công cụ');
       links.append(link('Ôn lỗi của mình',base+'/on'),link('Thẻ lịch sử',base+'/lich-su'),link('Kiểm tra đầu vào',base+'/dau-vao'));
       const schedule=detail('Khung giờ và sao lưu');
-      schedule.append(link('Lịch chi tiết 13–30/12',base+'/lich'),el('p','Mỗi buổi tối có thể tập một điểm 15 phút và nghe lại. Sáng 06:35–06:55: nhớ lại bài trước, nhắc câu và trả lời một câu khách hỏi. Tối 20:00–20:40: học phần mới và tự thuyết minh. Sau giờ nghỉ, dành 20:50–21:15 nghe lại đoạn nói và sửa một lỗi.'),
+      schedule.append(link('Lịch cấp tốc 20–30/12',base+'/lich'),el('p','Chọn quỹ giờ cho mỗi ngày học. Ôn ý cũ trước, đọc bản gọn rồi gấp mẫu để nói. Lịch chia 10 lượt tự dẫn từ 22 đến 28/12. Hai ngày cuối chỉ ôn nhẹ.'),
         button('Xuất tiến độ lộ trình tour (.json)',()=>{
           const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
           const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -186,7 +186,7 @@
       const guides=detail('Học kiến thức trước khi nói · 10 địa điểm');
       guides.className='card hn-guides-index';
       for(const s of window.HanoiTalks){
-        guides.append(link(s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
+        guides.append(link(s.title,window.HanoiCalendar.lessonPath(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
       }
       home.append(header,window.HanoiCalendar.banner(),guides,card,menu,links,schedule);
     }
@@ -215,14 +215,14 @@
         button('Rút hai câu hỏi',draw),cards);return box;
     }
     function speakingPractice(stops, initialId, mode='reader') {
-      const trial=mode==='trial', run=mode==='run', target=trial?3:15;
-      const stage=trial?'calendar':run?'rehearsal':stops[0].stage, saved=read()[stage]||{};
-      const bucket=trial?'trialStops':run?'runStops':'longStops', cursor=run?'runLast':'lastStop';
-      let stop=stops.find(s=>s.id===(initialId||saved[cursor])) ||
+      const trial=mode==='trial', sprint=mode==='sprint', run=mode==='run'||sprint, target=trial?3:15;
+      const stage=sprint?'sprint':trial?'calendar':run?'rehearsal':stops[0].stage, saved=read()[stage]||{};
+      const bucket=sprint?'timed':trial?'trialStops':run?'runStops':'longStops', cursor=sprint?'lastTimed':run?'runLast':'lastStop';
+      let stop=stops.find(s=>s.id===(initialId||(sprint?null:saved[cursor]))) ||
         stops.find(s=>!saved[bucket]?.[s.id]?.done) || stops[0];
       const box=el('section',null,'hanoi-speaking');
       if(mode!=='reader')box.classList.add('hn-panel');
-      if(run||mode==='reader')box.append(el(mode==='reader'?'h3':'h2',run?'Tổng duyệt từng điểm':'Bài nói 15 phút tại từng điểm'));
+      if(run||mode==='reader')box.append(el(mode==='reader'?'h3':'h2',sprint?'Đồng hồ tự dẫn':run?'Tổng duyệt từng điểm':'Bài nói 15 phút tại từng điểm'));
       const select=el('select'),label=el('label','Chọn điểm thuyết minh');
       select.id='hanoi-speaking-stop';label.htmlFor=select.id;
       for(const s of stops){const option=el('option',s.title);option.value=s.id;select.append(option);}
@@ -242,7 +242,13 @@
           if(run)area.append(el('h4',stop.title));
           if(run){
             const cues=detail('Gợi nhớ khi bí ý');
-            cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.place).join(' → ')));area.append(cues);
+            if(sprint){
+              for(const [i,b] of stop.blocks.entries()){
+                cues.append(el('p',(3*i)+'–'+(3*i+3)+' phút · '+b.title),el('small',b.develop));
+              }
+              cues.append(link('Đọc lại · '+stop.title,base+'/tom-tat/'+stop.id,'hn-more'));
+            }else cues.append(el('p',window.HanoiGuides[stop.id].map(b=>b.place).join(' → ')));
+            area.append(cues);
           }
         }else{
           const outline=detail('Dàn ý theo lối tham quan');
@@ -315,7 +321,8 @@
             const done=read()[stage]?.[bucket]||{};
             for(const [i,s] of stops.entries())select.options[i].textContent=(done[s.id]?.done?'✓ ':'')+s.title;
             const count=stops.filter(s=>done[s.id]?.done).length;
-            result.textContent+=' Tổng duyệt '+count+'/10 điểm · '+count*15+'/150 phút đạt yêu cầu.';
+            result.textContent+=sprint?' Đã tập '+count+'/'+stops.length+' điểm của buổi này.':
+              ' Tổng duyệt '+count+'/10 điểm · '+count*15+'/150 phút đạt yêu cầu.';
           }
           feedback.textContent='';
           box.dispatchEvent(new Event('tour-speaking-updated',{bubbles:true}));
@@ -323,11 +330,11 @@
 
         const bar=el('div',null,'hanoi-clock');bar.append(clockLabel,clock,toggle,certify,again);
         area.append(el('h4','Lượt tự dẫn đủ '+target+' phút'),el('p','Đồng hồ chỉ tính thời gian, không thu âm. Tạm dừng khi đọc mẫu, nghe khách hoặc nghỉ. Bấm “Bấm giờ lượt mới” trước lượt cuối nếu đã tập từng ý.'),bar,offline,result,feedback,
-          el('p',trial||mode==='daily'?'Mở “Thu âm và chấm phát âm” bên dưới để tập một đoạn tối đa 3 phút. Dùng máy ghi âm riêng nếu muốn lưu cả lượt dài.':'Muốn nghe lại cả lượt, hãy dùng ứng dụng ghi âm trên thiết bị. Để nhận góp ý từ AI, gửi riêng một đoạn tối đa 3 phút ở mục ghi âm bên dưới.'));
+          el('p',trial||sprint||mode==='daily'?'Mở “Thu âm và chấm phát âm” bên dưới để tập một đoạn tối đa 3 phút. Dùng máy ghi âm riêng nếu muốn lưu cả lượt dài.':'Muốn nghe lại cả lượt, hãy dùng ứng dụng ghi âm trên thiết bị. Để nhận góp ý từ AI, gửi riêng một đoạn tối đa 3 phút ở mục ghi âm bên dưới.'));
         if(mode==='reader'){
           const cal=window.HanoiCalendar;
           box.querySelector('.hn-more')?.remove();
-          box.insertBefore(link('Học kiến thức và lời dẫn theo từng mốc · '+stop.title,cal.path(cal.stopDay(stop.id)),'hn-more'),area);
+          box.insertBefore(link('Học kiến thức và lời dẫn theo từng mốc · '+stop.title,cal.lessonPath(cal.stopDay(stop.id)),'hn-more'),area);
         }
         paint();showResult();
       }
@@ -377,7 +384,7 @@
       if(step===0){
         body.append(el('h2',item.goal));
         for(const s of stopsFor(id)){
-          body.append(link('Học kiến thức và nghe lời dẫn · '+s.title,window.HanoiCalendar.path(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
+          body.append(link('Học kiến thức và nghe lời dẫn · '+s.title,window.HanoiCalendar.lessonPath(window.HanoiCalendar.stopDay(s.id)),'hn-more'));
         }
         body.append(el('p',item.recall));
         if(id==='welcome'||id==='logistics')body.append(link('Luyện cả hành trình từ sân bay về khách sạn',base+'/don-khach','hn-more'));
@@ -475,8 +482,9 @@
       home.hidden=!atHome;reader.hidden=!book&&!reread&&!transfer&&!item&&!calendar;tools.hidden=!review&&!hist;diagnostic.hidden=!test;
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
-      top.append(link(calendar?'Sổ học':'Lịch 13–30/12',calendar?'#studio':base+'/lich'));
-      if(!atHome&&!book){
+      const daily=calendar&&window.HanoiSprint.handles(arg,index);
+      top.append(link(daily?'Sổ học':'Lịch 20–30/12',daily?'#studio':base+'/lich'));
+      if(!atHome&&!book&&!daily){
         top.append(link('Đọc liền',window.HanoiContinuous.from(view,arg,index,stopId,read()),'hn-open-text'));
       }
       if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read},view==='tom-tat');

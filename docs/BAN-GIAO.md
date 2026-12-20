@@ -2,6 +2,28 @@
 
 Cập nhật ngày 20/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Lịch cấp tốc 20–30/12 · v80 ngày 20/12/2026
+
+Bản 76 trang là tài liệu tra cứu. Khi mới học dở đón khách, người học cần một việc rõ ràng để bắt đầu mỗi ngày. Lịch cũ dùng chỉ số 13–30 cho cả dữ liệu và ngày học, dẫn tới nhảy qua những điểm chưa học.
+
+| Ngày | Trọng tâm | Lượt tự dẫn 15 phút |
+| --- | --- | --- |
+| 20 | Ôn sảnh đến, học tiếp trên xe, nhận phòng và hẹn | Tự nói cả hai cách đáp trên xe |
+| 21 | Văn Miếu | Tập từng nhóm ý |
+| 22 | Quốc Tử Giám, Ba Đình | Văn Miếu |
+| 23 | Lăng, Nhà sàn | Quốc Tử Giám |
+| 24 | Một Cột, Trấn Quốc | Ba Đình |
+| 25 | Hàng Bạc | Lăng, Nhà sàn |
+| 26 | Hồ Hoàn Kiếm, Ngọc Sơn, kết tour | Một Cột |
+| 27 | Sửa hai điểm yếu, bù phần thiếu | Trấn Quốc, Hàng Bạc |
+| 28 | Chốt đón khách, bù lượt thiếu | Hồ Hoàn Kiếm, Ngọc Sơn |
+| 29–30 | Đón khách, rồi dẫn tour theo chương trình đã xác nhận | Chỉ ôn nhẹ |
+
+- `hanoi-sprint.js` quản lý nội dung từng ngày, quỹ giờ và kiểm tra đề xuất. Dùng `/lich` để vào hôm nay, `/lich/20` đến `/lich/30` để chọn cụ thể. Tính ngày theo giờ Việt Nam. Trước hoặc ngoài kỳ, mặc định về buổi đầu. Ngày 30 giữ thẻ tra nhanh. Quỹ giờ 85 phút lấy từ bản cũ, có thể đổi cho 20–28/12. Mỗi lượt 15 phút độc lập, giữ nguyên khi đổi quỹ giờ.
+- `hanoi-calendar.js` vẫn cấp bài chi tiết qua `lessonPath(id)` với đuôi `/tiep`. Các URL có bước như `/lich/20/y-1` vẫn học chùa Trấn Quốc dù `/lich/20` nay là lịch đón khách. Số cũ trong `calendar` và mã thu âm của bài theo mốc không dịch chuyển. Xem bài cũ từ cuối mỗi trang. Bản dài và Ôn nhanh giữ dấu đọc riêng.
+- `sprint.minutes`, `sprint[day].checks`, `sprint[day].note` và `sprint.timed[stopId]` nằm trong dữ liệu tour cục bộ. Khung giờ, đánh dấu và ghi chú không tự cộng phút nói. Đồng hồ mới dùng cùng thành phần với bài cũ, lưu tách khỏi `rehearsal.runStops`, `calendar.trialStops` và `longStops`. Ghi âm trực tiếp trên lịch dùng mã `sprint-20` đến `sprint-29`. Ngày dẫn tour vẫn dùng `day-30`.
+- `tests/hanoi-sprint.cjs` thử cả vùng giờ khác Việt Nam, hai kiểu dấu đọc sân bay, 11 ngày học, 4 lựa chọn thời lượng, 10 điểm theo đúng thứ tự, ngoại tuyến, chặn lượt dưới 15 phút và bảo toàn dữ liệu cũ. Đã thử trong Chromium 390 và 1280 px. Lịch dựa vào kế hoạch đón khách 29/12 và dẫn tour 30/12. Không nhận diện giọng thật hoặc tự xác nhận mức sẵn sàng.
+
 ## Bản đủ 15 phút và câu chuyện chung về Hà Nội · v79 ngày 20/12/2026
 
 Người học cần tự dẫn 15 phút mỗi điểm ngay trong [bản đọc liền](https://lizchuhong.github.io/italiano-master/?v=79#tour-ha-noi-3012/doc-lien). Bản gọn v78 có 237–484 từ Ý mỗi điểm. Chín trong mười bài dài cũ cũng chưa đạt 1.800 từ nếu bỏ chuyện mở rộng.

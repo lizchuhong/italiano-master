@@ -2,6 +2,13 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Khi đổi lịch học cấp tốc
+
+- Tách ngày học khỏi mã bài gốc. Chọn ngày Việt Nam bằng `HanoiCalendar.today()`. Giữ các liên kết có bước, dùng `lessonPath` cho bài theo mốc và `path` cho lịch. Không suy ra đã học xong vì đã qua ngày. Giữ đúng bước đón đoàn, dấu đọc, lịch nhắc và tiến độ cũ.
+- Quỹ giờ mỗi ngày phải bằng tổng các phần. Mỗi điểm có một buổi học trước và một lượt tự nói riêng sau đó. Khi rút thời gian, giữ phần ôn, phần nói và mục tiêu 15 phút mỗi lượt. Buổi bận 20 phút không tự tính là đủ bài. Ngày sát tour dành cho ôn và sửa.
+- Đừng tự ghi nhận đủ 15 phút từ thao tác xem mẫu, đánh dấu mục học, thu âm ngắn hay bộ đếm của bài cũ. Giữ ghi chú sửa câu cho buổi sau. Nếu đổi PDF, kiểm tra chỉ số trang với mục lục trước khi sửa `hanoi-sprint.js`.
+- Thử `tests/hanoi-sprint.cjs` cùng bộ lịch, đón khách, đọc lại, đọc liền và giọng nói cả trước và sau phát hành. Cập nhật đồng thời `index.html`, `sw.js`, kiểm thử, quy tắc, nhật ký và bàn giao.
+
 ## Khi soạn bài dẫn tour
 
 1. Đứng ở vị trí của khách. Ghi rõ điểm bắt đầu, vật có thể nhìn thấy, câu chuyện, câu hỏi cho khách và đường sang điểm tiếp. Phân biệt chi tiết nhìn thấy với chuyện kể lại, truyền thuyết và tình huống giả định. Nếu có lối đóng, dạy cách kể từ bên ngoài.

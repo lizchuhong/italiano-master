@@ -84,7 +84,7 @@ async function run(){
               }
               assert.equal(await panels.last().locator('summary').first().textContent(),'12–15 phút · '+t.blocks[4].title);
               assert.equal(await practice.locator('a[href^="https://"]').count(),t.sources.length);
-              assert.equal(await practice.locator('.hn-more').getAttribute('href'),prefix+'/lich/'+(14+talks.indexOf(t)));
+              assert.equal(await practice.locator('.hn-more').getAttribute('href'),prefix+'/lich/'+(14+talks.indexOf(t))+'/tiep');
               const confirm=practice.getByRole('button',{name:'Xác nhận lượt vừa nói đủ 15 phút'});
               assert(await confirm.isDisabled());
               if(j===0 && lesson.id==='literature'){

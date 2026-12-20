@@ -174,7 +174,8 @@ async function run(){
           }
         }
         for(const scene of HanoiTransfer.scenes)verify(base+'/don-khach/'+scene.id,'airport-'+scene.id);
-        for(let day=13;day<=30;day++)verify(base+'/lich/'+day+(day<=23?'/xong':''),'day-'+day);
+        for(let day=13;day<=30;day++)verify(base+'/lich/'+day+(day<=23?'/xong':'/tiep'),'day-'+day);
+        for(let day=20;day<=30;day++)verify(base+'/lich/'+day,day===30?'day-30':'sprint-'+day);
         for(const lesson of HanoiLessons)verify(base+'/hoc/'+lesson.id+'/4','stage-'+lesson.id);
         for(const article of StudioLessons)verify('#bai-doc/'+article.id,'reading-'+article.id);
         for(let n=1;n<=58;n++)verify('#bai/I'+n+'/tong-ket','I'+n);
