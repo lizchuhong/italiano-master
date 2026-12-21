@@ -22,7 +22,7 @@ for(const c of [...chapters,...brief]){
     assert.deepEqual(dates(vi),dates(it),c.id+title);
   }
 }
-assert.equal(brief.flatMap(c=>c.parts).length,47);
+assert.equal(brief.flatMap(c=>c.parts).length,49);
 assert.equal(chapters.flatMap(c=>c.parts).length,228);
 for(const c of chapters.slice(1,-1)){
   const pairs=[],v=translations[c.id];
@@ -49,7 +49,18 @@ assert.doesNotMatch(chapters[0].parts.flat().join(' '),/argento|Hàng Bạc/);
 assert.equal(story(brief[0]),story(chapters[0]));
 assert.deepEqual(chapters[1].parts.slice(0,4).map(p=>p[0]),['1','1b','1c','1d']);
 assert.doesNotMatch(chapters[1].parts[0].join(' '),/Tứ trụ|cổng|pilastri|porta |1070|1076/i);
-assert.match(brief[1].parts[1][3],/pilastri.*Văn Miếu Môn.*Lê.*Nguyễn.*1070/);
+assert.deepEqual(brief[1].parts.slice(0,4).map(p=>p[0]),['1','1b','1c','1d']);
+assert.match(brief[1].parts[1][3],/pilastri.*fenici/);
+assert.match(brief[1].parts[2][3],/Văn Miếu Môn.*Lê/);
+assert.match(brief[1].parts[3][3],/Nguyễn.*1070/);
+// Paragraph counts per printed page, from the two December PDF editions.
+for(const [rows,sizes] of [
+  [chapters.pagination.pages,'343344333442333333333323333332333333242333332334333333332333343233433334343'],
+  [chapters.pagination.reviewPages,'3434343333333223']
+]){
+  assert.deepEqual(rows.map(x=>[x.page,x.line]),Array.from(sizes,(n,i)=>Array.from({length:Number(n)},(_,j)=>[i+2,j+1])).flat());
+  assert.equal(new Set(rows.map(x=>x.uid)).size,rows.length);
+}
 assert.match(brief[2].parts[0][3],/1070.*1076.*1999.*2000/);
 assert.match(brief[9].parts[0][3],/Secondo la leggenda/);
 async function run(){
@@ -115,7 +126,7 @@ async function run(){
         if(c.id==='temple'){
           await section.locator('.hn-book-info a').click();await focus('temple');
           await article.locator('[data-chapter=temple] .hn-book-info a').getByText('Đọc đủ 15 phút').waitFor();
-          assert.equal(await article.locator('.hn-paragraph:visible').count(),47);
+          assert.equal(await article.locator('.hn-paragraph:visible').count(),49);
           assert.deepEqual(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),savedKey),{id:'temple',part:'1'});
           await section.locator('.hn-book-info a').click();await focus('temple');
           await section.getByText(c.duration).waitFor();
@@ -134,7 +145,7 @@ async function run(){
       await article.locator('[data-chapter=temple] [data-part="4"]').evaluate(el=>el.scrollIntoView());
       await pos('temple','4');assert.deepEqual(await read(),saved);
       await p.reload();await focus('temple');
-      await p.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter=temple] [data-part="4"]').getBoundingClientRect().top-72)<3);
+      await p.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter=temple] [data-part="4"]').getBoundingClientRect().top-106)<3);
       await p.goto(root+tour+'/lich/14/y-1c');await p.locator('.hn-open-text').click();
       await focus('temple');await pos('temple','1c');
       await p.goto(root+tour+'/don-khach/hen-gap');await p.locator('.hn-open-text').click();

@@ -85,3 +85,7 @@ Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy l�
 ### Từ v80 · Lịch 20–30/12
 
 Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lại với URL Pages. Kiểm tra 11 ngày, các mức 60, 85, 90 và 120 phút, thứ tự học trước rồi mới tự dẫn, hai ngày ôn nhẹ, dữ liệu dở dang ở sân bay, lượt tự xác nhận và chế độ ngoại tuyến. Khi sửa lịch, giữ `tests/hanoi-calendar.cjs` để kiểm tra kho bài cũ và mọi liên kết có mã mốc.
+
+### Từ v81 · Đọc và đánh dấu theo hai bản in
+
+Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 228 đoạn bản chính, 49 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.

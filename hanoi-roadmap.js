@@ -178,7 +178,7 @@
       const links=el('nav',null,'hanoi-links');links.setAttribute('aria-label','Ôn tập và công cụ');
       links.append(link('Ôn lỗi của mình',base+'/on'),link('Thẻ lịch sử',base+'/lich-su'),link('Kiểm tra đầu vào',base+'/dau-vao'));
       const schedule=detail('Khung giờ và sao lưu');
-      schedule.append(link('Lịch cấp tốc 20–30/12',base+'/lich'),el('p','Chọn quỹ giờ cho mỗi ngày học. Ôn ý cũ trước, đọc bản gọn rồi gấp mẫu để nói. Lịch chia 10 lượt tự dẫn từ 22 đến 28/12. Hai ngày cuối chỉ ôn nhẹ.'),
+      schedule.append(link('Lịch cấp tốc 20–30/12',base+'/lich'),el('p','Chọn quỹ giờ cho mỗi ngày học. Ôn bằng sổ 18 trang. Học bản chính 76 trang, hiểu lời Việt, đọc to lời Ý rồi gấp mẫu và tự kể. Lịch chia 10 lượt tự dẫn từ 22 đến 28/12. Hai ngày cuối chỉ ôn nhẹ.'),
         button('Xuất tiến độ lộ trình tour (.json)',()=>{
           const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
           const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -227,7 +227,7 @@
       select.id='hanoi-speaking-stop';label.htmlFor=select.id;
       for(const s of stops){const option=el('option',s.title);option.value=s.id;select.append(option);}
       select.value=stop.id;
-      if(initialId===stop.id && saved.lastStop!==stop.id)writeStage(stage,{lastStop:stop.id});
+      if(!sprint && initialId===stop.id && saved.lastStop!==stop.id)writeStage(stage,{lastStop:stop.id});
       if(stops.length>1)box.append(label,select);
       const area=el('div');box.append(area);
       let pauseCurrent=()=>{};
@@ -487,7 +487,7 @@
       if(!atHome&&!book&&!daily){
         top.append(link('Đọc liền',window.HanoiContinuous.from(view,arg,index,stopId,read()),'hn-open-text'));
       }
-      if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read},view==='tom-tat');
+      if(book)disposeBook=window.HanoiContinuous.render(reader,arg,index,{el,it,link,button,detail,read,writeStage},view==='tom-tat');
       if(reread)window.HanoiReread.render(reader,arg,{el,it,link,button,listen,read,writeStage});
       if(transfer)window.HanoiTransfer.render(reader,arg,{el,it,link,button,detail,listen,read,writeStage,grading:transferGrading});
       if(calendar)window.HanoiCalendar.render(reader,arg,{step:index,el,it,link,button,detail,listen,read,writeStage,completeStop,speakingPractice,grading:gradingFor});

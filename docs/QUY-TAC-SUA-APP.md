@@ -2,6 +2,12 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Bản chính, sổ ôn và dấu đọc từ v81
+
+- Bài học mới mở thẳng bản Việt – Ý đầy đủ. Bản ngắn phục vụ nhớ tuyến, kiểm tra ý và ôn nhanh. Tách Hạ Mã, Tứ trụ, mặt ngoài và mặt trong cổng ở cả hai bản. Khi đổi phân trang, đối chiếu PDF trước rồi cập nhật `fullStarts`, `shortStarts` và kiểm thử số đoạn theo từng trang.
+- Lưu dấu đọc theo phiên bản dài hoặc gọn và mã chương, mã đoạn ổn định. Chỉ tích khi người học chọn. Xong trang tác động đúng một trang. Giữ dấu cuộn khi mở khung thu, khi tải lại và khi đổi bản. Không suy ra dấu đọc trong PDF từ dữ liệu trình duyệt hay ngược lại.
+- Giữ 15 phút ôn, 40 phút học hoặc bù và 30 phút nói cho quỹ 85 phút. Trừ các lượt tự dẫn từ 30 phút nói. Ngày có hai lượt, ghép phần nói thử ngắn vào giờ học. Lấy ngày tự dẫn theo mã điểm trong lịch. Mã ghi âm của bài cũ không phải ngày tự dẫn mới. Kiểm thử đủ mười liên kết, bao gồm điểm thứ hai trong một ngày, và chạy `tests/hanoi-book-plan.cjs`.
+
 ## Khi đổi lịch học cấp tốc
 
 - Tách ngày học khỏi mã bài gốc. Chọn ngày Việt Nam bằng `HanoiCalendar.today()`. Giữ các liên kết có bước, dùng `lessonPath` cho bài theo mốc và `path` cho lịch. Không suy ra đã học xong vì đã qua ngày. Giữ đúng bước đón đoàn, dấu đọc, lịch nhắc và tiến độ cũ.

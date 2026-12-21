@@ -32,9 +32,15 @@
       ['1','Bia Hạ Mã',
        'Chào mừng quý vị đến Văn Miếu! Mời quý vị dừng lại bên tấm bia đá này. Ai tìm thấy tấm thứ hai rồi ạ? Trên bia có hai chữ đọc là Hạ Mã. “Hạ” nghĩa là xuống, “mã” nghĩa là ngựa. Ngày xưa, bất cứ ai cưỡi ngựa đến đây, dù là một vị quan lớn hay một người dân bình thường, đều phải xuống ngựa. Chỉ một cử chỉ nhỏ ấy đã thể hiện sự kính trọng đối với nơi này.',
        'Benvenuti al Văn Miếu, il Tempio della Letteratura! Fermiamoci accanto a questa stele di pietra. Chi ha già trovato la seconda? I due caratteri incisi si leggono «Hạ Mã». «Hạ» significa scendere e «mã» cavallo. Un tempo chiunque arrivasse qui a cavallo, che fosse un alto funzionario o una persona comune, doveva scendere. Bastava quel piccolo gesto per mostrare rispetto verso questo luogo.'],
-      ['1b 1c 1d','Từ Tứ trụ qua Văn Miếu Môn',
-       'Bây giờ mời quý vị nhìn lên bốn trụ gạch của Nghi môn ngoại. Trên hai trụ cao ở giữa là đôi nghê quay mặt vào nhau, còn hai trụ bên có chim phượng. Đi tiếp, ta gặp ba chữ Văn Miếu Môn trên cổng chính. Cổng có ba lối, phần giữa hai tầng tám mái, trên nóc có đôi rồng chầu mặt nguyệt. Hãy nhớ đôi rồng đá thời Lê ở phía ngoài. Qua cổng rồi, mời quý vị quay lại nhìn đôi rồng phía trong, thuộc thời Nguyễn. Cổng hiện nay có từ đầu thế kỷ XX. Văn Miếu ra đời sớm hơn nhiều, năm 1070, khi vua Lý Thánh Tông lập đền thờ Khổng Tử và các bậc hiền triết.',
-       'Ora alzate lo sguardo verso i quattro pilastri di mattoni che segnano l’ingresso esterno. Sui due più alti, al centro, si fronteggiano due animali mitici chiamati nghê. Sui pilastri laterali vediamo le fenici. Più avanti leggiamo «Văn Miếu Môn» sulla porta principale. Ha tre passaggi. La parte centrale ha due piani, otto falde e due draghi rivolti verso la luna sul tetto. Osservate i draghi di pietra all’esterno, di epoca Lê. Una volta entrati, voltatevi. Quelli all’interno risalgono alla dinastia Nguyễn. La porta attuale è dei primi del Novecento. Il tempio è molto più antico. Nel 1070 il re Lý Thánh Tông lo fondò in onore di Confucio e dei saggi.'],
+      ['1b','Tứ trụ · Nghi môn ngoại',
+       'Bây giờ mời quý vị nhìn lên bốn trụ gạch của Nghi môn ngoại. Trên hai trụ cao ở giữa là đôi nghê quay mặt vào nhau, còn hai trụ bên có chim phượng.',
+       'Ora alzate lo sguardo verso i quattro pilastri di mattoni che segnano l’ingresso esterno. Sui due più alti, al centro, si fronteggiano due animali mitici chiamati nghê. Sui pilastri laterali vediamo le fenici.'],
+      ['1c','Văn Miếu Môn · mặt ngoài',
+       'Đi tiếp, ta gặp ba chữ Văn Miếu Môn trên cổng chính. Cổng có ba lối, phần giữa hai tầng tám mái, trên nóc có đôi rồng chầu mặt nguyệt. Hãy nhớ đôi rồng đá thời Lê ở phía ngoài.',
+       'Più avanti leggiamo «Văn Miếu Môn» sulla porta principale. Ha tre passaggi. La parte centrale ha due piani, otto falde e due draghi rivolti verso la luna sul tetto. Osservate i draghi di pietra all’esterno, di epoca Lê.'],
+      ['1d','Văn Miếu Môn · mặt trong',
+       'Qua cổng rồi, mời quý vị quay lại nhìn đôi rồng phía trong, thuộc thời Nguyễn. Cổng hiện nay có từ đầu thế kỷ XX. Văn Miếu ra đời sớm hơn nhiều, năm 1070, khi vua Lý Thánh Tông lập đền thờ Khổng Tử và các bậc hiền triết.',
+       'Una volta entrati, voltatevi. Quelli all’interno risalgono alla dinastia Nguyễn. La porta attuale è dei primi del Novecento. Il tempio è molto più antico. Nel 1070 il re Lý Thánh Tông lo fondò in onore di Confucio e dei saggi.'],
       ['2 2b 3 3b','Từ sân Nhập Đạo tới Khuê Văn Các',
        'Theo con đường gạch đỏ giữa hai hồ nhỏ của sân Nhập Đạo, ta đến cổng Đại Trung. Trên nóc, hai con cá chép hướng về chiếc bình ghép mảnh gốm. Hai cổng bên, Thành Đức và Đạt Tài, nhắc đến đức và tài. Sang sân Thành Đạt, hai cửa Bí Văn và Súc Văn lại gợi cách viết sáng rõ và hàm súc. Theo quý vị, viết rõ hay viết gọn khó hơn? Phía trước là Khuê Văn Các, do Nguyễn Văn Thành cho xây năm 1805. Bốn trụ gạch đỡ tầng gỗ với những cửa sổ tròn tỏa tia. Tên gác nhắc đến sao Khuê, ngôi sao gắn với văn chương.',
        'Seguiamo il sentiero di mattoni rossi fra i due specchi d’acqua del cortile Nhập Đạo. Sul tetto della porta Đại Trung due carpe sono rivolte verso un vaso decorato con frammenti di ceramica. Le porte laterali, Thành Đức e Đạt Tài, richiamano la virtù e il talento. Nel cortile Thành Đạt, i nomi Bí Văn e Súc Văn evocano invece la chiarezza e la concisione nello scrivere. Secondo voi, è più difficile essere chiari o essere brevi? Davanti a noi c’è il Khuê Văn Các, fatto costruire da Nguyễn Văn Thành nel 1805. Quattro pilastri di mattoni sorreggono il piano in legno dalle finestre circolari a raggiera. Il nome ricorda la stella Khuê, associata alla letteratura.'],
@@ -194,20 +200,54 @@
     return {...c,parts,count,duration};
   }
   const chapters=brief.map(expand);
-  if(node){module.exports=chapters;module.exports.brief=brief;}
+  // Stable first key of each printed page. Cover and rehearsal sheet have no spoken passages.
+  const fullStarts={
+    airport:'san-bay ha-noi sap-den',temple:'1 1d 2b~1 3b 4 4b~2 4b+~2 5c',
+    academy:'1 1~4 3 3+ 4 5 5~3',square:'1 2 2~5 3~3 4~2 4+ 5',
+    mausoleum:'1 2 2~4 3~1 4~2 4+ 5~1','stilt-house':'1 2 2~4 3~3 4~4 4+~2 5~2',
+    'one-pillar':'1 1b~4 2~2 3~2 3+~1 4~2 5','tran-quoc':'1 1~4 2~3 2+~2 4~2 3~2 5~1',
+    'hang-bac':'1 1~3 2~2 3~1 4 4+ 5~1','hoan-kiem':'1 1~4 2~3 4 4~3 4+~2 5~2',
+    'ngoc-son':'1 1b~2 2b~2 3~1 4~2 4b 5',closing:'logistics'
+  };
+  const shortStarts={airport:fullStarts.airport,temple:'1 2','ngoc-son':'1 3'};
+  function paginate(book,starts){
+    let page=1;
+    return book.flatMap(c=>{
+      const breaks=(starts[c.id]||c.parts[0][0].split(' ')[0]).split(' ');
+      let line=0;
+      return c.parts.map((p,k)=>{
+        const part=p[0].split(' ')[0];
+        if(breaks.includes(part)){page++;line=0;}
+        return {c,k,p,page,line:++line,part,uid:c.id+'/'+part};
+      });
+    });
+  }
+  const pages=paginate(chapters,fullStarts),reviewPages=paginate(brief,shortStarts);
+  if(node){module.exports=chapters;module.exports.brief=brief;module.exports.pagination={pages,reviewPages};}
   if(typeof window==='undefined')return;
 
   const base='#tour-ha-noi-3012',path=base+'/doc-lien';
   const bookmark='italiano-hanoi-tour-20261230-v1-continuous';
   const matches=(part,id)=>part[0].split(' ').includes(id);
+  function savedPosition(key){
+    try{return JSON.parse(localStorage.getItem(key));}catch{return null;}
+  }
+  // A check is deliberate. Reading or scrolling only moves the existing bookmark.
+  function progress(data,id){
+    const items=pages.filter(x=>x.c.id===id),marks=data.reading?.full;
+    const pending=items.filter(x=>marks?.[x.uid]!==true);
+    const saved=savedPosition(bookmark);
+    const current=saved?.id===id&&items.find(x=>matches(x.p,saved.part));
+    const next=(current&&pending.find(x=>x.k>=current.k))||pending[0]||items[0];
+    return {total:items.length,count:items.length-pending.length,first:items[0].page,last:items.at(-1).page,
+      page:next.page,line:next.line,href:path+'/'+id+(next.k?'/'+next.part:'')};
+  }
   function start(data,arg,part,chapters,key){
     const explicit=chapters.find(c=>c.id===arg);
     if(explicit)return [explicit,part];
-    try{
-      const saved=JSON.parse(localStorage.getItem(key));
-      const chapter=chapters.find(c=>c.id===saved?.id);
-      if(chapter)return [chapter,saved.part];
-    }catch{}
+    const saved=savedPosition(key);
+    const chapter=chapters.find(c=>c.id===saved?.id);
+    if(chapter)return [chapter,saved.part];
     if(window.HanoiTransfer.homeTitle(data.transfer))return [chapters[0],data.transfer.step];
     const d=data.calendar?.resumeDay;
     if(Number.isInteger(d)&&d>=13&&d<=23){
@@ -240,8 +280,15 @@
   }
   function renderBook(root,arg,part,api,chapters,compact){
     const key=bookmark+(compact?'-brief':'');
-    const {read,el,link,detail,button,it}=api;
-    const [first,anchor]=start(read(),arg,part,chapters,key);
+    const {read,el,link,detail,button,it,writeStage}=api;
+    const edition=compact?'brief':'full',layout=compact?reviewPages:pages;
+    const total=compact?18:76;
+    let marks=read().reading?.[edition]||{};
+    // Reload this tab at the actual paragraph, even after following a chapter link.
+    // Opening that link in a new tab still takes the learner to its explicit target.
+    const entry=history.state?.hnReading;
+    const previous=entry?.hash===location.hash&&chapters.find(c=>c.id===entry.id);
+    const [first,anchor]=previous?[previous,entry.part]:start(read(),arg,part,chapters,key);
     const restoration=history.scrollRestoration;
     if(restoration)history.scrollRestoration='manual';
     const page=el('article',null,'hn-book');
@@ -249,7 +296,28 @@
     const menu=el('select');menu.setAttribute('aria-label','Chuyển đến bài');
     const play=button('Nghe từ đây',listen,'hn-book-play');
     const status=el('small',null,'hn-book-status');status.setAttribute('role','status');
-    bar.append(menu,play,status);page.append(bar);
+    const tools=el('div',null,'hn-book-tools'),strip=el('div',null,'hn-page-strip');
+    const picker=el('select',null,'hn-page-select');
+    picker.setAttribute('aria-label','Đến trang PDF');
+    const pos=el('small'),whole=el('input'),wholeLabel=el('label','Xong trang');
+    whole.type='checkbox';wholeLabel.prepend(whole);
+    let recordingFrom;
+    const record=button('Thu âm',()=>{
+      stop();
+      if(recordingFrom){
+        const {origin,voice}=recordingFrom;
+        if(voice.open)voice.querySelector('summary').click();
+        jump(origin);return;
+      }
+      const voice=current.section.closest('.hn-chapter').querySelector('.lesson-voice');
+      recordingFrom={origin:current,voice};
+      record.textContent='Đọc tiếp';
+      if(!voice.open)voice.querySelector('summary').click();
+      voice.scrollIntoView({block:'start',behavior:'instant'});
+    },'hn-voice-jump');
+    strip.append(picker,pos,wholeLabel,record);
+    bar.append(menu,play,status);tools.append(bar,strip);page.append(tools);
+    const counters=new Map(),byPage=new Map();
     const passages=[];
     const sources=detail('Tài liệu tham khảo theo địa điểm');
     sources.className='hn-refs';
@@ -259,22 +327,36 @@
       menu.add(new Option(title,c.id,false,c===first));
       const chapter=el('section',null,'hn-chapter');chapter.dataset.chapter=c.id;
       const heading=el(n===0?'h1':'h2',c.title);
-      chapter.append(el('small',number+'  /  Hà Nội · Việt – Ý'),heading);
+      const counter=el('small');counters.set(c.id,{counter,number});
+      chapter.append(counter,heading);
       if(!n)chapter.append(el('p','Tên, giờ và dịch vụ là ví dụ. Trên xe, chọn lời theo câu trả lời của khách.','hn-fiction'));
-      if(guides[c.id]){
-        const info=el('div',null,'hn-book-info');
-        info.append(el('span',compact?'Ôn nhanh':c.duration),
-          link(compact?'Đọc đủ 15 phút':'Ôn nhanh',(compact?path:base+'/tom-tat')+'/'+c.id));
-        chapter.append(info);
-      }
+      const info=el('div',null,'hn-book-info');
+      const switchText=compact?(guides[c.id]?'Đọc đủ 15 phút':'Bản đầy đủ'):'Ôn nhanh · 18 trang';
+      const switchBook=link(switchText,(compact?path:base+'/tom-tat')+'/'+c.id);
+      if(compact)switchBook.href=progress(read(),c.id).href;
+      info.append(el('span',compact?'Tự kể trước khi xem lại lời Ý.':c.duration||'Đọc lời Việt rồi nói thành tiếng lời Ý.'),switchBook);
+      chapter.append(info);
       for(const [k,p] of c.parts.entries()){
         const section=el('section',null,'hn-paragraph');
         const vi=el('p',p[2]);vi.lang='vi';
         section.dataset.part=p[0].split(' ')[0];
         if(p[1])section.append(el('h3',p[1]));
         section.append(vi,it('p',p[3]));
+        const ref=layout[passages.length],input=el('input'),check=el('label','Đã đọc');
+        input.type='checkbox';check.prepend(input);
+        input.setAttribute('aria-label',c.title+' · Trang '+ref.page+', đoạn '+ref.line+' · Đã đọc');
+        const end=el('div',null,'hn-mark');
+        end.append(el('small','Trang '+ref.page+' · Đoạn '+ref.line),check);
+        section.append(end);section.dataset.page=ref.page;
         chapter.append(section);
-        passages.push({c,k,section,target:k?section:chapter,p,text:p[3]});
+        const x={...ref,section,input,target:k?section:chapter,text:p[3]};
+        passages.push(x);
+        if(!byPage.has(ref.page)){
+          byPage.set(ref.page,[]);
+          picker.add(new Option('',String(ref.page)));
+        }
+        byPage.get(ref.page).push(x);
+        input.onchange=()=>mark([x],input.checked);
       }
       const site=window.HanoiTalks.find(s=>s.id===c.id);
       const day=n+13;
@@ -289,7 +371,8 @@
       const footer=el('footer');
       footer.append(voice);
       if(site){
-        footer.append(link('Bấm giờ tự dẫn',base+'/lich/'+day+'/noi'));
+        const timed=window.HanoiSprint.practice(c.id);
+        footer.append(link('Tự dẫn 15 phút · '+timed.day+'/12',timed.href,'hn-timed-link'));
       }else footer.append(n?link('Tổng duyệt cả tuyến',base+'/lich/27/tiep'):link('Luyện từng câu',base+'/don-khach'));
       chapter.append(footer);page.append(chapter);
       const refs=site?window.HanoiGuides[c.id].flatMap(p=>p.sources):n?[]:storySources;
@@ -304,19 +387,63 @@
     page.append(sources);root.replaceChildren(page);
     const find=(c,a)=>passages.find(x=>x.c===c&&matches(x.p,a))||passages.find(x=>x.c===c);
     let current=find(first,anchor),speaking,run=0,frame,ready=false;
+    const isDone=x=>marks[x.uid]===true;
+    function position(){
+      const group=byPage.get(current.page);
+      picker.value=String(current.page);
+      pos.textContent='Đoạn '+current.line+'/'+group.length;
+      whole.checked=group.every(isDone);
+      whole.indeterminate=!whole.checked&&group.some(isDone);
+      whole.setAttribute('aria-label','Đánh dấu tất cả các đoạn trang '+current.page);
+    }
+    function repaint(){
+      for(const x of passages)x.input.checked=isDone(x);
+      for(const [n,group] of byPage){
+        const option=picker.options[n-2];
+        option.text=(group.every(isDone)?'✓ ':'')+'Tr. '+n+'/'+total;
+      }
+      for(const [id,{counter,number}] of counters){
+        const xs=passages.filter(x=>x.c.id===id);
+        counter.textContent=number+' · '+(compact?'Ôn nhanh':'Bản chính')+' · Đã đọc '+xs.filter(isDone).length+'/'+xs.length+' đoạn';
+      }
+      position();
+    }
+    function mark(xs,value){
+      const next={...read().reading?.[edition]};
+      for(const x of xs){
+        if(value)next[x.uid]=true;
+        else delete next[x.uid];
+      }
+      if(writeStage('reading',{[edition]:next})){marks=next;status.textContent='';}
+      else status.textContent='Chưa lưu được dấu đọc trên trình duyệt này.';
+      repaint();
+    }
+    whole.onchange=()=>mark(byPage.get(current.page),whole.checked);
+    picker.onchange=()=>{stop();jump(byPage.get(Number(picker.value))[0]);};
+    repaint();
     function remember(x){
       if(!x)return;
-      current=x;menu.value=x.c.id;
+      current=x;menu.value=x.c.id;position();
+      if(arg)keepEntry();
       try{localStorage.setItem(key,JSON.stringify({id:x.c.id,part:x.section.dataset.part}));}
       catch{status.textContent='Trình duyệt chưa lưu được chỗ đọc.';}
     }
+    function returnToBook(){
+      recordingFrom=null;record.textContent='Thu âm';
+    }
     function jump(x){
+      returnToBook();
       remember(x);
       x.target.scrollIntoView({block:'start',behavior:'instant'});
     }
     function locate(){
       if(!ready||!page.isConnected)return;
-      const line=bar.getBoundingClientRect().bottom+Math.min(125,innerHeight*.16);
+      if(recordingFrom){
+        const bounds=recordingFrom.voice.getBoundingClientRect();
+        if(bounds.top<innerHeight&&bounds.bottom>tools.getBoundingClientRect().bottom)return;
+        returnToBook();
+      }
+      const line=tools.getBoundingClientRect().bottom+Math.min(125,innerHeight*.16);
       const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
       const x=bottom?passages.at(-1):passages.findLast(p=>p.target.getBoundingClientRect().top<=line)||passages[0];
       if(x!==current)remember(x);
@@ -359,7 +486,7 @@
         // Keep the spoken text in view even if the Vietnamese fills a phone screen.
         const spoken=x.section.querySelector('[lang=it]');
         if(spoken.getBoundingClientRect().bottom>innerHeight-64||
-           spoken.getBoundingClientRect().top<bar.getBoundingClientRect().bottom){
+           spoken.getBoundingClientRect().top<tools.getBoundingClientRect().bottom){
           spoken.scrollIntoView({block:'start',behavior:'instant'});
         }
         speaking=x;x.section.classList.add('hn-speaking');
@@ -377,6 +504,10 @@
       next();
     }
     const hidden=()=>{if(document.hidden)stop();};
+    function keepEntry(){
+      const hnReading={hash:location.hash,id:current.c.id,part:current.part};
+      try{history.replaceState({...history.state,hnReading},'');}catch{/* The regular bookmark still works. */}
+    }
     page.addEventListener('click',e=>{if(!play.contains(e.target)&&e.target.closest('.lesson-voice'))stop();},true);
     menu.onchange=()=>{stop();jump(find(chapters.find(c=>c.id===menu.value)));};
     window.addEventListener('scroll',scroll,{passive:true});
@@ -401,5 +532,5 @@
       document.removeEventListener('visibilitychange',hidden);
     };
   }
-  window.HanoiContinuous={render,from,path};
+  window.HanoiContinuous={render,from,path,progress};
 })();

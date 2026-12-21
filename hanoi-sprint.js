@@ -3,7 +3,7 @@
   'use strict';
   const base='#tour-ha-noi-3012',schedule=base+'/lich',path=d=>schedule+'/'+d;
   const book=(target,brief=false)=>base+(brief?'/tom-tat/':'/doc-lien/')+target;
-  const pickup=base+'/don-khach', practice=pickup+'/thuc-hanh';
+  const pickup=base+'/don-khach', pickupPractice=pickup+'/thuc-hanh';
   const oldKey='italiano-hanoi-tour-20261230-v1';
   const stops=window.HanoiTalks;
   const stop=id=>stops.find(s=>s.id===id);
@@ -12,10 +12,6 @@
     'stilt-house':'Nhà sàn','one-pillar':'Chùa Một Cột','tran-quoc':'Chùa Trấn Quốc',
     'hang-bac':'Hàng Bạc','hoan-kiem':'Hồ Hoàn Kiếm','ngoc-son':'Đền Ngọc Sơn'
   };
-  // Printed page numbers in the 76-page bilingual edition, for optional lookup.
-  const pages={temple:'5–12',academy:'13–19',square:'20–26',mausoleum:'27–33',
-    'stilt-house':'34–40','one-pillar':'41–47','tran-quoc':'48–54','hang-bac':'55–61',
-    'hoan-kiem':'62–68','ngoc-son':'69–75'};
   // Each rehearsal follows a first encounter with that stop, in walking order.
   const plan={
     20:{
@@ -26,15 +22,15 @@
       learn:'Hỏi khách muốn nghỉ hay nghe chuyện. Tập riêng hai cách đáp, rồi nối lời báo sắp đến, nhận phòng và hẹn sáng mai.',
       links:[['Hà Nội thức giấc',book('airport/ha-noi')],['Đến khách sạn',book('airport/sap-den')]],
       speak:'Gấp mẫu. Lượt đầu, khách mệt và muốn nghỉ. Lượt sau, kể chuyện Hà Nội rồi đổi giờ đón, nhờ khách nhắc lại. Thu 60–90 giây đoạn bạn hay ngập ngừng.',
-      speakLinks:[['Tập ba lượt đón đoàn',practice]],
+      speakLinks:[['Tập ba lượt đón đoàn',pickupPractice]],
       rescue:'Chào và kiểm đoàn, mời khách nghỉ trên xe rồi chốt giờ hẹn tại khách sạn.'
     },
     21:{
       title:'Văn Miếu',fresh:['temple'],
       goal:'Đi đúng thứ tự từ bia Hạ Mã đến khu thờ. Chỉ chuyển sang Tứ trụ sau khi kể xong hai bia.',
-      review:'Tự nói lại từ lúc gặp khách tới khi nhận phòng. Đổi số khách và giờ hẹn. Kể thêm một phút về buổi sáng ở Hà Nội.',
-      reviewLinks:[['Kiểm tra lời hẹn',book('airport/hen-gap')],['Ôn trên xe',book('airport/ha-noi')]],
-      learn:'Học bản gọn trước. Lần lượt chỉ hai bia, Tứ trụ, mặt ngoài và mặt trong cổng. Theo các sân qua Khuê Văn Các, giếng, vườn bia rồi khu thờ. Chọn một câu chuyện để kể sâu.',
+      review:'Nếu còn dở bài đón đoàn, đọc nốt trang 3–4. Gấp mẫu và kể từ lúc lên xe tới khi hẹn khách sáng mai. Đổi giờ hẹn để tập phản xạ.',
+      reviewLinks:[['Tr. 3 · Trên xe',book('airport/ha-noi')],['Tr. 4 · Khách sạn',book('airport/sap-den')]],
+      learn:'Bắt đầu từ bia Hạ Mã, rồi tới Tứ trụ, mặt ngoài và mặt trong cổng. Qua các sân, Khuê Văn Các, giếng và vườn bia rồi tới khu thờ.',
       speak:'Tự nói 3 phút ở lối vào. Sau đó dẫn cả tuyến theo năm nhóm ý, mỗi nhóm thử 2–3 phút. Thu đoạn chuyển từ Hạ Mã sang Tứ trụ. Ngày mai thử đủ 15 phút.',
       rescue:'Nói riêng về Hạ Mã rồi mới giới thiệu Tứ trụ và hai mặt cổng.'
     },
@@ -100,7 +96,7 @@
       title:'Tổng duyệt và chốt đón đoàn',timed:['hoan-kiem','ngoc-son'],
       goal:'Hoàn tất hai lượt nói cuối. Kiểm tra những điểm còn thiếu trước ngày đón khách.',
       review:'Tự chào đoàn, kiểm hành lý và kể chuyện Hà Nội trong 2 phút. Từ Hàng Bạc nói câu chuyển sang hồ rồi nhắc lối vào đền.',
-      reviewLinks:[['Đón đoàn',practice],['Chuyện trên xe',book('airport/ha-noi')]],
+      reviewLinks:[['Đón đoàn',pickupPractice],['Chuyện trên xe',book('airport/ha-noi')]],
       learn:'Bù một lượt 15 phút còn thiếu. Nếu đã đủ, tập lại điểm yếu nhất. Xem lại thông tin đón đoàn và thay tên, giờ, điểm hẹn mẫu bằng thông tin đã xác nhận.',
       links:[['Ôn hồ và đền',book('hoan-kiem',true)],['Hẹn ở khách sạn',book('airport/hen-gap')]],
       speak:'Nói liền lời mở tour và kết tour. Đáp khi khách đổi giờ hoặc một điểm không mở cửa. Nghe lại, sửa một câu rồi dừng.',
@@ -113,7 +109,7 @@
       review:'Trước khi đón, kiểm chuyến bay, tên đoàn, số người, điểm gặp và cách liên lạc.',
       reviewLinks:[['Mẫu đón đoàn',book('airport/san-bay')]],
       speak:'Tự nói lời chào, hỏi hành lý, giới thiệu lái xe và hỏi khách muốn nghỉ hay nghe chuyện. Tập báo giờ hẹn và nhờ khách nhắc lại.',
-      speakLinks:[['Ba lượt đón khách',practice],['Trên xe',book('airport/ha-noi')]],
+      speakLinks:[['Ba lượt đón khách',pickupPractice],['Trên xe',book('airport/ha-noi')]],
       close:'Buổi tối, xác nhận nơi và giờ xuất phát sáng mai. Nhắc câu mở tour, xem một điểm còn vấp rồi nghỉ.',
       endLinks:[['Mở tour sáng mai',book('airport/welcome')]]
     },
@@ -128,6 +124,13 @@
   };
   const days=Object.keys(plan).map(Number);
   const sizes=[60,85,90,120];
+  function practice(id){
+    const day=days.find(d=>plan[d].timed?.includes(id));
+    if(day)return {day,href:path(day)+'/tu-dan-'+id};
+  }
+  function requestedStop(day,step){
+    return plan[day]?.timed?.find(id=>step==='tu-dan-'+id);
+  }
   const budget=data=>sizes.includes(data.sprint?.minutes)?data.sprint.minutes:85;
   const session=d=>days.includes(Number(d))?Number(d):Math.max(20,window.HanoiCalendar.today()||20);
   function continueRide(data){
@@ -150,6 +153,9 @@
     const timed=(plan[d].timed?.length||0)*15;
     if(d===30)return {review:5,speak:5};
     if(d===29)return {review:5,speak:10,close:5};
+    // The 15-minute rehearsals come out of the speaking budget. On double runs
+    // the short warm-up is part of study, with its original independent checkbox.
+    if(size===85)return {review:15,learn:40,speak:30-timed,...(timed?{timed}:{})};
     const review=size===60?10:size>=90?20:15;
     const speak=size===60?(d>=27?5:d===20||d===21?20:10):size===120?35:d<=21?30:20;
     return {review,learn:size-review-speak-timed,speak,...(timed?{timed}:{})};
@@ -170,7 +176,7 @@
     cta.textContent=complete(data,d)?'Xem lại ✓':'Vào học →';
     a.append(label,title,cta);
     const open=document.createElement('a');
-    open.className='hn-open-book';open.href=base+'/doc-lien';open.textContent='Đọc liền · Đón khách và 10 điểm Hà Nội';
+    open.className='hn-open-book';open.href=base+'/doc-lien';open.textContent='Đọc liền · Bản chính 76 trang Việt – Ý';
     fragment.append(a,window.HanoiReread.shortcuts(data),open);
     return fragment;
   }
@@ -208,7 +214,7 @@
     const subtitle=el('span');
     head.append(subtitle,el('h1',item.title),el('p',item.goal));
     const tasks=el('section',null,'hn-plan-tasks');
-    const labels={review:day===20?'Ôn lại':day<29?'Ôn đầu ngày':'Ôn lại',learn:day>=27?'Bù và sửa lỗi':day===20?'Học tiếp':'Học ý chính',speak:'Tự nói tiếng Ý',timed:'Tự dẫn đủ 15 phút mỗi điểm',close:'Ôn nhẹ buổi tối'};
+    const labels={review:day===20?'Ôn lại':day<29?'Ôn đầu ngày':'Ôn lại',learn:day>=27?'Bù và sửa lỗi':day===20?'Học tiếp · Bản chính':'Học bản chính · 76 trang',speak:'Tự nói tiếng Ý',timed:'Tự dẫn đủ 15 phút mỗi điểm',close:'Ôn nhẹ buổi tối'};
     const controls={};
     const jumps=(parent,links)=>{
       if(!links?.length)return;
@@ -233,19 +239,49 @@
       jumps(row,links);tasks.append(row);controls[key]={time,title};
       return row;
     };
-    add('review',item.review,item.reviewLinks);
-    if(item.learn){
-      const links=day===20?[continueRide(read()),...item.links]:item.links||item.fresh.map(id=>['Ôn nhanh · '+names[id],book(id,true)]);
-      const row=add('learn',item.learn,links);
-      if(day===20)row.append(el('small','Tra PDF khi cần · Trên xe tr. 3, khách sạn tr. 4.','hn-pages'));
-      if(item.fresh){
-        row.append(el('small','Tra PDF khi cần · '+item.fresh.map(id=>names[id]+' tr. '+pages[id]).join(' · ')+(day===26?' · Kết tour tr. 76':''),'hn-pages'));
-        const more=detail('Đọc sâu khi thiếu ý');
-        jumps(more,item.fresh.map(id=>['Việt – Ý · '+names[id],book(id)]));
-        row.append(more);
+    const review=add('review',item.review,item.reviewLinks);
+    if(day===21){
+      const info=window.HanoiContinuous.progress(read(),'airport');
+      if(info.page>=3&&info.count<info.total&&(info.line>1||info.page>3)){
+        review.append(link('Đọc tiếp đón đoàn · tr. '+info.page+', đoạn '+info.line,info.href,'hn-airport-resume'));
       }
     }
-    add('speak',item.speak,item.speakLinks);
+    if(item.learn){
+      const row=add('learn',item.learn,day===20?[continueRide(read()),...item.links]:item.links);
+      if(day===20){
+        const {count,total}=window.HanoiContinuous.progress(read(),'airport');
+        row.append(el('small','Bản chính · Tr. 2–4 · Đã đọc '+count+'/'+total+' đoạn. Đọc lời Việt rồi nói thành tiếng lời Ý.','hn-pages'));
+        if(read().transfer?.step)jumps(row,[['Đọc liền bài đón đoàn',window.HanoiContinuous.progress(read(),'airport').href]]);
+      }
+      if(item.fresh){
+        row.append(el('small','Nắm ý tiếng Việt, đọc to tiếng Ý rồi kể lại bằng lời của bạn.','hn-pages'));
+        const studies=el('div',null,'hn-studies');
+        const data=read();
+        for(const id of day===26?[...item.fresh,'closing']:item.fresh){
+          const info=window.HanoiContinuous.progress(data,id);
+          const range=info.first===info.last?info.first:info.first+'–'+info.last;
+          const a=link('',info.href,'hn-study-link');
+          const title=el('span'),count=el('small',info.count+'/'+info.total+' đoạn');
+          const action=info.count===info.total?'Đọc lại':info.line>1||info.page>info.first?
+            'Tiếp tr. '+info.page+', đoạn '+info.line:'Đọc bài';
+          title.append(el('strong',(names[id]||'Kết tour')+' · tr. '+range),count);
+          a.append(title,el('b',action+' →'));
+          studies.append(a);
+        }
+        row.querySelector('p').before(studies);
+        const quick=detail('Ôn nhanh · Sổ 18 trang');
+        quick.append(el('p','Gấp bài và tự nhắc các mốc trước. Chỉ mở bản gọn để kiểm tra ý còn thiếu.'));
+        jumps(quick,item.fresh.map(id=>['Ôn '+names[id],book(id,true)]));
+        row.append(quick);
+      }
+    }
+    const oral=add('speak',item.speak,item.speakLinks);
+    const voiceJump=button('Thu thử và nghe lại',()=>{
+      const voice=page.querySelector('.lesson-voice');
+      if(!voice.open)voice.querySelector('summary').click();
+      voice.scrollIntoView({block:'start'});
+    },'hn-record-link');
+    oral.append(voiceJump);
     if(item.timed)add('timed',describe(item.timed)+'. Mỗi điểm chia thành 5 ý, khoảng 3 phút mỗi ý. Tạm dừng khi xem mẫu hoặc nghe khách.');
     if(item.close)add('close',item.close,item.endLinks);
     const progress=el('p',null,'hn-progress');progress.setAttribute('role','status');
@@ -256,7 +292,12 @@
       tasks.append(rescue);
     }
     page.append(head,tasks);
-    if(item.timed)page.append(speakingPractice(item.timed.map(stop),null,'sprint'));
+    if(item.timed){
+      const initial=requestedStop(day,api.step);
+      const clock=speakingPractice(item.timed.map(stop),initial,'sprint');
+      page.append(clock);
+      if(initial)requestAnimationFrame(()=>{if(clock.isConnected)clock.scrollIntoView({block:'start'});});
+    }
     const voiceIds=item.fresh||item.timed||[];
     const lines=voiceIds.length?voiceIds.flatMap(id=>stop(id).blocks.map(b=>b.model)):
       day===30?[stops[0].guide.intro]:window.HanoiTransfer.scenes.flatMap(s=>s.quick.map(q=>q[1]));
@@ -286,13 +327,20 @@
       subtitle.textContent=(day===now?'Hôm nay · ':'')+day+'/12 · '+minutes(day,size)+' phút'+rhythm;
       for(const [key,n] of Object.entries(times)){
         controls[key].title.textContent=labels[key]+(key==='timed'&&checked(data,day,key)?' ✓':'');
-        controls[key].time.textContent=n+' phút';
+        const time=controls[key].time;
+        if(key==='speak'&&n===0){
+          controls[key].title.textContent='Nói thử trong phần '+(day>=27?'ôn bù':'học')+' ở trên';
+          time.remove();
+        }else{
+          if(!time.parentNode)controls[key].title.after(time);
+          time.textContent=n+' phút';
+        }
       }
       const completed=days.filter(d=>complete(data,d)).length;
       picker.querySelector('summary').textContent='Lịch 20–30/12 · '+completed+'/11 ngày';
       days.forEach((d,i)=>{
-        const practice=plan[d].timed;
-        rows[i].querySelector('span small').textContent=minutes(d,size)+' phút'+(practice?' · Tự dẫn '+describe(practice):'');
+        const runs=plan[d].timed;
+        rows[i].querySelector('span small').textContent=minutes(d,size)+' phút'+(runs?' · Tự dẫn '+describe(runs):'');
         rows[i].lastChild.textContent=complete(data,d)?'✓ Xong':now===d?'Hôm nay':'';
       });
       const n=Object.keys(times).filter(k=>checked(data,day,k)).length;
@@ -302,12 +350,19 @@
       status.replaceChildren(el('p','Mỗi điểm cần một lượt riêng. Mở ngày được gợi ý để tập bù.'));
       for(const s of stops){
         const d=days.find(d=>plan[d].timed?.includes(s.id));
-        status.append(link((done(data,s.id)?'✓ ':'')+s.title+' · '+d+'/12',path(d)));
+        const row=link((done(data,s.id)?'✓ ':'')+s.title+' · '+d+'/12',practice(s.id).href);
+        if(d===day)row.onclick=e=>{
+          e.preventDefault();
+          const clock=page.querySelector('.hanoi-speaking'),select=clock.querySelector('select');
+          if(select&&select.value!==s.id){select.value=s.id;select.dispatchEvent(new Event('change'));}
+          clock.scrollIntoView({block:'start'});
+        };
+        status.append(row);
       }
     }
     page.addEventListener('tour-speaking-updated',refresh);refresh();
     return page;
   }
-  const handles=(arg,step)=>!step&&(!arg||days.includes(Number(arg)));
-  window.HanoiSprint={plan,days,split,session,handles,render,banner};
+  const handles=(arg,step)=>step?Boolean(requestedStop(arg,step)):!arg||days.includes(Number(arg));
+  window.HanoiSprint={plan,days,split,session,handles,render,banner,practice};
 })();

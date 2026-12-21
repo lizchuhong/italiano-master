@@ -57,7 +57,7 @@ async function run(){
       await plan.locator('.hn-plan-recall').waitFor();
       assert.match(await plan.locator('.hn-plan-recall').textContent(),/Ricordatevi/);
       await link.click();await p.waitForFunction(()=>document.querySelector('.hn-book-bar select')?.value==='temple');
-      assert.equal(await p.locator('.hn-book .hn-paragraph').count(),47);
+      assert.equal(await p.locator('.hn-book .hn-paragraph').count(),228);
       await p.goBack();await p.locator('.hn-plan[data-day="21"]').waitFor();
       const map=await p.evaluate(()=>HanoiSprint.days.map(d=>HanoiSprint.plan[d]));
       assert.deepEqual(map.flatMap(d=>d.fresh||[]),ids);
@@ -72,11 +72,23 @@ async function run(){
         for(const n of (d<29?[120,90,85,60]:[d===29?20:10])){
           if(d<29)await budget.selectOption(String(n));
           const times=(await plan.locator('.hn-part-header b').allTextContents()).map(t=>parseInt(t));
+          if(n===85){
+            assert.deepEqual(times.slice(0,2),[15,40]);
+            assert.equal(times.slice(2).reduce((a,b)=>a+b,0),30);
+            assert.match(await plan.locator('.hn-hero span').textContent(),/15′ ôn . 40′ .*30′ nói/);
+          }
           assert(times.every(t=>t>0));
           assert.equal(times.reduce((a,b)=>a+b),n);
           if(item.timed)assert.equal(times.at(-1),item.timed.length*15);
         }
-        if(d<=26)assert.match(await plan.locator('.hn-pages').textContent(),/Tra PDF/);
+        if(d<=26)assert.match(await plan.locator('.hn-pages').textContent(),/lời Việt|tiếng Việt/);
+        if(item.fresh){
+          const study=plan.locator('.hn-study-link');
+          assert.deepEqual(await study.evaluateAll(links=>links.map(a=>a.hash)),
+            [...item.fresh,...(d===26?['closing']:[])].map(id=>tour+'/doc-lien/'+id));
+          assert.equal(await plan.locator('[data-kind=learn] details[open]').count(),0);
+          assert.equal(await plan.locator('[data-kind=learn] a[href*="tom-tat"]').count(),item.fresh.length);
+        }
         const tasks=plan.locator('.hn-plan-part input');
         for(const el of await tasks.all())await el.check();
         if(!item.timed)continue;

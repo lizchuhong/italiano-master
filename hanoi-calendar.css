@@ -335,3 +335,33 @@ body[data-academy] .hn-plan .hn-field-lookup {background:#fff0c8;color:#184934}
 }
 .hn-plan .hn-pages {display:block;margin:4px 0;color:#54695c}
 .hn-plan .hn-hero>span {display:block;letter-spacing:.025em;text-transform:none;font-size:.9rem}
+
+/* Print coordinates follow the two bilingual editions. Only explicit checks mark text as read. */
+.hn-book-tools {position:sticky;top:0;z-index:5;background:#f4f6f1;border-bottom:1px solid #d7e4d9}
+.hn-book-tools .hn-book-bar {position:static;padding:7px 0 2px}
+.hn-page-strip,.hn-mark {display:flex;align-items:center;gap:6px 15px;color:#52665b;line-height:1.35}
+.hn-page-strip {min-height:42px;padding-bottom:4px}
+.hn-page-strip small,.hn-mark small {font:inherit;font-size:.87rem}
+.hn-page-strip label,.hn-mark label {display:inline-flex;align-items:center;margin:0 0 0 auto;gap:6px;min-height:36px;color:#355b49;font-size:.91rem;font-weight:550;cursor:pointer}
+body[data-academy] .hn-book input[type=checkbox] {appearance:auto;width:18px;height:18px;min-height:0;accent-color:#196247;margin:0;cursor:pointer}
+body[data-academy] .hn-book .hn-page-select,body[data-academy] .hn-book button.hn-voice-jump,body[data-academy] .hn-plan button.hn-record-link {display:inline-block;width:auto;min-height:36px;border:0;border-radius:7px;padding:4px 9px;margin:0;background:#e4eee5;color:#114630;font:inherit;font-size:.91rem;font-weight:650;cursor:pointer}
+body[data-academy] .hn-plan button.hn-record-link {margin-top:9px;min-height:40px;padding:8px 14px}
+.hn-book .hn-paragraph,.hn-book .hn-chapter,.hn-book .hn-paragraph p[lang=it],.hn-book footer .lesson-voice {scroll-margin-top:106px}
+.hn-book .hn-paragraph {padding-bottom:8px}
+.hn-mark {margin-top:7px}
+.hn-mark:has(:checked) label {color:#116b44;font-weight:700}
+.hn-studies {display:grid;gap:8px;margin:12px 0 4px}
+.hn-plan a.hn-study-link {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:#154a38;color:white;text-decoration:none;line-height:1.45}
+.hn-study-link strong,.hn-study-link small {display:block}
+.hn-plan a.hn-study-link small {color:#def0e6;font-weight:450;font-size:.86rem}
+.hn-study-link b {color:#ffe6b2;font-size:.94rem;max-width:45%;text-align:right}
+.hn-plan a.hn-study-link:hover {background:#0e3d2c}
+@media(max-width:540px){
+  .hn-page-strip {justify-content:space-between;gap:4px}
+  .hn-page-strip label {margin-left:0;gap:4px;font-size:.83rem}
+  .hn-page-strip small,body[data-academy] .hn-book .hn-page-select,body[data-academy] .hn-book button.hn-voice-jump {font-size:.81rem;padding:3px}
+  .hn-plan a.hn-study-link {font-size:.96rem;padding:11px 12px}
+}
+@media(max-width:370px){
+  .hn-page-strip small {display:none}
+}

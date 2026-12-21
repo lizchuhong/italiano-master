@@ -1,5 +1,12 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-21 · Học bản 76 trang, ôn bằng sổ 18 trang · v81
+
+- Người học cần đủ ý để nói 15 phút và theo dõi từng đoạn như trên PDF. [Lịch học](https://lizchuhong.github.io/italiano-master/?v=81#tour-ha-noi-3012/lich) đưa bài dài lên trước. Ngày 21/12 có đường vào trang 3–4 và 5–12. Bản gọn dùng cho ôn tập. Giữ riêng Hạ Mã, Tứ trụ, mặt ngoài và mặt trong cổng trong cả hai bản.
+- Cho chọn trang, tích từng đoạn hoặc cả trang, thấy tiến độ ngay trong lịch và quay lại sau khi thu. Giữ 228 cặp bản chính, chia bản ôn thành 49 cặp. Trạng thái hai bản trên trình duyệt và trong PDF độc lập.
+- Lịch 85 phút có 15 phút ôn, 40 phút học hoặc bù và 30 phút nói. Mở đồng hồ đúng ngày và điểm thay cho đồng hồ bài cũ. Không tính trùng phút hay tự ghi nhận hoàn thành từ thao tác đọc.
+- Kiểm thử mới bao gồm chuyển trang, tải lại, điểm thứ hai trong buổi, khung thu, thiếu chỗ lưu và ngoại tuyến. Đạt 158 ca Node, kiểm tra 9 chặng, T1–T5 và bộ kiểm thử trình duyệt cục bộ. Bộ đệm v81. Xem [bàn giao](docs/BAN-GIAO.md) về giới hạn lưu trên máy và tín hiệu thu mô phỏng.
+
 ## 2026-12-20 · Lịch học lại từ nửa bài đón sân bay · v80
 
 - Người học mới học một phần bài đón đoàn. Lịch cũ tính từ 13/12, gắn mỗi điểm với một ngày và dồn cả 150 phút tổng duyệt vào 27/12. [Lịch 20–30/12](https://lizchuhong.github.io/italiano-master/?v=80#tour-ha-noi-3012/lich) nay mở buổi theo ngày Việt Nam. Giữ đường vào Đọc liền, ôn theo hẹn và học tiếp đón sân bay.

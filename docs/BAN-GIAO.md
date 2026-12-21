@@ -1,6 +1,16 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 20/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 21/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Bài học chính và ôn nhanh · v81 ngày 21/12/2026
+
+Người học cần đủ ý để tự dẫn 15 phút mỗi điểm. Bản v80 đề nghị học bản gọn, khiến bài dài khó tìm. [Lịch ngày 21/12](https://lizchuhong.github.io/italiano-master/?v=81#tour-ha-noi-3012/lich/21) mở phần ôn đón đoàn trang 3 và 4, sau đó vào thẳng Văn Miếu trang 5–12. Không gán sẵn tiến độ theo ước lượng đã học nửa bài. Nếu đã có dấu đọc, thẻ bài học cho tiếp tục tại đoạn chưa tích ở vị trí đang đọc hoặc sau đó, rồi quay về đoạn còn thiếu. Mở Đọc liền từ trang chủ để trở về dấu cuộn gần nhất.
+
+- Bản chính 76 trang có 228 cặp Việt – Ý. Bản ôn 18 trang có 49 cặp sau khi tách Tứ trụ và hai mặt cổng như bản in. Trang 1 là mục lục, trang 18 bản gọn là bảng luyện. Chỉ các trang có lời dẫn mới nằm trong bộ chọn trang. Thanh trên cùng để chọn điểm, trang, nghe, đánh dấu cả trang hoặc mở nhanh khung thu. Bấm Đọc tiếp để quay về sau khi thu.
+- `hanoi-continuous.js` dùng mốc đầu trang của từng bản để tính số trang và số đoạn. `reading.full` và `reading.brief` trong dữ liệu tour lưu các dấu đọc chủ động theo mã chương và mã đoạn đầu tiên. Xong trang thay đổi các đoạn trên trang đó. Chọn lại một phần sẽ có trạng thái tích một phần. Không thay lịch hẹn, câu trả lời, tiến độ ngày hay số phút nói. Dấu cuộn trong hai khóa continuous cũ vẫn độc lập. Liên kết mở trực tiếp ưu tiên mốc ghi trên URL, tải lại cùng mục trong lịch sử trình duyệt giữ chỗ đọc. Dữ liệu chỉ có trên trình duyệt hiện tại, PDF lưu riêng.
+- Lịch 85 phút mặc định từ 20 đến 28/12 chia 15 phút ôn, 40 phút học hoặc bù và 30 phút nói. Nếu có một lượt tự dẫn, còn 15 phút nói thử. Nếu có hai lượt, nói thử ngắn nằm trong phần học. Các lựa chọn 60, 90, 120 phút và hai buổi nhẹ 29–30/12 vẫn giữ nguyên. Bảng trong PDF 18 trang được soạn theo v80, dùng app v81 cho phân bổ phút mới.
+- Mỗi nút tự dẫn mở đúng `/lich/<ngày>/tu-dan-<mã điểm>`, kể cả điểm thứ hai cùng ngày. Chỉ chấp nhận cặp ngày và điểm có thật trong `plan`. Giữ mã bài cũ, mốc thu âm và liên kết `/noi` của kho bài. Nút mở khung thu không tự thu hoặc gửi âm thanh.
+- Chạy `tests/hanoi-book-plan.cjs` cùng bộ kiểm thử trong teaching-kit. Đã kiểm tra cục bộ trên Chromium 390 và 1280 px, tải lại từ liên kết, chọn trang, tách dấu đọc, lưu khi ngoại tuyến, xử lý đầy bộ nhớ, 10 đích bấm giờ và quay lại từ khung thu. Thu âm dùng tín hiệu mô phỏng. Số phút do người học xác nhận, chưa đánh giá giọng thật hay thiết bị iOS.
 
 ## Lịch cấp tốc 20–30/12 · v80 ngày 20/12/2026
 
