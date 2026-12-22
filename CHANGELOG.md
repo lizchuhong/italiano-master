@@ -6,6 +6,7 @@
 - Ở The Oriental Jade, hướng dẫn viên lấy một SIM tại quầy bằng tiếng Việt. [Lời tặng SIM và chỉ đường](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/le-tan~sim) dùng tiếng Ý với khách. Đoàn tự đi đến spa và nhà hàng theo hai vị trí đã xác nhận. Không có câu tiếng Ý xin SIM tại quầy.
 - Từ [lịch 29/12](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/lich/29) mở thẳng hai đoạn. Giữ tám tình huống, hai nhánh trên xe, ba lượt tập và các dấu đọc cũ. Thêm 11 thẻ luyện và 4 cặp đoạn. PDF 76 trang và bài đọc cùng dùng dữ liệu trang 2–4, Văn Miếu vẫn bắt đầu ở trang 5. Bổ sung lệnh xuất PDF trong teaching-kit.
 - Đã kiểm tra nội dung, ghi nhớ câu, lời đọc, trang in và hoạt động ngoại tuyến. Bộ đệm v82. Xem [bàn giao](docs/BAN-GIAO.md) về phạm vi kiểm thử và những việc cần xác nhận ngoài ứng dụng.
+- Sau khi [phát hành b492d4f](https://github.com/lizchuhong/italiano-master/commit/b492d4f09808822e5b69129a3c24bc2c161a4a33), đã thử trên GitHub Pages ở 390 và 1280 px. Hai liên kết của lịch 29/12 mở đúng trang 2 đoạn 3 và trang 4 đoạn 2. Bản công khai học được khi chưa đăng nhập và tải lại ngoại tuyến.
 
 ## 2026-12-21 · Học bản 76 trang, ôn bằng sổ 18 trang · v81
 
