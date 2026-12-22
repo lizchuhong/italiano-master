@@ -1,5 +1,12 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-22 · Đón khách và chương trình tối 29/12 · v82
+
+- Bài cũ đi thẳng từ giới thiệu lái xe sang kể chuyện và dùng tên khách sạn mẫu. Trên xe, [hỏi giờ massage 18h30, giờ ăn tối và nhu cầu ăn chay](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/len-xe~toi) trước khi khách chọn nghỉ hoặc nghe. Có mẫu nhắn riêng bằng tiếng Việt cho từng bên dịch vụ. Để trống giờ ăn tối, số suất và món kiêng.
+- Ở The Oriental Jade, hướng dẫn viên lấy một SIM tại quầy bằng tiếng Việt. [Lời tặng SIM và chỉ đường](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/le-tan~sim) dùng tiếng Ý với khách. Đoàn tự đi đến spa và nhà hàng theo hai vị trí đã xác nhận. Không có câu tiếng Ý xin SIM tại quầy.
+- Từ [lịch 29/12](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/lich/29) mở thẳng hai đoạn. Giữ tám tình huống, hai nhánh trên xe, ba lượt tập và các dấu đọc cũ. Thêm 11 thẻ luyện và 4 cặp đoạn. PDF 76 trang và bài đọc cùng dùng dữ liệu trang 2–4, Văn Miếu vẫn bắt đầu ở trang 5. Bổ sung lệnh xuất PDF trong teaching-kit.
+- Đã kiểm tra nội dung, ghi nhớ câu, lời đọc, trang in và hoạt động ngoại tuyến. Bộ đệm v82. Xem [bàn giao](docs/BAN-GIAO.md) về phạm vi kiểm thử và những việc cần xác nhận ngoài ứng dụng.
+
 ## 2026-12-21 · Học bản 76 trang, ôn bằng sổ 18 trang · v81
 
 - Người học cần đủ ý để nói 15 phút và theo dõi từng đoạn như trên PDF. [Lịch học](https://lizchuhong.github.io/italiano-master/?v=81#tour-ha-noi-3012/lich) đưa bài dài lên trước. Ngày 21/12 có đường vào trang 3–4 và 5–12. Bản gọn dùng cho ôn tập. Giữ riêng Hạ Mã, Tứ trụ, mặt ngoài và mặt trong cổng trong cả hai bản.

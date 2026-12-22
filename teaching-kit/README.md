@@ -80,7 +80,7 @@ Từ v78, chạy thêm `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` 
 
 ### Từ v79 · Bản đọc đủ 15 phút
 
-Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 228 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
+Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 232 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
 
 ### Từ v80 · Lịch 20–30/12
 
@@ -88,4 +88,14 @@ Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lạ
 
 ### Từ v81 · Đọc và đánh dấu theo hai bản in
 
-Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 228 đoạn bản chính, 49 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.
+Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 232 đoạn bản chính, 53 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.
+
+### Từ v82 · Xuất PDF 76 trang từ bài đọc
+
+Chạy tại gốc repo với Node, Python 3, ReportLab, PyMuPDF và bộ chữ Noto. Tham số `--fonts` nhận thư mục có NotoSans-Regular.ttf, NotoSans-Bold.ttf và NotoSerif-Bold.ttf. Lưu PDF ở ngoài repo.
+
+```sh
+python3 teaching-kit/hanoi-pdf.py ../Ha-Noi-Thuyet-minh-Viet-Y-76-trang.pdf
+```
+
+Tập lệnh đọc dữ liệu hiện hành, kiểm tra 76 trang, mục lục, 232 cặp theo trang và mẫu nhắn cho dịch vụ. Soát thêm bố cục trang 2 và 4. Chạy lại các bộ thử đón khách, đọc liền, lịch và ghi âm ở trên. Kiểm tra 27 thẻ ngắn, giữ vị trí cũ khi tải lại, đúng người nghe khi trao SIM, đúng liên kết từ lịch 29/12 và không đọc mẫu nhắn cho spa hoặc nhà hàng.

@@ -1,4 +1,4 @@
-// A single transfer lesson. Names, group size, timing and hotel are fictional practice data.
+// A single transfer lesson. Practice dialogue only. No booking information is sent or stored here.
 (() => {
   'use strict';
   const base='#tour-ha-noi-3012/don-khach';
@@ -27,6 +27,39 @@
       "Immaginate la vostra prima colazione ad Hanoi. Davanti a voi c’è una ciotola di phở fumante. Sotto il vapore trovate tagliatelle di riso, carne e un brodo profumato. Se poi ordinate un caffè all’uovo, vi servirà anche un cucchiaino. Sopra c’è una crema dolce e soffice a base di uovo, sotto un caffè intenso. A me piace assaggiare prima un po’ di crema e poi affondare il cucchiaino fino al caffè. E voi, domattina da dove vorreste cominciare? Da un giro del lago, da una ciotola di phở o da un caffè all’uovo?"
     ]
   ];
+  // [cue, spoken Italian, Vietnamese]. Keep the same wording
+  // in the short cards, read-aloud queue, both readers and printed edition.
+  const evening={
+    hours:[
+      ['29/12 · Xác nhận giờ massage','Per stasera, 29 dicembre, è previsto un massaggio alle diciotto e trenta. Vi va bene questo orario?','Tối nay, 29/12, đoàn mình có lịch massage lúc 18h30. Giờ này có tiện cho quý vị không ạ?'],
+      ['Hỏi giờ ăn tối','Dopo il massaggio, a che ora preferireste cenare?','Sau khi massage, quý vị muốn dùng bữa tối lúc mấy giờ ạ?'],
+      ['Chờ cả hai nơi phản hồi','Sento il centro massaggi e il ristorante e vi confermo gli orari appena mi rispondono.','Tôi sẽ liên hệ với spa và nhà hàng. Khi nhận được phản hồi, tôi sẽ báo lại giờ cho quý vị.']
+    ],
+    diet:[
+      ['Hỏi về suất chay','Qualcuno di voi è vegetariano o vegano?','Trong đoàn có ai ăn chay hoặc thuần chay không ạ?'],
+      ['Hỏi món cần tránh','Ci sono alimenti che non mangiate o a cui siete allergici? Potete dirmelo anche in privato.','Có thực phẩm nào quý vị kiêng hoặc dị ứng không ạ? Quý vị có thể trao đổi riêng với tôi.'],
+      ['Nếu có người ăn chay · Hỏi số suất và thành phần','Quanti menù vegetariani servono? Mangiate uova e latticini?','Đoàn mình cần mấy suất chay ạ? Quý vị có dùng được trứng và các sản phẩm từ sữa không?']
+    ],
+    gift:[
+      ['Lấy SIM tại lễ tân The Oriental Jade rồi nói với đoàn','Questa scheda SIM è un piccolo omaggio per il vostro gruppo.','Chiếc SIM này là một món quà nhỏ chúng tôi xin tặng cả đoàn.'],
+      ['Trao cho người đại diện','A chi di voi posso consegnarla?','Tôi có thể trao chiếc SIM này cho anh chị nào trong đoàn ạ?']
+    ],
+    directions:[
+      ['Chỉ đường trên bản đồ','Vi mostro sulla mappa come andare dall’hotel al centro massaggi e da lì al ristorante.','Tôi sẽ chỉ trên bản đồ đường từ khách sạn đến spa, rồi từ spa đến nhà hàng.'],
+      ['Để khách tự đi','Vi mando entrambi gli indirizzi, così potete andarci per conto vostro.','Tôi sẽ gửi cả hai địa chỉ để quý vị tự đến nhé.'],
+      ['Kiểm tra lại trước khi chia tay','Riuscite ad aprire la mappa? Se avete difficoltà a trovare la strada, scrivetemi pure.','Quý vị mở được bản đồ chưa ạ? Nếu khó tìm đường, cứ nhắn cho tôi nhé.']
+    ]
+  };
+  // For the guide only. Keep supplier messages out of playback and grading.
+  const serviceNotes=[
+    'Spa · Đoàn đồng ý lịch massage 18h30 ngày 29/12. Anh/chị xác nhận lại và gửi giúp em vị trí nhé.',
+    'Nhà hàng · Tối 29/12 đoàn muốn ăn lúc [giờ], cần [số] suất chay, kiêng [món]. Nhờ xác nhận giờ, thực đơn và vị trí.',
+    'Chỉ dùng mẫu sau khi hỏi khách. Nếu khách muốn đổi giờ, hỏi lại bên dịch vụ rồi báo kết quả cho khách.'
+  ];
+  const coach=[...evening.hours,...evening.diet];
+  const hotel=[...evening.gift,...evening.directions];
+  const dialogue=cues=>cues.map(([,it,vi])=>[it,vi]);
+  const script=(cues,i)=>cues.map(row=>row[i]).join(' ');
   const task={
     id:'airport-transfer',title,stage:'transfer',
     prompt:'Đánh giá đoạn thực hành đón khách bằng tiếng Ý. Có thể là một tình huống riêng hoặc cả ba lượt ở sân bay, trên xe và tại khách sạn. Chỉ chấm phần đã gửi. Tên, giờ, khách sạn và số khách là ví dụ luyện tập. Không suy diễn dịch vụ hay yêu cầu thông tin cá nhân.',
@@ -73,19 +106,21 @@
       try:'Đoàn tám người nhưng mới có sáu người ở điểm hẹn. Hãy hỏi còn thiếu ai rồi hẹn lại sau năm phút.'
     },
     {
-      id:'len-xe',place:'Vừa lên xe',name:'Giới thiệu tài xế và đường đi',
-      cue:'Khi khách đã ngồi ổn định, kiểm lại số người. Nói tên lái xe, tên khách sạn, thời gian dự kiến và cách báo nếu khách cần hỗ trợ. Hỏi thăm trước khi bắt đầu kể chuyện.',
+      id:'len-xe',place:'Vừa lên xe',name:'Lên xe · Xác nhận lịch tối và hỏi ăn kiêng',
+      cue:'Khi khách đã ngồi ổn định, kiểm lại số người. Nói tên lái xe, tên khách sạn, thời gian dự kiến và cách báo nếu khách cần hỗ trợ. Trước khi để khách nghỉ, hỏi giờ massage, giờ ăn tối và nhu cầu ăn chay. Chỉ hỏi số suất và thành phần khi có người cần.',
       quick:[
         ['Giới thiệu và nhắc cài dây','Vi presento Minh, il nostro autista. Allacciate le cinture, per favore.','Xin giới thiệu anh Minh, lái xe của đoàn. Mời quý vị cài dây an toàn.'],
-        ['Nêu thời gian dự kiến','Per arrivare in hotel ci vorranno circa quaranta minuti, traffico permettendo.','Dự kiến khoảng bốn mươi phút nữa mình sẽ đến khách sạn, nếu giao thông thuận lợi.']
+        ['Nêu thời gian dự kiến','Per arrivare in hotel ci vorranno circa quaranta minuti, traffico permettendo.','Dự kiến khoảng bốn mươi phút nữa mình sẽ đến khách sạn, nếu giao thông thuận lợi.'],
+        ...coach
       ],
       lines:[
         ['Ora che ci siamo tutti, vi presento Minh, il nostro autista.','Giờ chúng ta đã đủ người, xin giới thiệu anh Minh, lái xe của đoàn.'],
-        ['Dall’aeroporto di Nội Bài andiamo direttamente all’hotel Aurora.','Từ sân bay Nội Bài, chúng ta đi thẳng đến khách sạn Aurora.'],
+        ['Dall’aeroporto di Nội Bài andiamo direttamente all’hotel The Oriental Jade.','Từ sân bay Nội Bài, chúng ta đi thẳng đến khách sạn The Oriental Jade.'],
         ['Il tragitto dovrebbe durare circa quaranta minuti, a seconda del traffico.','Hành trình dự kiến khoảng bốn mươi phút, tùy tình hình giao thông.'],
-        ['Vi prego di allacciare le cinture. La temperatura va bene? Se avete bisogno di qualcosa, ditemelo pure.','Xin quý vị cài dây an toàn. Nhiệt độ trong xe ổn chứ ạ? Nếu cần gì, cứ nói với tôi nhé.']
+        ['Vi prego di allacciare le cinture. La temperatura va bene? Se avete bisogno di qualcosa, ditemelo pure.','Xin quý vị cài dây an toàn. Nhiệt độ trong xe ổn chứ ạ? Nếu cần gì, cứ nói với tôi nhé.'],
+        ...dialogue(coach)
       ],
-      note:'Dovrebbe durare circa… diễn tả dự kiến. Hỏi lái xe trước và thay thời lượng theo tình hình hôm đó. Hotel và albergo đều có nghĩa là khách sạn.',
+      note:'Dovrebbe durare circa… diễn tả dự kiến. Hỏi lái xe trước và thay thời lượng theo tình hình hôm đó. 18h30 là giờ massage trong lịch. Nếu khách muốn đổi, nói «Verifico se è possibile spostare l’appuntamento e vi faccio sapere». Hỏi giờ ăn tối và báo nhà hàng số suất, món cần tránh.',
       guest:['Arriviamo sicuramente prima delle dieci?','Chắc chắn trước mười giờ chúng ta đến chứ?'],
       options:['Sì, ve lo garantisco.','Dipende dal traffico. Chiedo conferma all’autista e vi aggiorno.'],right:1,
       reply:'Còn tùy giao thông. Tôi sẽ hỏi lại lái xe và cập nhật cho quý vị.',
@@ -137,7 +172,7 @@
         ['Hẹn cả đoàn trong sảnh','Aspettate che il pulmino si fermi. Ci troviamo davanti alla reception.','Xin chờ xe dừng hẳn. Mình gặp nhau trước quầy lễ tân nhé.']
       ],
       lines:[
-        ['Tra poco arriveremo all’hotel Aurora. Vi spiego come faremo il check-in.','Chúng ta sắp tới khách sạn Aurora. Tôi xin nói qua cách nhận phòng.'],
+        ['Tra poco arriveremo all’hotel The Oriental Jade. Vi spiego come faremo il check-in.','Chúng ta sắp tới khách sạn The Oriental Jade. Tôi xin nói qua cách nhận phòng.'],
         ['Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile.','Trước khi xuống, hãy kiểm tra điện thoại, túi và giấy tờ. Nhớ nhìn cả dưới ghế.'],
         ['Aspettate che il veicolo sia fermo. Una volta scesi, individuate la vostra valigia e controllate l’etichetta.','Xin chờ xe dừng hẳn. Khi xuống xe, hãy xác định đúng va li của mình và kiểm tra thẻ hành lý.'],
         ['Ci ritroviamo tutti nella hall, davanti alla reception.','Cả đoàn tập trung trong sảnh, trước quầy lễ tân nhé.']
@@ -150,19 +185,21 @@
       try:'Không nhìn mẫu, nhắc ba món đồ dễ quên rồi nói điểm hẹn ở sảnh bằng một câu.'
     },
     {
-      id:'le-tan',place:'Tại quầy lễ tân',name:'Bàn giao đoàn và hỗ trợ nhận phòng',
+      id:'le-tan',place:'Tại quầy lễ tân',name:'Nhận phòng · Tặng SIM và chỉ đường',
       cue:'Chào lễ tân, xác nhận đặt phòng và hỏi tình trạng phòng. Giải thích cho khách việc tiếp theo. Để từng khách trực tiếp xuất trình giấy tờ theo hướng dẫn của lễ tân.',
       quick:[
         ['Nói với lễ tân','Buongiorno, siamo il gruppo Aurora. Le camere sono già pronte?','Xin chào, chúng tôi là đoàn Aurora. Phòng đã sẵn sàng chưa ạ?'],
-        ['Quay lại nói với đoàn','Vi aiuto con il check-in. Tenete i documenti a portata di mano.','Tôi sẽ hỗ trợ quý vị nhận phòng. Xin chuẩn bị sẵn giấy tờ.']
+        ['Quay lại nói với đoàn','Vi aiuto con il check-in. Tenete i documenti a portata di mano.','Tôi sẽ hỗ trợ quý vị nhận phòng. Xin chuẩn bị sẵn giấy tờ.'],
+        ...hotel
       ],
       lines:[
         ['Buongiorno, accompagno il gruppo Aurora. Potrebbe verificare la prenotazione e dirmi se le camere sono pronte?','Xin chào, tôi đưa đoàn Aurora đến. Anh/chị kiểm tra đặt phòng và cho biết phòng đã sẵn sàng chưa được không?'],
         ['Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare alla reception.','Tôi sẽ hỗ trợ nhận phòng. Quý vị chuẩn bị sẵn giấy tờ để xuất trình cho lễ tân.'],
         ['Verifico con la reception gli orari della colazione e le modalità di accesso al Wi-Fi.','Tôi sẽ xác nhận với lễ tân giờ ăn sáng và cách kết nối Wi-Fi.'],
-        ['Avete ricevuto tutti la chiave della camera? C’è qualcuno che ha bisogno di una mano?','Mọi người đều nhận chìa khóa phòng rồi chứ? Có ai cần tôi hỗ trợ thêm không?']
+        ['Avete ricevuto tutti la chiave della camera? C’è qualcuno che ha bisogno di una mano?','Mọi người đều nhận chìa khóa phòng rồi chứ? Có ai cần tôi hỗ trợ thêm không?'],
+        ...dialogue(hotel)
       ],
-      note:'Câu đầu nói với lễ tân. Khi quay sang cả đoàn, dùng vi aiuto. Chỉ hỏi về chìa khóa sau khi đã phát. Nếu còn người chờ, cho biết ai sẽ hỗ trợ và lúc bạn cập nhật.',
+      note:'Nhận một SIM ở lễ tân The Oriental Jade bằng tiếng Việt. Khi tặng đoàn, dùng «consegnarla» vì «la» thay cho «la scheda SIM». Dùng đúng hai vị trí bên dịch vụ đã gửi để chỉ đường. Chỉ hỏi về chìa khóa sau khi đã phát. Nếu còn người chờ, cho biết ai sẽ hỗ trợ và lúc bạn cập nhật.',
       guest:['La nostra camera non è ancora pronta. Dove possiamo lasciare le valigie?','Phòng của chúng tôi chưa sẵn sàng. Chúng tôi có thể gửi va li ở đâu?'],
       options:['Lasciatele qui nella hall e tornate più tardi.','Chiedo alla reception se potete lasciare qui i bagagli e a che ora sarà pronta la camera. Vi aggiorno tra dieci minuti.'],right:1,
       reply:'Tôi sẽ hỏi lễ tân về việc gửi đồ và lúc phòng sẵn sàng. Mười phút nữa tôi sẽ cập nhật.',
@@ -194,16 +231,16 @@
   const steps=[...scenes,practice];
   const summary=[
     ['Sảnh đến','Chào, giới thiệu, xác nhận đúng đoàn và kiểm người, hành lý.',[0,1]],
-    ['Trên xe','Giới thiệu tài xế, quãng đường, hỏi khách muốn nghỉ hay nghe chuyện. Chọn một chủ đề phù hợp.',[2,3,4]],
-    ['Khách sạn','Nhắc kiểm đồ, hỗ trợ nhận phòng, xác nhận giờ hẹn và chào đoàn.',[5,6,7]]
+    ['Trên xe','Giới thiệu lái xe, xác nhận massage lúc 18h30, hỏi giờ ăn tối và món cần kiêng rồi mời khách nghỉ hoặc nghe chuyện.',[2,3,4]],
+    ['Khách sạn','Nhắc kiểm đồ, hỗ trợ nhận phòng, lấy một SIM tặng đoàn, chỉ đường đến spa và nhà hàng rồi chốt giờ hẹn.',[5,6,7]]
   ];
   const shortModels=[
     ['Buongiorno, benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida. Com’è andato il volo? Prima di andare al pulmino controlliamo insieme che ci siano tutti. Siete in otto, giusto? Avete tutti i bagagli? Se qualcuno vuole andare in bagno, ci ritroviamo qui tra cinque minuti.',
       'Xin chào, chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra đã đủ người chưa nhé. Đoàn tám người đúng không ạ? Đã đủ hành lý chưa? Nếu có ai muốn đi vệ sinh, mình gặp lại ngay đây sau năm phút.'],
-    ['Vi presento Minh, il nostro autista. Andiamo all’hotel Aurora. Con il traffico di oggi ci vorranno circa quaranta minuti. Vi prego di allacciare le cinture. È la prima volta che venite ad Hanoi? Se vi va, vi racconto qualcosa su Hanoi. Se invece siete stanchi, potete riposarvi. Vi avviso io quando siamo quasi arrivati.',
-      'Xin giới thiệu anh Minh, lái xe của đoàn. Mình đang đến khách sạn Aurora. Với giao thông hôm nay, dự kiến mất khoảng bốn mươi phút. Xin quý vị cài dây an toàn. Đây có phải lần đầu quý vị đến Hà Nội? Nếu thích, tôi xin kể đôi điều về Hà Nội. Nếu mệt, quý vị cứ nghỉ. Khi gần đến nơi tôi sẽ báo.'],
-    ['Eccoci in hotel! Controllate di non aver lasciato nulla sul pulmino, poi ci vediamo alla reception. Vi aiuto con il check-in. Avete tutti la chiave? Prima di salutarci, vi ricordo che domani ci incontriamo qui alle otto e un quarto e partiamo alle otto e mezza. Se avete bisogno di me, potete scrivermi. Buon riposo e a domani!',
-      'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Tôi sẽ hỗ trợ nhận phòng. Mọi người nhận chìa khóa cả rồi chứ? Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
+    ['Vi presento Minh, il nostro autista. Andiamo all’hotel The Oriental Jade. Con il traffico di oggi ci vorranno circa quaranta minuti. Vi prego di allacciare le cinture. '+script(evening.hours,1)+' '+script(evening.diet.slice(0,2),1)+' È la prima volta che venite ad Hanoi? Se vi va, vi racconto qualcosa su Hanoi. Se invece siete stanchi, potete riposarvi. Vi avviso io quando siamo quasi arrivati.',
+      'Xin giới thiệu anh Minh, lái xe của đoàn. Mình đang đến khách sạn The Oriental Jade. Với giao thông hôm nay, dự kiến mất khoảng bốn mươi phút. Xin quý vị cài dây an toàn. '+script(evening.hours,2)+' '+script(evening.diet.slice(0,2),2)+' Đây có phải lần đầu quý vị đến Hà Nội? Nếu thích, tôi xin kể đôi điều về Hà Nội. Nếu mệt, quý vị cứ nghỉ. Khi gần đến nơi tôi sẽ báo.'],
+    ['Eccoci in hotel! Controllate di non aver lasciato nulla sul pulmino, poi ci vediamo alla reception. Vi aiuto con il check-in. Avete tutti la chiave? '+script(evening.gift,1)+' '+script(evening.directions,1)+' Prima di salutarci, vi ricordo che domani ci incontriamo qui alle otto e un quarto e partiamo alle otto e mezza. Se avete bisogno di me, potete scrivermi. Buon riposo e a domani!',
+      'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Tôi sẽ hỗ trợ nhận phòng. Mọi người nhận chìa khóa cả rồi chứ? '+script(evening.gift,2)+' '+script(evening.directions,2)+' Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
   ];
   const url=step=>base+'/'+step.id;
   const find=id=>steps.find(s=>s.id===id);
@@ -273,7 +310,7 @@
       jumps.append(jump);
     }
     map.append(el('p','Chọn một lượt hoặc tìm đúng tình huống bên dưới.'),jumps,select,
-      el('p','Mỗi bước có hai câu ngắn. Nghe, che tiếng Ý rồi nói lại. Bước 9 ghép cả hành trình.'));
+      el('p','Bước 3 có lịch tối và ăn kiêng. Bước 7 có SIM và chỉ đường. Nghe, che tiếng Ý rồi nói lại. Bước 9 ghép cả hành trình.'));
     top.append(progress,map);
     const content=el('div',null,'hn-content'),actions=el('div',null,'hn-turn');
     const quick=rr.shortcuts(read(),'airport');
@@ -300,8 +337,16 @@
       const full=detail(step.id==='tren-duong'?'Bản đầy đủ · Kể chuyện cầu Nhật Tân':'Bản đầy đủ · '+step.lines.length+' đoạn và cách dùng');
       full.className='hn-full';
       full.append(el('p',step.cue));
-      if(i===0)full.append(el('p','Tên Linh, đoàn Aurora tám khách, lái xe Minh và khách sạn Aurora đều là ví dụ. Khi đón đoàn thật, hãy đối chiếu thông tin với điều hành.','hn-tip'));
-      for(const pair of step.lines)model(full,pair);
+      if(i===0)full.append(el('p','Linh, Minh và đoàn Aurora tám khách là ví dụ. Bài 29/12 dùng khách sạn The Oriental Jade. Khi đón đoàn thật, hãy đối chiếu thông tin với điều hành.','hn-tip'));
+      for(const pair of step.lines){
+        if(pair[0]===evening.gift[0][1])full.append(el('small',evening.gift[0][0]));
+        model(full,pair);
+      }
+      if(step.id==='len-xe'){
+        const notes=detail('29/12 · Mẫu nhắn riêng cho spa và nhà hàng');
+        for(const t of serviceNotes)notes.append(el('p',t));
+        box.append(notes);
+      }
       full.append(el('p',step.note,'hn-tip'));
       const quizBox=detail('Tập đáp lời khách');
       quizBox.className='hn-quiz';
@@ -342,7 +387,7 @@
       quizBox.append(quiz,el('h3','Đổi vai và nói lại'),el('p',step.try),score);
       const card=el('div',null,'hn-card');
       content.append(card);
-      const tip=el('small','Tên, số khách và giờ trong bài là ví dụ luyện nói.','hn-examples');
+      const tip=el('small','Tên người, số khách và giờ sáng là ví dụ. Massage ngày 29/12 lúc 18h30. Hỏi khách giờ ăn tối.','hn-examples');
       if([0,1,2,6,7].includes(i))more.prepend(tip);
       const recall=el('div',null,'hn-recall-tip');
       actions.after(recall);
@@ -375,8 +420,8 @@
           actions.append(button(label+' →',()=>navigate(next),'hn-next'));
           if(last||step.id==='tren-duong'){
             const prompts=['Chào đúng đoàn, kiểm người và hành lý, rồi hẹn lại ở quầy thông tin.',
-              'Giới thiệu lái xe, báo thời gian dự kiến và hỏi khách muốn nghe hay nghỉ.',
-              'Nhắc kiểm đồ, giúp nhận phòng rồi phân biệt giờ hẹn với giờ khởi hành.'];
+              'Hỏi khách về massage lúc 18h30, giờ ăn tối và suất chay. Nếu khách muốn đổi giờ, bạn trả lời thế nào?',
+              'Bạn đã có SIM trong tay. Hãy tặng SIM cho đoàn, chỉ hai điểm trên bản đồ rồi hẹn sáng mai.'];
             recall.append(el('p','Thử nói 30 giây trước khi nghỉ. '+prompts[round],'hn-tip'));
           }
         }
@@ -436,6 +481,6 @@
     if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
     return find(data?.step)?.name;
   }
-  if(typeof module!=='undefined')module.exports={story,storySources};
-  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources};
+  if(typeof module!=='undefined')module.exports={story,storySources,evening,serviceNotes};
+  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,evening,serviceNotes};
 })();

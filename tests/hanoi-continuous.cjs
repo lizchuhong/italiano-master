@@ -22,8 +22,20 @@ for(const c of [...chapters,...brief]){
     assert.deepEqual(dates(vi),dates(it),c.id+title);
   }
 }
-assert.equal(brief.flatMap(c=>c.parts).length,49);
-assert.equal(chapters.flatMap(c=>c.parts).length,228);
+assert.equal(brief.flatMap(c=>c.parts).length,53);
+assert.equal(chapters.flatMap(c=>c.parts).length,232);
+const pickup=chapters[0].parts;
+assert.deepEqual(pickup.slice(2,4).map(p=>p[0]),['len-xe~toi','len-xe~chay']);
+assert.match(pickup[2][2],/29.12.*massage.*18h30.*bữa tối.*mấy giờ.*spa.*nhà hàng/i);
+assert.match(pickup[2][3],/massaggio alle diciotto e trenta.*a che ora preferireste cenare.*centro massaggi e il ristorante/i);
+assert.match(pickup[3][3],/vegetariano o vegano.*allergici.*uova e latticini/);
+assert.match(pickup[10][1],/lễ tân The Oriental Jade.*nói với đoàn/);
+assert.match(pickup[10][3],/scheda SIM è un piccolo omaggio per il vostro gruppo.*A chi di voi posso consegnarla/);
+assert.equal(pickup.filter(p=>/\bSIM\b/.test(p[3])).length,1);
+assert.doesNotMatch(pickup[10][3],/reception|consegnarmela/);
+assert.match(pickup[11][3],/dall’hotel al centro massaggi e da lì al ristorante.*per conto vostro/);
+assert.doesNotMatch(spoken(chapters[0]),/hotel Aurora|\[giờ\]/);
+assert.deepEqual(pickup,brief[0].parts);
 for(const c of chapters.slice(1,-1)){
   const pairs=[],v=translations[c.id];
   for(const g of guides[c.id]){
@@ -55,8 +67,8 @@ assert.match(brief[1].parts[2][3],/Văn Miếu Môn.*Lê/);
 assert.match(brief[1].parts[3][3],/Nguyễn.*1070/);
 // Paragraph counts per printed page, from the two December PDF editions.
 for(const [rows,sizes] of [
-  [chapters.pagination.pages,'343344333442333333333323333332333333242333332334333333332333343233433334343'],
-  [chapters.pagination.reviewPages,'3434343333333223']
+  [chapters.pagination.pages,'545344333442333333333323333332333333242333332334333333332333343233433334343'],
+  [chapters.pagination.reviewPages,'5454343333333223']
 ]){
   assert.deepEqual(rows.map(x=>[x.page,x.line]),Array.from(sizes,(n,i)=>Array.from({length:Number(n)},(_,j)=>[i+2,j+1])).flat());
   assert.equal(new Set(rows.map(x=>x.uid)).size,rows.length);
@@ -87,7 +99,7 @@ async function run(){
       assert((await link.boundingBox()).y<500);
       await link.click();await focus('airport');
       assert.equal(await article.locator('.hn-chapter').count(),12);
-      assert.equal(await article.locator('.hn-paragraph:visible').count(),228);
+      assert.equal(await article.locator('.hn-paragraph:visible').count(),232);
       assert.equal(await article.locator('.hn-paragraph button').count(),0);
       assert.equal(await article.locator('.lesson-voice').count(),12);
       assert.equal(await article.locator('.hn-refs a:visible').count(),0);
@@ -108,7 +120,16 @@ async function run(){
       assert.equal(await p.evaluate(()=>spoken.join(' ')),chapters[1].parts.map(a=>a[3]).join(' '));
       await pos('temple','5e');
       await go('airport');await p.evaluate(()=>spoken.length=0);await listen.click();
-      assert.deepEqual(await p.evaluate(()=>spoken.join(' ')),[0,1,2,7,8].map(i=>chapters[0].parts[i][3]).join(' '));
+      assert.deepEqual(await p.evaluate(()=>spoken.join(' ')),chapters[0].parts.filter(p=>!p[0].startsWith('ha-noi')&&p[0]!=='welcome').map(p=>p[3]).join(' '));
+      await p.goto(root+tour+'/lich/29');
+      await p.locator('.hn-plan a[href$="/airport/len-xe~toi"]').click();
+      await pos('airport','len-xe~toi');
+      const note=article.locator('[data-part="len-xe~chay"] details');
+      await note.locator('summary').click();
+      assert.match(await note.innerText(),/Spa.*18h30[\s\S]*Nhà hàng.*\[giờ\]/);
+      await p.goto(root+tour+'/lich/29');
+      await p.locator('.hn-plan a[href$="/airport/le-tan~sim"]').click();
+      await pos('airport','le-tan~sim');
       await p.goto(root+book+'/airport/ha-noi');await pos('airport','ha-noi');
       await p.evaluate(()=>spoken.length=0);await listen.click();
       assert.equal(await p.evaluate(()=>spoken.join(' ')),story(chapters[0]));
@@ -126,7 +147,7 @@ async function run(){
         if(c.id==='temple'){
           await section.locator('.hn-book-info a').click();await focus('temple');
           await article.locator('[data-chapter=temple] .hn-book-info a').getByText('Đọc đủ 15 phút').waitFor();
-          assert.equal(await article.locator('.hn-paragraph:visible').count(),49);
+          assert.equal(await article.locator('.hn-paragraph:visible').count(),53);
           assert.deepEqual(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),savedKey),{id:'temple',part:'1'});
           await section.locator('.hn-book-info a').click();await focus('temple');
           await section.getByText(c.duration).waitFor();
@@ -155,7 +176,7 @@ async function run(){
       await pos('ngoc-son','1');
       assert(await article.locator('[data-chapter=ngoc-son]').getByText(chapters[10].parts[0][3],{exact:true}).first().isVisible());
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · one entry · 228 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
+      console.log('PASS '+width+'px · one entry · 232 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
     }
   }finally{await browser.close();}
 }

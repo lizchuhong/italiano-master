@@ -6,6 +6,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/';
 const route='#tour-ha-noi-3012/don-khach';
 const tour='italiano-hanoi-tour-20261230-v1';
 const steps=['san-bay','hanh-ly','len-xe','tren-duong','ha-noi','sap-den','le-tan','hen-gap','thuc-hanh'];
+const lengths=[2,2,8,2,2,2,7,2];
 const answers=[0,1,1,0,1,0,1,0];
 
 async function run(){
@@ -76,10 +77,10 @@ async function run(){
       for(const [n,right] of answers.entries()){
         await step(steps[n]);
         await card(1);
-        assert.equal(await view.locator('.hn-learn-top span').innerText(),'Bước '+(n+1)+'/8 · Câu 1/2');
+        assert.equal(await view.locator('.hn-learn-top span').innerText(),'Bước '+(n+1)+'/8 · Câu 1/'+lengths[n]);
         assert.match(await view.locator('.hn-hero span').textContent(),new RegExp('Lượt '+(n<2?1:n<5?2:3)+'/3'));
         const rows=await p.evaluate(n=>HanoiTransfer.scenes[n].quick,n);
-        assert.equal(rows.length,2);
+        assert.equal(rows.length,lengths[n]);
         for(const [j,[cue,it,vi]] of rows.entries()){
           await card(j+1);
           const shown=view.locator('.hn-card');
@@ -96,7 +97,19 @@ async function run(){
           assert(await shown.locator('[lang=it]').isHidden());
           assert(await shown.locator('[lang=vi]').isVisible());
           await shown.getByText('Xem tiếng Ý',{exact:true}).click();
-          if(j===0)await next.click();
+          if(n===6&&j>=2)assert.match(await shown.locator('.hn-pair-label').last().innerText(),
+            /Nói với khách/);
+          if(n===6&&j===2){
+            assert.match(it,/scheda SIM è un piccolo omaggio/);
+            assert.match(cue,/lễ tân The Oriental Jade/);
+          }
+          if(n===6&&j===3)assert.equal(it,'A chi di voi posso consegnarla?');
+          if(n===2&&j===2){
+            assert.match(it,/massaggio alle diciotto e trenta/);
+            await p.reload();await step('len-xe');await card(3);
+            assert.equal(await view.locator('.hn-spoken').innerText(),it);
+          }
+          if(j<rows.length-1)await next.click();
         }
         assert.equal(await view.locator('.hn-recall-tip .hn-tip').count(),[1,3,4,7].includes(n)?1:0);
         await view.locator('.hn-full summary').click();
@@ -161,7 +174,11 @@ async function run(){
       await view.locator('.hn-map select').selectOption('le-tan');await step('le-tan');
       await p.evaluate(()=>navigator.serviceWorker.ready);
       await p.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
-      await ctx.setOffline(true);await p.reload();await step('le-tan');await card(2);
+      await ctx.setOffline(true);await p.reload();await step('le-tan');await card(7);
+      assert.match(await view.locator('.hn-spoken').innerText(),/mappa/);
+      for(let j=6;j>=2;j--){
+        await view.locator('.hn-turn .secondary').click();await card(j);
+      }
       assert.match(await view.innerText(),/check-in/);
       // Browser quota failures must not show a successful pause or advance the saved card.
       await p.evaluate(k=>{
@@ -176,7 +193,7 @@ async function run(){
       assert.match(await view.locator('.hn-bookmark').innerText(),/Chưa lưu được/);
       assert.equal((await read()).transfer.cards['le-tan'],1);
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · 16 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
+      console.log('PASS '+width+'px · 27 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
     }
   }finally{await browser.close();}
 }

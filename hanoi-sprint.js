@@ -107,8 +107,8 @@
       title:'Đón khách và ôn nhẹ',
       goal:'Không học thêm. Chỉ dùng giờ, điểm đón và dịch vụ đã xác nhận với điều hành.',
       review:'Trước khi đón, kiểm chuyến bay, tên đoàn, số người, điểm gặp và cách liên lạc.',
-      reviewLinks:[['Mẫu đón đoàn',book('airport/san-bay')]],
-      speak:'Tự nói lời chào, hỏi hành lý, giới thiệu lái xe và hỏi khách muốn nghỉ hay nghe chuyện. Tập báo giờ hẹn và nhờ khách nhắc lại.',
+      reviewLinks:[['Mẫu đón đoàn',book('airport/san-bay')],['Tr. 2 · Massage 18h30, bữa tối và ăn kiêng',book('airport/len-xe~toi')],['Tr. 4 · Nhận SIM và chỉ đường',book('airport/le-tan~sim')]],
+      speak:'Trên xe, hỏi khách giờ massage, giờ ăn và suất chay. Xác nhận lại với spa và nhà hàng. Ở The Oriental Jade, nhận một SIM tại lễ tân để tặng đoàn. Chỉ cả hai điểm trên bản đồ để khách tự đi.',
       speakLinks:[['Ba lượt đón khách',pickupPractice],['Trên xe',book('airport/ha-noi')]],
       close:'Buổi tối, xác nhận nơi và giờ xuất phát sáng mai. Nhắc câu mở tour, xem một điểm còn vấp rồi nghỉ.',
       endLinks:[['Mở tour sáng mai',book('airport/welcome')]]

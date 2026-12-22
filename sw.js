@@ -1,8 +1,8 @@
 const PREFIX = 'italiano-master:';
-const CACHE = PREFIX + 'v81';
+const CACHE = PREFIX + 'v82';
 const LEGACY = ["italiano-audited-v13", "italiano-final-audit-v9", "italiano-guided-v12", "italiano-plus-v10", "italiano-plus-v11", "italiano-release-v14"];
 const ASSETS = [
-  './hanoi-narration.js?v=1', './hanoi-continuous.js?v=4', './hanoi-calendar.css?v=12', './hanoi-workshops.js?v=3', './hanoi-guides.js?v=5', './hanoi-foundations.js?v=2', './hanoi-reader.js?v=7', './hanoi-sprint.js?v=2', './hanoi-calendar.js?v=11', './hanoi-transfer.js?v=5',
+  './hanoi-narration.js?v=1', './hanoi-continuous.js?v=5', './hanoi-calendar.css?v=12', './hanoi-workshops.js?v=3', './hanoi-guides.js?v=5', './hanoi-foundations.js?v=2', './hanoi-reader.js?v=7', './hanoi-sprint.js?v=3', './hanoi-calendar.js?v=11', './hanoi-transfer.js?v=6',
   './studio.css?v=3', './studio.js?v=10', './course-expansions.js?v=1', './firenze.webp', './mau.webm',
   './patches/vocab-examples-batch-5.json',
   './patches/vocab-examples-batch-4.json',

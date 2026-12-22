@@ -2,6 +2,11 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Lời thoại dịch vụ từ v82
+
+- Tách lời dành cho khách khỏi việc hướng dẫn viên tự làm. Không thêm câu tiếng Ý hỏi lễ tân lấy SIM. Nhắc nhận một SIM bằng tiếng Việt, tập trao cho đại diện đoàn bằng tiếng Ý. Tách giờ massage khỏi giờ ăn tối. Không tự điền giờ ăn, địa chỉ hay số suất.
+- Sửa lời mẫu tại `evening` trong `hanoi-transfer.js`. Giữ mã bước, thẻ đã có và hai nhánh nghe hoặc nghỉ. Chạy lại kiểm thử, xuất PDF, so trang 2 và 4 với bài đọc. Giữ mẫu nhắn bên dịch vụ ngoài văn bản đọc thành tiếng.
+
 ## Bản chính, sổ ôn và dấu đọc từ v81
 
 - Bài học mới mở thẳng bản Việt – Ý đầy đủ. Bản ngắn phục vụ nhớ tuyến, kiểm tra ý và ôn nhanh. Tách Hạ Mã, Tứ trụ, mặt ngoài và mặt trong cổng ở cả hai bản. Khi đổi phân trang, đối chiếu PDF trước rồi cập nhật `fullStarts`, `shortStarts` và kiểm thử số đoạn theo từng trang.
@@ -33,7 +38,7 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 
 ## Đón khách theo lượt ngắn
 
-- Giữ ba lượt theo thứ tự sảnh đến, trên xe, khách sạn. Mỗi tình huống có hai mục `quick`, mỗi mục gồm gợi ý, lời Ý và nghĩa Việt. Khi hiển thị, đặt tiếng Việt trước tiếng Ý. Chỉ hiện một mục, nghe và thu đúng lời đang thấy. Phân biệt khi nói với lễ tân và khi quay lại với cả đoàn. Giữ phần `lines` đầy đủ cho đọc lại và tổng hợp.
+- Giữ ba lượt theo thứ tự sảnh đến, trên xe, khách sạn. Mỗi tình huống giữ hai mục `quick` ban đầu. Bước 3 và 7 nối thêm câu từ `evening`. Mỗi mục gồm gợi ý, lời Ý và nghĩa Việt. Khi hiển thị, đặt tiếng Việt trước tiếng Ý. Chỉ hiện một mục, nghe và thu đúng lời đang thấy. Phân biệt khi nói với lễ tân và khi quay lại với cả đoàn. Giữ phần `lines` đầy đủ cho đọc lại và tổng hợp.
 - Ở bước 4, để khách chọn nghe hoặc nghỉ. Nếu nghỉ, nói khi nào sẽ báo, sau đó chuyển đến bước 6. Nút quay lại trở về đúng nhánh. Đừng đánh dấu đã mở, đã trả lời hoặc đã ôn bước 5 chỉ vì đã qua bước 6.
 - Dùng liên kết `#tour-ha-noi-3012/don-khach` để học tiếp. Chỉ dùng đường dẫn có mã tình huống khi muốn mở đích cụ thể. Ưu tiên `transfer.step` và `transfer.cards[id]`, chỉ số câu bắt đầu từ 0. Bản cũ có bước mà thiếu câu thì mở câu đầu của bước đó. Máy mới cho chọn lại bằng **Chọn chỗ học**. Không suy ra vị trí từ phần trăm người học tự ước lượng.
 - Lưu khi đổi câu. **Tạm dừng** chỉ đến màn hình nghỉ nếu ghi thành công. Học tiếp hoặc tạm dừng không tự chấm, tích lượt luyện hay thay lịch hẹn đọc lại. Đổi câu và nghỉ phải dừng micro. Ghi rõ giới hạn của bản thu tạm và phần lưu trên trình duyệt.

@@ -1,6 +1,16 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 21/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 22/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Đón khách tối 29/12 · v82 ngày 22/12/2026
+
+Yêu cầu bổ sung phần xác nhận dịch vụ và tặng SIM còn thiếu trong bài đón sân bay. Học theo [lịch 29/12](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/lich/29), hoặc vào bước 3 và 7 trong [bài từng câu](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/don-khach). Từ bước 3, hỏi lại lịch massage 18h30, hỏi riêng giờ ăn và nhu cầu ăn chay, thuần chay, món kiêng. Xác nhận với từng nơi rồi gửi vị trí để khách tự đi. Khi đến The Oriental Jade, nhận một SIM ở lễ tân bằng tiếng Việt. Chỉ tập nói tiếng Ý với khách khi trao quà. Các câu hỏi nhận phòng cũ vẫn giữ nguyên.
+
+- Trong `hanoi-transfer.js`, `evening` cung cấp lời mẫu dùng chung cho thẻ ngắn, bài đọc lại, lượt tập, bản dài và ôn nhanh. Hai thẻ đầu mỗi bước giữ vị trí cũ. Bước 3 có 8 thẻ, bước 7 có 7 thẻ. Tổng cộng 27 thẻ. `serviceNotes` chỉ là mẫu tiếng Việt, nằm ngoài luồng nghe, thu và chấm.
+- `hanoi-continuous.js` giữ nguyên mốc đầu trang. Ở chương airport, trang 2 thêm `len-xe~toi` và `len-xe~chay`, trang 4 thêm `le-tan~sim` và `le-tan~duong`. Ba trang đầu có lời dẫn lần lượt gồm 5, 4 và 5 cặp. Bản dài 232 cặp, bản ôn 53 cặp. Tệp ôn 18 trang cũ chưa có bốn đoạn mới. Các mục mới có dấu đọc riêng. Không xóa dấu đã học của các mục khác.
+- Nguồn xuất bản in nằm trong [teaching-kit/hanoi-pdf.py](../teaching-kit/hanoi-pdf.py). Làm theo [hướng dẫn xuất và kiểm tra](../teaching-kit/README.md). Tệp PDF để riêng, không cần ChatGPT để dùng app. Bản web dùng `hanoi-transfer.js?v=6`, `hanoi-continuous.js?v=5`, `hanoi-sprint.js?v=3`, cache v82.
+- Kiểm tra cục bộ bằng 158 ca Node, T1–T5, nội dung chín chặng, các bộ thử trình duyệt của teaching-kit. Kiểm tra lại bài đón đoàn, hai nhánh kể chuyện, lịch, đọc lại, đánh dấu và nghe ở 390 và 1280 px. Đối chiếu toàn văn theo trang trên PDF. Dùng âm thanh tổng hợp và phản hồi chấm mô phỏng. Chưa thử giọng người thật hoặc gửi yêu cầu chấm thật.
+- Bài học không gửi tin, không xác nhận đặt chỗ và không tra cứu lộ trình thực tế. Cần hỏi khách giờ ăn, số suất và món kiêng, đợi spa và nhà hàng phản hồi giờ cùng vị trí trước khi hướng dẫn. Không lưu tên khách hoặc nhu cầu ăn uống cá nhân vào Git.
 
 ## Bài học chính và ôn nhanh · v81 ngày 21/12/2026
 
