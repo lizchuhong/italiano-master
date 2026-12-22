@@ -1,5 +1,11 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-23 · Lịch và tiến độ trong hai PDF v82
+
+- Người học cần cập nhật cả hai bản và giữ dấu khi xuất lại. Lệnh cũ chỉ tạo bản dài tĩnh. Nay [công cụ xuất](teaching-kit/hanoi-pdf.py) tạo bản học 76 trang và sổ ôn 18 trang từ cùng dữ liệu v82, gồm lịch 20–30/12, ô Ôn và Nói, dấu trang và đoạn, liên kết bài và bảng ghi phút ở cuối sổ ôn.
+- Trang 2 và 4 bổ sung bốn đoạn về lịch tối, ăn kiêng, SIM và chỉ đường. Dấu cũ đi theo đúng câu khi số thứ tự thay đổi. Các đoạn thêm vào chưa được tích. Ngày 29/12 ôn 20 phút và 30/12 khởi động 10 phút.
+- [Kiểm thử xuất lại](tests/hanoi-pdf.py) dùng dữ liệu giả. Đã đối chiếu 232 và 53 cặp Việt – Ý, 10 đích bấm giờ, thử lưu và chuyển dấu từ dạng cũ. Chạy lại 158 ca Node, kiểm tra 9 bài và 8 bộ thử Chromium cục bộ. Mở đủ 285 liên kết đoạn trên Pages v82. Tệp tải về lưu riêng với app. Không thay JS, giao diện web hay bộ đệm.
+
 ## 2026-12-22 · Đón khách và chương trình tối 29/12 · v82
 
 - Bài cũ đi thẳng từ giới thiệu lái xe sang kể chuyện và dùng tên khách sạn mẫu. Trên xe, [hỏi giờ massage 18h30, giờ ăn tối và nhu cầu ăn chay](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/len-xe~toi) trước khi khách chọn nghỉ hoặc nghe. Có mẫu nhắn riêng bằng tiếng Việt cho từng bên dịch vụ. Để trống giờ ăn tối, số suất và món kiêng.

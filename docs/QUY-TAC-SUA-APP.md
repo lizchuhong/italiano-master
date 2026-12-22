@@ -2,6 +2,12 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Hai bản PDF và tiến độ từ 23/12/2026
+
+- Xuất cả bản học 76 trang và sổ ôn 18 trang theo [hướng dẫn](../teaching-kit/README.md). Dùng nguồn chung với app. Giữ lịch trên bìa, trang học, phần ôn, nhiệm vụ nói, ô Ôn và Nói từng ngày, ô từng đoạn, ô chung cho cùng trang và dấu Trang/Đoạn. Giữ bảng 10 lượt và ô số phút trên trang 18. Khi sửa lịch hoặc mốc đầu trang, đối chiếu cả lời nhắc rút gọn trong công cụ.
+- Dùng tệp đã điền làm nguồn chuyển dấu. Giữ `uid` của từng đoạn, kể cả khi chèn thêm câu phía trước. Mỗi đoạn mới có ô riêng chưa tích. Không dùng vị trí trong mảng để ghép các dấu giữa hai lần xuất. Lưu riêng hai bản, giữ nguyên nguồn khi gặp biểu mẫu lạ. Không suy ra đã đọc theo ngày, số phút hoặc dấu của bản còn lại.
+- Chạy `python3 -B tests/hanoi-pdf.py`, so từng trang với hai bản đọc trên app và thử lưu rồi mở lại. Một bản in tĩnh không thay thế được bản có ô điền. Chỉ đưa công cụ, tài liệu và kiểm thử giả lập vào Git.
+
 ## Lời thoại dịch vụ từ v82
 
 - Tách lời dành cho khách khỏi việc hướng dẫn viên tự làm. Không thêm câu tiếng Ý hỏi lễ tân lấy SIM. Nhắc nhận một SIM bằng tiếng Việt, tập trao cho đại diện đoàn bằng tiếng Ý. Tách giờ massage khỏi giờ ăn tối. Không tự điền giờ ăn, địa chỉ hay số suất.

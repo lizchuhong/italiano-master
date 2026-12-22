@@ -1,273 +1,1078 @@
-"""Export the full Hanoi reader to A4 and check all bilingual text and navigation."""
+"""Build the interactive Hanoi study book and review booklet from the web lessons."""
 
-import argparse, json, collections, unicodedata, re, subprocess
+import argparse
+import json
+import re
+import subprocess
+from collections import defaultdict
+from io import BytesIO
 from pathlib import Path
-import fitz
-from reportlab.pdfgen import canvas
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics as m
-from reportlab.pdfbase.ttfonts import TTFont
+from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("output", type=Path)
-parser.add_argument("--fonts", default="/usr/share/fonts/truetype/noto", type=Path)
-args = parser.parse_args()
-out = str(args.output)
-root = Path(__file__).resolve().parents[1]
-source = """
-const {pagination}=require('./hanoi-continuous.js');
-const {serviceNotes}=require('./hanoi-transfer.js');
-const rows=pagination.pages.map(({c,k,p,page,line,part})=>({chapter:c.title,id:c.id,k,p,page,line,part}));
-const version=require('node:fs').readFileSync('sw.js','utf8').match(/PREFIX [+] 'v([0-9]+)'/)[1];
-console.log(JSON.stringify({rows,serviceNotes,version}));
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import simpleSplit
+from reportlab.pdfbase import pdfmetrics as pm
+from reportlab.pdfbase.ttfonts import TTFont
+
+from hanoi_forms import finish, verify, previous_values
+
+ROOT = Path(__file__).resolve().parents[1]
+NAMES = {"full": "Ha-Noi-76-trang-co-danh-dau.pdf", "brief": "Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf"}
+SOURCE = r"""
+const {pagination} = require('./hanoi-continuous.js');
+const {serviceNotes} = require('./hanoi-transfer.js');
+global.window = {HanoiTalks: require('./hanoi-talks.js')};
+require('./hanoi-sprint.js');
+const {days, split, plan, practice} = window.HanoiSprint;
+const rows = book => book.map(({c,p,page,line,uid}) =>
+  ({id:c.id,title:c.title,duration:c.duration,p,page,line,uid}));
+const version = require('node:fs').readFileSync('sw.js','utf8').match(/PREFIX [+] 'v([0-9]+)'/)[1];
+const schedule = days.map(day => {
+  const {fresh=[], timed=[], reviewLinks=[]}=plan[day];
+  return {day, fresh, timed, reviewLinks, times:split(day,85), targets:timed.map(practice)};
+});
+console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
+  serviceNotes, version, schedule}));
 """
-data = json.loads(subprocess.check_output(["node", "-e", source], cwd=root))
-version = data["version"]
-rows = data["rows"]
-for name, fn in [
-    ("r", "NotoSans-Regular"),
-    ("b", "NotoSans-Bold"),
-    ("s", "NotoSerif-Bold"),
-]:
-    m.registerFont(TTFont(name, str(args.fonts / (fn + ".ttf"))))
-W, H = A4
-M = 34
-R = W - M
-dark = "#163832"
-green = "#006553"
-ink = "#1C2E31"
-muted = "#48605E"
-brick = "#A44325"
-rule = "#C1D4CD"
-
-chapters = {}
-pages = collections.defaultdict(list)
-head = ""
-for r in rows:
-    if r["k"] == 0:
-        head = ""
-    if r["p"][1]:
-        head = r["p"][1]
-    r["head"] = head
-    pages[r["page"]].append(r)
-    chapters.setdefault(r["id"], [r["chapter"], r["page"], r["page"]])[2] = r["page"]
-assert len(rows) == 232 and len(chapters) == 12 and list(pages) == list(range(2, 77))
-c = canvas.Canvas(out, pagesize=A4, pageCompression=1)
-c.setTitle("Thuyết minh Hà Nội | Song ngữ Việt – Ý · 76 trang")
-c.setAuthor("Italiano Master")
-c.setSubject("Đón đoàn, thuyết minh tại 10 điểm ở Hà Nội và chào tạm biệt")
 
 
-def write(x, y, t, sz, font="r", color=ink, right=False):
-    c.setFillColor(HexColor(color))
-    c.setFont(font, sz)
-    if right:
-        x -= m.stringWidth(t, font, sz)
-    assert (
-        x + m.stringWidth(t, font, sz) < W - 18 and x >= 18 and y > 12 and y < H - 16
-    ), (x, y, t)
-    c.drawString(x, H - y, t)
-
-
-def line(y, x0=M, x1=R, color=rule, w=0.5):
-    c.setStrokeColor(HexColor(color))
-    c.setLineWidth(w)
-    c.line(x0, H - y, x1, H - y)
-
-
-def linkarea(x, y, x2, y2):
-    return (x, H - y2, x2, H - y)
-
-
-def folio(n):
-    line(H - 44)
-    if n > 1:
-        write(M, H - 24, "MỤC LỤC", 8.5, "b", green)
-        c.linkRect(
-            "", "p1", linkarea(M, H - 42, M + 60, H - 13), relative=0, thickness=0
-        )
-        r = pages[n][0]
-        url = (
-            "https://lizchuhong.github.io/italiano-master/?v="
-            + version
-            + "#tour-ha-noi-3012/doc-lien/"
-            + r["id"]
-            + "/"
-            + quote(r["part"], safe="~+")
-        )
-        write(M + 72, H - 24, "Mở trang này trong bài học", 8.8, "r", muted)
-        c.linkURL(
-            url, linkarea(M + 68, H - 42, M + 199, H - 13), relative=0, thickness=0
-        )
-    else:
-        write(M, H - 24, "ITALIANO MASTER     /     HÀ NỘI", 8.5, "b", green)
-    write(R, H - 24, str(n) + "   /   76", 9, "b", dark, True)
-
-
-def marker(i):
-    return "ĐÓN ĐOÀN" if i == 0 else ("KẾT TOUR" if i == 11 else "ĐIỂM %02d" % i)
-
-
-c.bookmarkPage("p1")
-c.addOutlineEntry("Mục lục", "p1")
-line(33, color=green, w=3)
-write(M, 60, "ITALIANO MASTER     /     BẢN ĐẦY ĐỦ", 10, "b", green)
-write(R, 60, "VIỆT  /  Ý", 10, "b", brick, True)
-write(M, 120, "Thuyết minh Hà Nội", 36, "s", dark)
-write(
-    M,
-    155,
-    "Đón khách tại Nội Bài, dẫn đoàn qua 10 điểm và chào tạm biệt",
-    14,
-    "r",
-    muted,
-)
-write(M, 199, "Mục lục", 17, "s", dark)
-write(R, 199, "TRANG", 9, "b", muted, True)
-for i, (ident, (title, first, last)) in enumerate(chapters.items()):
-    y = 216 + i * 39
-    line(y)
-    write(M, y + 24, marker(i), 9, "b", brick if i in [0, 11] else green)
-    write(M + 93, y + 25, title, 12.1, "b", ink)
-    write(
-        R,
-        y + 24,
-        str(first) if first == last else f"{first}–{last}",
-        11.5,
-        "b",
-        green,
-        True,
-    )
-    c.linkRect("", f"p{first}", linkarea(M, y, R, y + 38), relative=0, thickness=0)
-line(684)
-write(M, 718, f"Cách luyện với {len(rows)} cặp đoạn", 12, "b", dark)
-for j, t in enumerate(
-    [
-        "Đọc phần Việt, che phần Ý và thử nói theo cách của bạn. Sau đó đối chiếu với lời mẫu.",
-        "Bấm vào tên bài để đến trang đầu. Dùng liên kết ở chân trang để nghe trong ứng dụng.",
-        "Xem lịch tối 29/12 ở trang 2 và phần tặng SIM ở trang 4. Tên người và giờ sáng là ví dụ.",
-    ]
-):
-    write(M, 740 + j * 17, t, 10.3, "r", muted)
-folio(1)
-c.showPage()
-
-
-def wrap(s, sz):
-    lines = []
-    s1 = ""
-    width = R - M - 29
-    for word in s.split():
-        test = (s1 + " " + word).strip()
-        if m.stringWidth(test, "r", sz) > width:
-            lines.append(s1)
-            s1 = word
+def load():
+    data = json.loads(subprocess.check_output(["node", "-e", SOURCE], cwd=ROOT))
+    days = {a["day"]: a for a in data["schedule"]}
+    if list(days) != list(range(20, 31)):
+        raise ValueError("Review the dated PDF plan against hanoi-sprint.js")
+    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("len-xe~toi", "le-tan~sim")} <= {
+        href for _, href in days[29]["reviewLinks"]
+    }:
+        raise ValueError("Review the evening pickup prompts against the live plan")
+    for d, a in days.items():
+        t = a["times"]
+        if d < 29:
+            timed = 15 * len(a["timed"])
+            valid = (
+                t["review"] == 15
+                and t["learn"] == 40
+                and t["speak"] == 30 - timed
+                and t.get("timed", 0) == timed
+            )
         else:
-            s1 = test
-    lines.append(s1)
-    return lines
+            valid = t == (
+                {"review": 5, "speak": 10, "close": 5} if d == 29 else {"review": 5, "speak": 5}
+            )
+        if not valid:
+            raise ValueError(f"Check day {d} PDF time budget")
+    return data
 
 
-def layout(arr, size, leading):
-    blocks = []
-    for a in arr:
-        lines = [wrap(a["p"][i], size) for i in (2, 3)]
-        height = 21 + sum(map(len, lines)) * leading + 5
-        blocks.append((a, lines, height))
-    return blocks, sum(b[-1] for b in blocks)
+W, H = A4
+M = 24
+R = W - M
+U = R - M
+G = "#114836"
+D = "#213C33"
+L = "#4B655D"
+B = "#8D4918"
+A = "#B57927"
+P = "#E5F1E9"
+F = "#F2F7F4"
+Y = "#FFF2D8"
+Q = "#C7D9D0"
+WHITE = "#FFFFFF"
 
 
-sizes = []
-for pn, arr in pages.items():
-    r = arr[0]
-    idx = list(chapters).index(r["id"])
-    title = r["chapter"]
-    c.bookmarkPage("p" + str(pn))
-    if r["k"] == 0:
-        c.addOutlineEntry(title, "p" + str(pn))
-    write(M, 34, marker(idx), 9, "b", brick)
-    write(R, 34, "HÀ NỘI    /    VIỆT – Ý", 9, "b", green, True)
-    write(M, 64, title, 19.3, "s", dark)
-    line(78, color=green, w=1.35)
-    top = 87
-    limit = H - 53
-    if pn == 2:
-        note_lines = [wrap(t, 9.2) for t in data["serviceNotes"]]
-        limit -= 32 + sum(len(a) * 12 + 2 for a in note_lines)
-        line(limit + 7, color=green)
-        write(M, limit + 22, "Mẫu nhắn riêng cho dịch vụ", 10.6, "b", dark)
-        y_note = limit + 36
-        for group in note_lines:
-            for text in group:
-                write(M, y_note, text, 9.2, "r", ink)
-                y_note += 12
-            y_note += 2
-    space = limit - top
-    for tenth in range(120, 94, -1):
-        size = tenth / 10
-        lead = size * 1.31
-        blocks, used = layout(arr, size, lead)
-        if used + 10 * (len(arr) - 1) <= space:
-            break
-    else:
-        raise Exception(pn)
-    extra = space - used
-    gap = min(28, 10 + (extra - 10 * (len(arr) - 1)) * 0.35 / (len(arr) - 1))
-    more = min(
-        size * 0.155,
-        (space - used - gap * (len(arr) - 1))
-        / sum(len(l[0]) + len(l[1]) for _, l, h in blocks),
-    )
-    lead += more
-    sizes.append(size)
-    y = top
-    for j, (a, pair, h) in enumerate(blocks):
-        if j:
-            line(y - gap / 2 + 1, x0=M)
-        label = a["head"] + ("  ·  tiếp" if not a["p"][1] else "")
-        write(M, y + 11, "%02d" % a["line"], 9.4, "b", brick)
-        write(M + 29, y + 11, label, 10.5, "b", dark)
+def span(a, b):
+    return str(a) if a == b else f"{a}–{b}"
+
+
+def read_key(n, j):
+    return f"read_{n:02d}_{j}"
+
+
+def daydate(day):
+    return f"{day}/12"
+
+
+class Book:
+    def __init__(self, data, edition):
+        self.edition = edition
+        self.brief = edition == "brief"
+        self.total = 18 if self.brief else 76
+        self.plan = {a["day"]: a for a in data["schedule"]}
+        self.version = data["version"]
+        host = f"https://lizchuhong.github.io/italiano-master/?v={self.version}"
+        self.app = host + "#tour-ha-noi-3012/"
+        self.notes = data["serviceNotes"]
+        self.pages = defaultdict(list)
+        self.ranges = {}
+        self.full_ranges = {}
+        self.read_ids = {}
+        self.fields = defaultdict(list)
+        self.sizes = []
+        for r in data["full"]:
+            self.full_ranges.setdefault(r["id"], [r["page"], r["page"]])[1] = r["page"]
+        head = ""
+        for r in data[edition]:
+            n = r["page"]
+            self.ranges.setdefault(r["id"], [n, n])[1] = n
+            if r["p"][1]:
+                head = r["p"][1]
+            r["heading"] = r["p"][1] or head + "  ·  tiếp"
+            self.pages[n].append(r)
+            self.read_ids[read_key(n, r["line"])] = r["uid"]
+        self.runs = {
+            key: (d, host + target["href"])
+            for d, a in self.plan.items()
+            for key, target in zip(a["timed"], a["targets"], strict=True)
+        }
+        study_days = {"airport": 20, "closing": 26}
+        study_days.update({key: d for d, a in self.plan.items() for key in a["fresh"]})
+        self.dates = {n: study_days[rows[0]["id"]] for n, rows in self.pages.items()}
+        self.sessions = {d: [n for n in self.pages if self.dates[n] == d] for d in range(20, 27)}
+        # The condensed prompts below mention specific pages. Fail closed on a changed route.
+        if (
+            list(self.ranges) != list(TITLES)
+            or list(self.runs) != list(TITLES)[1:-1]
+            or list(self.pages) != list(range(2, 18 if self.brief else 77))
+            or len(set(self.read_ids.values())) != len(data[edition])
+            or list(self.ranges.values()) != (BRIEF_RANGES if self.brief else FULL_RANGES)
+            or list(self.dates[n] for n, _ in self.ranges.values())
+            != [20, 21, 22, 22, 23, 23, 24, 24, 25, 26, 26, 26]
+            or [d for d, _ in self.runs.values()] != [22, 23, 24, 25, 25, 26, 27, 27, 28, 28]
+        ):
+            raise ValueError("Check chapter order, printed ranges and the compact daily prompts")
+        self.raw = BytesIO()
+        self.c = Canvas(self.raw, pagesize=A4, pageCompression=1)
+        self.c.setTitle(
+            ("Hà Nội · Sổ ôn nhanh" if self.brief else "Hà Nội · Bài đọc đầy đủ")
+            + f" · Việt – Ý · v{self.version}"
+        )
+        self.c.setAuthor("Italiano Master")
+        self.c.setSubject("Lịch học, đánh dấu tiến độ và luyện dẫn tour 20–30/12/2026")
+
+    def date_url(self, d):
+        return self.app + "lich/" + str(d)
+
+    def lesson_url(self, row):
+        return self.app + ("tom-tat/" if self.brief else "doc-lien/") + quote(row["uid"], safe="/~+")
+
+    def begin(self, n, title, level=0):
+        self.n = n
+        self.c.bookmarkPage(f"p{n}")
+        self.c.addOutlineEntry(title, f"p{n}", level=level)
+
+    def target(self, where, x, y, w, h):
+        rect = (x, H - y - h, x + w, H - y)
+        if isinstance(where, int):
+            self.c.linkRect("", f"p{where}", rect, relative=0, thickness=0)
+        else:
+            self.c.linkURL(where, rect, relative=0, thickness=0)
+
+    def box(self, x, y, w, h, clr, rounding=0):
+        self.c.setFillColor(HexColor(clr))
+        self.c.roundRect(x, H - y - h, w, h, rounding, fill=1, stroke=0)
+
+    def rule(self, x, y, x2=R, clr=Q, weight=0.55):
+        self.c.setStrokeColor(HexColor(clr))
+        self.c.setLineWidth(weight)
+        self.c.line(x, H - y, x2, H - y)
+
+    def put(self, x, y, t, f="r", sz=10, col=D, align="left", mx=None):
+        if mx:
+            sz = min(sz, mx / pm.stringWidth(t, f, 1))
+        w = pm.stringWidth(t, f, sz)
+        if align == "right":
+            x -= w
+        if align == "center":
+            x -= w / 2
+        if sz < 7.85 or x < 12 or x + w > W - 12 or y < 10 or y > H - 12:
+            raise ValueError((self.n, t, sz, x, y))
+        self.c.setFillColor(HexColor(col))
+        self.c.setFont(f, sz)
+        self.c.drawString(x, H - y, t)
+        return w
+
+    def check(self, name, x, y, tip, size=13):
+        self.fields[re.sub(r"^(map|foot)_", "page_", name)].append(self.n)
+        self.c.acroForm.checkbox(
+            name=name,
+            tooltip=tip,
+            checked=False,
+            x=x,
+            y=H - y - size,
+            size=size,
+            buttonStyle="check",
+            shape="square",
+            borderWidth=0.85,
+            fillColor=HexColor(WHITE),
+            borderColor=HexColor("#528173"),
+            textColor=HexColor(G),
+            annotationFlags="print",
+            fieldFlags="",
+        )
+
+    def field(self, name, x, y, w, h, value, tip, limit=3):
+        self.fields[name].append(self.n)
+        self.c.acroForm.textfield(
+            name=name,
+            x=x,
+            y=H - y - h,
+            width=w,
+            height=h,
+            value=value,
+            tooltip=tip,
+            maxlen=limit,
+            fontName="Helvetica-Bold",
+            fontSize=11,
+            fillColor=HexColor(WHITE),
+            textColor=HexColor(G),
+            borderColor=HexColor("#719285"),
+            borderWidth=0.65,
+            fieldFlags="",
+            annotationFlags="print",
+        )
+
+    def draw(self):
+        self.cover()
+        for n, rows in self.pages.items():
+            self.reading(n, rows)
+        if self.brief:
+            self.practice()
+        self.c.save()
+        self.raw.seek(0)
+
+    def daily_table(self):
+        # Resolve the same prompt to its own edition, including the 10 timed sessions.
+        def jump(n):
+            if not self.brief or n <= 5:
+                return n
+            if n <= 12:
+                return 6
+            if 69 <= n <= 75:
+                return 15 if n < 72 else 16
+            return next(
+                self.ranges[key][0] for key, (low, high) in self.full_ranges.items() if low <= n <= high
+            )
+
+        def reference(match):
+            a, b = match.groups()
+            return span(jump(int(a)), jump(int(b or a)))
+
+        result = {}
+        for day, columns in DAILY.items():
+            cells = []
+            for column in columns:
+                cells.append(
+                    [
+                        (
+                            re.sub(r"{(\d+)(?:-(\d+))?}", reference, label),
+                            jump(page) if page else self.date_url(day),
+                        )
+                        for label, page in column
+                    ]
+                )
+            if self.brief and day in (27, 28):
+                cells[0][0] = ("Tr. 18 · Bù bài" if day == 27 else "Tr. 18 · Bù lượt thiếu", 18)
+            for key in self.plan[day]["timed"]:
+                first, last = self.ranges[key]
+                cells[2].append((f"15′ {TITLES[key]} · tr. {span(first,last)}", first))
+            result[day] = cells
+        return result
+
+    def cover(self):
+        self.begin(1, "Lịch học và tiến độ")
+        title = "Sổ ôn theo ngày" if self.brief else "Lịch học và tự dẫn"
+        badge = "ÔN NHANH" if self.brief else "BẢN ĐẦY ĐỦ"
+        self.put(
+            M,
+            22,
+            f"HÀ NỘI   /   VIỆT – Ý    •    {badge}    •    v{self.version}    /    20–30.12.2026",
+            "b",
+            8.45,
+            G,
+        )
+        self.put(M, 50, title, "t", 21, G)
+        self.box(R - 204, 12, 204, 45, Y, 6)
+        self.put(R - 194, 25, "LẦN SAU ĐỌC TIẾP TỪ", "b", 8.1, B)
+        for name, label, x, v in [
+            ("where_page", "Trang", R - 194, "3"),
+            ("where_part", "Đoạn", R - 97, "1"),
+        ]:
+            self.put(x, 46, label, "b", 9.6, G)
+            self.field(name, x + 35, 30, 39, 21, v, label + " sẽ đọc tiếp")
+        self.put(M, 72, "20–28/12   •   85 phút mỗi ngày", "b", 10.15, G)
+        self.put(R, 72, "15 phút ôn   /   40 phút học hoặc bù   /   30 phút nói", "b", 10.05, G, "right")
+        self.put(
+            M,
+            89,
+            "Nhấn ngày để mở app, nhấn tên bài để đọc. Số trang thuộc sổ này. Tích Ôn và Nói khi tập xong.",
+            "r",
+            9.6,
+            L,
+            mx=U,
+        )
+        x0, x1, x2, x3 = M + 5, M + 48, M + 182, M + 311
+        cx1, cx2 = R - 42, R - 14
+        self.box(M, 98, U, 23, G, 3)
+        for x, t in [
+            (x0, "NGÀY"),
+            (x1, "TRA NHANH / TRANG" if self.brief else "BÀI HỌC / TRANG"),
+            (x2, "ÔN LẠI"),
+            (x3, "LUYỆN NÓI TIẾNG Ý"),
+        ]:
+            self.put(x, 113, t, "b", 8.5, WHITE)
+        for x, t in [(cx1, "ÔN"), (cx2, "NÓI")]:
+            self.put(x, 113, t, "b", 8.3, WHITE, "center")
+        h = 45.2
+        for d, columns in self.daily_table().items():
+            y = 121 + (d - 20) * h
+            if d % 2:
+                self.box(M, y, U, h, F)
+            if d >= 29:
+                self.box(M, y, 43, h, Y)
+            self.put(x0, y + 26, daydate(d), "b", 9.45, B)
+            self.rule(x0, y + 28, x0 + 26, A)
+            self.target(self.date_url(d), M, y + 1, 42, h - 2)
+            for j, (x, rows, limit) in enumerate(
+                zip([x1, x2, x3], columns, [x2 - x1 - 7, x3 - x2 - 7, cx1 - x3 - 12])
+            ):
+                for k, (txt, link) in enumerate(rows):
+                    main = j == 0 and (k == 0 or d in (22, 23, 24, 26))
+                    timed = j == 2 and k >= len(rows) - len(self.plan[d]["timed"])
+                    yline = y + h / 2 + 3.4 + (k - (len(rows) - 1) / 2) * 12.7
+                    self.put(
+                        x,
+                        yline,
+                        txt,
+                        "b" if main or timed else "r",
+                        9.45 if main else 9.3,
+                        G if main else B if timed else D,
+                        mx=limit,
+                    )
+                    self.target(link, x - 1, yline - 10, limit + 1, 12.3)
+            for center, k, t in [(cx1, "review", "Đã ôn"), (cx2, "speak", "Đã luyện nói")]:
+                self.check(f"{k}_{d}", center - 6.5, y + h / 2 - 6.5, t + " ngày " + daydate(d))
+            self.rule(M, y + h)
+        self.put(
+            M,
+            635,
+            (
+                "10 LƯỢT TỰ DẪN    /    MỖI ĐIỂM 15 PHÚT"
+                if self.brief
+                else "ĐỌC LẠI VÀ TỔNG DUYỆT    /    27–30/12"
+            ),
+            "b",
+            8.5,
+            B,
+        )
+        self.put(
+            R,
+            635,
+            "Ghi số phút ở trang 18  ›" if self.brief else "Xem hướng dẫn ở cuối trang 76  ›",
+            "b",
+            9.2,
+            G,
+            "right",
+        )
+        self.target(self.total, M, 621, U, 18)
+        self.put(M, 656, "ĐÃ ĐỌC XONG TRANG", "b", 8.65, G)
+        self.put(
+            R,
+            656,
+            "Nhấn số trang để mở. Ô cạnh số trang và ô “Xong trang” dùng chung một dấu.",
+            "r",
+            9.05,
+            L,
+            "right",
+        )
+        if self.brief:
+            for n in range(2, 18):
+                j, i = divmod(n - 2, 8)
+                x = M + U / 8 * i
+                y = 663 + j * 26
+                self.box(x, y, U / 8, 26, F if j == 0 else P)
+                self.put(x + 28, y + 17, str(n), "b", 10, G, "right")
+                self.target(n, x + 3, y + 2, 29, 22)
+                self.check(f"map_{n:02d}", x + 36, y + 6, f"Đã đọc trang {n}", 14)
+            self.put(
+                M,
+                736,
+                "Học ý mới trong bản 76 trang. Dùng sổ này để nhớ tuyến và thử nói khi đã gấp bài.",
+                "b",
+                10,
+                G,
+                mx=U,
+            )
+            self.put(
+                M,
+                754,
+                "Nếu còn dở bài đón đoàn, xem lịch tối ở trang 2, chuyện Hà Nội ở trang 3 và phần trao SIM ở trang 4.",
+                "r",
+                9.4,
+                L,
+                mx=U,
+            )
+            self.target(2, M, 741, 257, 18)
+            self.target(3, M + 257, 741, 128, 18)
+            self.target(4, M + 385, 741, U - 385, 18)
+            self.put(
+                M,
+                772,
+                "Ngày có hai lượt tự dẫn, tập câu ngắn ngay trong 40 phút học hoặc bù. Dành trọn 30 phút để tự dẫn.",
+                "r",
+                9.4,
+                L,
+                mx=U,
+            )
+        else:
+            for n in range(2, 77):
+                j, i = divmod(n - 2, 15)
+                cw = U / 15
+                x = M + cw * i
+                y = 663 + j * 22.7
+                if j % 2 == 0:
+                    self.box(x, y, cw, 22.7, F)
+                self.put(x + 15.2, y + 14.9, str(n), "b", 9.55, G, "right")
+                self.target(n, x + 0.2, y + 1.3, 17.5, 19)
+                self.check(f"map_{n:02d}", x + 18.5, y + 5, f"Đã đọc trang {n}", 12.8)
+        self.put(
+            M,
+            792,
+            "Sửa ô Trang và Đoạn khi dừng đọc. Lưu PDF đã điền để giữ dấu trên máy. Tiến độ trên app được lưu riêng.",
+            "r",
+            9.3,
+            L,
+            mx=U,
+        )
+        self.rule(M, 800)
+        self.put(M, 817, "ITALIANO MASTER    /    HÀ NỘI", "b", 8.2, G)
+        self.put(R, 817, f"01    /    {self.total}", "b", 9, G, "right")
+        self.c.showPage()
+
+    def header(self, n, key, d, title):
+        session = self.sessions[d]
+        start, finish = session[0], session[-1]
+        lo, hi = self.ranges[key]
+        self.box(M, 10, 47, 18, G, 3)
+        self.put(M + 23.5, 22.5, daydate(d), "b", 9.45, WHITE, "center")
+        self.target(self.date_url(d), M, 9, 47, 20)
+        label = (
+            "TRỌN BUỔI"
+            if start == finish
+            else "BẮT ĐẦU" if n == start else "KẾT THÚC" if n == finish else "HỌC TIẾP"
+        )
+        self.put(
+            M + 55,
+            22.3,
+            label + "   /   TRANG " + span(start, finish) + "    •    85 PHÚT CẢ BUỔI",
+            "b",
+            8.5,
+            B if n in (start, finish) else G,
+        )
+        self.target(start, M + 52, 9, 246, 19)
+        index = list(TITLES).index(key)
+        section = (
+            "ĐÓN ĐOÀN" if key == "airport" else "KẾT TOUR" if key == "closing" else f"ĐIỂM {index:02d}"
+        )
+        mode = "ÔN NHANH" if self.brief else "BẢN ĐỦ"
+        self.put(
+            R,
+            22.3,
+            f"{mode}    /    {section}    •    {n-lo+1}/{hi-lo+1}    /    v{self.version}",
+            "b",
+            8.5,
+            L,
+            "right",
+        )
+        self.put(M, 44, title, "t", 16.1, G, mx=U - 145)
+        if key in self.runs:
+            practice, href = self.runs[key]
+            self.put(R, 42.2, f"Tự dẫn 15′ ngày {practice}/12  ›", "b", 9.1, B, "right")
+            self.target(href, R - 135, 29, 135, 18)
+        elif key == "airport":
+            self.put(R, 42.2, "Đón đoàn ngày 29/12  ›", "b", 9.1, B, "right")
+            self.target(self.date_url(29), R - 134, 29, 134, 18)
+        else:
+            self.put(R, 42.2, "Ôn và tự dẫn 27–30/12  ›", "b", 9.1, B, "right")
+            self.target(18 if self.brief else 1, R - 135, 29, 135, 18)
+        if self.brief:
+            self.put(M, 63, QUICK[n - 2][1], "r", 10, L, mx=U)
+            return 74
+        review, jump, lesson, say = NOTES[d]
+        self.box(M, 50, U, 48, F, 3)
+        self.box(M, 66, U, 16, P)
+        t = self.plan[d]["times"]
+        for j, (label, minutes, desc, ref) in enumerate(
+            [
+                ("ÔN", t["review"], review, jump),
+                ("HỌC", t["learn"], lesson, start),
+                ("NÓI", t["speak"] + t.get("timed", 0), say, self.date_url(d)),
+            ]
+        ):
+            y = 50 + j * 16
+            self.put(M + 7, y + 11.5, f"{label}  {minutes}′", "b", 8.65, G if j != 2 else B)
+            width = self.put(M + 60, y + 11.5, desc, "r", 9.6, D, mx=U - 66)
+            left = M
+            if j < 2:
+                for match in re.finditer(r"(?<=\. )Tr\. (\d+)", desc):
+                    x = (
+                        M
+                        + 60
+                        + width
+                        * pm.stringWidth(desc[: match.start()], "r", 1)
+                        / pm.stringWidth(desc, "r", 1)
+                    )
+                    self.target(ref, left, y + 0.2, x - left - 0.05, 15.6)
+                    left = x
+                    ref = int(match.group(1))
+            self.target(ref, left, y + 0.2, R - left, 15.6)
+        return 105
+
+    def reading(self, n, rows):
+        r = rows[0]
+        key = r["id"]
+        d = self.dates[n]
+        first = self.ranges[key][0] == n
+        title = QUICK[n - 2][0] if self.brief or key == "airport" else r["title"]
+        self.begin(
+            n,
+            (
+                daydate(d) + "   " + title
+                if first or self.brief or key == "airport"
+                else f"{n}   {r['heading']}"
+            ),
+            int(not first and not self.brief and key != "airport"),
+        )
+        y = self.header(n, key, d, title)
+        col = (U - 18) / 2
+        it = M + col + 18
+        self.box(M, y, U, 19, P, 3)
+        self.put(M + 7, y + 13, "TIẾNG VIỆT    /    NẮM Ý", "b", 8.4, G)
+        self.put(it, y + 13, "ITALIANO    /    LỜI DẪN", "b", 8.4, G)
+        self.put(R - 7, y + 13, "Nhấn tiêu đề để mở bài", "r", 8.4, L, "right")
         y += 21
-        for k, ls in enumerate(pair):
-            write(M, y + size, ("VI", "IT")[k], 8.4, "b", muted if not k else green)
-            for t in ls:
-                write(M + 29, y + size, t, size, "r", ink if not k else green)
-                y += lead
-            if k == 0:
-                y += 5
-        y += gap
-    assert y - gap <= limit + 0.01, (pn, y - gap, limit)
-    folio(pn)
-    c.showPage()
-c.save()
-doc = fitz.open(out)
-assert len(doc) == 76
-print(
-    "pages",
-    len(doc),
-    "bookmarks",
-    len(doc.get_toc()),
-    "font",
-    min(sizes),
-    sum(sizes) / len(sizes),
-    max(sizes),
-)
-norm = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFC", s))
-for pn, arr in pages.items():
-    p = doc[pn - 1]
-    tx = norm(p.get_text())
-    assert len(p.get_links()) == 2
-    for a in arr:
-        for val in a["p"][2:]:
-            assert norm(val) in tx, (pn, val[:25])
-assert [int(l["page"]) for l in doc[0].get_links()] == [
-    ch[1] for ch in chapters.values()
+        limit = 777 if self.brief else 766
+        if n == 2:
+            note_lines = [s for t in self.notes for s in simpleSplit(t, "r", 9.05, U - 22)]
+            limit -= 27 + len(note_lines) * 12
+            self.box(M, limit + 4, U, 22 + len(note_lines) * 12, Y, 4)
+            self.put(
+                M + 10,
+                limit + 18,
+                "MẪU NHẮN RIÊNG CHO DỊCH VỤ    /    CHỈ GỬI SAU KHI HỎI KHÁCH",
+                "b",
+                8.3,
+                B,
+            )
+            for j, t in enumerate(note_lines):
+                self.put(M + 10, limit + 31 + 12 * j, t, "r", 9.05)
+        elif self.brief:
+            lines = simpleSplit(QUICK[n - 2][2], "r", 9.55, U - 24)
+            limit -= 31 + 13 * len(lines)
+            self.box(M, limit + 5, U, 26 + 13 * len(lines), F, 4)
+            self.box(M, limit + 5, 3, 26 + 13 * len(lines), G, 1)
+            self.put(M + 12, limit + 19, "THỬ GẤP SỔ", "b", 8.35, G)
+            self.put(
+                R - 12,
+                limit + 19,
+                "Bản đầy đủ  ·  tr. " + span(*self.full_ranges[key]),
+                "b",
+                8.5,
+                L,
+                "right",
+            )
+            for j, t in enumerate(lines):
+                self.put(M + 12, limit + 34 + 13 * j, t, "r", 9.55)
+        elif n == 76:
+            self.last_days()
+            limit = 628
+        # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
+        for tenth in range(119, 89, -1):
+            size = tenth / 10
+            leading = size * 1.315
+            wrapped = [[simpleSplit(p["p"][k], "r", size, col - 0.5) for k in (2, 3)] for p in rows]
+            line_count = sum(max(len(a), len(b)) for a, b in wrapped)
+            used = line_count * leading + 30 * len(rows)
+            if y + used <= limit:
+                break
+        else:
+            raise ValueError(f"{self.edition} page {n}: review page breaks before exporting")
+        self.sizes.append(size)
+        gap = min(24, (limit - y - used) * 0.65 / len(rows))
+        leading += min(0.14 * size, (limit - y - used - gap * len(rows)) / line_count)
+        for row, pair in zip(rows, wrapped):
+            j = row["line"]
+            if j > 1:
+                self.rule(M, y)
+            cy = y + 11 + gap * 0.25
+            self.put(M, cy + 4, f"{j:02d}", "b", 9, B)
+            self.put(M + 22, cy + 4, row["heading"], "b", 10.5, B, mx=U - 95)
+            self.target(self.lesson_url(row), M + 19, cy - 9, U - 91, 17)
+            self.put(R - 20, cy + 3.5, "Đã đọc", "b", 8.5, L, "right")
+            self.check(read_key(n, j), R - 14, cy - 6.5, f"Trang {n}, đoạn {j} · {row['heading']}")
+            for x, lines, clr in [(M, pair[0], D), (it, pair[1], G)]:
+                for k, t in enumerate(lines):
+                    self.put(x, y + 31 + gap * 0.46 + k * leading, t, "r", size, clr)
+            y += 30 + max(map(len, pair)) * leading + gap
+        if not self.brief:
+            if key in self.runs:
+                hint = r["duration"] + " cho cả điểm"
+                action = "Bấm giờ điểm này  ›"
+                link = self.runs[key][1]
+            elif n == 76:
+                hint = "Thay giờ và điểm hẹn trong lời mẫu bằng thông tin đã xác nhận."
+                action = "Xem lịch cả tuyến  ›"
+                link = 1
+            else:
+                hint = {
+                    2: "Tên và số người là ví dụ. Khách muốn nghe chuyện thì sang tr. 3, muốn nghỉ thì sang tr. 4.",
+                    3: "Thử kể lại bằng ba hình ảnh, từ mặt hồ đến con rồng rồi tách cà phê.",
+                    4: "Nhận một SIM ở quầy bằng tiếng Việt. Nói tiếng Ý khi trao SIM cho khách.",
+                }[n]
+                action = "Tập 3 lượt đón đoàn  ›"
+                link = self.app + "don-khach/thuc-hanh"
+            self.put(M, 786, hint, "r", 8.8, L, mx=U - 140)
+            self.put(R, 786, action, "b", 9, G, "right")
+            self.target(link, R - 132, 775, 132, 16)
+        self.rule(M, 793)
+        self.put(M, 813, "MỤC LỤC", "b", 8.7, G)
+        self.target(1, M - 2, 796, 55, 27)
+        self.put(M + 64, 813, "Mở bài để nghe", "b", 9, G)
+        self.target(self.lesson_url(r), M + 59, 797, 99, 24)
+        action = "Bảng tự dẫn  ·  tr. 18" if self.brief else "Luyện trên app  ·  " + daydate(d)
+        self.put(M + 173, 813, action, "b", 8.9, G)
+        self.target(18 if self.brief else self.date_url(d), M + 169, 797, 130, 24)
+        self.check(f"foot_{n:02d}", R - 186, 802, f"Đã đọc trọn trang {n}", 14)
+        self.put(R - 165, 813, f"Xong trang {n}", "b", 9.3, B)
+        self.put(R, 813, f"{n:02d}    /    {self.total}", "b", 9, G, "right")
+        self.c.showPage()
+
+    def last_days(self):
+        self.box(M, 635, U, 136, F, 5)
+        self.put(M + 8, 650, "27–30/12    /    ÔN VÀ TỰ DẪN", "b", 9, G)
+        self.put(R - 8, 650, "Nhấn ngày để mở buổi luyện trên app.", "r", 8.55, L, "right")
+        for j, (a, b) in enumerate(LAST):
+            y = 655 + j * 28.6
+            self.rule(M + 8, y, R - 8)
+            self.put(M + 8, y + 17.5, daydate(27 + j), "b", 9.35, B)
+            self.target(self.date_url(27 + j), M + 6, y + 0.2, 37, 28)
+            self.put(M + 49, y + 11.5, a, "r", 9.15, D, mx=U - 58)
+            self.put(M + 49, y + 23.2, b, "r", 9.15, D, mx=U - 58)
+
+    def practice(self):
+        self.begin(18, "Theo dõi 10 lượt tự dẫn")
+        self.put(M, 36, "HÀ NỘI    /    BẢNG TỰ LUYỆN", "b", 9, G)
+        self.put(R, 36, "22–28/12/2026    •    15 PHÚT MỖI ĐIỂM", "b", 9, B, "right")
+        self.put(M, 75, "10 lượt tự dẫn", "t", 23.5, G)
+        self.put(
+            M,
+            98,
+            "Mỗi ý nói khoảng 3 phút. Ghi số phút thực nói, dừng đồng hồ khi xem mẫu hoặc nghe khách.",
+            "r",
+            10.15,
+            D,
+            mx=U,
+        )
+        self.put(
+            M,
+            115,
+            "Nhấn tên điểm để đọc lại hoặc nhấn ngày để mở đồng hồ đúng điểm. Đủ 15 phút mới tích ô.",
+            "r",
+            10.15,
+            D,
+            mx=U,
+        )
+        self.box(M, 130, U, 24, P, 4)
+        self.put(M + 7, 146, "NGÀY", "b", 8.4, G)
+        self.put(M + 54, 146, "ĐIỂM DỪNG   /   5 Ý GỢI NHỚ THEO LỐI ĐI", "b", 8.4, G)
+        self.put(R - 68, 146, "PHÚT", "b", 8.4, G, "center")
+        self.put(R - 21, 146, "ĐỦ 15′", "b", 8.4, G, "center")
+        for j, (key, (d, href)) in enumerate(self.runs.items(), 1):
+            page = self.ranges[key][0]
+            title = self.pages[page][0]["title"]
+            y = 154 + (j - 1) * 47.2
+            if j % 2 == 0:
+                self.box(M, y, U, 47.2, F)
+            self.put(M + 7, y + 26, daydate(d), "b", 9.65, B)
+            self.rule(M + 7, y + 29, M + 35, A, 0.6)
+            self.target(href, M, y, 48, 47.2)
+            self.put(M + 54, y + 18.5, title, "b", 10.65, G)
+            self.put(M + 54, y + 34.5, CUES[j - 1], "r", 9.5, D, mx=U - 149)
+            self.target(page, M + 51, y, U - 147, 47.2)
+            self.field(f"minutes_{j:02d}", R - 87, y + 12.5, 38, 22, "", "Số phút tự dẫn · " + title, 4)
+            self.check(f"run_{j:02d}", R - 28, y + 16, "Đã tự dẫn đủ 15 phút · " + title, 14)
+            self.rule(M, y + 47.2)
+        self.put(M, 650, "BỐN NGÀY CUỐI    /    ÔN VÀ TỔNG DUYỆT", "b", 8.9, B)
+        for j, t in enumerate(
+            [
+                "Chọn hai chỗ hay vấp, đọc lại từng đoạn rồi tập đáp khi khách muốn nghỉ hoặc bị lạc.",
+                "Bù một lượt còn thiếu hoặc tập điểm yếu nhất. Xác nhận thông tin đón đoàn.",
+                "Tr. 2–4 · Hỏi lịch tối, suất chay, tặng SIM, chỉ đường. Tối chốt giờ và nơi gặp sáng mai.",
+                "Tr. 4, 5 và 17 · Tập lời mở, một câu chuyển sang Văn Miếu và lời chào cuối.",
+            ]
+        ):
+            y = 672 + j * 22
+            self.put(M, y, daydate(27 + j), "b", 9.55, B)
+            self.target(self.date_url(27 + j), M - 1, y - 14, 41, 21)
+            self.put(M + 49, y, t, "r", 10.15, D, mx=U - 53)
+        self.box(M, 752, U, 29, Y, 5)
+        self.put(
+            M + 9,
+            770.5,
+            "Chỉ có 20 phút? Ôn 5 phút, xem mẫu 5 phút rồi nói 10 phút. Để lượt 15 phút cho buổi bù.",
+            "b",
+            9.75,
+            B,
+            mx=U - 18,
+        )
+        self.rule(M, 793)
+        self.put(M, 813, "MỤC LỤC", "b", 8.7, G)
+        self.target(1, M - 2, 796, 57, 27)
+        self.put(M + 71, 813, "Mở lịch trên app", "b", 9, G)
+        self.target(self.app + "lich", M + 66, 797, 98, 24)
+        self.put(R, 813, "18    /    18", "b", 9, G, "right")
+        self.c.showPage()
+
+
+# Concise writing for the printed pages. Braced references use full-book pagination.
+TITLES = {
+    "airport": "Đón đoàn",
+    "temple": "Văn Miếu",
+    "academy": "Quốc Tử Giám",
+    "square": "Ba Đình",
+    "mausoleum": "Lăng Bác",
+    "stilt-house": "Nhà sàn",
+    "one-pillar": "Chùa Một Cột",
+    "tran-quoc": "Trấn Quốc",
+    "hang-bac": "Hàng Bạc",
+    "hoan-kiem": "Hồ Hoàn Kiếm",
+    "ngoc-son": "Đền Ngọc Sơn",
+    "closing": "Kết tour",
+}
+FULL_RANGES = [
+    [2, 4],
+    [5, 12],
+    [13, 19],
+    [20, 26],
+    [27, 33],
+    [34, 40],
+    [41, 47],
+    [48, 54],
+    [55, 61],
+    [62, 68],
+    [69, 75],
+    [76, 76],
 ]
-assert all(norm(line) in norm(doc[1].get_text()) for line in data["serviceNotes"])
-print(
-    "Verified",
-    len(rows),
-    "pairs on the expected pages, table of contents and supplier notes.",
-)
+BRIEF_RANGES = [
+    [2, 4],
+    [5, 6],
+    [7, 7],
+    [8, 8],
+    [9, 9],
+    [10, 10],
+    [11, 11],
+    [12, 12],
+    [13, 13],
+    [14, 14],
+    [15, 16],
+    [17, 17],
+]
+DAILY = {
+    20: (
+        [("2–4  Đón đoàn", 2), ("2  Hỏi lịch tối, ăn kiêng", 2), ("4  Trao SIM, chỉ đường", 4)],
+        [("Tr. 2 · Chào đoàn,", 2), ("kiểm người, hành lý", 2), ("rồi mời khách lên xe.", 2)],
+        [
+            ("Khách nghỉ hoặc nghe kể.", 3),
+            ("Đổi giờ, nhờ khách nhắc lại.", 4),
+            ("Thu chỗ vấp 60–90 giây.", 0),
+        ],
+    ),
+    21: (
+        [("{5-12}  Văn Miếu", 5), ("Từ bia Hạ Mã", 5), ("đến khu thờ", 11)],
+        [("Tr. 3–4 · Kể từ lúc", 3), ("lên xe tới khách sạn.", 4), ("Thử đổi giờ hẹn.", 4)],
+        [
+            ("Nói 3 phút ở lối vào, rồi", 5),
+            ("kể 5 ý, mỗi ý 2–3 phút.", 5),
+            ("Thu câu nối sang Tứ trụ.", 0),
+        ],
+    ),
+    22: (
+        [("{13-19}  Quốc Tử Giám", 13), ("{20-26}  Ba Đình", 20)],
+        [("Tr. 4 · Lời mở tour.", 4), ("Tr. {5-12} · Thứ tự các sân", 5), ("và chuyện một tấm bia.", 9)],
+        [("15′ nói thử hai điểm mới,", 13), ("tập câu chuyển giữa hai nơi.", 20)],
+    ),
+    23: (
+        [("{27-33}  Lăng Bác", 27), ("{34-40}  Nhà sàn", 34)],
+        [
+            ("Tr. {15-16} · Chu Văn An.", 15),
+            ("Tr. {20-26} · Nối sang Lăng.", 20),
+            ("Tr. 2 · Khách muốn nghỉ.", 2),
+        ],
+        [("15′ tập dẫn khi chỉ được", 27), ("đứng ngoài và mời đi tiếp.", 34)],
+    ),
+    24: (
+        [("{41-47}  Chùa Một Cột", 41), ("{48-54}  Trấn Quốc", 48)],
+        [
+            ("Tr. {27-40} · Mỗi nơi 1 ý.", 27),
+            ("Tr. {21-22} · Nơi soạn và", 21),
+            ("nơi đọc Tuyên ngôn.", 22),
+        ],
+        [("15′ kể hai chùa, hỏi khách", 41), ("về hoa sen rồi nối sang phố.", 48)],
+    ),
+    25: (
+        [("{55-61}  Phố Hàng Bạc", 55), ("Kể về ba khách,", 56), ("tập xử lý lạc đoàn.", 76)],
+        [
+            ("Tr. {41-54} · Hai hoa sen.", 41),
+            ("Tr. {27-40} · Nhắc 5 ý", 27),
+            ("cho mỗi điểm tự dẫn.", 34),
+        ],
+        [],
+    ),
+    26: (
+        [("{62-68}  Hồ Hoàn Kiếm", 62), ("{69-75}  Đền Ngọc Sơn", 69), ("{76}  Kết tour", 76)],
+        [
+            ("Tr. {55-61} · Ba nghề.", 55),
+            ("Tr. {41-47} · Dáng chùa,", 41),
+            ("giấc mơ và lần dựng lại.", 42),
+        ],
+        [("15′ kể tích trả gươm, dẫn", 63), ("sang đền rồi hẹn trả khách.", 69)],
+    ),
+    27: (
+        [("Bù bài · tr. {5-75}", 5), ("Sửa 2 chỗ vấp. Tập đáp", 76), ("khi khách lạc hoặc mệt.", 76)],
+        [("Tr. {5-75} · Mỗi điểm", 5), ("nhắc câu mở, một chi", 5), ("tiết và câu chuyển.", 5)],
+        [],
+    ),
+    28: (
+        [("Bù lượt còn thiếu", 76), ("Tr. 4, {76} · Tập mở tour,", 4), ("kết tour và đổi giờ hẹn.", 76)],
+        [("Tr. 2–4 · Đón đoàn.", 2), ("Tr. {55-75} · Nối phố cổ,", 55), ("bờ hồ và lối vào đền.", 69)],
+        [],
+    ),
+    29: (
+        [("2–4  Đón khách · 20′", 2), ("2  Spa 18h30, bữa tối", 2), ("4  SIM và chỉ đường", 4)],
+        [("5′ kiểm chuyến bay, tên", 2), ("đoàn, số người, nơi gặp", 2), ("và cách liên lạc.", 2)],
+        [
+            ("10′ hỏi giờ, suất chay, chốt", 2),
+            ("dịch vụ, trao SIM, chỉ đường.", 4),
+            ("Tối 5′ chốt hẹn sáng mai.", 4),
+        ],
+    ),
+    30: (
+        [("4, 5, {76}  Dẫn tour", 4), ("Khởi động · 10 phút", 76)],
+        [("5′ kiểm người, tuyến,", 5), ("điểm hẹn và lối thay thế.", 5), ("Tr. {5-75} · Nhẩm 10 ý.", 5)],
+        [("5′ chào đoàn, nối sang", 4), ("Văn Miếu và hẹn gặp lại.", 5), ("Dùng lịch đã xác nhận.", 76)],
+    ),
+}
+NOTES = {
+    20: (
+        "Tr. 2 · Tự chào trưởng đoàn, kiểm người và hành lý rồi mời khách lên xe.",
+        2,
+        "Tr. 2 · Massage 18h30, bữa tối, ăn kiêng. Tr. 3 · Kể về Hà Nội. Tr. 4 · Trao SIM, chỉ đường, hẹn giờ.",
+        "Thử cả hai cách đáp khi khách muốn nghe hoặc nghỉ. Đổi giờ, nhờ khách nhắc lại. Thu 60–90 giây chỗ vấp.",
+    ),
+    21: (
+        "Tr. 3–4 · Kể từ lúc lên xe đến khi hẹn khách tại sảnh. Đổi giờ hẹn và thử nói lại.",
+        3,
+        "Tr. 5–12 · Hạ Mã, Tứ trụ, hai mặt cổng, các sân, Khuê Văn Các, giếng, bia và khu thờ.",
+        "Nói 3′ ở lối vào, kể 5 nhóm ý, mỗi nhóm 2–3′. Thu câu chuyển từ Hạ Mã sang Tứ trụ.",
+    ),
+    22: (
+        "Tr. 4–12 · Nhắc lời mở tour, thứ tự các sân Văn Miếu và kể chuyện một tấm bia.",
+        4,
+        "Tr. 13–19 · Quốc Tử Giám và thầy Chu Văn An. Tr. 20–26 · Nơi soạn và đọc Tuyên ngôn.",
+        "15′ tập kể từng điểm mới 2–3′ và nối hai điểm. 15′ tự dẫn Văn Miếu (tr. 5–12).",
+    ),
+    23: (
+        "Tr. 15–16, 20–26 · Kể về thầy Chu Văn An, nối Ba Đình sang Lăng. Tr. 2 · Khách muốn nghỉ.",
+        15,
+        "Tr. 27–33 · Bệ, cột, mái và vật liệu. Tr. 34–40 · Nhà 54, ao cá, Nhà sàn và vườn.",
+        "15′ tập dẫn từ ngoài, mỗi nơi 2–3′, rồi mời đi tiếp. 15′ tự dẫn Quốc Tử Giám (tr. 13–19).",
+    ),
+    24: (
+        "Tr. 27–40 · Nhớ một chi tiết mỗi nơi. Tr. 21–22 · Kể từ 48 Hàng Ngang đến lễ đài.",
+        27,
+        "Tr. 41–47 · Đài sen, giấc mơ và lần dựng lại. Tr. 48–54 · Đảo, vườn tháp và cây bồ đề.",
+        "15′ nói 2–3′ mỗi chùa, hỏi về hoa sen và nối sang phố cổ. 15′ tự dẫn Ba Đình (tr. 20–26).",
+    ),
+    25: (
+        "Tr. 41–54 · Chỉ hai hình ảnh hoa sen. Tr. 27–40 · Gợi lại 5 ý về Lăng và 5 ý về Nhà sàn.",
+        41,
+        "Tr. 55–61 · Ba nghề, quê thợ, đình Kim Ngân. Kể về ba khách và tập đáp khi khách lạc (tr. 76).",
+        "Tự dẫn Lăng Bác 15′ (tr. 27–33) rồi Nhà sàn 15′ (tr. 34–40). Mỗi điểm chia thành 5 ý.",
+    ),
+    26: (
+        "Tr. 55–61 · Nhắc ba nghề và nối sang hồ. Tr. 41–47 · Dáng chùa, giấc mơ và lần dựng lại.",
+        55,
+        "Tr. 62–68 · Hai ngọn tháp bên hồ. Tr. 69–75 · Lối vào đền và khu thờ. Tr. 76 · Kết tour.",
+        "15′ kể tích trả gươm, dẫn sang đền và hẹn trả khách. 15′ tự dẫn Chùa Một Cột (tr. 41–47).",
+    ),
+}
+LAST = [
+    (
+        "Ôn 15′ qua 10 điểm (tr. 5–75). Nhắc câu mở, một chi tiết và câu chuyển. Bù 40′ để nghe lại, sửa 2 chỗ vấp,",
+        "tập đáp khi khách muốn nghỉ hoặc bị lạc (tr. 2 và 76). Nói 15′ Trấn Quốc và 15′ Hàng Bạc (tr. 48–61).",
+    ),
+    (
+        "Ôn 15′ đón đoàn, kể 2′ về Hà Nội (tr. 2–4) và nối phố với hồ, đền (tr. 55–75). Bù 40′ cho lượt thiếu,",
+        "tập mở và kết tour, đổi giờ, xử lý điểm đóng cửa (tr. 4, 76). Nói 15′ Hồ Hoàn Kiếm và 15′ Ngọc Sơn (tr. 62–75).",
+    ),
+    (
+        "5′ kiểm chuyến bay, tên đoàn, số người, điểm hẹn, liên lạc. 10′ hỏi giờ spa, giờ ăn, suất chay, xác nhận với hai nơi,",
+        "tặng SIM và chỉ đường ở The Oriental Jade (tr. 2–4). Tối 5′ chốt giờ, nơi gặp và nhắc lời mở tour sáng mai.",
+    ),
+    (
+        "Kiểm người, tuyến, lối vào, phương án thay thế và điểm hẹn trong 5′. Nhẩm một hình ảnh mỗi điểm.",
+        "Dùng 5′ chào đoàn (tr. 4), chuyển sang Văn Miếu (tr. 5) và nhắc nơi gặp lại (tr. 76).",
+    ),
+]
+QUICK = [
+    (
+        "Đón đoàn tại Nội Bài",
+        "Tên và số người là ví dụ. Sau khi hỏi lịch tối, kể chuyện ở tr. 3 hoặc để khách nghỉ rồi sang tr. 4.",
+        "",
+    ),
+    (
+        "Trên xe · Hà Nội thức giấc",
+        "Nếu khách muốn nghe chuyện, mở lời bằng một câu hỏi về sáng mai.",
+        "Đóng sổ và kể lại bằng ba hình ảnh. Bạn có thể bắt đầu từ mặt hồ, con rồng rồi tới tách cà phê.",
+    ),
+    (
+        "The Oriental Jade · Trao SIM và hẹn giờ",
+        "Hỏi lễ tân bằng tiếng Việt để nhận một SIM. Khi quay lại với đoàn, nói tiếng Ý để trao quà.",
+        "Chỉ hai địa chỉ đã xác nhận. Đổi giờ tập trung và giờ xe chạy trong bài, rồi nhờ khách nhắc lại.",
+    ),
+    (
+        "Văn Miếu · Từ bia đến cổng",
+        "Nhìn từng chi tiết theo thứ tự đi vào. Hãy nói xong chuyện xuống ngựa rồi mới ngước nhìn Tứ trụ.",
+        "Tự kể ba phút ở lối vào. Đôi rồng nào ở phía ngoài? Qua cổng rồi, bạn mời khách quay lại nhìn gì?",
+    ),
+    (
+        "Văn Miếu · Qua các sân",
+        "Nhớ đường đi bằng những hình ảnh chính. Phân biệt bia Hạ Mã ngoài cổng và bia tiến sĩ trong khuôn viên.",
+        "Tự đi lại tuyến trong đầu. Dừng ở mỗi mốc để chỉ một vật, giải thích rồi hỏi khách một câu.",
+    ),
+    (
+        "Quốc Tử Giám và khu Thái Học",
+        "Từ nơi thờ thầy sang nơi đào tạo. Phân biệt năm lập học viện với niên đại các công trình hiện nay.",
+        "Kể chuyện thầy Chu Văn An trước khi lên tầng. Hãy giải thích vì sao mốc 1070 khác 1076.",
+    ),
+    (
+        "Quảng trường Ba Đình",
+        "Hình dung hai không gian, ngôi nhà nơi soạn Tuyên ngôn và quảng trường nơi công bố.",
+        "Gấp sổ và nối câu chuyện từ số 48 Hàng Ngang ra quảng trường. Sau đó chuyển ánh nhìn sang Lăng.",
+    ),
+    (
+        "Lăng Chủ tịch Hồ Chí Minh",
+        "Tập dẫn từ ngoài quảng trường. Chỉ bệ, hàng cột và mái trước khi kể chuyện xây dựng.",
+        "Nếu không thể vào trong, bạn chỉ cho đoàn xem chi tiết nào? Kể một câu chuyện về vật liệu.",
+    ),
+    (
+        "Nhà sàn Bác Hồ",
+        "Kể theo hướng từ Nhà 54 đến ao cá, gầm sàn, hai phòng trên tầng và khu vườn.",
+        "Thử diễn tả một căn phòng mà không nhìn chữ. Chọn một vật khiến khách hình dung được người từng sống ở đây.",
+    ),
+    (
+        "Chùa Một Cột",
+        "Từ bờ hồ, quan sát cột, gỗ và mái. Dùng lời dẫn báo trước khi chuyển từ lịch sử sang truyền thuyết.",
+        "Một du khách hỏi chùa có từ bao giờ. Hãy phân biệt năm khởi dựng và thời điểm dựng lại.",
+    ),
+    (
+        "Chùa Trấn Quốc",
+        "Bắt đầu ở đường Thanh Niên. Nhắc tới sông Hồng trước khi kể vì sao chùa ở trên đảo.",
+        "Kể lại bằng ba hình ảnh theo lối đi. Tìm điểm chung giữa ngôi chùa này và Chùa Một Cột.",
+    ),
+    (
+        "Phố cổ và Hàng Bạc",
+        "Đi từ phía Hàng Mắm về Hàng Ngang và Hàng Đào. Hãy chọn một nơi hẹn dễ nhận ra.",
+        "Kể về ba khách có ba nhu cầu khác nhau trên cùng con phố. Tập hỏi khách đang ở đâu khi họ gọi báo lạc.",
+    ),
+    (
+        "Hồ Hoàn Kiếm",
+        "Đi dọc bờ đông từ phía nam. Phân biệt hai ngọn tháp và hai đảo trước khi sang cầu.",
+        "Mô tả động tác trả gươm. Bạn sẽ nói gì để khách hiểu đâu là lịch sử và đâu là truyền thuyết?",
+    ),
+    (
+        "Đền Ngọc Sơn · Lối vào",
+        "Theo ánh mắt của khách từ hai chữ Phúc, Lộc lên Tháp Bút rồi dọc lối vào tới Đài Nghiên.",
+        "Nhớ ba cặp hình ảnh. Phúc và Lộc, rồng và hổ, bút và nghiên. Thử hỏi khách điều gì còn thiếu để viết.",
+    ),
+    (
+        "Đền Ngọc Sơn · Qua cầu",
+        "Chỉ mời đoàn dừng khi đã qua cầu và tìm được chỗ trống. Hạ giọng khi vào khu thờ.",
+        "Nối lời từ ánh nắng ở cầu Thê Húc tới ánh trăng ở cổng Đắc Nguyệt. Khép lại bên hồ bằng hình ảnh bút và nghiên.",
+    ),
+    (
+        "Tình huống và kết tour",
+        "Đọc từng tình huống riêng. Thay giờ và địa điểm mẫu theo lịch thực tế của đoàn.",
+        "Không nhìn mẫu, tự nói trong một phút để kiểm người, nhắc đồ đạc, xác nhận nơi trả khách và chào đoàn.",
+    ),
+]
+CUES = [
+    "Hạ Mã đến cổng · Đại Trung · Khuê Văn Các · giếng và bia · khu thờ",
+    "Cổng Thái Học · Tiền đường · thầy Chu Văn An · ba vua · trống và chuông",
+    "Đường Hùng Vương · 48 Hàng Ngang · lễ đài · lễ chuyển giao · ô cỏ",
+    "Bệ, cột và mái · bản thiết kế · thi công · vật liệu · hàng tre",
+    "Nhà 54 và ao cá · mái ngói · gầm sàn · hai phòng · vườn",
+    "Sân chùa · giấc mơ · cột và mái · chuông Quy Điền · dựng lại",
+    "Hồ Tây · đảo Kim Ngư · bảo tháp · ba nếp nhà · cây bồ đề",
+    "Biển phố · ba nghề · quê người thợ · đình Kim Ngân · điểm hẹn",
+    "Bờ đông · chuyện Lê Lợi · Tháp Rùa · tháp Hòa Phong · đảo Ngọc",
+    "Tháp Bút · Đài Nghiên · cầu và cổng · sân và khu thờ · rùa và điểm hẹn",
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "output", type=Path, help="Directory for both editions, or a single .pdf file (default full)."
+    )
+    parser.add_argument("--edition", choices=NAMES, help="Select just one edition.")
+    parser.add_argument(
+        "--previous", type=Path, help="Previous filled file or directory with both named editions."
+    )
+    parser.add_argument("--fonts", default="/usr/share/fonts/truetype/noto", type=Path)
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("Run without Python optimization so PDF validation is enabled.")
+    for key, name in [("r", "Sans-Regular"), ("b", "Sans-Bold"), ("t", "Serif-Bold")]:
+        pm.registerFont(TTFont(key, str(args.fonts / f"Noto{name}.ttf")))
+    single = args.output.suffix.lower() == ".pdf"
+    inferred = next((k for k, name in NAMES.items() if args.output.name == name), None)
+    if args.edition and inferred and args.edition != inferred:
+        parser.error("Wrong filename for selected edition")
+    editions = [args.edition] if args.edition else ([inferred or "full"] if single else list(NAMES))
+    if args.previous and len(editions) > 1 and not args.previous.is_dir():
+        parser.error("For both books, supply a directory containing the two previous PDFs.")
+    data = load()
+    outputs = {}
+    for edition in editions:
+        dest = args.output if single else args.output / NAMES[edition]
+        previous = args.previous
+        if previous and previous.is_dir():
+            previous = previous / NAMES[edition]
+        if dest.exists():
+            if dest.is_symlink():
+                parser.error("Choose a regular output file")
+            if previous and not previous.samefile(dest):
+                parser.error(f"Choose a new output path for {dest}")
+            previous = dest
+        book = Book(data, edition)
+        book.draw()
+        changes = previous_values(book, previous) if previous else {}
+        pdf = finish(book, changes)
+        verify(book, pdf, changes)
+        outputs[dest] = pdf
+        print(
+            f"{edition} v{book.version}: {book.total} pages, {len(book.read_ids)} pairs, {len(book.fields)} fields, minimum body size {min(book.sizes)} pt"
+        )
+    # Validate both books before updating either file. Keep previous forms on any validation error.
+    for dest, pdf in outputs.items():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
+            f.write(pdf)
+        Path(f.name).replace(dest)
+
+
+if __name__ == "__main__":
+    main()

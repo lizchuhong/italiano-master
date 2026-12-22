@@ -10,6 +10,7 @@ Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang l
 
 | Muốn làm gì | Mở ở đâu |
 | --- | --- |
+| Xuất bản học 76 trang và sổ ôn 18 trang | [Tạo hai PDF có lịch và giữ lại các ô đã tích](teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) |
 | Đón đoàn 29/12 tại Nội Bài | [Trên xe · giờ massage, ăn tối và ăn kiêng](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/len-xe~toi) · [Tặng SIM và chỉ đường](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/le-tan~sim) |
 | Học song ngữ từ bia Hạ Mã | [Ba đoạn Việt và Ý](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/14/y-1) |
 | Nghe từng câu, che mẫu, tự đọc và hẹn ôn | [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/doc-lai) |

@@ -1,0 +1,219 @@
+"""AcroForm progress shared by the Hanoi PDF editions. No browser storage is read."""
+
+from collections import defaultdict
+from io import BytesIO
+import unicodedata
+
+import fitz
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import ArrayObject, DictionaryObject, NameObject as N, TextStringObject as S
+
+# The old untagged 76/18 page editions placed three paragraphs on each of pp. 2 and 4.
+# Use their stable app keys instead of transferring by ordinal across the new passages.
+LEGACY = {
+    "read_02_1": "airport/san-bay",
+    "read_02_2": "airport/len-xe",
+    "read_02_3": "airport/tren-duong",
+    "read_04_1": "airport/sap-den",
+    "read_04_2": "airport/hen-gap",
+    "read_04_3": "airport/welcome",
+}
+
+
+def roots(reader):
+    refs = reader.trailer["/Root"]["/AcroForm"]["/Fields"]
+    result = {r.get_object()["/T"]: r for r in refs}
+    if len(result) != len(refs):
+        raise ValueError("Duplicate field names")
+    return result
+
+
+def previous_values(book, previous):
+    """Read only field data, never copy annotations, scripts, or external actions."""
+    pdf = PdfReader(previous)
+    if len(pdf.pages) != book.total or not pdf.get_fields():
+        raise ValueError(f"Expected a fillable {book.total}-page edition: {previous}")
+    fields = roots(pdf)
+    reads = {k: r.get_object() for k, r in fields.items() if k.startswith("read_")}
+    if not reads:
+        raise ValueError("No paragraph fields in previous PDF")
+    positions = {uid: name for name, uid in book.read_ids.items()}
+    tagged = all("/HanoiUID" in field for field in reads.values())
+    if not tagged:
+        if (
+            any("/HanoiUID" in f for f in reads.values())
+            or len(reads) != (49 if book.brief else 228)
+            or not LEGACY.keys() <= reads.keys()
+            or "Nếu khách muốn nghỉ" not in reads["read_02_3"].get("/TU", "")
+            or "Trước khi chia tay" not in reads["read_04_2"].get("/TU", "")
+        ):
+            raise ValueError(
+                "Unrecognized untagged form. Keep the original and check the paragraph mapping."
+            )
+    remap = {}
+    for name, field in reads.items():
+        if tagged:
+            uid = field["/HanoiUID"]
+        elif name in LEGACY:
+            uid = LEGACY[name]
+        else:
+            _, page, index = name.split("_")
+            title = book.pages[int(page)][int(index) - 1]["heading"]
+            if compact(title) not in compact(field["/TU"]):
+                raise ValueError(f"Legacy heading changed at {name}. Check its mapping.")
+            uid = book.read_ids[name]
+        if uid not in positions:
+            raise ValueError(f"Unknown reading key {uid}")
+        remap[name] = positions[uid]
+    if len(set(remap.values())) != len(remap):
+        raise ValueError("Duplicate paragraph identity")
+    values = {}
+    for name, ref in fields.items():
+        field = ref.get_object()
+        key = remap.get(name, name)
+        if key not in book.fields:
+            raise ValueError(f"Unknown field {name}")
+        value = str(field["/V"])
+        if field["/FT"] == "/Btn":
+            if value not in ("/Off", "/Yes"):
+                raise ValueError(f"Unknown checkbox state for {name}")
+            if value == "/Off":
+                continue
+        elif field["/FT"] != "/Tx" or (value and (not value.isascii() or not value.isdecimal())):
+            raise ValueError(f"Expected a numeric progress field at {name}")
+        values[key] = value
+    if values.get("where_page") and values.get("where_part"):
+        old = f"read_{int(values['where_page']):02d}_{int(values['where_part'])}"
+        if old in remap and remap[old] != old:
+            _, page, part = remap[old].split("_")
+            values.update(where_page=str(int(page)), where_part=part)
+    return values
+
+
+def finish(book, changes):
+    """Make the cover and footer two widgets of a single form field."""
+    writer = PdfWriter(clone_from=book.raw)
+    form = writer.root_object["/AcroForm"]
+    lookup = {r.get_object()["/T"]: r for r in form["/Fields"]}
+    keep = ArrayObject([ref for k, ref in lookup.items() if not k.startswith(("map_", "foot_"))])
+    for name, uid in book.read_ids.items():
+        lookup[name].get_object()[N("/HanoiUID")] = S(uid)
+    for n in book.pages:
+        kids = ArrayObject([lookup[f"map_{n:02d}"], lookup[f"foot_{n:02d}"]])
+        parent = DictionaryObject(
+            {
+                N("/FT"): N("/Btn"),
+                N("/T"): S(f"page_{n:02d}"),
+                N("/TU"): S(f"Đã đọc trang {n}"),
+                N("/V"): N("/Off"),
+                N("/DV"): N("/Off"),
+                N("/Kids"): kids,
+            }
+        )
+        ref = writer._add_object(parent)
+        for kid in kids:
+            widget = kid.get_object()
+            for key in ["/FT", "/T", "/TU", "/V", "/DV", "/Ff"]:
+                widget.pop(key, None)
+            widget[N("/Parent")] = ref
+        keep.append(ref)
+    form[N("/Fields")] = keep
+    if changes:
+        writer.update_page_form_field_values(None, changes, auto_regenerate=False)
+    form.pop("/NeedAppearances", None)
+    buf = BytesIO()
+    writer.write(buf)
+    return buf.getvalue()
+
+
+def compact(s):
+    return "".join(unicodedata.normalize("NFC", s).split())
+
+
+def verify(book, pdf, changes):
+    """Reopen saved bytes, verify text, clickable areas and both representations of each field."""
+    reader = PdfReader(BytesIO(pdf))
+    fields = reader.get_fields()
+    canonical = roots(reader)
+    assert set(fields) == set(canonical) == set(book.fields)
+    expected = set(book.read_ids) | {"where_page", "where_part"}
+    expected.update(f"{kind}_{day}" for kind in ("review", "speak") for day in book.plan)
+    for n in book.pages:
+        assert book.fields[f"page_{n:02d}"] == [1, n]
+        expected.add(f"page_{n:02d}")
+    if book.brief:
+        expected.update(f"{kind}_{i:02d}" for kind in ("minutes", "run") for i in range(1, 11))
+    assert set(fields) == expected
+    seen = defaultdict(list)
+    for n, page in enumerate(reader.pages, 1):
+        for ref in page["/Annots"]:
+            w = ref.get_object()
+            if w["/Subtype"] != "/Widget":
+                continue
+            root = w.get("/Parent", ref).get_object()
+            name = root["/T"]
+            assert root.indirect_reference == canonical[name]
+            if "/Parent" in w:
+                assert ref in root["/Kids"] and len(root["/Kids"]) == 2
+            if name in book.read_ids:
+                assert root["/HanoiUID"] == book.read_ids[name]
+            default = {"where_page": "3", "where_part": "1"}.get(
+                name, "" if root["/FT"] == "/Tx" else "/Off"
+            )
+            value = changes.get(name, default)
+            assert root["/V"] == w.get("/V", root["/V"]) == fields[name]["/V"] == value, (name, n)
+            appearance = w["/AP"]["/N"]
+            if root["/FT"] == "/Btn":
+                assert w["/AS"] == value and all(appearance[k].get_data() for k in ("/Yes", "/Off"))
+            else:
+                assert appearance.get_data()
+            seen[name].append(n)
+    assert seen == book.fields
+    with fitz.open(stream=pdf, filetype="pdf") as doc:
+        assert len(doc) == book.total and [i for _, _, i in doc.get_toc()] == list(
+            range(1, book.total + 1)
+        )
+        for n, page in enumerate(doc, 1):
+            boxes = []
+            text_boxes = [word[:4] for word in page.get_text("words")]
+            for w in page.widgets():
+                assert page.rect.contains(w.rect)
+                assert all((w.rect & r).is_empty for r in boxes)
+                if w.field_type == fitz.PDF_WIDGET_TYPE_CHECKBOX:
+                    x0, y0, x1, y1 = w.rect
+                    assert all(
+                        x1 <= left or x0 >= right or y1 <= top or y0 >= bottom
+                        for left, top, right, bottom in text_boxes
+                    ), (n, w.field_name)
+                boxes.append(w.rect)
+            dests, urls = set(), set()
+            for link in page.get_links():
+                rect = link["from"]
+                assert page.rect.contains(rect) and all((rect & r).is_empty for r in boxes), (n, link)
+                if "uri" in link:
+                    assert link["uri"].startswith(book.app)
+                    urls.add(link["uri"])
+                else:
+                    target = link["page"]
+                    dests.add(int(target) if isinstance(target, str) else target + 1)
+            assert all(1 <= x <= book.total for x in dests)
+            content = compact(page.get_text())
+            if n == 1:
+                assert dests == set(range(2, book.total + 1))
+                assert {book.date_url(d) for d in book.plan} <= urls
+                assert all(f"{d}/12" in content for d in book.plan)
+            else:
+                assert 1 in dests
+            if n == 2:
+                assert all(compact(t) in content for t in book.notes)
+            if n in book.pages:
+                rows = book.pages[n]
+                assert book.date_url(book.dates[n]) in urls
+                for row in rows:
+                    assert book.lesson_url(row) in urls
+                    for t in row["p"][2:]:
+                        assert compact(t) in content, (n, row["uid"], t[:35])
+                if rows[0]["id"] in book.runs:
+                    assert book.runs[rows[0]["id"]][1] in urls
+            elif n == 18:
+                assert {url for day, url in book.runs.values()} <= urls

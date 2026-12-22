@@ -1,0 +1,143 @@
+"""Regression test the two live exports and round-trip synthetic progress. No learner data."""
+
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import fitz
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, TextStringObject, ArrayObject
+
+SCRIPT = Path(__file__).resolve().parents[1] / "teaching-kit" / "hanoi-pdf.py"
+FULL = "Ha-Noi-76-trang-co-danh-dau.pdf"
+BRIEF = "Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf"
+
+
+def export(folder, *args, success=True):
+    proc = subprocess.run([sys.executable, "-B", SCRIPT, folder, *args], capture_output=True, text=True)
+    if success:
+        assert proc.returncode == 0, proc.stderr
+        print(proc.stdout, end="")
+    else:
+        assert proc.returncode != 0, proc.stdout
+
+
+def simulate_pre_v82(path, short):
+    # Synthesize the old field structure instead of committing a completed PDF.
+    writer = PdfWriter(clone_from=path)
+    form = writer.root_object["/AcroForm"]
+    drop = {"read_02_3", "read_02_4", "read_04_2", "read_04_3"}
+    old = {
+        "read_02_5": ("read_02_3", "Nếu khách muốn nghỉ"),
+        "read_04_4": ("read_04_2", "Trước khi chia tay ở khách sạn"),
+        "read_04_5": ("read_04_3", "Sáng hôm sau"),
+    }
+    form[NameObject("/Fields")] = ArrayObject(
+        [ref for ref in form["/Fields"] if ref.get_object()["/T"] not in drop]
+    )
+    for page in writer.pages:
+        page[NameObject("/Annots")] = ArrayObject(
+            [ref for ref in page["/Annots"] if ref.get_object().get("/T") not in drop]
+        )
+    for ref in form["/Fields"]:
+        field = ref.get_object()
+        field.pop("/HanoiUID", None)
+        if field["/T"] in old:
+            name, title = old[field["/T"]]
+            field[NameObject("/T")] = TextStringObject(name)
+            field[NameObject("/TU")] = TextStringObject(title)
+    values = {
+        "where_page": "4",
+        "where_part": "2",
+        "page_03": "/Yes",
+        "read_02_3": "/Yes",
+        "read_04_2": "/Yes",
+        "read_05_1": "/Yes",
+        "review_23": "/Yes",
+        "speak_28": "/Yes",
+    }
+    if short:
+        values.update(minutes_05="16", run_05="/Yes")
+    writer.update_page_form_field_values(None, values, auto_regenerate=False)
+    writer.write(path)
+
+
+def inspect(path, short, filled):
+    total, pairs, fields, widgets = (18, 53, 113, 129) if short else (76, 232, 331, 406)
+    reader = PdfReader(path)
+    fs = reader.get_fields()
+    assert len(fs) == len(reader.trailer["/Root"]["/AcroForm"]["/Fields"]) == fields
+    assert sum(k.startswith("read_") for k in fs) == pairs
+    for prefix in ["review", "speak"]:
+        assert all(f"{prefix}_{d}" in fs for d in range(20, 31))
+    for n in range(2, 18 if short else 77):
+        assert len(fs[f"page_{n:02d}"]["/Kids"]) == 2
+    assert all(fs[key]["/V"] == "/Off" for key in ["read_02_3", "read_02_4", "read_04_2", "read_04_3"])
+    assert fs["where_page"]["/V"] == ("4" if filled else "3")
+    assert fs["where_part"]["/V"] == ("4" if filled else "1")
+    for k in ("page_03", "read_02_5", "read_04_4", "read_05_1", "review_23", "speak_28"):
+        assert fs[k]["/V"] == ("/Yes" if filled else "/Off"), k
+    if short:
+        assert fs["minutes_05"]["/V"] == ("16" if filled else "")
+        assert fs["run_05"]["/V"] == ("/Yes" if filled else "/Off")
+    with fitz.open(path) as doc:
+        assert len(doc) == total
+        assert sum(len(list(page.widgets())) for page in doc) == widgets
+        cover = doc[0].get_text()
+        for phrase in ["15 phút ôn", "40 phút học", "30 phút nói", "Spa 18h30", "20′", "10 phút"]:
+            assert phrase in cover, phrase
+        assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
+        for page, phrases in [
+            (2, ["18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
+            (4, ["scheda SIM", "sulla mappa", "The Oriental Jade"]),
+        ]:
+            text = " ".join(doc[page - 1].get_text().split())
+            assert all(p in text for p in phrases)
+        if short:
+            clocks = [
+                link["uri"].split("/lich/")[-1]
+                for link in doc[-1].get_links()
+                if "/tu-dan-" in link.get("uri", "")
+            ]
+            assert clocks == [
+                "22/tu-dan-temple",
+                "23/tu-dan-academy",
+                "24/tu-dan-square",
+                "25/tu-dan-mausoleum",
+                "25/tu-dan-stilt-house",
+                "26/tu-dan-one-pillar",
+                "27/tu-dan-tran-quoc",
+                "27/tu-dan-hang-bac",
+                "28/tu-dan-hoan-kiem",
+                "28/tu-dan-ngoc-son",
+            ]
+
+
+def main():
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        export(folder)
+        for name in [FULL, BRIEF]:
+            inspect(folder / name, name == BRIEF, False)
+            simulate_pre_v82(folder / name, name == BRIEF)
+        export(folder)
+        for name in [FULL, BRIEF]:
+            inspect(folder / name, name == BRIEF, True)
+        other = folder / "new"
+        export(other, "--previous", folder)
+        for name in [FULL, BRIEF]:
+            inspect(other / name, name == BRIEF, True)
+        # The original single-output command must keep all fields, even on a rerun.
+        export(other / FULL)
+        inspect(other / FULL, False, True)
+        original = (other / BRIEF).read_bytes()
+        export(other / BRIEF, "--edition", "full", success=False)
+        assert (other / BRIEF).read_bytes() == original
+        export(folder / "wrong.pdf", "--previous", folder / BRIEF, success=False)
+        assert not (folder / "wrong.pdf").exists()
+        print("PASS · calendars, reading markers, legacy migration, 10 timers and form round-trip")
+
+
+if __name__ == "__main__":
+    main()

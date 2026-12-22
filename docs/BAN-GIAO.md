@@ -1,6 +1,15 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 22/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 23/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Hai PDF tương tác · v82 ngày 23/12/2026
+
+Bản xuất cũ không giữ lịch và ô tích, sổ ôn còn dùng lịch v80. Từ lần sửa này, [lệnh xuất hai bản](../teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) dùng dữ liệu v82. Các ghi chú dưới đây về PDF 18 trang cũ mô tả tình trạng trước ngày 23/12.
+
+- Dùng bản 76 trang để học từng ngày, bản 18 trang để ôn và theo dõi mười lượt tự dẫn. Trang 1 của mỗi bản có lịch 20–30/12, trang cần đọc trong chính bản đó, liên kết theo ngày, ô Ôn và Nói. Mỗi tiêu đề đoạn mở đúng bài, mỗi điểm có đích bấm giờ riêng. Lịch dài nhắc lại ở đầu trang, trang 76 có bốn ngày cuối, trang 18 bản ôn có số phút từng lượt.
+- Chạy `python3 -B teaching-kit/hanoi-pdf.py ../hanoi-moi --previous ../hanoi-cu` với hai bản có biểu mẫu đã lưu. Nếu tệp đích đã có và không chỉ định nguồn khác, công cụ dùng chính tệp đích để lấy dấu. Một lần xuất mới không có nguồn chỉ đặt gợi ý trang 3 đoạn 1. Không tự tích ô theo ngày. Giữ bản có chú thích riêng ngoài thư mục đích.
+- [Mã biểu mẫu](../teaching-kit/hanoi_forms.py) ghép ô trên mục lục và chân trang, dùng mã chương và đoạn của app để chuyển dấu. Trên hai bản trước v82, trang 2 đoạn 3 chuyển thành đoạn 5, trang 4 đoạn 2 và 3 chuyển thành đoạn 4 và 5. Tách mẫu nhắn riêng cho spa và nhà hàng. Không lưu PDF cá nhân trong Git. Công cụ không truy cập dữ liệu trình duyệt.
+- [Ca kiểm thử](../tests/hanoi-pdf.py) kiểm tra 331 trường ở 406 vị trí và 113 trường ở 129 vị trí, thử điền, đóng, mở và xuất lại cả hai loại. Đã dựng ảnh 94 trang, đối chiếu đủ từng cặp, kiểm tra 285 liên kết mở đúng trang và đoạn trên Pages. Đã chạy kiểm tra 9 bài học, 158 ca Node, calendar, transfer, continuous, sprint, book-plan, reread, voice và pages-smoke cục bộ. Ghi âm dùng tín hiệu mô phỏng. Chưa thử trên mọi trình đọc PDF di động. Đây là thay đổi công cụ xuất, giữ nguyên web và cache v82.
 
 ## Đón khách tối 29/12 · v82 ngày 22/12/2026
 
