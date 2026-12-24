@@ -5,6 +5,7 @@
 - Bài cũ mới tả phở và cà phê trứng. Thêm hai lựa chọn để khách tự đi từ The Oriental Jade rồi quay lại. [Ven hồ, bánh cuốn Tuệ An và Café Đinh](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~ho) ở trang 3 đoạn 5. [Nhà thờ Lớn, Phở 10 và Loading T](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~nha-tho) ở đoạn 6. Rút gọn phần kể chuyện trên xe để giữ cả hai tuyến trên một trang.
 - Lịch 24 và 29/12 mở thẳng từng tuyến. Thêm 10 thẻ Việt và Ý ở bước 5 cùng sáu liên kết đi bộ. Bắt đầu nghe tại một tuyến thì chỉ đọc tuyến đó. Giữ riêng ba chặng đi bộ buổi tối.
 - Bản đầy đủ vẫn có 76 trang, bản ôn vẫn có 18 trang. Giữ dấu từng đoạn cũ, để trống hai đoạn mới và bỏ dấu trọn trang 3 nếu bản trước chưa có đủ hai đoạn. Đã kiểm tra 9 bài, 158 ca Node, T1–T5, 8 bộ thử trên Chromium cục bộ, chặng đi bộ và chuyển dấu PDF. Xem [bàn giao](docs/BAN-GIAO.md) để tra nguồn, cách kiểm tra và giới hạn.
+- Bổ sung [cách xuất tờ tiếng Ý một trang](teaching-kit/README.md#tờ-tiếng-ý-cho-khách-đi-bộ) cho khách. Đã so sáu nút Mappa ở cả ba tệp. Trên Pages, 291 liên kết đoạn mở đúng vị trí và 8 bộ thử đều đạt sau khi chạy lại. Bài thử đọc ngoại tuyến từng chờ quá 15 giây ở hai lượt. [Bàn giao](docs/BAN-GIAO.md) ghi chi tiết.
 
 ## 2026-12-24 · Đón khách lúc 6h, đổi tiền và buổi sáng tự do · v85
 

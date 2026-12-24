@@ -138,3 +138,7 @@ Trang 3 đoạn 1 cần khớp với 6 câu ở bước kể chuyện trên xe. 
 Mở từng tuyến từ lịch 24 và 29/12 ở cả hai cỡ màn hình. Nghe tại đoạn 5 rồi đoạn 6 trang 3, kiểm tra lời từng tuyến và ba chặng bản đồ. Ở bước 5, sáu câu đầu giữ nguyên. Thử câu 7–11 ven hồ và câu 12–16 qua nhà thờ. Trang 4 vẫn có ba liên kết riêng cho buổi tối.
 
 Chạy `python3 -B tests/hanoi-pdf.py`. Khi nạp tệp v85 đã tích trang 3 qua `--previous`, giữ dấu từng đoạn đã đọc và vị trí hiện tại. Hai đoạn mới và ô đọc trọn trang 3 phải trống. Đối chiếu 235 và 56 đoạn trong hai bản. Giữ thư mục xuất mới tách khỏi bản gốc.
+
+### Tờ tiếng Ý cho khách đi bộ
+
+Từ gốc repo, dùng cùng phông Noto và thư viện Python của hai bản giáo trình. Tạo tệp mới bằng `python3 -B teaching-kit/hanoi-breakfast.py Colazione-ad-Hanoi.pdf`. Tờ một trang chỉ có tiếng Ý. Ba nút Mappa của mỗi tuyến lần lượt dẫn từ khách sạn đến quán ăn sáng, từ đó tới quán cà phê rồi từ quán cà phê về khách sạn. Lấy URL từ `breakfast` của bài đón khách. Khi thay quán, đọc lại cả sáu lời chỉ đường rút gọn, kiểm tra tên và giờ, đối chiếu địa chỉ với nguồn và kiểm tra sáu liên kết của trang 3. Không đưa số liên hệ riêng hoặc thông tin điều hành vào tờ này.
