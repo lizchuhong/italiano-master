@@ -2,6 +2,16 @@
 
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Các quán ăn sáng và đường về khách sạn · v86 ngày 24/12/2026
+
+Người học cần lời chỉ đường tiếng Ý cho nhóm khách tự đi ăn sáng và uống cà phê trứng nếu phòng chưa sẵn sàng. Mời khách chọn một tuyến. Giữ mốc nhận phòng từ 14h. Kiểm tra món kiêng trước khi gợi ý.
+
+- [Tuyến A](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~ho) đi theo Báo Khánh (một số địa chỉ ghi Bảo Khánh) tới [Tuệ An, 14B](https://restaurantguru.com/Banh-Cuon-Bao-Khanh-Hanoi-3) từ 6h30. Ra hồ, rẽ trái theo Lê Thái Tổ, qua quảng trường Đông Kinh Nghĩa Thục tới [Café Đinh, 13 Đinh Tiên Hoàng](https://mia.vn/cam-nang-du-lich/cafe-dinh-ha-noi-21463) từ 7h.
+- [Tuyến B](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~nha-tho) đi phố Nhà Thờ, rẽ phải trước nhà thờ đến [Phở 10 Lý Quốc Sư](https://hanoigo.hanoi.gov.vn/restaurant/pho-10-ly-quoc-su) từ 6h. Từ góc phố rẽ trái vào Chân Cầm, lên một tầng ở số 8 để đến [Loading T](https://mia.vn/cam-nang-du-lich/ghe-loading-t-cafe-ha-noi-21521) từ 8h.
+- Đối chiếu mô tả [phố Nhà Thờ](https://dongtac.hncity.org/Pho-Nha-Tho) và [Lê Thái Tổ](https://dongtac.hncity.org/Pho-Le-Thai-To). Giờ mở cửa là thông tin tham khảo theo nguồn trực tuyến. Chưa gọi quán, chưa đi thử, chưa xác minh lối đi hay giờ mở thực tế ngày đón. Maps có thể đổi đường. Mỗi liên kết dùng hai địa chỉ công khai, không gửi vị trí cá nhân.
+- Chỉnh `breakfast` trong `hanoi-transfer.js` và nguồn trong `hanoi-history.js`. Hai mã `ha-noi~ho` và `ha-noi~nha-tho` gắn với trang 3 đoạn 5 và 6. Thẻ 7–11 và 12–16 thuộc bước 5. Đọc liên tục từ đầu câu chuyện giới thiệu cả hai hướng. Nếu chọn riêng, chỉ nghe tuyến đã mở. Không phát lời chỉ đường khi khách chọn nghỉ trên xe.
+- Kiểm tra bộ đệm v86 với transfer 9, continuous 8, sprint 7, history 11. Đối chiếu hai bản theo [hướng dẫn xuất PDF](../teaching-kit/README.md). Dùng dữ liệu giả cho bài chấm, micro và đánh dấu. Tiến độ PDF tách khỏi tiến độ lưu trong trình duyệt.
+
 ## Đón khách buổi sớm và đổi tiền · v85 ngày 24/12/2026
 
 Đón lúc khoảng 6h ngày 29/12. Câu cũ nói về lệch múi giờ ngày hôm sau. [Trang 3 đoạn 1](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/ha-noi) dùng buổi sáng tự do ngay sau chuyến bay. Theo [The Oriental Jade](https://www.theorientaljadehotel.com/faq-s), giờ nhận phòng là từ 14h. Nếu còn phòng, khách có thể được nhận sớm. Nếu phải chờ, có thể gửi đồ ở khách sạn. Luôn hỏi lại lễ tân. Chưa xác nhận phòng của đoàn. Giữ cùng lời dẫn ở nhóm câu `morning`, bài đọc và bản in. Nếu bỏ chuyện trên xe vẫn nhắc giờ ở trang 4.

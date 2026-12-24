@@ -1,5 +1,11 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-24 · Ăn sáng trong lúc chờ nhận phòng · v86
+
+- Bài cũ mới tả phở và cà phê trứng. Thêm hai lựa chọn để khách tự đi từ The Oriental Jade rồi quay lại. [Ven hồ, bánh cuốn Tuệ An và Café Đinh](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~ho) ở trang 3 đoạn 5. [Nhà thờ Lớn, Phở 10 và Loading T](https://lizchuhong.github.io/italiano-master/?v=86#tour-ha-noi-3012/doc-lien/airport/ha-noi~nha-tho) ở đoạn 6. Rút gọn phần kể chuyện trên xe để giữ cả hai tuyến trên một trang.
+- Lịch 24 và 29/12 mở thẳng từng tuyến. Thêm 10 thẻ Việt và Ý ở bước 5 cùng sáu liên kết đi bộ. Bắt đầu nghe tại một tuyến thì chỉ đọc tuyến đó. Giữ riêng ba chặng đi bộ buổi tối.
+- Bản đầy đủ vẫn có 76 trang, bản ôn vẫn có 18 trang. Giữ dấu từng đoạn cũ, để trống hai đoạn mới và bỏ dấu trọn trang 3 nếu bản trước chưa có đủ hai đoạn. Đã kiểm tra 9 bài, 158 ca Node, T1–T5, 8 bộ thử trên Chromium cục bộ, chặng đi bộ và chuyển dấu PDF. Xem [bàn giao](docs/BAN-GIAO.md) để tra nguồn, cách kiểm tra và giới hạn.
+
 ## 2026-12-24 · Đón khách lúc 6h, đổi tiền và buổi sáng tự do · v85
 
 - Đoàn đến buổi sáng. Thay câu giả định sáng mai thức giấc vì lệch múi giờ bằng [lời dẫn trên xe cho chính sáng hôm đó](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/ha-noi). Hỏi thăm sau chuyến bay, nêu giờ nhận phòng từ 14h, hỏi lễ tân về phòng sớm và nêu phương án gửi đồ, ăn sáng hoặc dạo hồ. Khi khách muốn yên tĩnh vẫn nhắc giờ nhận phòng lúc gần đến. Bỏ câu mặc định đã lấy chìa khóa.

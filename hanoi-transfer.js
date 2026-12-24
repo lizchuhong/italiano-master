@@ -4,7 +4,7 @@
   const base='#tour-ha-noi-3012/don-khach';
   const title='Từ sân bay về khách sạn';
   // The same guest-facing story is read in the coach lesson, the continuous script and the PDF.
-  const storySources=['jadeArrival','hanoiDragon','hanoiName','hanoiMorning','hanoiKitchen'];
+  const storySources=['jadeArrival','hanoiDragon','hanoiName','hanoiMorning','hanoiKitchen','tueAn','cafeDinh','phoTen','loadingT'];
   // These lines are spoken on the arrival morning, before the hotel confirms availability.
   const morning=[
     ['Sau chuyến bay · Hỏi thăm khách','Come vi sentite dopo il volo? È ancora presto e avete la mattinata libera.','Sau chuyến bay, quý vị thấy thế nào ạ? Giờ vẫn còn sớm và sáng nay quý vị có thời gian tự do.'],
@@ -14,6 +14,29 @@
     ['Gợi một hình ảnh bên hồ','A quest’ora c’è già chi passeggia lungo la riva e chi fa ginnastica sotto gli alberi.','Giờ này đã có người đi dạo ven hồ, có người tập thể dục dưới hàng cây.'],
     ['Gợi ý nhẹ nhàng cho khách mệt','Se invece siete stanchi, potete sedervi in un bar e fare colazione con calma.','Còn nếu thấy mệt, quý vị có thể ngồi nghỉ ở một quán cà phê và thong thả ăn sáng.']
   ];
+  // Two independent loops from the hotel. Each cue, including the return,
+  // belongs to a single route. The displayed opening times are indicative.
+  const breakfast=[
+    {key:'ha-noi~ho',title:'A · Ven hồ  /  Tuệ An từ 6h30 · Café Đinh từ 7h',
+      stops:[['Tuệ An','14B Báo Khánh'],['Café Đinh','13 Đinh Tiên Hoàng']],
+      cues:[
+        ['A · Từ khách sạn đi ăn sáng','Vi va di provare i bánh cuốn? Da Hàng Trống imboccate via Báo Khánh verso il lago.','Quý vị muốn thử bánh cuốn không? Từ Hàng Trống, rẽ vào Báo Khánh đi về phía hồ.'],
+        ['A · Gọi bánh cuốn','Al 14B, da Tuệ An, preparano queste sottili sfoglie di riso al vapore.','Ở số 14B, quán Tuệ An làm món này từ những lá bánh gạo mỏng hấp chín.'],
+        ['A · Ra hồ rồi rẽ trái','Proseguite fino al lago e girate a sinistra su Lê Thái Tổ, tenendo il lago sulla destra.','Đi tiếp ra hồ, rẽ trái vào Lê Thái Tổ, giữ hồ bên tay phải.'],
+        ['A · Qua quảng trường đến Café Đinh','Superata piazza Đông Kinh Nghĩa Thục, cercate il Café Đinh al 13 di via Đinh Tiên Hoàng.','Qua quảng trường Đông Kinh Nghĩa Thục, quý vị tìm Café Đinh ở số 13 Đinh Tiên Hoàng.'],
+        ['A · Cà phê trứng và đường về','Provate il caffè all’uovo. Per tornare al 92–94 di Hàng Trống, rifate la stessa strada.','Thử cà phê trứng ở đó rồi đi đường cũ về khách sạn ở 92–94 Hàng Trống.']
+      ]},
+    {key:'ha-noi~nha-tho',title:'B · Nhà thờ Lớn  /  Phở 10 từ 6h · Loading T từ 8h',
+      stops:[['Phở 10','10 Lý Quốc Sư'],['Loading T','8 Chân Cầm']],
+      cues:[
+        ['B · Đi về phía Nhà thờ Lớn','Preferite una ciotola di phở? Da Hàng Trống prendete via Nhà Thờ verso la cattedrale di San Giuseppe.','Quý vị thích ăn phở hơn ạ? Từ Hàng Trống, đi theo phố Nhà Thờ về phía Nhà thờ Lớn.'],
+        ['B · Rẽ phải tìm Phở 10','Di fronte alla cattedrale girate a destra in via Lý Quốc Sư. Al numero 10 fanno il phở di manzo.','Đối diện nhà thờ, rẽ phải vào Lý Quốc Sư. Quán số 10 bán phở bò.'],
+        ['B · Ghé Loading T từ 8h','Per un caffè all’uovo girate a sinistra in via Chân Cầm. Al numero 8 salite al primo piano.','Muốn uống cà phê trứng, rẽ trái vào Chân Cầm. Đến số 8, lên tầng hai.'],
+        ['B · Về khách sạn qua nhà thờ','Qui c’è Loading T, che apre alle otto. Per tornare ripassate dalla cattedrale e prendete via Nhà Thờ.','Loading T ở đây, mở lúc 8h. Lúc về, đi lại qua nhà thờ rồi theo phố Nhà Thờ.'],
+        ['B · Nhắc lại địa chỉ khách sạn','Se la camera non è pronta, potete rientrare alle due. L’hotel è al 92–94 di Hàng Trống.','Nếu đang chờ phòng, quý vị quay về khách sạn ở 92–94 Hàng Trống lúc 14h nhé.']
+      ]}
+  ];
+  const breakfastHint='Giờ mở cửa tham khảo. Kiểm tra trước khi đi. Chọn từng chặng trên Google Maps, tuyến thực tế có thể khác.';
   const story=[
     [
       "Đón khách khoảng 6h · Buổi sáng tự do trước giờ nhận phòng",
@@ -22,18 +45,18 @@
     ],
     [
       "Từ sông Hồng đến tên Thăng Long",
-      "Nhắc đến hồ, tôi lại nghĩ tới một dòng nước lớn hơn nhiều của Hà Nội, đó là sông Hồng. Để kể chuyện kinh đô, tôi muốn mời quý vị lên một con thuyền. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La. Theo truyền thuyết, khi thuyền vua tới nơi, một con rồng vàng bay lên. Nhà vua đặt tên kinh đô là Thăng Long, nghĩa là “rồng bay lên”. Quý vị thấy đấy, ta vừa đi từ một buổi sáng bên hồ về một chuyến đi bằng thuyền cách đây hơn nghìn năm.",
-      "A proposito di acqua, ad Hanoi c’è anche un grande fiume, il Fiume Rosso. Per raccontarvi la storia della capitale vorrei invitarvi a salire su una barca. Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La. Secondo la leggenda, all’arrivo della barca reale, un drago d’oro si levò in volo. Il re chiamò la capitale Thăng Long, «il drago che si alza in volo». Da una mattina in riva al lago siamo passati a un viaggio in barca di oltre mille anni fa."
+      "Nhắc đến hồ, tôi lại nghĩ tới sông Hồng. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La. Theo truyền thuyết, khi thuyền vua đến, rồng vàng bay lên. Vua đặt tên kinh đô là Thăng Long, nghĩa là “rồng bay lên”.",
+      "Dal lago passiamo al Fiume Rosso. Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La. Secondo la leggenda, all’arrivo della barca reale si levò in volo un drago d’oro. Da qui il nome Thăng Long, «drago che si alza in volo»."
     ],
     [
       "Một thành phố, hai cái tên",
-      "Vậy khi nào xuất hiện tên Hà Nội? Ta phải đi thêm hơn tám thế kỷ. Năm 1831, vua Minh Mạng lập tỉnh Hà Nội, lấy vùng kinh thành Thăng Long cũ làm tỉnh lỵ. Thế nên, nếu trên đường đi quý vị gặp lại hai chữ Thăng Long, hãy nhớ đến con rồng ấy. Còn nếu sáng nay quý vị ra hồ, quý vị có muốn thử một món ăn sáng của người Hà Nội không?",
-      "E quando compare il nome Hanoi? Dobbiamo fare un salto di oltre otto secoli. Nel 1831 l’imperatore Minh Mạng istituì la provincia di Hà Nội, con l’antica capitale Thăng Long come capoluogo. Così, se durante il viaggio ritrovate il nome Thăng Long, ricordatevi di quel drago. E se stamattina fate un giro al lago, vi va di provare una colazione tipica di Hanoi?"
+      "Còn tên Hà Nội thì sao? Năm 1831, vua Minh Mạng lập tỉnh Hà Nội, lấy vùng kinh thành Thăng Long cũ làm tỉnh lỵ. Giờ ta quay về buổi sáng nay nhé. Quý vị đói chưa?",
+      "E il nome Hanoi? Nel 1831 l’imperatore Minh Mạng istituì la provincia di Hà Nội, con l’antica Thăng Long come capoluogo. Ma torniamo a stamattina. Avete fame?"
     ],
     [
       "Bữa sáng và một tách cà phê",
-      "Thử tưởng tượng bữa sáng đầu tiên của quý vị ở Hà Nội. Trước mặt là một bát phở nóng. Dưới làn hơi là bánh phở làm từ gạo, thịt và nước dùng thơm. Còn nếu gọi cà phê trứng, quý vị sẽ cần cả một chiếc thìa. Bên trên là lớp kem trứng ngọt mịn, bên dưới là cà phê đậm. Tôi thích nếm một chút kem trước rồi mới đưa thìa xuống tận lớp cà phê. Còn quý vị, sáng nay muốn bắt đầu bằng một vòng hồ, một bát phở hay một tách cà phê trứng?",
-      "Immaginate la vostra prima colazione ad Hanoi. Davanti a voi c’è una ciotola di phở fumante. Sotto il vapore trovate tagliatelle di riso, carne e un brodo profumato. Se poi ordinate un caffè all’uovo, vi servirà anche un cucchiaino. Sopra c’è una crema dolce e soffice a base di uovo, sotto un caffè intenso. A me piace assaggiare prima un po’ di crema e poi affondare il cucchiaino fino al caffè. E voi, da dove vi piacerebbe cominciare questa mattina? Da un giro del lago, da una ciotola di phở o da un caffè all’uovo?"
+      "Ở Hà Nội, quý vị có thể bắt đầu ngày mới bằng bát phở nóng rồi thưởng thức cà phê trứng. Đừng quên chiếc thìa nhé! Tôi thích nếm lớp kem trứng ngọt mịn trước, rồi mới đưa thìa xuống lớp cà phê đậm bên dưới.",
+      "Ad Hanoi si può iniziare la giornata con una ciotola di phở e poi un caffè all’uovo. Tenete a portata di mano il cucchiaino! A me piace assaggiare prima la crema dolce e poi affondare il cucchiaino nel caffè intenso."
     ]
   ];
   // [cue, spoken Italian, Vietnamese]. Keep the same wording
@@ -45,6 +68,16 @@
     'Serene Signature Spa, 61 Mã Mây, Hoàn Kiếm, Hà Nội',
     'Viet Rice Essence, 93 Phùng Hưng, Hoàn Kiếm, Hà Nội'
   ];
+  const walkUrl=(from,to)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+
+    '&destination='+encodeURIComponent(to)+'&travelmode=walking';
+  for(const route of breakfast){
+    const names=['Khách sạn',...route.stops.map(s=>s[0])];
+    const points=[addresses[0],...route.stops.map(([name,street])=>name+', '+street+', Hoàn Kiếm, Hà Nội')];
+    route.legs=points.map((from,i)=>{
+      const next=(i+1)%points.length;
+      return {label:names[i]+' → '+names[next],href:walkUrl(from,points[next])};
+    });
+  }
   const walks=[
     {label:'Khách sạn → Spa',cues:[
       ['Từ khách sạn đến Hàng Gai','Dall’hotel seguite via Hàng Trống fino a Hàng Gai e girate a destra.','Từ khách sạn, quý vị đi theo phố Hàng Trống đến Hàng Gai rồi rẽ phải.'],
@@ -61,12 +94,11 @@
       ['Tìm lại khách sạn','Girate a destra in Hàng Gai e a sinistra in Hàng Trống. L’Oriental Jade è al numero 92–94.','Rẽ phải vào Hàng Gai rồi rẽ trái vào Hàng Trống. Khách sạn The Oriental Jade ở số 92–94.'],
       ['Nếu khách bị lạc','Se vi perdete, mandatemi la vostra posizione e vi aiuto a ritrovare la strada.','Nếu bị lạc, quý vị gửi vị trí cho tôi nhé. Tôi sẽ giúp quý vị tìm đường.']
     ]}
-  ].map((leg,i)=>({...leg,href:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(addresses[i])+
-    '&destination='+encodeURIComponent(addresses[(i+1)%addresses.length])+'&travelmode=walking'}));
+  ].map((leg,i)=>({...leg,href:walkUrl(addresses[i],addresses[(i+1)%addresses.length])}));
   const mapHint='Mở Google Maps để đi bộ. Tuyến thực tế có thể khác lời mẫu. Kiểm tra lại điểm đến trước khi đi.';
-  function mapLinks({el,link},legs=walks){
+  function mapLinks({el,link},legs=walks,label='Đường đi bộ tối 29/12'){
     const nav=el('nav',null,'hn-walks');
-    nav.setAttribute('aria-label','Đường đi bộ tối 29/12');
+    nav.setAttribute('aria-label',label);
     for(const leg of legs){
       const a=link('Bản đồ · '+leg.label,leg.href);
       a.target='_blank';a.rel='noopener noreferrer';nav.append(a);
@@ -205,10 +237,11 @@
     },
     {
       id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Buổi sáng tự do trước giờ nhận phòng',
-      cue:'Đón khách khoảng 6h. Hỏi thăm sau chuyến bay, nói giờ nhận phòng và hai khả năng. Để khách tự chọn nghỉ, đi dạo hồ hoặc ăn sáng.',
-      quick:morning,
-      lines:story.map(([,vi,it])=>[it,vi]),
-      note:'Dalle due del pomeriggio nghĩa là từ 14h. Se sono pronte nghĩa là nếu phòng đã sẵn sàng. Chờ lễ tân xác nhận. Khách muốn nghỉ thì bỏ qua phần kể chuyện và nhắc lại giờ nhận phòng khi gần đến.',
+      cue:'Đón khách khoảng 6h. Hỏi thăm sau chuyến bay, nói giờ nhận phòng và hai khả năng. Câu 7–11 đi ven hồ. Câu 12–16 đi về phía nhà thờ. Chọn một lối theo ý khách nếu phải chờ phòng.',
+      quick:[...morning,...breakfast.flatMap(route=>route.cues)],
+      lines:[...story.map(([,vi,it])=>[it,vi]),
+        ...breakfast.map(route=>[script(route.cues,1),script(route.cues,2)])],
+      note:'Dalle due del pomeriggio nghĩa là từ 14h. Se sono pronte nghĩa là nếu phòng đã sẵn sàng. Chờ lễ tân xác nhận. Ở Loading T, il primo piano là tầng ngay trên tầng trệt, tức tầng hai theo cách gọi ở Hà Nội. Hỏi món kiêng trước khi gợi ý quán. Khách muốn nghỉ thì bỏ phần kể chuyện.',
       source:'hanoiMorning',
       guest:['E che cosa c’è sotto la crema del caffè all’uovo?','Dưới lớp kem của cà phê trứng có gì vậy?'],
       options:['C’è solo acqua calda.','Sotto la crema dolce c’è un caffè intenso.'],right:1,
@@ -459,6 +492,8 @@
         progress.textContent='Bước '+(i+1)+'/8 · Câu '+(n+1)+'/'+step.quick.length;
         const pair=rr.pair(api,vi,text,cue,'hn-fact',step.id==='le-tan'&&!n?'Nói với lễ tân':undefined);
         card.replaceChildren(pair);
+        const route=breakfast.find(r=>r.cues.includes(step.quick[n]));
+        if(route)card.append(el('small',route.title),mapLinks(api,route.legs,route.title),el('small',breakfastHint,'hn-walk-hint'));
         if(step.id==='le-tan'&&evening.directions.includes(step.quick[n])){
           const leg=walks.find(w=>w.cues.includes(step.quick[n]));
           card.append(mapLinks(api,leg?[leg]:walks),el('small',mapHint,'hn-walk-hint'));
@@ -539,6 +574,6 @@
     if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
     return find(data?.step)?.name;
   }
-  if(typeof module!=='undefined')module.exports={story,storySources,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
-  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
+  if(typeof module!=='undefined')module.exports={story,storySources,breakfast,breakfastHint,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
+  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,breakfast,breakfastHint,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
 })();

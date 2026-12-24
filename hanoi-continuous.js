@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const node=typeof module!=='undefined';
-  const {story,storySources,exchange,evening,serviceNotes}=node?require('./hanoi-transfer.js'):window.HanoiTransfer;
+  const {story,storySources,breakfast,breakfastHint,exchange,evening,serviceNotes}=node?require('./hanoi-transfer.js'):window.HanoiTransfer;
   const guides=node?require('./hanoi-guides.js'):window.HanoiGuides;
   const translations=node?require('./hanoi-narration.js'):window.HanoiNarration;
   const pickupPart=(key,title,cues)=>{
@@ -25,6 +25,7 @@
        'Đây có phải lần đầu quý vị đến Hà Nội không? Quý vị thích nghỉ một lát hay muốn nghe đôi điều về thành phố? Vâng, quý vị cứ nghỉ nhé. Khi gần đến khách sạn, tôi sẽ báo để mọi người chuẩn bị đồ đạc.',
        'È la prima volta che venite ad Hanoi? Preferite riposarvi un po’ o vi va di sentire qualcosa sulla città? Certo, vi lascio riposare. Vi avviso poco prima di arrivare in hotel, così avrete il tempo di preparare le vostre cose.'],
       ...story.map((row,i)=>[i?'ha-noi~'+i:'ha-noi',...row]),
+      ...breakfast.map(route=>pickupPart(route.key,route.title,route.cues)),
       ['sap-den le-tan','Từ xe đến quầy lễ tân',
        'Chúng ta sắp đến khách sạn The Oriental Jade. Trước khi xuống, quý vị nhớ kiểm tra điện thoại, túi xách và giấy tờ, nhìn cả dưới ghế nhé. Xin chờ xe dừng hẳn, rồi kiểm tra thẻ va li và gặp tôi trước quầy lễ tân. Giờ nhận phòng từ 14h. Tôi sẽ hỏi xem có phòng sớm không. Nếu phải chờ, quý vị có thể gửi hành lý tại đây và tự do đi chơi hoặc ăn sáng.',
        'Tra poco arriveremo all’hotel The Oriental Jade. Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile. Aspettate che il pulmino si fermi, poi controllate l’etichetta della valigia e raggiungetemi davanti alla reception. Il check-in è dalle due del pomeriggio. Chiedo se le camere sono già pronte. Se c’è da aspettare, potete lasciare qui i bagagli e uscire a fare due passi o a fare colazione.'],
@@ -363,6 +364,10 @@
           }
           section.append(el('small',mapHint,'hn-walk-hint'));
         }else section.append(vi,it('p',p[3]));
+        const route=breakfast.find(r=>r.key===p[0]);
+        if(route){
+          section.append(window.HanoiTransfer.mapLinks(api,route.legs,route.title),el('small',breakfastHint,'hn-walk-hint'));
+        }
         if(p[0]==='len-xe~chay'){
           const notes=detail('29/12 · Mẫu nhắn riêng cho spa và nhà hàng');
           for(const t of serviceNotes)notes.append(el('div',t,'hn-tip'));
@@ -498,6 +503,7 @@
         if(chapter.id==='closing')return x===current;
         if(chapter.id==='airport'){
           if(matches(x.p,'welcome'))return x===current;
+          if(breakfast.some(r=>r.key===current.p[0]))return x===current;
           if(isStory(x)||isStory(current))return isStory(x)&&isStory(current);
         }
         return true;

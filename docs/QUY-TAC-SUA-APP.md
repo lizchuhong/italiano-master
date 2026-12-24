@@ -2,6 +2,11 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Tự đi ăn sáng trong lúc chờ phòng · v86
+
+- Giữ hai tuyến độc lập, mỗi tuyến có ba chặng đi bộ khép kín từ The Oriental Jade. Kiểm tra địa chỉ, giờ mở và nguồn khi đổi quán. Nêu giờ tham khảo, đừng hứa khách có bàn hoặc phòng đã sẵn sàng.
+- Dùng mã đoạn ổn định, giữ hai ngôn ngữ cùng thứ tự và không đưa URL vào lời đọc. Thử cả hai lịch, từng tuyến, nhánh khách nghỉ và bản ôn. Mọi đoạn mới phải chưa tích trong PDF chuyển từ bản trước. Kiểm tra đường đi tối riêng.
+
 ## Đón lúc 6h và hỏi đổi tiền tại sảnh đến từ v85
 
 - Dùng chính buổi sáng đón khách. Giữ mốc nhận phòng từ 14h ngay cả khi bỏ phần kể chuyện. Chờ lễ tân xác nhận trước khi nói có thể lên phòng. Nếu chưa được nhận phòng, hướng dẫn gửi đồ và để khách tự chọn cách nghỉ ngơi.

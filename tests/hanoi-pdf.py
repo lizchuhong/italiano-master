@@ -28,7 +28,7 @@ def simulate_pre_v82(path, short):
     # Synthesize the old field structure instead of committing a completed PDF.
     writer = PdfWriter(clone_from=path)
     form = writer.root_object["/AcroForm"]
-    drop = {"read_02_2", "read_02_4", "read_02_5", "read_04_2", "read_04_3"}
+    drop = {"read_03_5", "read_03_6", "read_02_2", "read_02_4", "read_02_5", "read_04_2", "read_04_3"}
     old = {
         "read_02_3": ("read_02_2", "Khi mọi người đã lên xe"),
         "read_02_6": ("read_02_3", "Nếu khách muốn nghỉ"),
@@ -89,7 +89,7 @@ def simulate_v84(path):
 
 
 def inspect(path, short, filled):
-    total, pairs, fields, widgets = (18, 54, 108, 124) if short else (76, 233, 326, 401)
+    total, pairs, fields, widgets = (18, 56, 110, 126) if short else (76, 235, 328, 403)
     reader = PdfReader(path)
     fs = reader.get_fields()
     assert len(fs) == len(reader.trailer["/Root"]["/AcroForm"]["/Fields"]) == fields
@@ -101,7 +101,8 @@ def inspect(path, short, filled):
     assert all(fs[key]["/V"] == "/Off" for key in ["read_02_2", "read_02_4", "read_02_5", "read_04_2", "read_04_3"])
     assert fs["where_page"]["/V"] == ("4" if filled else "3")
     assert fs["where_part"]["/V"] == ("4" if filled else "1")
-    for k in ("page_03", "read_02_6", "read_04_4", "read_05_1", "review_23", "speak_28"):
+    assert all(fs[name]["/V"] == "/Off" for name in ("page_03", "read_03_5", "read_03_6"))
+    for k in ("read_02_6", "read_04_4", "read_05_1", "review_23", "speak_28"):
         assert fs[k]["/V"] == ("/Yes" if filled else "/Off"), k
     if short:
         assert fs["minutes_05"]["/V"] == ("16" if filled else "")
@@ -125,12 +126,20 @@ def inspect(path, short, filled):
         assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
         for page, phrases in [
             (2, ["Sóng Việt", "tasso di cambio", "commissioni", "đổi tiền", "18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
-            (3, ["6h", "14h", "mattinata libera", "due del pomeriggio", "lasciare i bagagli", "Hoàn Kiếm"]),
+            (3, ["6h", "14h", "mattinata libera", "due del pomeriggio", "lasciare i bagagli", "Hoàn Kiếm", "Tuệ An", "Café Đinh", "Phở 10", "Loading T", "al primo piano"]),
             (4, ["14h", "scheda SIM", "sulla mappa", "The Oriental Jade", "Serene Signature Spa", "Viet Rice Essence", "92–94"]),
         ]:
             text = " ".join(doc[page - 1].get_text().split())
             assert all(p in text for p in phrases)
         assert "fuso orario" not in doc[2].get_text() and "domattina" not in doc[2].get_text()
+        morning = [parse_qs(urlsplit(link["uri"]).query) for link in doc[2].get_links()
+                   if link.get("uri", "").startswith("https://www.google.com/maps/dir/")]
+        hotel = "92-94 Hàng Trống"
+        stops = [hotel, "14B Báo Khánh", "13 Đinh Tiên Hoàng", hotel, "10 Lý Quốc Sư", "8 Chân Cầm", hotel]
+        assert len(morning) == 6
+        for params, start, end in zip(morning, stops, stops[1:]):
+            assert params["travelmode"] == ["walking"] and params["api"] == ["1"]
+            assert start in params["origin"][0] and end in params["destination"][0]
         routes = [
             parse_qs(urlsplit(link["uri"]).query)
             for link in doc[3].get_links()
@@ -179,6 +188,18 @@ def main():
         # The original single-output command must keep all fields, even on a rerun.
         export(other / FULL)
         inspect(other / FULL, False, True)
+        # A v85 reader finished page 3 before breakfast routes existed.
+        v85 = folder / "v85.pdf"
+        writer = PdfWriter(clone_from=other / FULL)
+        for group, name in [(writer.root_object["/AcroForm"], "/Fields"), (writer.pages[2], "/Annots")]:
+            group[NameObject(name)] = ArrayObject([a for a in group[name]
+                if a.get_object().get("/T") not in ("read_03_5", "read_03_6")])
+        writer.update_page_form_field_values(None, {"page_03": "/Yes", "read_03_4": "/Yes"}, auto_regenerate=False)
+        writer.write(v85)
+        export(v85)
+        fs = PdfReader(v85).get_fields()
+        assert fs["read_03_4"]["/V"] == "/Yes"
+        assert all(fs[k]["/V"] == "/Off" for k in ["read_03_5", "read_03_6", "page_03"])
         # Insert the new paragraph before the old boarding and evening sections.
         v84 = folder / "v84.pdf"
         v84.write_bytes((other / FULL).read_bytes())
@@ -201,7 +222,7 @@ def main():
             reader = PdfReader(other / FULL)
             fields = reader.get_fields()
             assert fields["review_23"]["/V"] == fields["speak_28"]["/V"] == "/Off"
-            assert fields["page_03"]["/V"] == "/Yes"
+            assert fields["page_03"]["/V"] == "/Off"
             assert set(reader.trailer["/Root"]["/HanoiPastChecks"].split()) == {"review_20", "speak_28"}
         original = (other / BRIEF).read_bytes()
         export(other / BRIEF, "--edition", "full", success=False)

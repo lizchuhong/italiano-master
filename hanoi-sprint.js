@@ -14,6 +14,8 @@
   };
   // The optional warm-up does not count towards the seven days from 24 December.
   const first=24, defaultMinutes=120;
+  const breakfastLinks=[['Ăn sáng · Tuệ An và Café Đinh',book('airport/ha-noi~ho')],
+    ['Ăn sáng · Phở 10 và Loading T',book('airport/ha-noi~nha-tho')]];
   const plan={
     23:{
       optional:true,title:'Làm nóng bài đón sân bay · tùy chọn',
@@ -32,7 +34,7 @@
       review:'Tr. 2 · Chào đoàn, kiểm hành lý và hỏi khách có cần đổi tiền trước khi ra xe. Tr. 2 đoạn 4–5 · Hỏi giờ massage, giờ ăn, suất chay và món kiêng.',
       reviewLinks:[['Tr. 2 · Lời chào',book('airport/san-bay')],['Tr. 2 · Đổi tiền',book('airport/hanh-ly~doi-tien')],['Tr. 2 · Lịch tối',book('airport/len-xe~toi')]],
       learn:'Đón khách trước. Hỏi khách muốn nghỉ hay nghe. Tập hai trường hợp có phòng sớm hoặc gửi hành lý chờ đến 14h tại The Oriental Jade, trao SIM, chỉ đường và hẹn sáng mai. Sang Văn Miếu, kể xong bia Hạ Mã rồi mới tới Tứ trụ, hai mặt cổng và các sân. Ở Quốc Tử Giám, phân biệt 1070 với 1076, kể chuyện thầy Chu Văn An.',
-      links:[['Tr. 3 · Sáng tự do trước 14h',book('airport/ha-noi')],['Tr. 4 · Khách sạn',book('airport/sap-den')],['Chỉ đường tối 29/12',book('airport/le-tan~duong')]],
+      links:[['Tr. 3 · Sáng tự do trước 14h',book('airport/ha-noi')],...breakfastLinks,['Tr. 4 · Khách sạn',book('airport/sap-den')],['Chỉ đường tối 29/12',book('airport/le-tan~duong')]],
       blocks:['Ôn 15′. Học nốt đón đoàn 20′ rồi học Văn Miếu 25′.','Hoàn tất Văn Miếu 5′, học Quốc Tử Giám 25′. Nói thử 15′ và tự dẫn Văn Miếu 15′.'],
       speak:'Thử cả hai nhánh khách muốn nghỉ và muốn nghe. Đổi giờ hẹn, nhờ khách nhắc lại. Thu một câu chuyển từ Văn Miếu sang Quốc Tử Giám.',
       speakLinks:[['Ba lượt đón khách',pickupPractice]],
@@ -88,7 +90,7 @@
       title:'Đón khách và ôn nhẹ',
       goal:'Không học thêm. Chỉ dùng giờ, điểm đón và dịch vụ đã xác nhận với điều hành.',
       review:'Đón khách khoảng 6h. Kiểm chuyến bay, tên đoàn, số người, điểm gặp và cách liên lạc. Hỏi lễ tân về phòng sớm, nếu chưa có thì hướng dẫn gửi hành lý chờ nhận phòng từ 14h.',
-      reviewLinks:[['Mẫu đón đoàn',book('airport/san-bay')],['Tr. 2 · Đổi tiền',book('airport/hanh-ly~doi-tien')],['Tr. 2 · Massage 18h30, bữa tối và ăn kiêng',book('airport/len-xe~toi')],['Tr. 4 · Tặng SIM',book('airport/le-tan~sim')],['Chỉ đường đi bộ · 3 chặng',book('airport/le-tan~duong')]],
+      reviewLinks:[['Mẫu đón đoàn',book('airport/san-bay')],['Tr. 2 · Đổi tiền',book('airport/hanh-ly~doi-tien')],['Tr. 2 · Massage 18h30, bữa tối và ăn kiêng',book('airport/len-xe~toi')],...breakfastLinks,['Tr. 4 · Tặng SIM',book('airport/le-tan~sim')],['Chỉ đường đi bộ · 3 chặng',book('airport/le-tan~duong')]],
       speak:'Trên xe, hỏi khách giờ massage, giờ ăn và suất chay. Xác nhận lại với spa và nhà hàng. Ở The Oriental Jade, nhận một SIM tại lễ tân để tặng đoàn. Chỉ khách đến Serene Signature Spa ở 61 Mã Mây, sang Viet Rice Essence ở 93 Phùng Hưng rồi về 92–94 Hàng Trống.',
       speakLinks:[['Ba lượt đón khách',pickupPractice],['Trên xe · Buổi sáng tự do',book('airport/ha-noi')]],
       close:'Buổi tối, xác nhận nơi và giờ xuất phát sáng mai. Nhắc câu mở tour, xem một điểm còn vấp rồi nghỉ.',

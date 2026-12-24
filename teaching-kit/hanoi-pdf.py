@@ -24,7 +24,7 @@ NAMES = {"full": "Ha-Noi-76-trang-co-danh-dau.pdf", "brief": "Ha-Noi-So-doc-theo
 SOURCE = r"""
 const exchangeUrl = require('./hanoi-history.js').airportExchange[2];
 const {pagination} = require('./hanoi-continuous.js');
-const {serviceNotes,walks,evening} = require('./hanoi-transfer.js');
+const {serviceNotes,walks,breakfast,evening} = require('./hanoi-transfer.js');
 global.window = {HanoiTalks: require('./hanoi-talks.js')};
 require('./hanoi-sprint.js');
 const {days, split, plan, practice, defaultMinutes} = window.HanoiSprint;
@@ -36,7 +36,7 @@ const schedule = days.map(day => {
   return {day, fresh, timed, reviewLinks, times:split(day,defaultMinutes), targets:timed.map(practice)};
 });
 console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
-  serviceNotes, exchangeUrl, walks, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
+  serviceNotes, exchangeUrl, walks, breakfast, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
 """
 
 
@@ -45,7 +45,7 @@ def load():
     days = {a["day"]: a for a in data["schedule"]}
     if list(days) != list(range(23, 31)):
         raise ValueError("Review the dated PDF plan against hanoi-sprint.js")
-    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("hanh-ly~doi-tien", "len-xe~toi", "le-tan~sim", "le-tan~duong")} <= {
+    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("hanh-ly~doi-tien", "len-xe~toi", "ha-noi~ho", "ha-noi~nha-tho", "le-tan~sim", "le-tan~duong")} <= {
         href for _, href in days[29]["reviewLinks"]
     }:
         raise ValueError("Review the evening pickup prompts against the live plan")
@@ -110,6 +110,7 @@ class Book:
         self.notes = data["serviceNotes"]
         self.exchange_url = data["exchangeUrl"]
         self.walks = data["walks"]
+        self.breakfast = data["breakfast"]
         self.route_parts = [data["intro"]] + [leg["cues"] for leg in self.walks]
         self.past_checks = set()
         self.pages = defaultdict(list)
@@ -620,6 +621,18 @@ class Book:
             )
             for j, t in enumerate(note_lines):
                 self.put(M + 10, limit + 31 + 12 * j, t, "r", 9.05)
+        elif n == 3:
+            limit = 724
+            self.put(M, limit + 12, "ĐI BỘ   /   Nhấn từng chặng để mở bản đồ. Giờ mở cửa tham khảo, nên kiểm tra trước khi đi.", "b", 8.7, G)
+            width = (U - 34) / 3
+            for i, route in enumerate(self.breakfast):
+                top = limit + 17 + i * 24
+                self.put(M, top + 14, "AB"[i], "b", 10, B)
+                for j, leg in enumerate(route["legs"]):
+                    x = M + 22 + j * (width + 6)
+                    self.box(x, top, width, 21, P if i == 0 else Y, 4)
+                    self.put(x + width / 2, top + 14, leg["label"].replace("→", "›"), "b", 9.4, G, "center")
+                    self.target(leg["href"], x, top, width, 21)
         elif n == 4:
             limit = 746
             self.put(M, limit + 15, "ĐI BỘ   /   Nhấn để mở Google Maps. Tuyến thực tế có thể khác lời mẫu.", "b", 8.65, G)
@@ -667,11 +680,11 @@ class Book:
                     lines.extend(part + [""] * (height - len(part)))
             return pair
 
-        spacing = 27 if n == 4 else 30
+        spacing = 27 if n in (3, 4) else 30
         # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
         for tenth in range(119, 89, -1):
             size = tenth / 10
-            leading = size * (1.23 if n in (2, 4) else 1.315)
+            leading = size * (1.23 if n in (2, 3, 4) else 1.315)
             wrapped = [wrap_pair(p, size) for p in rows]
             line_count = sum(max(len(a), len(b)) for a, b in wrapped)
             used = line_count * leading + spacing * len(rows)
@@ -703,7 +716,7 @@ class Book:
                 for k, t in enumerate(lines):
                     self.put(x, y + spacing + 1 + gap * 0.46 + k * leading, t, "r", size, clr)
             y += spacing + max(map(len, pair)) * leading + gap
-        if not self.brief and n != 4:
+        if not self.brief and n not in (3, 4):
             if key in self.runs:
                 hint = r["duration"] + " cho cả điểm"
                 action = "Bấm giờ điểm này  ›"
@@ -715,7 +728,6 @@ class Book:
             else:
                 hint = {
                     2: "Tên và số người là ví dụ. Khách muốn nghe chuyện thì sang tr. 3, muốn nghỉ thì sang tr. 4.",
-                    3: "Thử kể lại bằng ba hình ảnh, từ mặt hồ đến con rồng rồi tách cà phê.",
                 }[n]
                 action = "Tập 3 lượt đón đoàn  ›"
                 link = self.app + "don-khach/thuc-hanh"
@@ -994,7 +1006,7 @@ QUICK = [
     ),
     (
         "Trên xe · Buổi sáng tự do",
-        "Đón khoảng 6h. Nhận phòng từ 14h. Nếu phải chờ, gợi ý gửi đồ, ăn sáng hoặc đi dạo hồ.",
+        "Đón khoảng 6h. Nhận phòng từ 14h. Nếu phải chờ, chọn A đi ven hồ hoặc B qua nhà thờ.",
         "Đóng sổ và kể lại bằng ba hình ảnh. Bạn có thể bắt đầu từ mặt hồ, con rồng rồi tới tách cà phê.",
     ),
     (

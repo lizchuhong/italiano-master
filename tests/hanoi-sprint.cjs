@@ -63,7 +63,7 @@ async function run(){
       await plan.locator('.hn-plan-recall').waitFor();
       assert.match(await plan.locator('.hn-plan-recall').textContent(),/Ricordatevi/);
       await plan.locator('.hn-study-link').first().click();await p.waitForFunction(()=>document.querySelector('.hn-book-bar select')?.value==='square');
-      assert.equal(await p.locator('.hn-book .hn-paragraph').count(),233);
+      assert.equal(await p.locator('.hn-book .hn-paragraph').count(),235);
       await p.goBack();await p.locator('.hn-plan[data-day="25"]').waitFor();
       const map=await p.evaluate(()=>HanoiSprint.days.map(d=>HanoiSprint.plan[d]));
       assert.deepEqual(map.flatMap(d=>d.fresh||[]),ids);
