@@ -5,6 +5,7 @@
 - Lời cũ ngắt buổi sáng bằng hai mẩu lịch sử rồi quay về bữa sáng. [Đoạn đầu](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi) dặn giờ nhận phòng và gửi hành lý, rủ khách dạo hồ, ăn phở và thử cà phê trứng. [Đoạn sau](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi~1) kể chuyện tên Hà Nội từ hàng cây ven hồ qua sông Hồng, thuyền vua, Thăng Long và trở lại bờ hồ.
 - Khi nghe từ đầu, máy dừng sau câu chuyện. Hai lối đi ăn sáng chỉ đọc khi chọn riêng. Giữ 6 bản đồ, 2 cỡ sách và các liên kết cũ. Dấu gộp chỉ hoàn thành nếu cả hai phần đã đọc.
 - Đã kiểm tra 9 bài, 158 ca Node, T1–T5, 8 bộ thử Chromium cục bộ, 67 thẻ, hai bản PDF và chuyển dấu từ các mẫu cũ. Đối chiếu nội dung ngoài trang 3 với v86, chỉ khác số phiên bản.
+- Thêm [tờ luyện nói riêng](teaching-kit/README.md#in-riêng-lời-dẫn-trang-3) với hai cột song ngữ và hai đường dẫn nghe. Trên Pages, 8 bộ thử và 287 liên kết đoạn đều đạt. Thử thêm chỗ đọc v86 cũ và dấu đọc một phần ở màn hình hẹp.
 
 ## 2026-12-24 · Ăn sáng trong lúc chờ nhận phòng · v86
 

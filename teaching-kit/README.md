@@ -142,3 +142,7 @@ Chạy `python3 -B tests/hanoi-pdf.py`. Kiểm tra dấu từng đoạn khi gộ
 ### Tờ tiếng Ý cho khách đi bộ
 
 Từ gốc repo, dùng cùng phông Noto và thư viện Python của hai bản giáo trình. Tạo tệp mới bằng `python3 -B teaching-kit/hanoi-breakfast.py Colazione-ad-Hanoi.pdf`. Tờ một trang chỉ có tiếng Ý. Ba nút Mappa của mỗi tuyến lần lượt dẫn từ khách sạn đến quán ăn sáng, từ đó tới quán cà phê rồi từ quán cà phê về khách sạn. Lấy URL từ `breakfast` của bài đón khách. Khi thay quán, đọc lại cả sáu lời chỉ đường rút gọn, kiểm tra tên và giờ, đối chiếu địa chỉ với nguồn và kiểm tra sáu liên kết của trang 3. Không đưa số liên hệ riêng hoặc thông tin điều hành vào tờ này.
+
+### In riêng lời dẫn trang 3
+
+Chạy `python3 -B teaching-kit/hanoi-morning.py Trang-3-Mot-buoi-sang-Ha-Noi.pdf` từ gốc repo với môi trường dùng để in giáo trình. Chọn tên tệp đích chưa tồn tại. Tờ song ngữ một trang chỉ chứa hai đoạn đầu và hai liên kết mở phần nghe. Khi sửa câu, kiểm tra vị trí ngắt hơi `boundaries`, đối chiếu nguyên văn hai cột và xem lại bản in. Tờ riêng không chứa ô đánh dấu hoặc hướng đi bộ. Đường đi bộ vẫn có trong giáo trình và tờ dành cho khách.
