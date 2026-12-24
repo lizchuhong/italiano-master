@@ -80,7 +80,7 @@ Từ v78, chạy thêm `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` 
 
 ### Từ v79 · Bản đọc đủ 15 phút
 
-Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 232 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
+Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 233 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
 
 ### Từ v83 · Lịch 23–30/12
 
@@ -88,7 +88,7 @@ Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lạ
 
 ### Từ v81 · Đọc và đánh dấu theo hai bản in
 
-Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 232 đoạn bản chính, 53 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.
+Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 233 đoạn bản chính, 54 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.
 
 ### Từ v82 · Xuất hai PDF có lịch và ô tích
 
@@ -118,11 +118,17 @@ python3 -B teaching-kit/hanoi-pdf.py ../on-moi.pdf --edition brief --previous ..
 
 #### Kiểm tra khi sửa bài
 
-1. Giữ `pagination.pages`, `pagination.reviewPages`, `uid` trong `hanoi-continuous.js`. Bài đón khách gồm 5, 4, 5 cặp ở trang 2, 3, 4. Đối chiếu 232 cặp bản đầy đủ và 53 cặp bản ôn. Trang 2 giữ mẫu nhắn tiếng Việt cho dịch vụ trong khung riêng. Trang 4 chỉ nói với đoàn bằng tiếng Ý khi trao SIM.
+1. Giữ `pagination.pages`, `pagination.reviewPages`, `uid` trong `hanoi-continuous.js`. Bài đón khách gồm 6, 4, 5 cặp ở trang 2, 3, 4. Đối chiếu 233 cặp bản đầy đủ và 54 cặp bản ôn. Trang 2 giữ mẫu nhắn tiếng Việt cho dịch vụ trong khung riêng. Trang 4 chỉ nói với đoàn bằng tiếng Ý khi trao SIM.
 2. Giờ học, điểm mới và liên kết tự dẫn lấy từ `hanoi-sprint.js`. Lời nhắc ngắn trong `DAILY`, `NOTES`, `LAST`, `QUICK` và `CUES` của `hanoi-pdf.py` do người soạn rút gọn để vừa trang. Khi đổi lịch, đọc soát các câu này, phạm vi trang, ngày tự dẫn và các kiểm thử. Số trong ngoặc nhọn ở `DAILY` là tham chiếu theo bản dài, được đổi sang trang của sổ ôn.
 3. `hanoi_forms.py` ghép ô trang trên bìa và chân trang bằng một trường có hai vị trí hiển thị. Giữ mã đoạn `/HanoiUID` và quy tắc chuyển dấu v80/v81. Kiểm thử dùng tiến độ giả để thử xuất lại và chuyển bốn đoạn mới mà không tự tích. Xuất thử cả hai bản, xem trang 1–5, trang 76 và bảng tự dẫn ở trang 18. Bấm thử ngày có hai và ba điểm và lưu lại sau khi điền số phút.
-4. Chạy lại các bộ thử đón khách, đọc liền, lịch, đọc lại và ghi âm trên máy và trên Pages. Kiểm tra 36 thẻ ngắn, hai nhánh trên xe, người nhận SIM, các liên kết trong lịch 24 và 29/12 và việc tách mẫu nhắn khỏi lời đọc.
+4. Chạy lại các bộ thử đón khách, đọc liền, lịch, đọc lại và ghi âm trên máy và trên Pages. Kiểm tra 45 thẻ ngắn, hai nhánh trên xe, người nhận SIM, các liên kết trong lịch 24 và 29/12 và việc tách mẫu nhắn khỏi lời đọc.
 
 ### Từ v84 · Lời chỉ đường và bản đồ đi bộ
 
 Đọc `walks` từ `hanoi-transfer.js`. Giữ thứ tự ba chặng và một dấu cho trang 4 đoạn 3 ở cả hai bản. Đối chiếu các cặp lời dẫn, 3 đường dẫn Google Maps và các tham số điểm đi, điểm đến, đi bộ. Mỗi cặp Việt và Ý bắt đầu cùng dòng trên PDF. Kiểm tra trang 4 sau khi sửa lời dẫn. Địa chỉ web và ghi chú riêng nằm ngoài lời đọc. Giữ nguồn đối chiếu trong [bàn giao](../docs/BAN-GIAO.md).
+
+### Từ v85 · Đón khách sớm và đổi tiền ở Nội Bài
+
+Trang 3 đoạn 1 cần khớp với 6 câu ở bước kể chuyện trên xe. Kiểm tra cả hai nhánh nghe chuyện và nghỉ ngơi. Mốc 14h, điều kiện nhận sớm và gửi hành lý vẫn phải có ở phần đến khách sạn.
+
+Ở lịch 24 và 29, mở trang 2 đoạn 2. Kiểm tra quầy, phí và đề nghị đổi sau. Ở bước hành lý, nghe câu 3 rồi tải lại. Trong cả hai PDF, bấm tiêu đề đoạn mới và kiểm tra nguồn nhà ga T2. Chạy `python3 -B tests/hanoi-pdf.py` để kiểm tra cả dấu cũ. Dấu ở đoạn 3 của trang 2 bản v84 phải chuyển theo nội dung lịch tối sang đoạn 4, giữ đoạn đổi tiền chưa đọc.

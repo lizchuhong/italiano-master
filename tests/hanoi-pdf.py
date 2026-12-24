@@ -28,9 +28,10 @@ def simulate_pre_v82(path, short):
     # Synthesize the old field structure instead of committing a completed PDF.
     writer = PdfWriter(clone_from=path)
     form = writer.root_object["/AcroForm"]
-    drop = {"read_02_3", "read_02_4", "read_04_2", "read_04_3"}
+    drop = {"read_02_2", "read_02_4", "read_02_5", "read_04_2", "read_04_3"}
     old = {
-        "read_02_5": ("read_02_3", "Nếu khách muốn nghỉ"),
+        "read_02_3": ("read_02_2", "Khi mọi người đã lên xe"),
+        "read_02_6": ("read_02_3", "Nếu khách muốn nghỉ"),
         "read_04_4": ("read_04_2", "Trước khi chia tay ở khách sạn"),
         "read_04_5": ("read_04_3", "Sáng hôm sau"),
     }
@@ -64,8 +65,31 @@ def simulate_pre_v82(path, short):
     writer.write(path)
 
 
+def simulate_v84(path):
+    """A reader checked the old massage paragraph and bookmarked it on page 2."""
+    writer = PdfWriter(clone_from=path)
+    form = writer.root_object["/AcroForm"]
+    form[NameObject("/Fields")] = ArrayObject(
+        [r for r in form["/Fields"] if r.get_object()["/T"] != "read_02_2"]
+    )
+    page = writer.pages[1]
+    page[NameObject("/Annots")] = ArrayObject(
+        [a for a in page["/Annots"] if a.get_object().get("/T") != "read_02_2"]
+    )
+    for r in form["/Fields"]:
+        field = r.get_object()
+        if field["/T"].startswith("read_02_"):
+            ix = int(field["/T"].split("_")[-1])
+            if ix > 2:
+                field[NameObject("/T")] = TextStringObject(f"read_02_{ix-1}")
+    writer.update_page_form_field_values(None, {
+        "where_page": "2", "where_part": "3", "read_02_3": "/Yes", "page_02": "/Yes"
+    }, auto_regenerate=False)
+    writer.write(path)
+
+
 def inspect(path, short, filled):
-    total, pairs, fields, widgets = (18, 53, 107, 123) if short else (76, 232, 325, 400)
+    total, pairs, fields, widgets = (18, 54, 108, 124) if short else (76, 233, 326, 401)
     reader = PdfReader(path)
     fs = reader.get_fields()
     assert len(fs) == len(reader.trailer["/Root"]["/AcroForm"]["/Fields"]) == fields
@@ -74,10 +98,10 @@ def inspect(path, short, filled):
         assert all(f"{prefix}_{d}" in fs for d in range(23, 31))
     for n in range(2, 18 if short else 77):
         assert len(fs[f"page_{n:02d}"]["/Kids"]) == 2
-    assert all(fs[key]["/V"] == "/Off" for key in ["read_02_3", "read_02_4", "read_04_2", "read_04_3"])
+    assert all(fs[key]["/V"] == "/Off" for key in ["read_02_2", "read_02_4", "read_02_5", "read_04_2", "read_04_3"])
     assert fs["where_page"]["/V"] == ("4" if filled else "3")
     assert fs["where_part"]["/V"] == ("4" if filled else "1")
-    for k in ("page_03", "read_02_5", "read_04_4", "read_05_1", "review_23", "speak_28"):
+    for k in ("page_03", "read_02_6", "read_04_4", "read_05_1", "review_23", "speak_28"):
         assert fs[k]["/V"] == ("/Yes" if filled else "/Off"), k
     if short:
         assert fs["minutes_05"]["/V"] == ("16" if filled else "")
@@ -92,7 +116,7 @@ def inspect(path, short, filled):
             "Học 75′",
             "Học 65′",
             "Học và bù 45′",
-            "tr. 2 đoạn 3",
+            "Tr. 2 đoạn 2",
             "Spa 18h30",
             "20′",
             "10 phút",
@@ -100,11 +124,13 @@ def inspect(path, short, filled):
             assert phrase in cover, phrase
         assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
         for page, phrases in [
-            (2, ["18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
-            (4, ["scheda SIM", "sulla mappa", "The Oriental Jade", "Serene Signature Spa", "Viet Rice Essence", "92–94"]),
+            (2, ["Sóng Việt", "tasso di cambio", "commissioni", "đổi tiền", "18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
+            (3, ["6h", "14h", "mattinata libera", "due del pomeriggio", "lasciare i bagagli", "Hoàn Kiếm"]),
+            (4, ["14h", "scheda SIM", "sulla mappa", "The Oriental Jade", "Serene Signature Spa", "Viet Rice Essence", "92–94"]),
         ]:
             text = " ".join(doc[page - 1].get_text().split())
             assert all(p in text for p in phrases)
+        assert "fuso orario" not in doc[2].get_text() and "domattina" not in doc[2].get_text()
         routes = [
             parse_qs(urlsplit(link["uri"]).query)
             for link in doc[3].get_links()
@@ -153,6 +179,15 @@ def main():
         # The original single-output command must keep all fields, even on a rerun.
         export(other / FULL)
         inspect(other / FULL, False, True)
+        # Insert the new paragraph before the old boarding and evening sections.
+        v84 = folder / "v84.pdf"
+        v84.write_bytes((other / FULL).read_bytes())
+        simulate_v84(v84)
+        export(v84)
+        fs = PdfReader(v84).get_fields()
+        assert fs["where_page"]["/V"] == "2" and fs["where_part"]["/V"] == "4"
+        assert fs["read_02_4"]["/V"] == "/Yes"
+        assert fs["read_02_2"]["/V"] == fs["page_02"]["/V"] == "/Off"
         # A pre-reset calendar has reviews for 20/12. Don't apply its old
         # check marks to changed assignments, even if dates overlap.
         writer = PdfWriter(clone_from=other / FULL)

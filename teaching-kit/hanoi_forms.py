@@ -96,6 +96,10 @@ def previous_values(book, previous):
         elif field["/FT"] != "/Tx" or (value and (not value.isascii() or not value.isdecimal())):
             raise ValueError(f"Expected a numeric progress field at {name}")
         values[key] = value
+    # A whole-page check from an older edition must not imply the new
+    # exchange paragraph was studied. Keep the old individual checks.
+    if positions["airport/hanh-ly~doi-tien"] not in remap.values():
+        values.pop("page_02", None)
     if values.get("where_page") and values.get("where_part"):
         old = f"read_{int(values['where_page']):02d}_{int(values['where_part'])}"
         if old in remap and remap[old] != old:
@@ -203,8 +207,10 @@ def verify(book, pdf, changes):
                 rect = link["from"]
                 assert page.rect.contains(rect) and all((rect & r).is_empty for r in boxes), (n, link)
                 if "uri" in link:
-                    assert link["uri"].startswith(book.app) or (
-                        n == 4 and link["uri"] in {w["href"] for w in book.walks}
+                    assert (
+                        link["uri"].startswith(book.app)
+                        or (n == 4 and link["uri"] in {w["href"] for w in book.walks})
+                        or (n == 2 and link["uri"] == book.exchange_url)
                     )
                     urls.add(link["uri"])
                 else:
@@ -219,6 +225,7 @@ def verify(book, pdf, changes):
             else:
                 assert 1 in dests
             if n == 2:
+                assert book.exchange_url in urls
                 assert all(compact(t) in content for t in book.notes)
             if n == 4:
                 maps = {w["href"] for w in book.walks}

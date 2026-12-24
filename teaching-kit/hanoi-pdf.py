@@ -22,6 +22,7 @@ from hanoi_forms import finish, verify, previous_values
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"full": "Ha-Noi-76-trang-co-danh-dau.pdf", "brief": "Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf"}
 SOURCE = r"""
+const exchangeUrl = require('./hanoi-history.js').airportExchange[2];
 const {pagination} = require('./hanoi-continuous.js');
 const {serviceNotes,walks,evening} = require('./hanoi-transfer.js');
 global.window = {HanoiTalks: require('./hanoi-talks.js')};
@@ -35,7 +36,7 @@ const schedule = days.map(day => {
   return {day, fresh, timed, reviewLinks, times:split(day,defaultMinutes), targets:timed.map(practice)};
 });
 console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
-  serviceNotes, walks, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
+  serviceNotes, exchangeUrl, walks, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
 """
 
 
@@ -44,7 +45,7 @@ def load():
     days = {a["day"]: a for a in data["schedule"]}
     if list(days) != list(range(23, 31)):
         raise ValueError("Review the dated PDF plan against hanoi-sprint.js")
-    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("len-xe~toi", "le-tan~sim", "le-tan~duong")} <= {
+    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("hanh-ly~doi-tien", "len-xe~toi", "le-tan~sim", "le-tan~duong")} <= {
         href for _, href in days[29]["reviewLinks"]
     }:
         raise ValueError("Review the evening pickup prompts against the live plan")
@@ -107,6 +108,7 @@ class Book:
         host = f"https://lizchuhong.github.io/italiano-master/?v={self.version}"
         self.app = host + "#tour-ha-noi-3012/"
         self.notes = data["serviceNotes"]
+        self.exchange_url = data["exchangeUrl"]
         self.walks = data["walks"]
         self.route_parts = [data["intro"]] + [leg["cues"] for leg in self.walks]
         self.past_checks = set()
@@ -394,7 +396,7 @@ class Book:
                     old.append(label + " " + ", ".join(checked))
             reminder = "Lịch trước đã tích    /    " + "    •    ".join(old)
         else:
-            reminder = "Buổi 23/12 là tùy chọn. Nếu chưa học, mở tr. 2 đoạn 3, rồi đọc tiếp tr. 3–4 trong buổi 24/12."
+            reminder = "Đón đoàn · Tr. 2 đoạn 2 hỏi đổi tiền, đoạn 4–5 hỏi lịch tối và ăn kiêng. Đọc tiếp tr. 3–4."
         self.put(M, 612, reminder, "b", 9.4, G, mx=U)
         self.put(
             M,
@@ -538,6 +540,11 @@ class Book:
         else:
             self.put(R, 42.2, "Ôn và tự dẫn 27–30/12  ›", "b", 9.1, B, "right")
             self.target(18 if self.brief else 1, R - 135, 29, 135, 18)
+        if n == 2:
+            self.put(M, 63, "Hỏi nhu cầu đổi tiền trước khi ra xe. Kiểm tra giờ mở cửa tại quầy.", "r", 9.6, L)
+            self.put(R, 63, "Sóng Việt · T2, tầng 1, cánh Đông  ›", "b", 9.0, B, "right")
+            self.target(self.exchange_url, R - 179, 50, 179, 18)
+            return 74
         if n == 4 and not self.brief:
             t = self.plan[d]["times"]
             self.put(M, 63, f"Ôn {t['review']}′   /   Học {t['learn']}′   /   Nói {t['speak']+t['timed']}′     •     Tập chỉ ba chặng và hỏi khách có mở được bản đồ không.", "r", 9.6, L)
@@ -664,7 +671,7 @@ class Book:
         # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
         for tenth in range(119, 89, -1):
             size = tenth / 10
-            leading = size * (1.23 if n == 4 else 1.315)
+            leading = size * (1.23 if n in (2, 4) else 1.315)
             wrapped = [wrap_pair(p, size) for p in rows]
             line_count = sum(max(len(a), len(b)) for a, b in wrapped)
             used = line_count * leading + spacing * len(rows)
@@ -788,7 +795,7 @@ class Book:
             [
                 "Ôn hai chùa. Học phố và hồ, tập đáp khi khách lạc rồi tự dẫn Một Cột và Trấn Quốc.",
                 "Học đền và kết tour. Bù 15 phút rồi tự dẫn Hàng Bạc, hồ và đền, mỗi nơi 15 phút.",
-                "Tr. 2–4 · Hỏi lịch tối, suất chay, tặng SIM, chỉ đường. Tối chốt giờ và nơi gặp sáng mai.",
+                "Tr. 2–4 · Đón 6h, nhận phòng 14h, hỏi lịch tối, trao SIM. Tối chốt giờ và nơi gặp sáng mai.",
                 "Tr. 4, 5 và 17 · Tập lời mở, một câu chuyển sang Văn Miếu và lời chào cuối.",
             ]
         ):
@@ -868,7 +875,7 @@ DAILY = {
         [("2–4  Đón đoàn", 2), ("{5-12}  Văn Miếu", 5), ("{13-19}  Quốc Tử Giám", 13)],
         [
             ("15′ · Tr. 2, chào đoàn,", 2),
-            ("kiểm hành lý, hỏi giờ", 2),
+            ("hành lý và đổi tiền,", 2),
             ("massage 18h30, bữa", 2),
             ("tối và món kiêng.", 2),
         ],
@@ -931,7 +938,7 @@ DAILY = {
 }
 NOTES = {
     24: (
-        "Tr. 2 · Chào đoàn, kiểm hành lý. Hỏi lịch massage 18h30, giờ ăn, suất chay và món kiêng.",
+        "Tr. 2 · Hành lý và đổi tiền. Hỏi giờ massage 18h30, giờ ăn, suất chay và món kiêng.",
         2,
         "Tr. 2–4 · Đón đoàn 20′. Tr. 5–12 · Văn Miếu 30′. Tr. 13–19 · Quốc Tử Giám 25′.",
         "15′ thử hai nhánh trên xe, hẹn giờ và nối sang trường. 15′ tự dẫn Văn Miếu (tr. 5–12).",
@@ -986,8 +993,8 @@ QUICK = [
         "",
     ),
     (
-        "Trên xe · Hà Nội thức giấc",
-        "Nếu khách muốn nghe chuyện, mở lời bằng một câu hỏi về sáng mai.",
+        "Trên xe · Buổi sáng tự do",
+        "Đón khoảng 6h. Nhận phòng từ 14h. Nếu phải chờ, gợi ý gửi đồ, ăn sáng hoặc đi dạo hồ.",
         "Đóng sổ và kể lại bằng ba hình ảnh. Bạn có thể bắt đầu từ mặt hồ, con rồng rồi tới tách cà phê.",
     ),
     (

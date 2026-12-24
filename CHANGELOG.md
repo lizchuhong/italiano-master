@@ -1,5 +1,12 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-24 · Đón khách lúc 6h, đổi tiền và buổi sáng tự do · v85
+
+- Đoàn đến buổi sáng. Thay câu giả định sáng mai thức giấc vì lệch múi giờ bằng [lời dẫn trên xe cho chính sáng hôm đó](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/ha-noi). Hỏi thăm sau chuyến bay, nêu giờ nhận phòng từ 14h, hỏi lễ tân về phòng sớm và nêu phương án gửi đồ, ăn sáng hoặc dạo hồ. Khi khách muốn yên tĩnh vẫn nhắc giờ nhận phòng lúc gần đến. Bỏ câu mặc định đã lấy chìa khóa.
+- Trước đây, bài đi từ khâu kiểm hành lý đến lên xe. Thêm [đoạn song ngữ ở sảnh đến](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/hanh-ly~doi-tien) và 5 thẻ nói. Tập hỏi nhu cầu, chỉ quầy Sóng Việt ở T2, kiểm tra giờ mở cửa, tỷ giá, phí và số tiền thực nhận. Nếu khách muốn chờ, đề nghị tìm ngân hàng gần khách sạn.
+- Mở từ lịch 24 và 29/12 hoặc bước 2 của bài đón khách. Trang 2 đoạn 2 có dấu riêng trong app và cả hai PDF. Lịch tối chuyển sang đoạn 4, ăn kiêng sang đoạn 5. Giữ số trang 3–4, các lối đi bộ, lời tặng SIM và 10 bài thuyết minh.
+- Đã kiểm tra 9 bài, 158 ca Node, T1–T5, 8 bộ thử Chromium cục bộ, đối chiếu PDF 76 và 18 trang. Xem [bàn giao](docs/BAN-GIAO.md) về nguồn, chuyển dấu và giới hạn kiểm thử.
+
 ## 2026-12-24 · Chỉ đường đi bộ tối 29/12 · v84
 
 - Bài đón đoàn chỉ nói sẽ mở bản đồ. Bổ sung lời Việt và Ý theo từng chặng từ The Oriental Jade tới Serene Signature Spa, sang Viet Rice Essence rồi trở lại khách sạn. Có câu nhờ khách gửi vị trí khi lạc. Giữ giờ massage 18h30 theo chương trình và hỏi lại giờ ăn.

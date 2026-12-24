@@ -2,6 +2,16 @@
 
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Đón khách buổi sớm và đổi tiền · v85 ngày 24/12/2026
+
+Đón lúc khoảng 6h ngày 29/12. Câu cũ nói về lệch múi giờ ngày hôm sau. [Trang 3 đoạn 1](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/ha-noi) dùng buổi sáng tự do ngay sau chuyến bay. Theo [The Oriental Jade](https://www.theorientaljadehotel.com/faq-s), giờ nhận phòng là từ 14h. Nếu còn phòng, khách có thể được nhận sớm. Nếu phải chờ, có thể gửi đồ ở khách sạn. Luôn hỏi lại lễ tân. Chưa xác nhận phòng của đoàn. Giữ cùng lời dẫn ở nhóm câu `morning`, bài đọc và bản in. Nếu bỏ chuyện trên xe vẫn nhắc giờ ở trang 4.
+
+Người học muốn hỏi khách có cần đổi tiền và gợi ý nơi đổi trước khi ra xe. [Nghe lời mẫu](https://lizchuhong.github.io/italiano-master/?v=85#tour-ha-noi-3012/doc-lien/airport/hanh-ly~doi-tien) sau khi kiểm người và hành lý. Theo [Cảng hàng không quốc tế Nội Bài](https://noibaiairport.vn/vi/guide/facilities/01a1f6ad-a84e-7b46-80a5-60c38ae696ed), quầy đổi tiền Sóng Việt 1-E05K3-2 tại khu công cộng tầng 1, cánh Đông T2 được niêm yết mở từ 5h. Chỉ nói sẽ kiểm tra quầy đang mở hay không. Nếu khách chưa cần, có thể tìm ngân hàng gần nơi ở. Một trăm euro là số tiền minh họa để hỏi số đồng thực nhận. Chưa kiểm tra hoạt động tại chỗ, tỷ giá hay phí trong ngày.
+
+- Sửa một lần tại `exchange` của `hanoi-transfer.js` cho 5 thẻ mới, bài đọc lại, lời tập và hai bản in. Trên thẻ ngắn giữ nguyên hai vị trí đầu bước hành lý. Câu hẹn 5 phút chỉ dùng khi nghỉ nhanh. Học viên tập đổi tiền từ câu 3 đến 7. Nguồn `airportExchange` ở `hanoi-history.js`.
+- Giữ khóa mới `airport/hanh-ly~doi-tien` tách khỏi đoạn chào. Lịch 24 và 29 mở đúng trang 2 đoạn 2. Giữ liên kết cũ đến `len-xe~toi`. Khi xuất PDF từ bản đã điền với `--previous`, dùng mã đoạn để dời chỗ đọc và các ô đã tích. Để trống ô đoạn mới và ô hoàn thành trang 2 nếu bản cũ chưa có đoạn này. Tiến độ trên thiết bị và tệp tải xuống độc lập.
+- Bộ đệm v85 gồm transfer 8, history 10, continuous 7 và sprint 6. Kiểm tra trang 2 có 6 đoạn, đúng đường dẫn nguồn, 45 thẻ, 233 cặp bản chính và 54 cặp sổ ôn. Chạy [các lệnh trong teaching-kit](../teaching-kit/README.md) trước và sau phát hành. Thử thu bằng âm thanh mô phỏng, chấm bằng phản hồi mẫu. Không kiểm tra micro cá nhân.
+
 ## Chỉ đường sau khi trao SIM · v84 ngày 24/12/2026
 
 [Mở trang 4 đoạn 3](https://lizchuhong.github.io/italiano-master/?v=84#tour-ha-noi-3012/doc-lien/airport/le-tan~duong). Người học cần tập chỉ đường cụ thể. Trước đây mới có lời hứa gửi vị trí. Nay giữ 7 câu đầu của bước lễ tân theo thứ tự cũ, thêm 9 câu về ba chặng. Mỗi chặng có lời Việt và Ý, thẻ nghe, đường đi bộ và cách quay lại. Nhắc khách gửi vị trí nếu lạc. App không tự xin vị trí, gửi tin hay gọi dịch vụ.

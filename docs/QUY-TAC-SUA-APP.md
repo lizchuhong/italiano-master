@@ -2,6 +2,13 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Đón lúc 6h và hỏi đổi tiền tại sảnh đến từ v85
+
+- Dùng chính buổi sáng đón khách. Giữ mốc nhận phòng từ 14h ngay cả khi bỏ phần kể chuyện. Chờ lễ tân xác nhận trước khi nói có thể lên phòng. Nếu chưa được nhận phòng, hướng dẫn gửi đồ và để khách tự chọn cách nghỉ ngơi.
+
+- Giữ lời đổi tiền sau khi kiểm hành lý và trước lúc ra xe, cùng nguồn ở app và trang 2 hai bản PDF. Đối chiếu thông tin quầy với sân bay. Không lấy giờ ATM làm giờ quầy, không ấn định tỷ giá, phí hay hứa chỗ rẻ nhất.
+- Giữ mã đoạn cũ và tách dấu đoạn mới. Khi chèn đoạn, đối chiếu liên kết lịch, hướng dẫn trên bìa, vị trí hiện tại và ô hoàn thành trang của bản trước. Thử cả tệp gắn mã và biểu mẫu cũ.
+
 ## Đường đi bộ trong bài đón khách · v84
 
 - Tra đúng địa chỉ và chi nhánh trước khi viết hướng dẫn. Chỉ dùng địa chỉ công khai. Giữ bước hỏi lại giờ và vị trí đã xác nhận. Không tự đặt giờ ăn, thời gian đi đường hay hướng rẽ chưa kiểm chứng.
@@ -10,7 +17,7 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 
 ## Lịch từ nửa bài đón khách · v83
 
-- Tính bảy ngày 24–30/12. Buổi 23/12 là tự chọn, bỏ qua không phát sinh bài bù. Ngày 24 luôn có phần đón đoàn. Ưu tiên mở đúng câu đã lưu. Nếu chưa có dấu, gợi ý xem lại trang 2 đoạn 3 rồi tiếp tục trang 3–4.
+- Tính bảy ngày 24–30/12. Buổi 23/12 là tự chọn, bỏ qua không phát sinh bài bù. Ngày 24 luôn có phần đón đoàn. Ưu tiên mở đúng câu đã lưu. Nếu chưa có dấu, gợi ý xem lại trang 2 đoạn 4 rồi tiếp tục trang 3–4.
 - Từ 24 đến 28/12 mặc định hai buổi 60 phút, mỗi ngày ôn 15 phút. Học điểm trước lượt tự dẫn, có thể trong cùng ngày. Dành 15 phút riêng cho mỗi lượt, kể cả khi đổi quỹ giờ. Tổng đủ mười điểm trước 29/12. Ngày 29 chỉ 20 phút và 30 chỉ 10 phút.
 - Tách ô ngày khi đổi nhiệm vụ. Giữ lượt 15 phút theo mã điểm, dữ liệu đọc và câu cần sửa. Khi chuyển mẫu v82, lưu riêng các ô Ôn và Nói đã tích của lịch cũ. Khi xuất lại cùng lịch v83, giữ nguyên các ô ngày hiện tại. Thử cả hai tình huống.
 - Liên kết lịch cũ 20–22/12 mở buổi 24/12. Liên kết bộ đếm cũ mở đúng địa điểm. Giữ cả các bước gốc có đường dẫn riêng. Chạy thử liên kết của đủ mười điểm trên cả hai bản.

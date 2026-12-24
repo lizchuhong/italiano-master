@@ -6,7 +6,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/';
 const route='#tour-ha-noi-3012/don-khach';
 const tour='italiano-hanoi-tour-20261230-v1';
 const steps=['san-bay','hanh-ly','len-xe','tren-duong','ha-noi','sap-den','le-tan','hen-gap','thuc-hanh'];
-const lengths=[2,2,8,2,2,2,16,2];
+const lengths=[2,7,8,2,6,2,16,2];
 const answers=[0,1,1,0,1,0,1,0];
 
 async function run(){
@@ -97,6 +97,12 @@ async function run(){
           assert(await shown.locator('[lang=it]').isHidden());
           assert(await shown.locator('[lang=vi]').isVisible());
           await shown.getByText('Xem tiếng Ý',{exact:true}).click();
+          if(n===1&&j===2){
+            assert.match(it,/euro in dong vietnamiti/);
+            await p.reload();await step('hanh-ly');await card(3);
+            assert.equal(await view.locator('.hn-spoken').innerText(),it);
+            assert.equal(await view.locator('.hn-refs a').getAttribute('href'),require('../hanoi-history.js').airportExchange[2]);
+          }
           if(n===6&&j>=2)assert.match(await shown.locator('.hn-pair-label').last().innerText(),
             /Nói với khách/);
           if(n===6&&j>=4){
@@ -198,7 +204,7 @@ async function run(){
       assert.match(await view.locator('.hn-bookmark').innerText(),/Chưa lưu được/);
       assert.equal((await read()).transfer.cards['le-tan'],1);
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · 36 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
+      console.log('PASS '+width+'px · 45 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
     }
   }finally{await browser.close();}
 }

@@ -4,27 +4,36 @@
   const base='#tour-ha-noi-3012/don-khach';
   const title='Từ sân bay về khách sạn';
   // The same guest-facing story is read in the coach lesson, the continuous script and the PDF.
-  const storySources=['hanoiDragon','hanoiName','hanoiMorning','hanoiKitchen'];
+  const storySources=['jadeArrival','hanoiDragon','hanoiName','hanoiMorning','hanoiKitchen'];
+  // These lines are spoken on the arrival morning, before the hotel confirms availability.
+  const morning=[
+    ['Sau chuyến bay · Hỏi thăm khách','Come vi sentite dopo il volo? È ancora presto e avete la mattinata libera.','Sau chuyến bay, quý vị thấy thế nào ạ? Giờ vẫn còn sớm và sáng nay quý vị có thời gian tự do.'],
+    ['Giờ nhận phòng · 14h','Il check-in è previsto dalle due del pomeriggio. Appena arriviamo, chiedo se le camere sono già pronte.','Giờ nhận phòng là từ 14h. Vừa đến khách sạn, tôi sẽ hỏi xem phòng đã sẵn sàng chưa.'],
+    ['Hai khả năng khi đến khách sạn','Se sono pronte, potete salire subito a riposarvi. Altrimenti potete lasciare i bagagli in hotel.','Nếu phòng đã sẵn sàng, quý vị có thể lên nghỉ ngay. Nếu phải chờ, quý vị có thể gửi hành lý tại khách sạn.'],
+    ['Rủ khách đi dạo nếu còn sức','Se vi va di fare due passi, il lago Hoàn Kiếm è a pochi minuti a piedi dall’hotel.','Nếu muốn đi dạo một chút, từ khách sạn đi bộ ra hồ Hoàn Kiếm chỉ mất vài phút.'],
+    ['Gợi một hình ảnh bên hồ','A quest’ora c’è già chi passeggia lungo la riva e chi fa ginnastica sotto gli alberi.','Giờ này đã có người đi dạo ven hồ, có người tập thể dục dưới hàng cây.'],
+    ['Gợi ý nhẹ nhàng cho khách mệt','Se invece siete stanchi, potete sedervi in un bar e fare colazione con calma.','Còn nếu thấy mệt, quý vị có thể ngồi nghỉ ở một quán cà phê và thong thả ăn sáng.']
+  ];
   const story=[
     [
-      "Nếu khách muốn nghe · Hà Nội thức giấc",
-      "Nếu sáng mai quý vị thức dậy lúc sáu giờ vì lệch múi giờ, quý vị sẽ làm gì? Tôi có một gợi ý. Mời quý vị ra hồ Hoàn Kiếm. Giờ ấy, ở nhiều thành phố, có khi ta vẫn đang tìm một quán cà phê mở cửa. Ở Hà Nội, quý vị có thể thấy mình là người đến muộn. Đã có người đi bộ quanh hồ, có người tập thể dục dưới hàng cây. Nếu một người Hà Nội rủ quý vị “đi một vòng hồ”, vậy là quý vị đã có cuộc hẹn đầu tiên với thành phố.",
-      "Se domattina il fuso orario vi svegliasse alle sei, che cosa fareste? Ho un’idea per voi. Andate al lago Hoàn Kiếm. A quell’ora, in tante città, magari si cerca ancora un bar aperto. Ad Hanoi potreste avere l’impressione di essere arrivati tardi. C’è già chi cammina intorno al lago e chi fa ginnastica sotto gli alberi. Se qualcuno di Hanoi vi propone di fare un giro del lago, «đi một vòng hồ», avete già il vostro primo appuntamento con la città."
+      "Đón khách khoảng 6h · Buổi sáng tự do trước giờ nhận phòng",
+      morning.map(row=>row[2]).join(' '),
+      morning.map(row=>row[1]).join(' ')
     ],
     [
       "Từ sông Hồng đến tên Thăng Long",
-      "Còn nếu được nhìn Hà Nội từ trên cao, quý vị thử tìm một dải nước lớn hơn nhiều, sông Hồng. Để kể chuyện kinh đô, tôi muốn mời quý vị lên một con thuyền. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La. Theo truyền thuyết, khi thuyền vua tới nơi, một con rồng vàng bay lên. Nhà vua đặt tên kinh đô là Thăng Long, nghĩa là “rồng bay lên”. Quý vị thấy đấy, ta vừa đi từ một buổi sáng bên hồ về một chuyến đi bằng thuyền cách đây hơn nghìn năm.",
-      "Se vi capita di vedere Hanoi dall’alto, cercate un corso d’acqua molto più grande, il Fiume Rosso. Per raccontarvi la storia della capitale vorrei invitarvi a salire su una barca. Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La. Secondo la leggenda, all’arrivo della barca reale, un drago d’oro si levò in volo. Il re chiamò la capitale Thăng Long, «il drago che si alza in volo». Da una mattina in riva al lago siamo passati a un viaggio in barca di oltre mille anni fa."
+      "Nhắc đến hồ, tôi lại nghĩ tới một dòng nước lớn hơn nhiều của Hà Nội, đó là sông Hồng. Để kể chuyện kinh đô, tôi muốn mời quý vị lên một con thuyền. Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La. Theo truyền thuyết, khi thuyền vua tới nơi, một con rồng vàng bay lên. Nhà vua đặt tên kinh đô là Thăng Long, nghĩa là “rồng bay lên”. Quý vị thấy đấy, ta vừa đi từ một buổi sáng bên hồ về một chuyến đi bằng thuyền cách đây hơn nghìn năm.",
+      "A proposito di acqua, ad Hanoi c’è anche un grande fiume, il Fiume Rosso. Per raccontarvi la storia della capitale vorrei invitarvi a salire su una barca. Nel 1010 il re Lý Thái Tổ trasferì la capitale da Hoa Lư a Đại La. Secondo la leggenda, all’arrivo della barca reale, un drago d’oro si levò in volo. Il re chiamò la capitale Thăng Long, «il drago che si alza in volo». Da una mattina in riva al lago siamo passati a un viaggio in barca di oltre mille anni fa."
     ],
     [
       "Một thành phố, hai cái tên",
-      "Vậy khi nào xuất hiện tên Hà Nội? Ta phải đi thêm hơn tám thế kỷ. Năm 1831, vua Minh Mạng lập tỉnh Hà Nội, lấy vùng kinh thành Thăng Long cũ làm tỉnh lỵ. Thế nên, nếu trên đường đi quý vị gặp lại hai chữ Thăng Long, hãy nhớ đến con rồng ấy. Còn bây giờ ta trở về bên hồ. Sau một vòng đi bộ, có ai bắt đầu đói chưa ạ?",
-      "E quando compare il nome Hanoi? Dobbiamo fare un salto di oltre otto secoli. Nel 1831 l’imperatore Minh Mạng istituì la provincia di Hà Nội, con l’antica capitale Thăng Long come capoluogo. Così, se durante il viaggio ritrovate il nome Thăng Long, ricordatevi di quel drago. Ora torniamo al lago. Dopo tutta questa passeggiata, a qualcuno è venuta fame?"
+      "Vậy khi nào xuất hiện tên Hà Nội? Ta phải đi thêm hơn tám thế kỷ. Năm 1831, vua Minh Mạng lập tỉnh Hà Nội, lấy vùng kinh thành Thăng Long cũ làm tỉnh lỵ. Thế nên, nếu trên đường đi quý vị gặp lại hai chữ Thăng Long, hãy nhớ đến con rồng ấy. Còn nếu sáng nay quý vị ra hồ, quý vị có muốn thử một món ăn sáng của người Hà Nội không?",
+      "E quando compare il nome Hanoi? Dobbiamo fare un salto di oltre otto secoli. Nel 1831 l’imperatore Minh Mạng istituì la provincia di Hà Nội, con l’antica capitale Thăng Long come capoluogo. Così, se durante il viaggio ritrovate il nome Thăng Long, ricordatevi di quel drago. E se stamattina fate un giro al lago, vi va di provare una colazione tipica di Hanoi?"
     ],
     [
       "Bữa sáng và một tách cà phê",
-      "Thử tưởng tượng bữa sáng đầu tiên của quý vị ở Hà Nội. Trước mặt là một bát phở nóng. Dưới làn hơi là bánh phở làm từ gạo, thịt và nước dùng thơm. Còn nếu gọi cà phê trứng, quý vị sẽ cần cả một chiếc thìa. Bên trên là lớp kem trứng ngọt mịn, bên dưới là cà phê đậm. Tôi thích nếm một chút kem trước rồi mới đưa thìa xuống tận lớp cà phê. Còn quý vị, sáng mai muốn bắt đầu bằng một vòng hồ, một bát phở hay một tách cà phê trứng?",
-      "Immaginate la vostra prima colazione ad Hanoi. Davanti a voi c’è una ciotola di phở fumante. Sotto il vapore trovate tagliatelle di riso, carne e un brodo profumato. Se poi ordinate un caffè all’uovo, vi servirà anche un cucchiaino. Sopra c’è una crema dolce e soffice a base di uovo, sotto un caffè intenso. A me piace assaggiare prima un po’ di crema e poi affondare il cucchiaino fino al caffè. E voi, domattina da dove vorreste cominciare? Da un giro del lago, da una ciotola di phở o da un caffè all’uovo?"
+      "Thử tưởng tượng bữa sáng đầu tiên của quý vị ở Hà Nội. Trước mặt là một bát phở nóng. Dưới làn hơi là bánh phở làm từ gạo, thịt và nước dùng thơm. Còn nếu gọi cà phê trứng, quý vị sẽ cần cả một chiếc thìa. Bên trên là lớp kem trứng ngọt mịn, bên dưới là cà phê đậm. Tôi thích nếm một chút kem trước rồi mới đưa thìa xuống tận lớp cà phê. Còn quý vị, sáng nay muốn bắt đầu bằng một vòng hồ, một bát phở hay một tách cà phê trứng?",
+      "Immaginate la vostra prima colazione ad Hanoi. Davanti a voi c’è una ciotola di phở fumante. Sotto il vapore trovate tagliatelle di riso, carne e un brodo profumato. Se poi ordinate un caffè all’uovo, vi servirà anche un cucchiaino. Sopra c’è una crema dolce e soffice a base di uovo, sotto un caffè intenso. A me piace assaggiare prima un po’ di crema e poi affondare il cucchiaino fino al caffè. E voi, da dove vi piacerebbe cominciare questa mattina? Da un giro del lago, da una ciotola di phở o da un caffè all’uovo?"
     ]
   ];
   // [cue, spoken Italian, Vietnamese]. Keep the same wording
@@ -64,6 +73,13 @@
     }
     return nav;
   }
+  const exchange=[
+    ['Trước khi ra xe · Hỏi nhu cầu đổi tiền','Prima di uscire, qualcuno di voi vorrebbe cambiare degli euro in dong vietnamiti?','Trước khi ra xe, có ai muốn đổi euro sang tiền Việt không ạ?'],
+    ['Gợi ý quầy ngay tại sảnh đến T2','Qui al Terminal 2, nell’ala est, c’è un ufficio di cambio di Sóng Việt. Controllo se è aperto.','Ngay tại nhà ga T2, phía cánh Đông có quầy đổi tiền Sóng Việt. Để tôi xem quầy có mở không nhé.'],
+    ['Hỏi tỷ giá và phí trước khi đổi','Se volete, vi aiuto a chiedere qual è il tasso di cambio e se ci sono commissioni.','Nếu quý vị muốn, tôi sẽ giúp hỏi tỷ giá và xem có mất phí không.'],
+    ['Lấy ví dụ để hỏi số tiền thực nhận','Così saprete, per esempio, quanti dong riceverete per cento euro, al netto delle spese.','Ví dụ, mình sẽ biết đổi một trăm euro thì thực nhận bao nhiêu đồng sau phí.'],
+    ['Nếu khách muốn đổi sau','Se preferite aspettare, posso cercare una banca vicino all’hotel dove cambiare i soldi.','Nếu muốn đổi sau, tôi có thể tìm giúp quý vị một ngân hàng có dịch vụ đổi tiền gần khách sạn.']
+  ];
   const evening={
     hours:[
       ['29/12 · Xác nhận giờ massage','Per stasera, 29 dicembre, è previsto un massaggio alle diciotto e trenta. Vi va bene questo orario?','Tối nay, 29/12, đoàn mình có lịch massage lúc 18h30. Giờ này có tiện cho quý vị không ạ?'],
@@ -122,19 +138,22 @@
       try:'Đổi Linh thành tên của bạn. Chào một trưởng đoàn nam vào buổi tối, rồi quay sang giới thiệu với cả đoàn.'
     },
     {
-      id:'hanh-ly',place:'Trước khi ra xe',name:'Kiểm người, hành lý và nhu cầu',
-      cue:'Đếm người cùng trưởng đoàn, hỏi xem ai còn chờ hành lý. Cho khách thời gian đi vệ sinh hoặc lấy nước. Hẹn rõ chỗ tập trung trước khi đi.',
+      id:'hanh-ly',place:'Trước khi ra xe',name:'Kiểm hành lý và hỏi khách có muốn đổi tiền',
+      cue:'Đếm người cùng trưởng đoàn, hỏi xem ai còn chờ hành lý. Cho khách thời gian đi vệ sinh hoặc lấy nước. Hỏi khách có cần đổi tiền trước khi ra xe. Nếu khách muốn đổi, thống nhất lại giờ tập trung tại quầy thông tin.',
       quick:[
         ['Kiểm đủ người và hành lý','Ci siamo tutti? Avete tutti i bagagli?','Đoàn mình đủ người chưa ạ? Quý vị đã lấy đủ hành lý chưa?'],
-        ['Chỉ vào quầy và hẹn lại','Ci ritroviamo qui, al banco informazioni, tra cinque minuti.','Năm phút nữa mình gặp lại ở đây, tại quầy thông tin nhé.']
+        ['Nếu chỉ cần nghỉ nhanh · Hẹn lại ở quầy thông tin','Ci ritroviamo qui, al banco informazioni, tra cinque minuti.','Năm phút nữa mình gặp lại ở đây, tại quầy thông tin nhé.'],
+        ...exchange
       ],
       lines:[
         ['Siete in otto, giusto? Ci siamo tutti?','Đoàn có tám người, đúng không ạ? Chúng ta đã đủ người chưa?'],
         ['Avete ritirato tutti i bagagli? Qualcuno ha bisogno di aiuto con le valigie?','Quý vị đã lấy đủ hành lý chưa? Có ai cần giúp mang va li không?'],
         ['Prima di uscire, qualcuno vuole andare in bagno o prendere dell’acqua?','Trước khi ra ngoài, có ai muốn đi vệ sinh hoặc lấy nước không?'],
-        ['Ci ritroviamo qui, accanto al banco informazioni, tra cinque minuti. Poi seguitemi, per favore.','Năm phút nữa chúng ta gặp lại ngay đây, cạnh quầy thông tin. Sau đó xin mời đi theo tôi.']
+        ...dialogue(exchange),
+        ['Ci ritroviamo qui, accanto al banco informazioni, prima di andare al pulmino.','Trước khi ra xe, mình gặp lại ở đây, cạnh quầy thông tin nhé.']
       ],
-      note:'Tra cinque minuti là năm phút nữa. Hãy chỉ tay vào đúng mốc khi hẹn. Trước khi đi, kiểm lại cả người và hành lý với trưởng đoàn.',
+      source:'airportExchange',
+      note:'Đón đoàn khoảng 6h. Quầy Sóng Việt 1-E05K3-2 ở khu công cộng tầng 1, cánh Đông T2, niêm yết mở từ 5h. Kiểm tra lại khi đến. Nếu khách hỏi “Dove conviene cambiare?”, có thể đáp “Confrontiamo quanto ricevereste dopo le commissioni” (Mình so số tiền thực nhận sau phí nhé). 100 euro chỉ là ví dụ.',
       guest:['La mia valigia non è arrivata. Come faccio?','Va li của tôi chưa ra. Tôi phải làm sao?'],
       options:['La valigia arriverà sicuramente in hotel stasera.','Cerchiamo il banco dell’assistenza bagagli. Ha la ricevuta? Intanto avviso il gruppo.'],right:1,
       reply:'Mình tìm quầy hỗ trợ hành lý nhé. Anh/chị có biên nhận không? Trong lúc đó tôi báo cho đoàn.',
@@ -185,20 +204,17 @@
       try:'Tập cả hai cách. Nếu khách hào hứng, giới thiệu cầu trong 30 giây. Nếu khách mệt, kết thúc bằng đúng một câu.'
     },
     {
-      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Hà Nội thức giấc',
-      cue:'Nếu khách còn hứng thú sau chuyến bay, mở bằng một câu hỏi về sáng mai. Đợi khách trả lời rồi chọn chuyện lịch sử hoặc món ăn.',
-      quick:[
-        ['Hỏi về buổi sáng đầu tiên','Se domattina il fuso orario vi svegliasse alle sei, che cosa fareste?','Nếu sáng mai quý vị thức dậy lúc sáu giờ vì lệch múi giờ, quý vị sẽ làm gì?'],
-        ['Rủ khách chọn trải nghiệm','Preferite fare un giro del lago Hoàn Kiếm o provare un caffè all’uovo?','Quý vị thích đi một vòng hồ Hoàn Kiếm hay thử cà phê trứng?']
-      ],
+      id:'ha-noi',place:'Trên xe · khi khách muốn nghe',name:'Buổi sáng tự do trước giờ nhận phòng',
+      cue:'Đón khách khoảng 6h. Hỏi thăm sau chuyến bay, nói giờ nhận phòng và hai khả năng. Để khách tự chọn nghỉ, đi dạo hồ hoặc ăn sáng.',
+      quick:morning,
       lines:story.map(([,vi,it])=>[it,vi]),
-      note:'Se … vi svegliasse, che cosa fareste? là cách rủ khách tưởng tượng. Dùng secondo la leggenda khi kể về rồng vàng. Nếu khách thích món ăn, chuyển thẳng đến bữa sáng.',
+      note:'Dalle due del pomeriggio nghĩa là từ 14h. Se sono pronte nghĩa là nếu phòng đã sẵn sàng. Chờ lễ tân xác nhận. Khách muốn nghỉ thì bỏ qua phần kể chuyện và nhắc lại giờ nhận phòng khi gần đến.',
       source:'hanoiMorning',
       guest:['E che cosa c’è sotto la crema del caffè all’uovo?','Dưới lớp kem của cà phê trứng có gì vậy?'],
       options:['C’è solo acqua calda.','Sotto la crema dolce c’è un caffè intenso.'],right:1,
       reply:'Dưới lớp kem ngọt là cà phê đậm.',
       why:'Trả lời đúng điều khách hỏi về hai lớp của tách cà phê.',
-      try:'Khách muốn đi bộ rồi ăn sáng. Dùng prima và poi để gợi ý đi một vòng hồ rồi thử phở.'
+      try:'Khách vừa bay đêm và muốn nghỉ. Nói giờ nhận phòng, đề nghị hỏi lễ tân xem có phòng sớm và gợi ý gửi hành lý nếu cần chờ.'
     },
     {
       id:'sap-den',place:'Sắp tới khách sạn',name:'Báo sắp xuống xe và kiểm đồ',
@@ -208,7 +224,7 @@
         ['Hẹn cả đoàn trong sảnh','Aspettate che il pulmino si fermi. Ci troviamo davanti alla reception.','Xin chờ xe dừng hẳn. Mình gặp nhau trước quầy lễ tân nhé.']
       ],
       lines:[
-        ['Tra poco arriveremo all’hotel The Oriental Jade. Vi spiego come faremo il check-in.','Chúng ta sắp tới khách sạn The Oriental Jade. Tôi xin nói qua cách nhận phòng.'],
+        ['Tra poco arriveremo all’hotel The Oriental Jade. Il check-in è dalle due del pomeriggio. Chiedo se potete entrare prima.','Chúng ta sắp tới khách sạn The Oriental Jade. Giờ nhận phòng từ 14h. Tôi sẽ hỏi xem quý vị có thể nhận phòng sớm không.'],
         ['Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile.','Trước khi xuống, hãy kiểm tra điện thoại, túi và giấy tờ. Nhớ nhìn cả dưới ghế.'],
         ['Aspettate che il veicolo sia fermo. Una volta scesi, individuate la vostra valigia e controllate l’etichetta.','Xin chờ xe dừng hẳn. Khi xuống xe, hãy xác định đúng va li của mình và kiểm tra thẻ hành lý.'],
         ['Ci ritroviamo tutti nella hall, davanti alla reception.','Cả đoàn tập trung trong sảnh, trước quầy lễ tân nhé.']
@@ -221,18 +237,19 @@
       try:'Không nhìn mẫu, nhắc ba món đồ dễ quên rồi nói điểm hẹn ở sảnh bằng một câu.'
     },
     {
+      source:'jadeArrival',
       id:'le-tan',place:'Tại quầy lễ tân',name:'Nhận phòng · Tặng SIM và chỉ đường',
       cue:'Chào lễ tân, xác nhận đặt phòng và hỏi tình trạng phòng. Giải thích cho khách việc tiếp theo. Để từng khách trực tiếp xuất trình giấy tờ theo hướng dẫn của lễ tân.',
       quick:[
         ['Nói với lễ tân','Buongiorno, siamo il gruppo Aurora. Le camere sono già pronte?','Xin chào, chúng tôi là đoàn Aurora. Phòng đã sẵn sàng chưa ạ?'],
-        ['Quay lại nói với đoàn','Vi aiuto con il check-in. Tenete i documenti a portata di mano.','Tôi sẽ hỗ trợ quý vị nhận phòng. Xin chuẩn bị sẵn giấy tờ.'],
+        ['Quay lại nói với đoàn','Il check-in è dalle due del pomeriggio. Se dovete aspettare, potete lasciare qui i bagagli.','Giờ nhận phòng từ 14h. Nếu phải chờ, quý vị có thể gửi hành lý tại đây.'],
         ...hotel
       ],
       lines:[
         ['Buongiorno, accompagno il gruppo Aurora. Potrebbe verificare la prenotazione e dirmi se le camere sono pronte?','Xin chào, tôi đưa đoàn Aurora đến. Anh/chị kiểm tra đặt phòng và cho biết phòng đã sẵn sàng chưa được không?'],
         ['Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare alla reception.','Tôi sẽ hỗ trợ nhận phòng. Quý vị chuẩn bị sẵn giấy tờ để xuất trình cho lễ tân.'],
         ['Verifico con la reception gli orari della colazione e le modalità di accesso al Wi-Fi.','Tôi sẽ xác nhận với lễ tân giờ ăn sáng và cách kết nối Wi-Fi.'],
-        ['Avete ricevuto tutti la chiave della camera? C’è qualcuno che ha bisogno di una mano?','Mọi người đều nhận chìa khóa phòng rồi chứ? Có ai cần tôi hỗ trợ thêm không?'],
+        ['Se la vostra camera è pronta, potete salire subito. Altrimenti potete lasciare qui i bagagli e tornare alle due del pomeriggio.','Nếu phòng đã sẵn sàng, quý vị có thể lên nghỉ ngay. Nếu chưa, quý vị có thể gửi hành lý ở đây và quay lại lúc 14h.'],
         ...dialogue(hotel)
       ],
       note:'Nhận một SIM ở lễ tân The Oriental Jade bằng tiếng Việt. Khi tặng đoàn, dùng «consegnarla» vì «la» thay cho «la scheda SIM». Đối chiếu vị trí bên dịch vụ gửi với Serene Signature Spa, 61 Mã Mây và Viet Rice Essence, 93 Phùng Hưng. Nhắc cả đường về 92–94 Hàng Trống. Chỉ hỏi về chìa khóa sau khi đã phát. Nếu còn người chờ, cho biết ai sẽ hỗ trợ và lúc bạn cập nhật.',
@@ -266,17 +283,17 @@
   const practice={id:'thuc-hanh',name:'Tự dẫn cả hành trình',place:'Thực hành'};
   const steps=[...scenes,practice];
   const summary=[
-    ['Sảnh đến','Chào, giới thiệu, xác nhận đúng đoàn và kiểm người, hành lý.',[0,1]],
+    ['Sảnh đến','Chào đúng đoàn, kiểm hành lý, hỏi nhu cầu đổi tiền và hẹn chỗ gặp lại.',[0,1]],
     ['Trên xe','Giới thiệu lái xe, xác nhận massage lúc 18h30, hỏi giờ ăn tối và món cần kiêng rồi mời khách nghỉ hoặc nghe chuyện.',[2,3,4]],
     ['Khách sạn','Nhắc kiểm đồ, hỗ trợ nhận phòng, lấy một SIM tặng đoàn, chỉ đường đến spa, nhà hàng và đường về rồi chốt giờ hẹn.',[5,6,7]]
   ];
   const shortModels=[
-    ['Buongiorno, benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida. Com’è andato il volo? Prima di andare al pulmino controlliamo insieme che ci siano tutti. Siete in otto, giusto? Avete tutti i bagagli? Se qualcuno vuole andare in bagno, ci ritroviamo qui tra cinque minuti.',
-      'Xin chào, chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra đã đủ người chưa nhé. Đoàn tám người đúng không ạ? Đã đủ hành lý chưa? Nếu có ai muốn đi vệ sinh, mình gặp lại ngay đây sau năm phút.'],
+    ['Buongiorno, benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida. Com’è andato il volo? Prima di andare al pulmino controlliamo insieme che ci siano tutti. Siete in otto, giusto? Avete tutti i bagagli? '+script(exchange,1)+' Ci ritroviamo qui al banco informazioni prima di andare al pulmino.',
+      'Xin chào, chào mừng quý vị đến Việt Nam! Tôi là Linh, hướng dẫn viên của đoàn. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra đã đủ người chưa nhé. Đoàn tám người đúng không ạ? Đã đủ hành lý chưa? '+script(exchange,2)+' Trước khi ra xe, mình gặp lại ở đây tại quầy thông tin nhé.'],
     ['Vi presento Minh, il nostro autista. Andiamo all’hotel The Oriental Jade. Con il traffico di oggi ci vorranno circa quaranta minuti. Vi prego di allacciare le cinture. '+script(evening.hours,1)+' '+script(evening.diet.slice(0,2),1)+' È la prima volta che venite ad Hanoi? Se vi va, vi racconto qualcosa su Hanoi. Se invece siete stanchi, potete riposarvi. Vi avviso io quando siamo quasi arrivati.',
       'Xin giới thiệu anh Minh, lái xe của đoàn. Mình đang đến khách sạn The Oriental Jade. Với giao thông hôm nay, dự kiến mất khoảng bốn mươi phút. Xin quý vị cài dây an toàn. '+script(evening.hours,2)+' '+script(evening.diet.slice(0,2),2)+' Đây có phải lần đầu quý vị đến Hà Nội? Nếu thích, tôi xin kể đôi điều về Hà Nội. Nếu mệt, quý vị cứ nghỉ. Khi gần đến nơi tôi sẽ báo.'],
-    ['Eccoci in hotel! Controllate di non aver lasciato nulla sul pulmino, poi ci vediamo alla reception. Vi aiuto con il check-in. Avete tutti la chiave? '+script(evening.gift,1)+' '+script(evening.directions,1)+' Prima di salutarci, vi ricordo che domani ci incontriamo qui alle otto e un quarto e partiamo alle otto e mezza. Se avete bisogno di me, potete scrivermi. Buon riposo e a domani!',
-      'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Tôi sẽ hỗ trợ nhận phòng. Mọi người nhận chìa khóa cả rồi chứ? '+script(evening.gift,2)+' '+script(evening.directions,2)+' Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
+    ['Eccoci in hotel! Controllate di non aver lasciato nulla sul pulmino, poi ci vediamo alla reception. Il check-in è dalle due del pomeriggio. Chiedo se potete salire prima. Se c’è da aspettare, potete lasciare qui i bagagli. '+script(evening.gift,1)+' '+script(evening.directions,1)+' Prima di salutarci, vi ricordo che domani ci incontriamo qui alle otto e un quarto e partiamo alle otto e mezza. Se avete bisogno di me, potete scrivermi. Buon riposo e a domani!',
+      'Đến khách sạn rồi! Xin kiểm tra xem có quên gì trên xe không rồi gặp tôi tại quầy lễ tân. Giờ nhận phòng từ 14h. Tôi sẽ hỏi xem đoàn có thể lên phòng sớm không. Nếu phải chờ, quý vị có thể gửi hành lý ở đây. '+script(evening.gift,2)+' '+script(evening.directions,2)+' Trước khi chia tay, xin nhắc ngày mai mình gặp ở đây lúc 8 giờ 15 và khởi hành lúc 8 giờ 30. Nếu cần, quý vị cứ nhắn tôi. Chúc quý vị nghỉ ngơi và hẹn ngày mai!']
   ];
   const url=step=>base+'/'+step.id;
   const find=id=>steps.find(s=>s.id===id);
@@ -346,7 +363,7 @@
       jumps.append(jump);
     }
     map.append(el('p','Chọn một lượt hoặc tìm đúng tình huống bên dưới.'),jumps,select,
-      el('p','Bước 3 có lịch tối và ăn kiêng. Bước 7 có SIM và chỉ đường. Nghe, che tiếng Ý rồi nói lại. Bước 9 ghép cả hành trình.'));
+      el('p','Bước 2 có đổi tiền. Bước 3 có lịch tối và ăn kiêng. Bước 5 là sáng tự do. Bước 7 có SIM và chỉ đường. Nghe, che tiếng Ý rồi nói lại. Bước 9 ghép cả hành trình.'));
     top.append(progress,map);
     const content=el('div',null,'hn-content'),actions=el('div',null,'hn-turn');
     const quick=rr.shortcuts(read(),'airport');
@@ -391,7 +408,8 @@
       box.append(more);
       if(step.source){
         const refs=detail('Tài liệu tham khảo');refs.className='hn-refs';
-        for(const key of step.id==='ha-noi'?storySources:['airportBridge','airportPylons']){
+        const keys=step.id==='ha-noi'?storySources:step.id==='tren-duong'?['airportBridge','airportPylons']:[step.source];
+        for(const key of keys){
           const [name,fact,href]=window.HanoiWorkshopSources[key];
           const a=link(name+' ↗',href,'hn-cite');a.target='_blank';a.rel='noopener noreferrer';
           a.title=fact;refs.append(a);
@@ -459,7 +477,7 @@
             last?'Lượt '+(round+2)+' · '+summary[round+1][0]:'Bước '+(i+2)+' · '+next.place;
           actions.append(button(label+' →',()=>navigate(next),'hn-next'));
           if(last||step.id==='tren-duong'){
-            const prompts=['Chào đúng đoàn, kiểm người và hành lý, rồi hẹn lại ở quầy thông tin.',
+            const prompts=['Kiểm người và hành lý. Hỏi khách muốn đổi tiền ngay hay chờ về gần khách sạn, rồi hẹn chỗ gặp lại.',
               'Hỏi khách về massage lúc 18h30, giờ ăn tối và suất chay. Nếu khách muốn đổi giờ, bạn trả lời thế nào?',
               'Bạn đã có SIM trong tay. Hãy tặng SIM cho đoàn, chỉ đường đến spa, nhà hàng và về lại khách sạn rồi hẹn sáng mai.'];
             recall.append(el('p','Thử nói 30 giây trước khi nghỉ. '+prompts[round],'hn-tip'));
@@ -521,6 +539,6 @@
     if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
     return find(data?.step)?.name;
   }
-  if(typeof module!=='undefined')module.exports={story,storySources,evening,serviceNotes,walks,mapHint,mapLinks};
-  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,evening,serviceNotes,walks,mapHint,mapLinks};
+  if(typeof module!=='undefined')module.exports={story,storySources,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
+  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,exchange,evening,serviceNotes,walks,mapHint,mapLinks};
 })();
