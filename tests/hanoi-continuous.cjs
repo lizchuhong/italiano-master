@@ -33,7 +33,14 @@ assert.match(pickup[10][1],/lễ tân The Oriental Jade.*nói với đoàn/);
 assert.match(pickup[10][3],/scheda SIM è un piccolo omaggio per il vostro gruppo.*A chi di voi posso consegnarla/);
 assert.equal(pickup.filter(p=>/\bSIM\b/.test(p[3])).length,1);
 assert.doesNotMatch(pickup[10][3],/reception|consegnarmela/);
-assert.match(pickup[11][3],/dall’hotel al centro massaggi e da lì al ristorante.*per conto vostro/);
+assert.equal(pickup[11][0],'le-tan~duong');
+for(const text of pickup[11].slice(2)){
+  assert.match(text,/Hàng Trống.*Hàng Gai.*Hàng Đào.*Hàng Bạc.*Mã Mây/);
+  assert.match(text,/61.*Hàng Bạc.*Hàng Bồ.*Bát Đàn.*Phùng Hưng.*93.*Viet Rice Essence/);
+  assert.match(text,/Viet Rice Essence.*Bát Đàn.*Hàng Bồ.*Hàng Đào.*Hàng Gai.*Hàng Trống.*92–94/);
+  assert.doesNotMatch(text,/https|\d{8}/);
+}
+assert.match(pickup[11][3],/sulla mappa.*per conto vostro.*Serene Signature Spa.*diciotto e trenta.*posizione/);
 assert.doesNotMatch(spoken(chapters[0]),/hotel Aurora|\[giờ\]/);
 assert.deepEqual(pickup,brief[0].parts);
 for(const c of chapters.slice(1,-1)){
@@ -57,7 +64,7 @@ for(const c of chapters.slice(1,-1)){
   assert.equal(new Set(c.parts.map(p=>p[0])).size,c.parts.length);
 }
 assert.match(story(chapters[0]),/Hoàn Kiếm.*1010.*leggenda.*Thăng Long.*1831.*phở.*caffè all’uovo/);
-assert.doesNotMatch(chapters[0].parts.flat().join(' '),/argento|Hàng Bạc/);
+assert.doesNotMatch(pickup.filter(p=>p[0]!=='le-tan~duong').flat().join(' '),/argento|Hàng Bạc/);
 assert.equal(story(brief[0]),story(chapters[0]));
 assert.deepEqual(chapters[1].parts.slice(0,4).map(p=>p[0]),['1','1b','1c','1d']);
 assert.doesNotMatch(chapters[1].parts[0].join(' '),/Tứ trụ|cổng|pilastri|porta |1070|1076/i);
@@ -104,7 +111,11 @@ async function run(){
       assert.equal(await article.locator('.lesson-voice').count(),12);
       assert.equal(await article.locator('.hn-refs a:visible').count(),0);
       assert.equal(await article.locator('.hn-book-long').count(),0);
-      assert.deepEqual(await article.locator('.hn-paragraph p').allTextContents(),chapters.flatMap(c=>c.parts.flatMap(p=>p.slice(2))));
+      for(const [lang,i] of [['vi',2],['it',3]]){
+        const text=await article.locator('.hn-paragraph').evaluateAll((ps,lang)=>
+          ps.map(p=>Array.from(p.querySelectorAll('p[lang='+lang+']'),q=>q.textContent).join(' ')),lang);
+        assert.deepEqual(text,chapters.flatMap(c=>c.parts.map(p=>p[i])));
+      }
       assert.deepEqual(await p.evaluate(()=>HanoiTransfer.scenes.map(s=>s.id)),ids(chapters[0]).slice(0,-1));
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       const saved={calendar:{resumeDay:13},transfer:{step:'le-tan',cards:{'le-tan':1}},literature:{note:'keep'}};
@@ -130,6 +141,24 @@ async function run(){
       await p.goto(root+tour+'/lich/29');
       await p.locator('.hn-plan a[href$="/airport/le-tan~sim"]').click();
       await pos('airport','le-tan~sim');
+      for(const d of [24,29]){
+        await p.goto(root+tour+'/lich/'+d);
+        await p.locator('.hn-plan a[href$="/airport/le-tan~duong"]').click();
+        await pos('airport','le-tan~duong');
+        const routes=article.locator('[data-part="le-tan~duong"]');
+        assert.equal(await routes.locator('p[lang=it]').count(),4);
+        const links=await routes.locator('.hn-walks a').evaluateAll(as=>as.map(a=>a.href));
+        assert.deepEqual(links,require('../hanoi-transfer.js').walks.map(w=>w.href));
+        const places=['92-94 Hàng Trống','61 Mã Mây','93 Phùng Hưng'];
+        links.forEach((href,i)=>{
+          const u=new URL(href);
+          assert.equal(u.origin+u.pathname,'https://www.google.com/maps/dir/');
+          assert.equal(u.searchParams.get('api'),'1');
+          assert.equal(u.searchParams.get('travelmode'),'walking');
+          assert(u.searchParams.get('origin').includes(places[i]));
+          assert(u.searchParams.get('destination').includes(places[(i+1)%3]));
+        });
+      }
       await p.goto(root+book+'/airport/ha-noi');await pos('airport','ha-noi');
       await p.evaluate(()=>spoken.length=0);await listen.click();
       assert.equal(await p.evaluate(()=>spoken.join(' ')),story(chapters[0]));

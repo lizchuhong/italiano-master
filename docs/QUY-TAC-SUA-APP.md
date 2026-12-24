@@ -2,6 +2,12 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Đường đi bộ trong bài đón khách · v84
+
+- Tra đúng địa chỉ và chi nhánh trước khi viết hướng dẫn. Chỉ dùng địa chỉ công khai. Giữ bước hỏi lại giờ và vị trí đã xác nhận. Không tự đặt giờ ăn, thời gian đi đường hay hướng rẽ chưa kiểm chứng.
+- Dùng cùng dữ liệu ba chặng của `hanoi-transfer.js` cho lời đọc, luyện nói, hai bản đọc liền và hai PDF. Giữ thứ tự từ khách sạn đến spa, đến nhà hàng rồi trở về khách sạn. Tên Hàng Bạc ở đây là mốc rẽ. Phần kể chuyện Hà Nội vẫn giới thiệu chung về thành phố.
+- Liên kết chỉ mở khi người học chọn. Tách URL và ghi chú khỏi câu đọc. Giữ các câu cũ đúng vị trí, mã đoạn `le-tan~duong`, dấu đọc và các ô ngày. Thử lối tắt ngày 24 và 29, bước 7, bản gọn, bản đầy đủ, cả hai trang 4 và thứ tự điểm đi, điểm đến ở chế độ đi bộ.
+
 ## Lịch từ nửa bài đón khách · v83
 
 - Tính bảy ngày 24–30/12. Buổi 23/12 là tự chọn, bỏ qua không phát sinh bài bù. Ngày 24 luôn có phần đón đoàn. Ưu tiên mở đúng câu đã lưu. Nếu chưa có dấu, gợi ý xem lại trang 2 đoạn 3 rồi tiếp tục trang 3–4.

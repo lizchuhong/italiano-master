@@ -3,6 +3,7 @@
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import parse_qs, urlsplit
 from tempfile import TemporaryDirectory
 
 import fitz
@@ -100,10 +101,21 @@ def inspect(path, short, filled):
         assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
         for page, phrases in [
             (2, ["18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
-            (4, ["scheda SIM", "sulla mappa", "The Oriental Jade"]),
+            (4, ["scheda SIM", "sulla mappa", "The Oriental Jade", "Serene Signature Spa", "Viet Rice Essence", "92–94"]),
         ]:
             text = " ".join(doc[page - 1].get_text().split())
             assert all(p in text for p in phrases)
+        routes = [
+            parse_qs(urlsplit(link["uri"]).query)
+            for link in doc[3].get_links()
+            if link.get("uri", "").startswith("https://www.google.com/maps/dir/")
+        ]
+        places = ["92-94 Hàng Trống", "61 Mã Mây", "93 Phùng Hưng"]
+        assert len(routes) == 3
+        for i, params in enumerate(routes):
+            assert params["travelmode"] == ["walking"] and params["api"] == ["1"]
+            assert places[i] in params["origin"][0]
+            assert places[(i + 1) % 3] in params["destination"][0]
         if short:
             clocks = [
                 link["uri"].split("/lich/")[-1]

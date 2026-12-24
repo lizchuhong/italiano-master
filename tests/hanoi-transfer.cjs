@@ -6,7 +6,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/';
 const route='#tour-ha-noi-3012/don-khach';
 const tour='italiano-hanoi-tour-20261230-v1';
 const steps=['san-bay','hanh-ly','len-xe','tren-duong','ha-noi','sap-den','le-tan','hen-gap','thuc-hanh'];
-const lengths=[2,2,8,2,2,2,7,2];
+const lengths=[2,2,8,2,2,2,16,2];
 const answers=[0,1,1,0,1,0,1,0];
 
 async function run(){
@@ -99,6 +99,11 @@ async function run(){
           await shown.getByText('Xem tiếng Ý',{exact:true}).click();
           if(n===6&&j>=2)assert.match(await shown.locator('.hn-pair-label').last().innerText(),
             /Nói với khách/);
+          if(n===6&&j>=4){
+            const maps=shown.locator('.hn-walks a');
+            assert.equal(await maps.count(),j<7?3:1);
+            if(j>=7)assert.equal(await maps.getAttribute('href'),require('../hanoi-transfer.js').walks[Math.floor((j-7)/3)].href);
+          }
           if(n===6&&j===2){
             assert.match(it,/scheda SIM è un piccolo omaggio/);
             assert.match(cue,/lễ tân The Oriental Jade/);
@@ -174,9 +179,9 @@ async function run(){
       await view.locator('.hn-map select').selectOption('le-tan');await step('le-tan');
       await p.evaluate(()=>navigator.serviceWorker.ready);
       await p.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
-      await ctx.setOffline(true);await p.reload();await step('le-tan');await card(7);
-      assert.match(await view.locator('.hn-spoken').innerText(),/mappa/);
-      for(let j=6;j>=2;j--){
+      await ctx.setOffline(true);await p.reload();await step('le-tan');await card(16);
+      assert.match(await view.locator('.hn-spoken').innerText(),/posizione/);
+      for(let j=15;j>=2;j--){
         await view.locator('.hn-turn .secondary').click();await card(j);
       }
       assert.match(await view.innerText(),/check-in/);
@@ -193,7 +198,7 @@ async function run(){
       assert.match(await view.locator('.hn-bookmark').innerText(),/Chưa lưu được/);
       assert.equal((await read()).transfer.cards['le-tan'],1);
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · 27 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
+      console.log('PASS '+width+'px · 36 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
     }
   }finally{await browser.close();}
 }

@@ -28,7 +28,7 @@
        'Chúng ta sắp đến khách sạn The Oriental Jade. Trước khi xuống, quý vị nhớ kiểm tra điện thoại, túi xách và giấy tờ, nhìn cả dưới ghế nhé. Xin chờ xe dừng hẳn, rồi kiểm tra thẻ va li và gặp tôi trước quầy lễ tân. Tôi sẽ hỗ trợ đoàn nhận phòng. Mời quý vị chuẩn bị sẵn giấy tờ để xuất trình. Trong lúc chờ, tôi sẽ hỏi lễ tân về giờ ăn sáng và cách kết nối Wi-Fi.',
        'Tra poco arriveremo all’hotel The Oriental Jade. Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile. Aspettate che il pulmino si fermi, poi controllate l’etichetta della valigia e raggiungetemi davanti alla reception. Vi aiuto con il check-in. Tenete a portata di mano i documenti da mostrare al personale. Intanto chiedo gli orari della colazione e come collegarsi al Wi-Fi.'],
       pickupPart('le-tan~sim',evening.gift[0][0],evening.gift),
-      pickupPart('le-tan~duong','Sau khi hai nơi xác nhận · Chỉ đường để khách tự đi',evening.directions),
+      pickupPart('le-tan~duong','Chỉ đường đi bộ · Khách sạn, spa, nhà hàng và đường về',evening.directions),
       ['hen-gap','Hẹn sáng mai · Ví dụ khi đã xác nhận giờ',
        'Mọi người đã nhận chìa khóa phòng cả rồi chứ ạ? Lễ tân vừa xác nhận bữa sáng được phục vụ từ sáu giờ rưỡi đến chín giờ. Sáng mai mình gặp nhau lúc tám giờ mười lăm ngay tại sảnh này, trước quầy lễ tân. Tám giờ rưỡi xe chạy. Nếu đến muộn, quý vị báo tôi nhé. Vậy mình gặp nhau lúc mấy giờ nhỉ? Đúng rồi, tám giờ mười lăm. Chúc quý vị nghỉ ngơi và hẹn gặp lại ngày mai!',
        'Avete ricevuto tutti la chiave della camera? Alla reception mi hanno confermato che la colazione viene servita dalle sei e mezza alle nove. Domani ci ritroviamo alle otto e un quarto qui nella hall, davanti alla reception. Alle otto e mezza partiamo. Se siete in ritardo, avvisatemi, per favore. Allora, a che ora ci vediamo? Esatto, alle otto e un quarto. Buon riposo e a domani!'],
@@ -349,7 +349,19 @@
         const vi=el('p',p[2]);vi.lang='vi';
         section.dataset.part=p[0].split(' ')[0];
         if(p[1])section.append(el('h3',p[1]));
-        section.append(vi,it('p',p[3]));
+        if(p[0]==='le-tan~duong'){
+          const {walks,mapLinks,mapHint}=window.HanoiTransfer;
+          const intro=evening.directions.filter(cue=>!walks.some(leg=>leg.cues.includes(cue)));
+          const pair=cues=>{
+            const text=el('p',cues.map(c=>c[2]).join(' '));text.lang='vi';
+            section.append(text,it('p',cues.map(c=>c[1]).join(' ')));
+          };
+          pair(intro);
+          for(const leg of walks){
+            section.append(mapLinks(api,[leg]));pair(leg.cues);
+          }
+          section.append(el('small',mapHint,'hn-walk-hint'));
+        }else section.append(vi,it('p',p[3]));
         if(p[0]==='len-xe~chay'){
           const notes=detail('29/12 · Mẫu nhắn riêng cho spa và nhà hàng');
           for(const t of serviceNotes)notes.append(el('div',t,'hn-tip'));
@@ -504,11 +516,16 @@
         }
         speaking=x;x.section.classList.add('hn-speaking');
         // A full stop inside a number such as 1.304 is not a boundary.
-        const lines=x.text.split(/(?<=[.?!])\s+(?=[\p{Lu}«])/u);
+        const chunks=[...x.section.querySelectorAll('p[lang=it]')].flatMap(p=>
+          p.textContent.split(/(?<=[.?!])\s+(?=[\p{Lu}«])/u).map(text=>({p,text})));
         function say(){
           if(ticket!==run||!page.isConnected)return;
-          if(!lines.length){next();return;}
-          window.say(lines.shift(),.87,()=>{
+          if(!chunks.length){next();return;}
+          const {p,text}=chunks.shift();
+          if(p!==spoken&&p.getBoundingClientRect().bottom>innerHeight-64){
+            p.scrollIntoView({block:'start',behavior:'instant'});
+          }
+          window.say(text,.87,()=>{
             if(ticket===run){stop();status.textContent='Chưa phát được giọng đọc trên thiết bị này.';}
           },say);
         }

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"full": "Ha-Noi-76-trang-co-danh-dau.pdf", "brief": "Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf"}
 SOURCE = r"""
 const {pagination} = require('./hanoi-continuous.js');
-const {serviceNotes} = require('./hanoi-transfer.js');
+const {serviceNotes,walks,evening} = require('./hanoi-transfer.js');
 global.window = {HanoiTalks: require('./hanoi-talks.js')};
 require('./hanoi-sprint.js');
 const {days, split, plan, practice, defaultMinutes} = window.HanoiSprint;
@@ -35,7 +35,7 @@ const schedule = days.map(day => {
   return {day, fresh, timed, reviewLinks, times:split(day,defaultMinutes), targets:timed.map(practice)};
 });
 console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
-  serviceNotes, version, schedule}));
+  serviceNotes, walks, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
 """
 
 
@@ -44,7 +44,7 @@ def load():
     days = {a["day"]: a for a in data["schedule"]}
     if list(days) != list(range(23, 31)):
         raise ValueError("Review the dated PDF plan against hanoi-sprint.js")
-    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("len-xe~toi", "le-tan~sim")} <= {
+    if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("len-xe~toi", "le-tan~sim", "le-tan~duong")} <= {
         href for _, href in days[29]["reviewLinks"]
     }:
         raise ValueError("Review the evening pickup prompts against the live plan")
@@ -107,6 +107,8 @@ class Book:
         host = f"https://lizchuhong.github.io/italiano-master/?v={self.version}"
         self.app = host + "#tour-ha-noi-3012/"
         self.notes = data["serviceNotes"]
+        self.walks = data["walks"]
+        self.route_parts = [data["intro"]] + [leg["cues"] for leg in self.walks]
         self.past_checks = set()
         self.pages = defaultdict(list)
         self.ranges = {}
@@ -536,6 +538,10 @@ class Book:
         else:
             self.put(R, 42.2, "Ôn và tự dẫn 27–30/12  ›", "b", 9.1, B, "right")
             self.target(18 if self.brief else 1, R - 135, 29, 135, 18)
+        if n == 4 and not self.brief:
+            t = self.plan[d]["times"]
+            self.put(M, 63, f"Ôn {t['review']}′   /   Học {t['learn']}′   /   Nói {t['speak']+t['timed']}′     •     Tập chỉ ba chặng và hỏi khách có mở được bản đồ không.", "r", 9.6, L)
+            return 74
         if self.brief:
             self.put(M, 63, QUICK[n - 2][1], "r", 10, L, mx=U)
             return 74
@@ -607,6 +613,17 @@ class Book:
             )
             for j, t in enumerate(note_lines):
                 self.put(M + 10, limit + 31 + 12 * j, t, "r", 9.05)
+        elif n == 4:
+            limit = 746
+            self.put(M, limit + 15, "ĐI BỘ   /   Nhấn để mở Google Maps. Tuyến thực tế có thể khác lời mẫu.", "b", 8.65, G)
+            self.put(R, limit + 15, "Tập 3 lượt đón đoàn  ›", "b", 8.65, B, "right")
+            self.target(self.app + "don-khach/thuc-hanh", R - 132, limit + 1, 132, 17)
+            width = (U - 12) / 3
+            for i, leg in enumerate(self.walks):
+                x = M + i * (width + 6)
+                self.box(x, limit + 20, width, 23, P, 4)
+                self.put(x + width / 2, limit + 35, f"{i+1}   {leg['label'].replace('→', '›')}", "b", 9.35, G, "center")
+                self.target(leg["href"], x, limit + 20, width, 23)
         elif self.brief:
             lines = simpleSplit(QUICK[n - 2][2], "r", 9.55, U - 24)
             limit -= 31 + 13 * len(lines)
@@ -627,13 +644,30 @@ class Book:
         elif n == 76:
             self.last_days()
             limit = 628
+        leg_starts = []
+
+        def wrap_pair(row, size):
+            if row["uid"] != "airport/le-tan~duong":
+                return [simpleSplit(row["p"][k], "r", size, col - 0.5) for k in (2, 3)]
+            # Keep the same start line for both languages at each turn of the route.
+            pair = [[], []]
+            leg_starts.clear()
+            for cues in self.route_parts:
+                leg_starts.append(len(pair[0]))
+                group = [simpleSplit(" ".join(c[k] for c in cues), "r", size, col - 0.5) for k in (2, 1)]
+                height = max(map(len, group))
+                for lines, part in zip(pair, group):
+                    lines.extend(part + [""] * (height - len(part)))
+            return pair
+
+        spacing = 27 if n == 4 else 30
         # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
         for tenth in range(119, 89, -1):
             size = tenth / 10
-            leading = size * 1.315
-            wrapped = [[simpleSplit(p["p"][k], "r", size, col - 0.5) for k in (2, 3)] for p in rows]
+            leading = size * (1.23 if n == 4 else 1.315)
+            wrapped = [wrap_pair(p, size) for p in rows]
             line_count = sum(max(len(a), len(b)) for a, b in wrapped)
-            used = line_count * leading + 30 * len(rows)
+            used = line_count * leading + spacing * len(rows)
             if y + used <= limit:
                 break
         else:
@@ -651,11 +685,18 @@ class Book:
             self.target(self.lesson_url(row), M + 19, cy - 9, U - 91, 17)
             self.put(R - 20, cy + 3.5, "Đã đọc", "b", 8.5, L, "right")
             self.check(read_key(n, j), R - 14, cy - 6.5, f"Trang {n}, đoạn {j} · {row['heading']}")
+            if row["uid"] == "airport/le-tan~duong":
+                for z, first in enumerate(leg_starts[1:], 1):
+                    baseline = y + spacing + 1 + gap * 0.46 + first * leading
+                    end = leg_starts[z+1] if z+1 < len(leg_starts) else len(pair[0])
+                    if z % 2:
+                        self.box(M - 4, baseline - size, U + 8, (end - first) * leading, F, 2)
+                    self.put(M - 5, baseline, str(z), "b", 8.1, B, "right")
             for x, lines, clr in [(M, pair[0], D), (it, pair[1], G)]:
                 for k, t in enumerate(lines):
-                    self.put(x, y + 31 + gap * 0.46 + k * leading, t, "r", size, clr)
-            y += 30 + max(map(len, pair)) * leading + gap
-        if not self.brief:
+                    self.put(x, y + spacing + 1 + gap * 0.46 + k * leading, t, "r", size, clr)
+            y += spacing + max(map(len, pair)) * leading + gap
+        if not self.brief and n != 4:
             if key in self.runs:
                 hint = r["duration"] + " cho cả điểm"
                 action = "Bấm giờ điểm này  ›"
@@ -668,7 +709,6 @@ class Book:
                 hint = {
                     2: "Tên và số người là ví dụ. Khách muốn nghe chuyện thì sang tr. 3, muốn nghỉ thì sang tr. 4.",
                     3: "Thử kể lại bằng ba hình ảnh, từ mặt hồ đến con rồng rồi tách cà phê.",
-                    4: "Nhận một SIM ở quầy bằng tiếng Việt. Nói tiếng Ý khi trao SIM cho khách.",
                 }[n]
                 action = "Tập 3 lượt đón đoàn  ›"
                 link = self.app + "don-khach/thuc-hanh"
@@ -951,9 +991,9 @@ QUICK = [
         "Đóng sổ và kể lại bằng ba hình ảnh. Bạn có thể bắt đầu từ mặt hồ, con rồng rồi tới tách cà phê.",
     ),
     (
-        "The Oriental Jade · Trao SIM và hẹn giờ",
+        "The Oriental Jade · Trao SIM và chỉ đường",
         "Hỏi lễ tân bằng tiếng Việt để nhận một SIM. Khi quay lại với đoàn, nói tiếng Ý để trao quà.",
-        "Chỉ hai địa chỉ đã xác nhận. Đổi giờ tập trung và giờ xe chạy trong bài, rồi nhờ khách nhắc lại.",
+        "",
     ),
     (
         "Văn Miếu · Từ bia đến cổng",

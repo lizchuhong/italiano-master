@@ -121,4 +121,8 @@ python3 -B teaching-kit/hanoi-pdf.py ../on-moi.pdf --edition brief --previous ..
 1. Giữ `pagination.pages`, `pagination.reviewPages`, `uid` trong `hanoi-continuous.js`. Bài đón khách gồm 5, 4, 5 cặp ở trang 2, 3, 4. Đối chiếu 232 cặp bản đầy đủ và 53 cặp bản ôn. Trang 2 giữ mẫu nhắn tiếng Việt cho dịch vụ trong khung riêng. Trang 4 chỉ nói với đoàn bằng tiếng Ý khi trao SIM.
 2. Giờ học, điểm mới và liên kết tự dẫn lấy từ `hanoi-sprint.js`. Lời nhắc ngắn trong `DAILY`, `NOTES`, `LAST`, `QUICK` và `CUES` của `hanoi-pdf.py` do người soạn rút gọn để vừa trang. Khi đổi lịch, đọc soát các câu này, phạm vi trang, ngày tự dẫn và các kiểm thử. Số trong ngoặc nhọn ở `DAILY` là tham chiếu theo bản dài, được đổi sang trang của sổ ôn.
 3. `hanoi_forms.py` ghép ô trang trên bìa và chân trang bằng một trường có hai vị trí hiển thị. Giữ mã đoạn `/HanoiUID` và quy tắc chuyển dấu v80/v81. Kiểm thử dùng tiến độ giả để thử xuất lại và chuyển bốn đoạn mới mà không tự tích. Xuất thử cả hai bản, xem trang 1–5, trang 76 và bảng tự dẫn ở trang 18. Bấm thử ngày có hai và ba điểm và lưu lại sau khi điền số phút.
-4. Chạy lại các bộ thử đón khách, đọc liền, lịch, đọc lại và ghi âm trên máy và trên Pages. Kiểm tra 27 thẻ ngắn, hai nhánh trên xe, người nhận SIM, hai liên kết trong lịch 29/12 và việc tách mẫu nhắn khỏi lời đọc.
+4. Chạy lại các bộ thử đón khách, đọc liền, lịch, đọc lại và ghi âm trên máy và trên Pages. Kiểm tra 36 thẻ ngắn, hai nhánh trên xe, người nhận SIM, các liên kết trong lịch 24 và 29/12 và việc tách mẫu nhắn khỏi lời đọc.
+
+### Từ v84 · Lời chỉ đường và bản đồ đi bộ
+
+Đọc `walks` từ `hanoi-transfer.js`. Giữ thứ tự ba chặng và một dấu cho trang 4 đoạn 3 ở cả hai bản. Đối chiếu các cặp lời dẫn, 3 đường dẫn Google Maps và các tham số điểm đi, điểm đến, đi bộ. Mỗi cặp Việt và Ý bắt đầu cùng dòng trên PDF. Kiểm tra trang 4 sau khi sửa lời dẫn. Địa chỉ web và ghi chú riêng nằm ngoài lời đọc. Giữ nguồn đối chiếu trong [bàn giao](../docs/BAN-GIAO.md).

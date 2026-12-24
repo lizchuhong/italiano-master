@@ -29,6 +29,41 @@
   ];
   // [cue, spoken Italian, Vietnamese]. Keep the same wording
   // in the short cards, read-aloud queue, both readers and printed edition.
+  // Text and Maps links are shared by the short cards, both readers and both PDFs.
+  // Maps can adjust the walking route. Never add a guest's location or booking details.
+  const addresses=[
+    'The Oriental Jade Hotel, 92-94 Hàng Trống, Hoàn Kiếm, Hà Nội',
+    'Serene Signature Spa, 61 Mã Mây, Hoàn Kiếm, Hà Nội',
+    'Viet Rice Essence, 93 Phùng Hưng, Hoàn Kiếm, Hà Nội'
+  ];
+  const walks=[
+    {label:'Khách sạn → Spa',cues:[
+      ['Từ khách sạn đến Hàng Gai','Dall’hotel seguite via Hàng Trống fino a Hàng Gai e girate a destra.','Từ khách sạn, quý vị đi theo phố Hàng Trống đến Hàng Gai rồi rẽ phải.'],
+      ['Qua Hàng Đào và Hàng Bạc','Svoltate a sinistra in Hàng Đào, a destra in Hàng Bạc e poi a sinistra in Mã Mây.','Rẽ trái vào Hàng Đào, rẽ phải vào Hàng Bạc rồi rẽ trái vào Mã Mây.'],
+      ['Nhận đúng chi nhánh','Al numero 61 trovate la Serene Signature Spa. Il massaggio è previsto per le diciotto e trenta.','Serene Signature Spa ở số 61. Lịch massage dự kiến lúc 18h30.']
+    ]},
+    {label:'Spa → Nhà hàng',cues:[
+      ['Rời spa','Dopo il massaggio tornate verso Hàng Bạc e lì girate a destra.','Sau khi massage, quý vị quay lại đường cũ. Đến Hàng Bạc thì rẽ phải.'],
+      ['Đi thẳng qua hai đoạn phố','Proseguite dritto lungo Hàng Bồ e poi Bát Đàn fino a Phùng Hưng.','Cứ đi thẳng theo Hàng Bồ rồi Bát Đàn đến phố Phùng Hưng.'],
+      ['Tìm nhà hàng','Da lì seguite la mappa fino al numero 93 di via Phùng Hưng. Lì c’è il ristorante Viet Rice Essence.','Từ đó, theo bản đồ đến số 93 phố Phùng Hưng. Đó là nhà hàng Viet Rice Essence.']
+    ]},
+    {label:'Nhà hàng → Khách sạn',cues:[
+      ['Quay về sau bữa tối','Dopo cena ripercorrete Bát Đàn e Hàng Bồ in senso inverso. Girate a destra in Hàng Đào.','Sau bữa tối, quý vị đi ngược lại theo Bát Đàn và Hàng Bồ. Rẽ phải vào Hàng Đào.'],
+      ['Tìm lại khách sạn','Girate a destra in Hàng Gai e a sinistra in Hàng Trống. L’Oriental Jade è al numero 92–94.','Rẽ phải vào Hàng Gai rồi rẽ trái vào Hàng Trống. Khách sạn The Oriental Jade ở số 92–94.'],
+      ['Nếu khách bị lạc','Se vi perdete, mandatemi la vostra posizione e vi aiuto a ritrovare la strada.','Nếu bị lạc, quý vị gửi vị trí cho tôi nhé. Tôi sẽ giúp quý vị tìm đường.']
+    ]}
+  ].map((leg,i)=>({...leg,href:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(addresses[i])+
+    '&destination='+encodeURIComponent(addresses[(i+1)%addresses.length])+'&travelmode=walking'}));
+  const mapHint='Mở Google Maps để đi bộ. Tuyến thực tế có thể khác lời mẫu. Kiểm tra lại điểm đến trước khi đi.';
+  function mapLinks({el,link},legs=walks){
+    const nav=el('nav',null,'hn-walks');
+    nav.setAttribute('aria-label','Đường đi bộ tối 29/12');
+    for(const leg of legs){
+      const a=link('Bản đồ · '+leg.label,leg.href);
+      a.target='_blank';a.rel='noopener noreferrer';nav.append(a);
+    }
+    return nav;
+  }
   const evening={
     hours:[
       ['29/12 · Xác nhận giờ massage','Per stasera, 29 dicembre, è previsto un massaggio alle diciotto e trenta. Vi va bene questo orario?','Tối nay, 29/12, đoàn mình có lịch massage lúc 18h30. Giờ này có tiện cho quý vị không ạ?'],
@@ -45,9 +80,10 @@
       ['Trao cho người đại diện','A chi di voi posso consegnarla?','Tôi có thể trao chiếc SIM này cho anh chị nào trong đoàn ạ?']
     ],
     directions:[
-      ['Chỉ đường trên bản đồ','Vi mostro sulla mappa come andare dall’hotel al centro massaggi e da lì al ristorante.','Tôi sẽ chỉ trên bản đồ đường từ khách sạn đến spa, rồi từ spa đến nhà hàng.'],
-      ['Để khách tự đi','Vi mando entrambi gli indirizzi, così potete andarci per conto vostro.','Tôi sẽ gửi cả hai địa chỉ để quý vị tự đến nhé.'],
-      ['Kiểm tra lại trước khi chia tay','Riuscite ad aprire la mappa? Se avete difficoltà a trovare la strada, scrivetemi pure.','Quý vị mở được bản đồ chưa ạ? Nếu khó tìm đường, cứ nhắn cho tôi nhé.']
+      ['Chỉ đường trên bản đồ','Vi mostro sulla mappa i tre percorsi a piedi.','Tôi xin chỉ ba chặng đi bộ trên bản đồ.'],
+      ['Để khách tự đi','Vi mando i link, così potete andarci per conto vostro.','Tôi gửi các đường dẫn để quý vị tự đi nhé.'],
+      ['Kiểm tra bản đồ','Riuscite ad aprire la mappa?','Quý vị mở được bản đồ chưa ạ?'],
+      ...walks.flatMap(leg=>leg.cues)
     ]
   };
   // For the guide only. Keep supplier messages out of playback and grading.
@@ -199,7 +235,7 @@
         ['Avete ricevuto tutti la chiave della camera? C’è qualcuno che ha bisogno di una mano?','Mọi người đều nhận chìa khóa phòng rồi chứ? Có ai cần tôi hỗ trợ thêm không?'],
         ...dialogue(hotel)
       ],
-      note:'Nhận một SIM ở lễ tân The Oriental Jade bằng tiếng Việt. Khi tặng đoàn, dùng «consegnarla» vì «la» thay cho «la scheda SIM». Dùng đúng hai vị trí bên dịch vụ đã gửi để chỉ đường. Chỉ hỏi về chìa khóa sau khi đã phát. Nếu còn người chờ, cho biết ai sẽ hỗ trợ và lúc bạn cập nhật.',
+      note:'Nhận một SIM ở lễ tân The Oriental Jade bằng tiếng Việt. Khi tặng đoàn, dùng «consegnarla» vì «la» thay cho «la scheda SIM». Đối chiếu vị trí bên dịch vụ gửi với Serene Signature Spa, 61 Mã Mây và Viet Rice Essence, 93 Phùng Hưng. Nhắc cả đường về 92–94 Hàng Trống. Chỉ hỏi về chìa khóa sau khi đã phát. Nếu còn người chờ, cho biết ai sẽ hỗ trợ và lúc bạn cập nhật.',
       guest:['La nostra camera non è ancora pronta. Dove possiamo lasciare le valigie?','Phòng của chúng tôi chưa sẵn sàng. Chúng tôi có thể gửi va li ở đâu?'],
       options:['Lasciatele qui nella hall e tornate più tardi.','Chiedo alla reception se potete lasciare qui i bagagli e a che ora sarà pronta la camera. Vi aggiorno tra dieci minuti.'],right:1,
       reply:'Tôi sẽ hỏi lễ tân về việc gửi đồ và lúc phòng sẵn sàng. Mười phút nữa tôi sẽ cập nhật.',
@@ -232,7 +268,7 @@
   const summary=[
     ['Sảnh đến','Chào, giới thiệu, xác nhận đúng đoàn và kiểm người, hành lý.',[0,1]],
     ['Trên xe','Giới thiệu lái xe, xác nhận massage lúc 18h30, hỏi giờ ăn tối và món cần kiêng rồi mời khách nghỉ hoặc nghe chuyện.',[2,3,4]],
-    ['Khách sạn','Nhắc kiểm đồ, hỗ trợ nhận phòng, lấy một SIM tặng đoàn, chỉ đường đến spa và nhà hàng rồi chốt giờ hẹn.',[5,6,7]]
+    ['Khách sạn','Nhắc kiểm đồ, hỗ trợ nhận phòng, lấy một SIM tặng đoàn, chỉ đường đến spa, nhà hàng và đường về rồi chốt giờ hẹn.',[5,6,7]]
   ];
   const shortModels=[
     ['Buongiorno, benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida. Com’è andato il volo? Prima di andare al pulmino controlliamo insieme che ci siano tutti. Siete in otto, giusto? Avete tutti i bagagli? Se qualcuno vuole andare in bagno, ci ritroviamo qui tra cinque minuti.',
@@ -405,6 +441,10 @@
         progress.textContent='Bước '+(i+1)+'/8 · Câu '+(n+1)+'/'+step.quick.length;
         const pair=rr.pair(api,vi,text,cue,'hn-fact',step.id==='le-tan'&&!n?'Nói với lễ tân':undefined);
         card.replaceChildren(pair);
+        if(step.id==='le-tan'&&evening.directions.includes(step.quick[n])){
+          const leg=walks.find(w=>w.cues.includes(step.quick[n]));
+          card.append(mapLinks(api,leg?[leg]:walks),el('small',mapHint,'hn-walk-hint'));
+        }
         recall.replaceChildren();
         actions.replaceChildren();
         if(n)actions.append(button('‹ Câu trước',()=>display(n-1,true)));
@@ -421,7 +461,7 @@
           if(last||step.id==='tren-duong'){
             const prompts=['Chào đúng đoàn, kiểm người và hành lý, rồi hẹn lại ở quầy thông tin.',
               'Hỏi khách về massage lúc 18h30, giờ ăn tối và suất chay. Nếu khách muốn đổi giờ, bạn trả lời thế nào?',
-              'Bạn đã có SIM trong tay. Hãy tặng SIM cho đoàn, chỉ hai điểm trên bản đồ rồi hẹn sáng mai.'];
+              'Bạn đã có SIM trong tay. Hãy tặng SIM cho đoàn, chỉ đường đến spa, nhà hàng và về lại khách sạn rồi hẹn sáng mai.'];
             recall.append(el('p','Thử nói 30 giây trước khi nghỉ. '+prompts[round],'hn-tip'));
           }
         }
@@ -481,6 +521,6 @@
     if(data?.home===false||(data?.step===practice.id&&summary.every((_,n)=>data.checks?.[n]===true)))return null;
     return find(data?.step)?.name;
   }
-  if(typeof module!=='undefined')module.exports={story,storySources,evening,serviceNotes};
-  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,evening,serviceNotes};
+  if(typeof module!=='undefined')module.exports={story,storySources,evening,serviceNotes,walks,mapHint,mapLinks};
+  if(typeof window!=='undefined')window.HanoiTransfer={render,task,scenes,resumeLabel,homeTitle,story,storySources,evening,serviceNotes,walks,mapHint,mapLinks};
 })();

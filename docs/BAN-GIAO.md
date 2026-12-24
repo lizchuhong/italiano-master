@@ -2,6 +2,16 @@
 
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Chỉ đường sau khi trao SIM · v84 ngày 24/12/2026
+
+[Mở trang 4 đoạn 3](https://lizchuhong.github.io/italiano-master/?v=84#tour-ha-noi-3012/doc-lien/airport/le-tan~duong). Người học cần tập chỉ đường cụ thể. Trước đây mới có lời hứa gửi vị trí. Nay giữ 7 câu đầu của bước lễ tân theo thứ tự cũ, thêm 9 câu về ba chặng. Mỗi chặng có lời Việt và Ý, thẻ nghe, đường đi bộ và cách quay lại. Nhắc khách gửi vị trí nếu lạc. App không tự xin vị trí, gửi tin hay gọi dịch vụ.
+
+- Địa chỉ đối chiếu với [The Oriental Jade Hotel](https://www.theorientaljadehotel.com/location) ở 92–94 Hàng Trống, [Serene Signature Spa](https://serenespa.vn/index.php/contacts/) ở 61 Mã Mây và [Viet Rice Essence](https://vietriceessence.com/contact-us/) ở 93 Phùng Hưng. Dùng tên chi nhánh đúng địa chỉ. Giờ massage dự kiến 18h30 theo chương trình, giờ ăn do khách chọn và nhà hàng xác nhận.
+- [Bản đồ phố cổ](https://www.vietnamtourism.com/maps/hanoi-old-quarter-map-vi.pdf) và [mô tả phố Bát Đàn](https://vtc2.vn/index.php/pho-bat-dan-385.html) dùng để so thứ tự phố. Đây là tuyến tập nói. Khi đến Phùng Hưng, theo bản đồ tìm số 93. Chưa kiểm tra ngoài đường hay xác nhận lối vào trong ngày. Các liên kết dùng địa chỉ cố định, Google Maps có thể đề xuất lối khác.
+- Trong `hanoi-transfer.js`, `walks` cấp câu học, điểm đầu và cuối cho ba chặng. `hanoi-continuous.js` hiển thị từng cặp theo chặng, vẫn dùng một dấu `airport/le-tan~duong`. Lịch 24 và 29 dẫn thẳng đến đó. Với `sw.js` v84, kiểm tra transfer 7, continuous 6, sprint 5 và calendar CSS 14 trong cả HTML và cache. Lịch học, bộ đếm và dữ liệu v83 giữ nguyên.
+- Dùng [lệnh xuất PDF](../teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) với `--previous`. Công cụ lấy các chặng từ cùng nguồn, giữ 76 và 18 trang. Cả hai bản có 3 nút bản đồ ở chân trang 4. Chỉ liên kết bản đồ mới cần Internet khi người học đã lưu bài ngoại tuyến.
+- Kiểm thử 9 bài, 158 ca Node, 8 bộ thử trình duyệt cục bộ ở các kích thước điện thoại và máy tính, 36 thẻ, 232 và 53 cặp, 94 trang, các liên kết và biểu mẫu. Ghi âm thử dùng tín hiệu mô phỏng. Đối chiếu đầu cuối và chế độ đi bộ trong URL. Chưa xác nhận đường đi trên từng thiết bị.
+
 ## Lịch học từ nửa bài đón sân bay · v83 ngày 24/12/2026
 
 [Mở buổi 24/12](https://lizchuhong.github.io/italiano-master/?v=83#tour-ha-noi-3012/lich/24). Lịch trước bắt đầu 20/12, ở ngày 24 đã chuyển sang điểm mới. Người học còn dở bài đón sân bay. Buổi 23/12 là tùy chọn 20 phút, không tính vào bảy ngày còn lại. Không suy ra đã hoàn thành bất kỳ bài nào. Từ ngày 24 đến 28, buổi đầu ôn 15 phút và học 45 phút. Buổi sau học phần còn lại rồi nói. Bảng dưới tính giờ tự dẫn riêng với giờ nói thử.

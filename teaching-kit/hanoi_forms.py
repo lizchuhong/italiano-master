@@ -203,7 +203,9 @@ def verify(book, pdf, changes):
                 rect = link["from"]
                 assert page.rect.contains(rect) and all((rect & r).is_empty for r in boxes), (n, link)
                 if "uri" in link:
-                    assert link["uri"].startswith(book.app)
+                    assert link["uri"].startswith(book.app) or (
+                        n == 4 and link["uri"] in {w["href"] for w in book.walks}
+                    )
                     urls.add(link["uri"])
                 else:
                     target = link["page"]
@@ -218,6 +220,10 @@ def verify(book, pdf, changes):
                 assert 1 in dests
             if n == 2:
                 assert all(compact(t) in content for t in book.notes)
+            if n == 4:
+                maps = {w["href"] for w in book.walks}
+                assert len(maps) == 3 and maps <= urls
+                assert all(u.startswith("https://www.google.com/maps/dir/?api=1&") for u in maps)
             if n in book.pages:
                 rows = book.pages[n]
                 assert book.date_url(book.dates[n]) in urls
