@@ -253,7 +253,7 @@
     card.append(copy, link('Tiếp tục', hashFor(n, start), 'study-primary focus-cta'));
     const practiceLinks = node('div', 'focus-sheet-links');
     const day=window.HanoiCalendar.today();
-    practiceLinks.append(link(day>=20?'Lịch tour · '+day+'/12':'Lịch tour 20–30/12',day>=20?window.HanoiCalendar.path(day):'#tour-ha-noi-3012/lich','focus-sheet-link hn-schedule'),
+    practiceLinks.append(link(day>=23?'Lịch tour · '+day+'/12':'Lịch tour 23–30/12',day>=23?window.HanoiCalendar.path(day):'#tour-ha-noi-3012/lich','focus-sheet-link hn-schedule'),
       link('Đọc liền · Tour Hà Nội', window.HanoiContinuous.path, 'focus-sheet-link'),
       link('Luyện viết đoạn', '#luyen-viet', 'focus-sheet-link'),
       link('Sổ luyện viết cá nhân', '#viet', 'focus-sheet-link'));

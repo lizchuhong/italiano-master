@@ -178,7 +178,7 @@
       const links=el('nav',null,'hanoi-links');links.setAttribute('aria-label','Ôn tập và công cụ');
       links.append(link('Ôn lỗi của mình',base+'/on'),link('Thẻ lịch sử',base+'/lich-su'),link('Kiểm tra đầu vào',base+'/dau-vao'));
       const schedule=detail('Khung giờ và sao lưu');
-      schedule.append(link('Lịch cấp tốc 20–30/12',base+'/lich'),el('p','Chọn quỹ giờ cho mỗi ngày học. Ôn bằng sổ 18 trang. Học bản chính 76 trang, hiểu lời Việt, đọc to lời Ý rồi gấp mẫu và tự kể. Lịch chia 10 lượt tự dẫn từ 22 đến 28/12. Hai ngày cuối chỉ ôn nhẹ.'),
+      schedule.append(link('Lịch cấp tốc 23–30/12',base+'/lich'),el('p','Chọn quỹ giờ cho mỗi ngày học. Ôn bằng sổ 18 trang. Học bản chính 76 trang, hiểu lời Việt, đọc to lời Ý rồi gấp mẫu và tự kể. 23/12 là buổi tùy chọn. Từ 24 đến 28/12, chia 10 lượt tự dẫn sau khi học từng điểm. Hai ngày cuối chỉ ôn nhẹ.'),
         button('Xuất tiến độ lộ trình tour (.json)',()=>{
           const url=URL.createObjectURL(new Blob([JSON.stringify({roadmap:KEY,data:read()},null,2)],{type:'application/json'}));
           const a=link('',url);a.download='hanoi-tour-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -483,7 +483,7 @@
       plan.hidden=!review;history.hidden=!hist;
       top.replaceChildren(link(atHome?'← Lộ trình tiếng Ý':'← Lộ trình siêu cấp tốc',atHome?'#lo-trinh':base));
       const daily=calendar&&window.HanoiSprint.handles(arg,index);
-      top.append(link(daily?'Sổ học':'Lịch 20–30/12',daily?'#studio':base+'/lich'));
+      top.append(link(daily?'Sổ học':'Lịch 23–30/12',daily?'#studio':base+'/lich'));
       if(!atHome&&!book&&!daily){
         top.append(link('Đọc liền',window.HanoiContinuous.from(view,arg,index,stopId,read()),'hn-open-text'));
       }

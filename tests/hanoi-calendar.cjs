@@ -87,7 +87,7 @@ async function run(){
       await page.clock.install({time:new Date('2026-12-12T17:15:00Z')});
       await page.goto(root);
       const banner=page.locator('.hn-banner');
-      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/20');
+      assert.equal(await banner.getAttribute('href'),'#tour-ha-noi-3012/lich/24');
       const original=await page.evaluate(k=>{
         localStorage.setItem(k,JSON.stringify({study:{temple:{part:3}},literature:{note:'old',longStops:{academy:{done:true}}}}));
         return localStorage.getItem('italiano-intensive-2026-v1');

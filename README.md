@@ -2,16 +2,16 @@
 
 Học tiếng Ý bằng tiếng Việt với 58 bài trong giáo trình gốc, 9 chặng dẫn tour Hà Nội và 6 bài đọc–viết mở rộng A1–B1. Mở bằng trình duyệt trên máy tính hoặc điện thoại. Việc học, nhận góp ý cục bộ, lưu bài và ôn theo tiến độ đều dùng được mà không cần tài khoản ChatGPT, tài khoản GitHub hay API key.
 
-**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)** · [Bắt đầu buổi Văn Miếu 20 phút](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/13/bat-dau)
+**[Mở ứng dụng trên GitHub Pages](https://lizchuhong.github.io/italiano-master/)** · [Học tiếp bài đón sân bay ngày 24/12](https://lizchuhong.github.io/italiano-master/?v=83#tour-ha-noi-3012/lich/24)
 
-Nếu mới tập dẫn tour, hãy bắt đầu với hai câu chào. Đi theo nút bên dưới mỗi bài để học một ý, ghép câu, nghe, tự nhớ, nói thử 3 phút rồi sửa một câu. Buổi đầu chỉ có một ý. Sang buổi tiếp theo bạn mới học đủ năm ý và luyện 15 phút.
+Học tiếp đúng câu đón đoàn đã lưu. Nếu cần nhớ lại lịch tối, mở trang 2 đoạn 3, sau đó đọc trang 3–4. Từ 24 đến 28/12, mỗi ngày chia thành hai buổi 60 phút. Học bài mới theo bản 76 trang, dùng sổ 18 trang để kiểm tra ý rồi gấp bài và tự dẫn. Buổi 23/12 tùy chọn. Ngày 29 và 30 chỉ ôn nhẹ.
 
-Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang làm trên cùng trình duyệt. Chọn **Đổi bước** khi muốn ôn một phần cụ thể. Mở **Lịch 13–30/12** để chọn ngày. Chế độ tự luyện không cần micro hay khóa Gemini.
+Lần sau mở **Tổng quan → Học tiếp** để trở về bước đang làm trên cùng trình duyệt. Chọn **Đổi bước** khi muốn ôn một phần cụ thể. Mở **Lịch 23–30/12** để chọn ngày. Chế độ tự luyện không cần micro hay khóa Gemini.
 
 | Muốn làm gì | Mở ở đâu |
 | --- | --- |
 | Xuất bản học 76 trang và sổ ôn 18 trang | [Tạo hai PDF có lịch và giữ lại các ô đã tích](teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) |
-| Đón đoàn 29/12 tại Nội Bài | [Trên xe · giờ massage, ăn tối và ăn kiêng](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/len-xe~toi) · [Tặng SIM và chỉ đường](https://lizchuhong.github.io/italiano-master/?v=82#tour-ha-noi-3012/doc-lien/airport/le-tan~sim) |
+| Đón đoàn 29/12 tại Nội Bài | [Trên xe · giờ massage, ăn tối và ăn kiêng](https://lizchuhong.github.io/italiano-master/?v=83#tour-ha-noi-3012/doc-lien/airport/len-xe~toi) · [Tặng SIM và chỉ đường](https://lizchuhong.github.io/italiano-master/?v=83#tour-ha-noi-3012/doc-lien/airport/le-tan~sim) |
 | Học song ngữ từ bia Hạ Mã | [Ba đoạn Việt và Ý](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/lich/14/y-1) |
 | Nghe từng câu, che mẫu, tự đọc và hẹn ôn | [Nhắc đọc lại](https://lizchuhong.github.io/italiano-master/?v=74#tour-ha-noi-3012/doc-lai) |
 | Tiếp tục bài đang học | [Tổng quan](https://lizchuhong.github.io/italiano-master/#studio) |

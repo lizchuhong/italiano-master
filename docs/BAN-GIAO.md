@@ -1,6 +1,24 @@
 # Bàn giao phát triển Italiano Master
 
-Cập nhật ngày 23/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
+
+## Lịch học từ nửa bài đón sân bay · v83 ngày 24/12/2026
+
+[Mở buổi 24/12](https://lizchuhong.github.io/italiano-master/?v=83#tour-ha-noi-3012/lich/24). Lịch trước bắt đầu 20/12, ở ngày 24 đã chuyển sang điểm mới. Người học còn dở bài đón sân bay. Buổi 23/12 là tùy chọn 20 phút, không tính vào bảy ngày còn lại. Không suy ra đã hoàn thành bất kỳ bài nào. Từ ngày 24 đến 28, buổi đầu ôn 15 phút và học 45 phút. Buổi sau học phần còn lại rồi nói. Bảng dưới tính giờ tự dẫn riêng với giờ nói thử.
+
+| Ngày | Bản chính | Sổ ôn tương ứng | Ôn / học / nói thử (phút) | Tự dẫn 15 phút mỗi điểm |
+| --- | --- | --- | --- | --- |
+| 24 | 2–19 | 2–7 | 15 / 75 / 15 | Văn Miếu |
+| 25 | 20–40 | 8–10 | 15 / 65 / 10 | Quốc Tử Giám, Ba Đình |
+| 26 | 41–54 | 11–12 | 15 / 60 / 15 | Lăng Bác, Nhà sàn |
+| 27 | 55–68 | 13–14 | 15 / 60 / 15 | Một Cột, Trấn Quốc |
+| 28 | 69–76 | 15–17 | 15 / 45 gồm 15 bù / 15 | Hàng Bạc, Hoàn Kiếm, Ngọc Sơn |
+
+- 29/12 dành 5 phút kiểm lịch, 10 phút tập đón, 5 phút chốt hẹn buổi tối. 30/12 dành 5 phút nhẩm tuyến và 5 phút thử lời mở, chuyển điểm và hẹn gặp. Khi thiếu thời gian, xem gợi ý 20 phút và dùng bảng mười lượt để bù. Quỹ giờ rút gọn trên web chỉ ưu tiên ý chính.
+- Lịch ở `hanoi-sprint.js`. Các lựa chọn 60, 85, 90, 120 phút tách theo `sprint.minutes83`. Dấu mới theo `sprint.v83_<ngày>`. Ghi chú cũ xem trong lịch, giữ `sprint.timed` theo mã điểm và vị trí bài đón. Đường dẫn có đồng hồ v82 vẫn tới đúng điểm. Chọn ngày theo giờ Việt Nam.
+- Trong `index.html` và bộ đệm `sw.js` v83, kiểm tra phiên bản sprint 4, calendar JS 12, calendar CSS 13, roadmap 21 và guided-flow 47. Khi kiểm tra bản đang phục vụ, mở cả URL không tham số và URL có `?v=83`.
+- [Xuất PDF](../teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) kèm `--previous`. Bản 76 trang có 325 trường và bản 18 trang có 107 trường. Giữ dấu trang, đoạn, phút, lượt nói. Các ô Ôn và Nói của lịch cũ lưu riêng trong `/HanoiPastChecks`. Chỉ dùng bản PDF đã lưu. App và PDF lưu tiến độ độc lập. Các mốc giờ là kế hoạch, cần kiểm chứng bằng tự dẫn thực tế.
+- Kiểm tra 9 bài, 158 ca Node, 8 bộ Chromium cục bộ, xuất lại và đổi lịch với biểu mẫu giả, dựng 94 trang, đối chiếu 232 và 53 cặp song ngữ và các đích tự dẫn. Thử ghi âm bằng dữ liệu mô phỏng. Chưa kiểm tra trên mọi trình đọc PDF di động. Các mục bên dưới ghi lại phiên bản trước.
 
 ## Hai PDF tương tác · v82 ngày 23/12/2026
 

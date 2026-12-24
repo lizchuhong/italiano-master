@@ -46,7 +46,7 @@
           ['9 phút','Tôi đã nhắc lại các câu ngắn và thử kể bằng tiếng Ý khi gấp mẫu.'],
           ['3 phút','Tôi đã tự kể từ hai bia Hạ Mã qua Tứ trụ đến cổng và tìm ra một chỗ cần sửa.']]},
       27:{phase:'Tổng duyệt',title:'Dẫn thử đủ 10 điểm',duration:'150 phút nói + nghỉ và hỏi đáp',stage:'rehearsal',
-        goal:'Bài luyện thêm cả tuyến. Lịch 20–30/12 đã chia các lượt 15 phút theo từng ngày.',
+        goal:'Bài luyện thêm cả tuyến. Lịch 23–30/12 đã chia các lượt 15 phút theo từng ngày.',
         sessions:[['Lượt 1 · 45 phút','Mở tour rồi dẫn Văn Miếu, Quốc Tử Giám và Ba Đình.'],
           ['Lượt 2 · 45 phút','Lăng, nhà sàn và chùa Một Cột. Luyện một tình huống thay đổi lối tham quan.'],
           ['Lượt 3 · 60 phút','Trấn Quốc, Hàng Bạc, Hoàn Kiếm và Ngọc Sơn. Kết tour và trả lời câu hỏi còn lại.']]},
@@ -92,7 +92,7 @@
     const sprint=window.HanoiSprint;
     const planned=sprint.handles(arg,api.step);
     const transferState=read().transfer;
-    if(planned&&sprint.session(arg)!==30){
+    if(planned&&sprint.session(arg,api.step)!==30){
       sprint.render(container,arg,api);
       return;
     }
@@ -128,7 +128,7 @@
     const nav=el('nav',null,'hn-nav');
     nav.setAttribute('aria-label','Đổi ngày học');
     nav.append(day>first?link('‹ Bài trước',lessonPath(day-1)):el('span'),
-      link('Lịch 20–30/12',base+'/lich'),day<last?link('Bài sau ›',lessonPath(day+1)):el('span'));
+      link('Lịch 23–30/12',base+'/lich'),day<last?link('Bài sau ›',lessonPath(day+1)):el('span'));
     const all=detail('Kho bài tập'),list=el('nav',null,'hn-list');
     all.className='hn-picker';list.setAttribute('aria-label','Bài luyện theo chủ đề');
     all.append(list);
@@ -339,7 +339,7 @@
       notes.append(el('p','Ghi âm tối đa 3 phút mỗi lần. Ô nộp và nhận xét bên dưới dùng chung với chặng “'+window.HanoiLessons.find(l=>l.id===stage).title+'”.'),grading(stage));
     }
     const next=el('nav',null,'hn-bottom');
-    next.append(link('9 chặng học',base),link('Lịch 20–30/12',base+'/lich'));
+    next.append(link('9 chặng học',base),link('Lịch 23–30/12',base+'/lich'));
     if(day<last)next.append(link('Bài tiếp theo →',lessonPath(day+1),'study-primary focus-cta'));
     if(!guided){
       const lines=item.group?item.group.map(s=>s.guide.intro):

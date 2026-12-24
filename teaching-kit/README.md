@@ -82,15 +82,17 @@ Từ v78, chạy thêm `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` 
 
 Chạy `node tests/hanoi-continuous.cjs http://127.0.0.1:8000/` rồi chạy lại với URL Pages của bản phát hành. So toàn văn của 232 cặp đang hiển thị với dữ liệu Việt và Ý, kiểm tra 74 mốc, 10 chuyện mở rộng và ít nhất 1.800 từ nói mỗi điểm. Mở Ôn nhanh và quay lại để kiểm tra hai dấu đọc. Thử nghe cả nhánh nghỉ và nhánh Hà Nội từ đường dẫn `/doc-lien/airport/ha-noi`. Kiểm tra bài đón khách, lịch, đọc lại, micro, ngoại tuyến và URL của các tệp đã tăng phiên bản.
 
-### Từ v80 · Lịch 20–30/12
+### Từ v83 · Lịch 23–30/12
 
-Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lại với URL Pages. Kiểm tra 11 ngày, các mức 60, 85, 90 và 120 phút, thứ tự học trước rồi mới tự dẫn, hai ngày ôn nhẹ, dữ liệu dở dang ở sân bay, lượt tự xác nhận và chế độ ngoại tuyến. Khi sửa lịch, giữ `tests/hanoi-calendar.cjs` để kiểm tra kho bài cũ và mọi liên kết có mã mốc.
+Chạy thêm `node tests/hanoi-sprint.cjs http://127.0.0.1:8000/` và lặp lại với URL Pages. Kiểm tra 23/12 tùy chọn, 7 ngày 24–30/12, các mức 60, 85, 90 và 120 phút, thứ tự học trước rồi mới tự dẫn, hai ngày ôn nhẹ, dữ liệu dở dang ở sân bay, lượt tự xác nhận và chế độ ngoại tuyến. Khi sửa lịch, giữ `tests/hanoi-calendar.cjs` để kiểm tra kho bài cũ và mọi liên kết có mã mốc.
 
 ### Từ v81 · Đọc và đánh dấu theo hai bản in
 
 Chạy `node tests/hanoi-book-plan.cjs http://127.0.0.1:8000/` trước khi phát hành và lặp lại trên Pages. Xem thêm `tests/hanoi-continuous.cjs` để kiểm tra 232 đoạn bản chính, 53 đoạn ôn và số đoạn từng trang. Kiểm tra mốc đang đọc khi tải lại, ô tích từng đoạn và toàn trang, đổi bản, thu rồi đọc tiếp, các đích tự dẫn, ngoại tuyến và bộ nhớ đầy. Chạy `tests/hanoi-sprint.cjs` để kiểm tra tổng phút và việc tách thời gian tự dẫn khỏi đọc bài.
 
 ### Từ v82 · Xuất hai PDF có lịch và ô tích
+
+Ở v83, xuất lịch mặc định 120 phút thành hai buổi 60 phút từ 24–28/12. Buổi 23/12 có thể bỏ qua. Giữ 20 phút ngày 29 và 10 phút ngày 30. Lịch 20–30/12 của v80–82 là lịch cũ. Kiểm tra các đường dẫn của cả hai lịch.
 
 Tại gốc repo, dùng Node.js 22, Python 3.10 trở lên và ba phông NotoSans-Regular.ttf, NotoSans-Bold.ttf, NotoSerif-Bold.ttf. Mặc định dùng thư mục `/usr/share/fonts/truetype/noto`. Trên máy khác, truyền `--fonts` với đường dẫn tới thư mục phông. Các phiên bản sau đã được thử cùng nhau.
 
@@ -104,6 +106,7 @@ Thư mục đích nhận **Ha-Noi-76-trang-co-danh-dau.pdf** để học và **H
 
 #### Giữ tiến độ khi xuất lại
 
+- Khi tệp cũ có ô ngày 20/12, các dấu Ôn và Nói đã tích được giữ riêng ở `/HanoiPastChecks` trong PDF. Bìa liệt kê ngày đã tích ở lịch cũ. Chưa tích các nhiệm vụ mới. Các lần xuất sau từ mẫu v83 giữ cả phần lưu riêng lẫn dấu ngày mới. Bản dài có 325 trường tại 400 vị trí. Sổ ôn có 107 trường tại 123 vị trí.
 - Khi xuất lại vào cùng tệp, công cụ tự đọc dấu trong tệp đó. Để giữ nguyên bản cũ, dùng một thư mục đích mới và truyền `--previous` như dưới đây. Hai thư mục dùng hai tên chuẩn. Khi xuất lẻ, có thể truyền đường dẫn đến một PDF cũ cùng loại.
 - Dùng bản người học đã lưu sau khi tích. Tệp đã in thành PDF mất biểu mẫu và không còn dữ liệu để chuyển. Dấu trên trình duyệt, trên bản tải về và trên bản đã lưu ở nơi khác độc lập với nhau.
 - Công cụ đọc ô đã điền, chưa hỗ trợ chuyển nét bút, chú thích tự do hoặc chữ ký. Nếu tệp cũ có các mục này, giữ bản gốc và xuất sang thư mục mới. Nếu không nhận ra mã đoạn, biểu mẫu hoặc loại sổ, kiểm tra tệp nguồn trước khi chạy lại.
@@ -117,5 +120,5 @@ python3 -B teaching-kit/hanoi-pdf.py ../on-moi.pdf --edition brief --previous ..
 
 1. Giữ `pagination.pages`, `pagination.reviewPages`, `uid` trong `hanoi-continuous.js`. Bài đón khách gồm 5, 4, 5 cặp ở trang 2, 3, 4. Đối chiếu 232 cặp bản đầy đủ và 53 cặp bản ôn. Trang 2 giữ mẫu nhắn tiếng Việt cho dịch vụ trong khung riêng. Trang 4 chỉ nói với đoàn bằng tiếng Ý khi trao SIM.
 2. Giờ học, điểm mới và liên kết tự dẫn lấy từ `hanoi-sprint.js`. Lời nhắc ngắn trong `DAILY`, `NOTES`, `LAST`, `QUICK` và `CUES` của `hanoi-pdf.py` do người soạn rút gọn để vừa trang. Khi đổi lịch, đọc soát các câu này, phạm vi trang, ngày tự dẫn và các kiểm thử. Số trong ngoặc nhọn ở `DAILY` là tham chiếu theo bản dài, được đổi sang trang của sổ ôn.
-3. `hanoi_forms.py` ghép ô trang trên bìa và chân trang bằng một trường có hai vị trí hiển thị. Giữ mã đoạn `/HanoiUID` và quy tắc chuyển dấu v80/v81. Kiểm thử dùng tiến độ giả để thử xuất lại và chuyển bốn đoạn mới mà không tự tích. Xuất thử cả hai bản, xem trang 1–5, trang 76 và bảng tự dẫn ở trang 18. Bấm thử ngày có hai điểm và lưu lại sau khi điền số phút.
+3. `hanoi_forms.py` ghép ô trang trên bìa và chân trang bằng một trường có hai vị trí hiển thị. Giữ mã đoạn `/HanoiUID` và quy tắc chuyển dấu v80/v81. Kiểm thử dùng tiến độ giả để thử xuất lại và chuyển bốn đoạn mới mà không tự tích. Xuất thử cả hai bản, xem trang 1–5, trang 76 và bảng tự dẫn ở trang 18. Bấm thử ngày có hai và ba điểm và lưu lại sau khi điền số phút.
 4. Chạy lại các bộ thử đón khách, đọc liền, lịch, đọc lại và ghi âm trên máy và trên Pages. Kiểm tra 27 thẻ ngắn, hai nhánh trên xe, người nhận SIM, hai liên kết trong lịch 29/12 và việc tách mẫu nhắn khỏi lời đọc.

@@ -12,96 +12,77 @@
     'stilt-house':'Nhà sàn','one-pillar':'Chùa Một Cột','tran-quoc':'Chùa Trấn Quốc',
     'hang-bac':'Hàng Bạc','hoan-kiem':'Hồ Hoàn Kiếm','ngoc-son':'Đền Ngọc Sơn'
   };
-  // Each rehearsal follows a first encounter with that stop, in walking order.
+  // The optional warm-up does not count towards the seven days from 24 December.
+  const first=24, defaultMinutes=120;
   const plan={
-    20:{
-      title:'Học nốt bài đón sân bay',
-      goal:'Từ lúc khách lên xe đến lúc chốt giờ hẹn. Học tiếp chỗ đang dở, chỉ xem lại phần đầu khi quên.',
-      review:'Không nhìn mẫu, chào trưởng đoàn, kiểm người và hành lý rồi mời khách lên xe. Mở lại đúng câu bị vấp.',
-      reviewLinks:[['Lời chào và hành lý',book('airport/san-bay')]],
-      learn:'Hỏi khách muốn nghỉ hay nghe chuyện. Tập riêng hai cách đáp, rồi nối lời báo sắp đến, nhận phòng và hẹn sáng mai.',
-      links:[['Hà Nội thức giấc',book('airport/ha-noi')],['Đến khách sạn',book('airport/sap-den')]],
-      speak:'Gấp mẫu. Lượt đầu, khách mệt và muốn nghỉ. Lượt sau, kể chuyện Hà Nội rồi đổi giờ đón, nhờ khách nhắc lại. Thu 60–90 giây đoạn bạn hay ngập ngừng.',
-      speakLinks:[['Tập ba lượt đón đoàn',pickupPractice]],
-      rescue:'Chào và kiểm đoàn, mời khách nghỉ trên xe rồi chốt giờ hẹn tại khách sạn.'
-    },
-    21:{
-      title:'Văn Miếu',fresh:['temple'],
-      goal:'Đi đúng thứ tự từ bia Hạ Mã đến khu thờ. Chỉ chuyển sang Tứ trụ sau khi kể xong hai bia.',
-      review:'Nếu còn dở bài đón đoàn, đọc nốt trang 3–4. Gấp mẫu và kể từ lúc lên xe tới khi hẹn khách sáng mai. Đổi giờ hẹn để tập phản xạ.',
-      reviewLinks:[['Tr. 3 · Trên xe',book('airport/ha-noi')],['Tr. 4 · Khách sạn',book('airport/sap-den')]],
-      learn:'Bắt đầu từ bia Hạ Mã, rồi tới Tứ trụ, mặt ngoài và mặt trong cổng. Qua các sân, Khuê Văn Các, giếng và vườn bia rồi tới khu thờ.',
-      speak:'Tự nói 3 phút ở lối vào. Sau đó dẫn cả tuyến theo năm nhóm ý, mỗi nhóm thử 2–3 phút. Thu đoạn chuyển từ Hạ Mã sang Tứ trụ. Ngày mai thử đủ 15 phút.',
-      rescue:'Nói riêng về Hạ Mã rồi mới giới thiệu Tứ trụ và hai mặt cổng.'
-    },
-    22:{
-      title:'Quốc Tử Giám và Ba Đình',fresh:['academy','square'],timed:['temple'],
-      goal:'Kể rõ chuyện trường học, rồi đổi bối cảnh sang ngày lễ tại quảng trường.',
-      review:'Gấp bài Văn Miếu, nhắc thứ tự các sân và kể chuyện một tấm bia. Ôn lời mở tour trước khi dẫn khách vào điểm đầu.',
-      reviewLinks:[['Ôn Văn Miếu',book('temple',true)],['Mở tour',book('airport/welcome')]],
-      learn:'Chia đôi giờ học. Ở Quốc Tử Giám, phân biệt mốc lập trường và công trình hiện nay, kể chuyện thầy Chu Văn An. Ở Ba Đình, phân biệt nơi soạn và nơi đọc Tuyên ngôn.',
-      speak:'Nói thử mỗi điểm mới 2–3 phút từ trí nhớ. Chuyển từ chuyện người thầy sang lời giới thiệu quảng trường.',
-      rescue:'Phân biệt 1070 với 1076, nơi soạn với nơi đọc Tuyên ngôn.'
-    },
     23:{
-      title:'Lăng Bác và Nhà sàn',fresh:['mausoleum','stilt-house'],timed:['academy'],
-      goal:'Dẫn khách từ công trình tưởng niệm sang không gian sống và làm việc.',
-      review:'Tự kể chuyện thầy Chu Văn An, sau đó nhớ lại Ba Đình và câu chuyển sang Lăng. Đáp một khách muốn nghỉ trên xe.',
-      reviewLinks:[['Ôn Quốc Tử Giám',book('academy',true)],['Ôn Ba Đình',book('square',true)]],
-      learn:'Chia đôi giờ học. Từ quảng trường, nhìn bệ, cột, mái Lăng và kể một chuyện vật liệu. Sang khu Nhà sàn, đi từ Nhà 54 tới ao cá, gầm sàn, hai phòng trên tầng và vườn.',
-      speak:'Tự nói mỗi điểm mới 2–3 phút. Thử giải thích khi đoàn chỉ được quan sát từ bên ngoài, rồi mời khách đi tiếp.',
-      rescue:'Chọn một chi tiết của Lăng và một đồ vật trong Nhà sàn. Nối hai câu chuyện.'
+      optional:true,title:'Làm nóng bài đón sân bay · tùy chọn',
+      goal:'Nếu chưa kịp học, bắt đầu luôn ngày 24/12. Không cần học bù buổi này.',
+      review:'Tr. 2 · Chào trưởng đoàn, kiểm người và hành lý, mời lên xe.',
+      reviewLinks:[['Lời chào',book('airport/san-bay')]],
+      learn:'Xem lại đúng câu đang dở ở tr. 2–4. Đánh dấu chỗ dừng trước khi nghỉ.',
+      links:[['Giờ massage và bữa tối',book('airport/len-xe~toi')],['Khách sạn',book('airport/sap-den')]],
+      speak:'Không nhìn bài, hỏi khách muốn nghe hay nghỉ. Tập trao SIM và hẹn giờ sáng mai.',
+      speakLinks:[['Tập đón đoàn',pickupPractice]]
     },
     24:{
-      title:'Chùa Một Cột và Trấn Quốc',fresh:['one-pillar','tran-quoc'],timed:['square'],
-      goal:'Kể hai ngôi chùa qua hình ảnh hoa sen. Tách lịch sử, truyền thuyết và những gì khách đang thấy.',
-      review:'Nhắc lại một chi tiết ở Lăng, một chi tiết ở Nhà sàn. Từ trí nhớ, kể đường đi của bản Tuyên ngôn từ Hàng Ngang đến quảng trường.',
-      reviewLinks:[['Ôn Lăng và Nhà sàn',book('mausoleum',true)],['Ôn Ba Đình',book('square',true)]],
-      learn:'Chia đôi giờ học. Ở Một Cột, đi từ hồ đến đài sen, giấc mơ và lần dựng lại. Với Trấn Quốc, kể từ bờ sông về đảo, qua tam quan, vườn tháp và cây bồ đề.',
-      speak:'Mỗi chùa nói 2–3 phút. Hỏi khách xem họ tìm thấy bông sen ở đâu. Thử chuyển từ câu chuyện bên hồ sang phố cổ.',
-      rescue:'So sánh đài sen với bông sen trên bảo tháp. Mỗi chùa kể một mốc riêng.'
+      title:'Học nốt bài đón sân bay, Văn Miếu và Quốc Tử Giám',
+      fresh:['temple','academy'],timed:['temple'],
+      goal:'Bắt đầu từ câu đón đoàn đang dở. Nếu chưa học ngày 23, hôm nay vẫn có đủ phần đón khách.',
+      review:'Tr. 2 · Gấp bài, chào đoàn, kiểm hành lý và mời lên xe. Tr. 2 đoạn 3–4 · Hỏi giờ massage, giờ ăn, suất chay và món kiêng.',
+      reviewLinks:[['Tr. 2 · Lời chào',book('airport/san-bay')],['Tr. 2 · Lịch tối',book('airport/len-xe~toi')]],
+      learn:'Đón khách trước. Học hai cách đáp trên xe, nhận phòng tại The Oriental Jade, trao SIM, chỉ đường và hẹn sáng mai. Sang Văn Miếu, kể xong bia Hạ Mã rồi mới tới Tứ trụ, hai mặt cổng và các sân. Ở Quốc Tử Giám, phân biệt 1070 với 1076, kể chuyện thầy Chu Văn An.',
+      links:[['Tr. 3 · Chuyện Hà Nội',book('airport/ha-noi')],['Tr. 4 · Khách sạn',book('airport/sap-den')]],
+      blocks:['Ôn 15′. Học nốt đón đoàn 20′ rồi học Văn Miếu 25′.','Hoàn tất Văn Miếu 5′, học Quốc Tử Giám 25′. Nói thử 15′ và tự dẫn Văn Miếu 15′.'],
+      speak:'Thử cả hai nhánh khách muốn nghỉ và muốn nghe. Đổi giờ hẹn, nhờ khách nhắc lại. Thu một câu chuyển từ Văn Miếu sang Quốc Tử Giám.',
+      speakLinks:[['Ba lượt đón khách',pickupPractice]],
+      rescue:'Học nốt lời trên xe và ở khách sạn. Tập nói trình tự từ bia Hạ Mã đến hai mặt cổng. Bù phần còn thiếu trước khi bấm giờ.'
     },
     25:{
-      title:'Phố cổ và Hàng Bạc',fresh:['hang-bac'],timed:['mausoleum','stilt-house'],
-      goal:'Dẫn một đoạn phố bằng câu chuyện ba vị khách và hẹn đoàn ở một mốc dễ tìm.',
-      review:'Nhắc tên hai chùa và vị trí hai bông sen. Gợi lại tuyến Lăng – Nhà sàn bằng năm từ khóa cho mỗi điểm.',
-      reviewLinks:[['Ôn hai chùa',book('one-pillar',true)],['Ôn Lăng và Nhà sàn',book('mausoleum',true)]],
-      learn:'Đọc biển phố từ phía Hàng Mắm. Kể chuyện ba nghề, nguồn gốc người thợ, đình Kim Ngân ở số 42 và điểm hẹn phía Hàng Ngang – Hàng Đào.',
-      speak:'Tập kể chuyện ba khách bằng lời của mình. Đóng vai một khách bị lạc và trả lời ngắn gọn.',
-      speakLinks:[['Khách lạc đoàn',book('closing')]],
-      rescue:'Kể ba nghề và hẹn khách gặp lại. Tập hỏi vị trí nếu khách gọi báo lạc.'
+      title:'Ba Đình, Lăng Bác và Nhà sàn',
+      fresh:['square','mausoleum','stilt-house'],timed:['academy','square'],
+      goal:'Đi từ quảng trường tới Lăng, rồi từ Nhà 54 qua ao cá tới Nhà sàn.',
+      review:'Nhắc đường đi từ bia Hạ Mã vào khu thờ, phân biệt mốc 1070 và 1076. Kể lại chuyện thầy Chu Văn An. Nếu còn vấp lời hẹn đón khách, mở tr. 4.',
+      reviewLinks:[['Ôn tr. 5–6 · Văn Miếu',book('temple',true)],['Ôn tr. 7 · Quốc Tử Giám',book('academy',true)],['Lời hẹn',book('airport/hen-gap')]],
+      learn:'Phân biệt nơi soạn và nơi đọc Tuyên ngôn. Từ quảng trường, chỉ bệ, cột, mái Lăng và kể về vật liệu. Qua Nhà 54, ao cá, gầm sàn, hai phòng trên tầng và vườn.',
+      blocks:['Ôn 15′. Học Ba Đình 25′ và Lăng Bác 20′.','Học Nhà sàn 20′. Nói thử 10′, tự dẫn Quốc Tử Giám 15′ và Ba Đình 15′.'],
+      speak:'Nối Ba Đình với Lăng, giải thích khi chỉ được đứng bên ngoài rồi mời khách sang khu Nhà sàn. Thu lại câu hay vấp.',
+      rescue:'Nói rõ nơi soạn và nơi đọc Tuyên ngôn. Mỗi điểm còn lại chọn một chi tiết để giới thiệu.'
     },
     26:{
-      title:'Hồ Hoàn Kiếm và đền Ngọc Sơn',fresh:['hoan-kiem','ngoc-son'],timed:['one-pillar'],
-      goal:'Đi từ bờ hồ tới đảo Ngọc. Khép lại cả tuyến và chào đoàn.',
-      review:'Nhắc ba nghề của phố Hàng Bạc rồi nói câu nối sang hồ. Ôn lại hình dáng, truyền thuyết và mốc dựng lại Chùa Một Cột.',
-      reviewLinks:[['Ôn Hàng Bạc',book('hang-bac',true)],['Ôn Một Cột',book('one-pillar',true)]],
-      learn:'Chia đôi giờ học. Phân biệt Tháp Rùa và tháp Hòa Phong. Đến đền, đi từ Phúc – Lộc qua Tháp Bút, Long Môn và Hổ Bảng, Đài Nghiên, cầu Thê Húc, cổng Đắc Nguyệt rồi vào sân.',
-      speak:'Kể chuyện trả gươm, nói rõ đây là truyền thuyết. Tập dẫn sang đền và chốt giờ, nơi trả khách. Mỗi điểm mới nói ít nhất 2 phút.',
-      speakLinks:[['Lời kết tour',book('closing/rehearsal')]],
-      rescue:'Tách hai đảo trên hồ, nói lối vào đền rồi chào đoàn.'
+      title:'Chùa Một Cột và chùa Trấn Quốc',
+      fresh:['one-pillar','tran-quoc'],timed:['mausoleum','stilt-house'],
+      goal:'Phân biệt lịch sử và truyền thuyết. Dùng hình ảnh hoa sen để nối hai ngôi chùa.',
+      review:'Ôn sổ gọn tr. 8–10. Nối quảng trường với Lăng và nhắc năm ý ở mỗi điểm Lăng, Nhà sàn. Tự đáp khi khách muốn nghỉ trên xe.',
+      reviewLinks:[['Ôn tr. 8 · Ba Đình',book('square',true)],['Ôn tr. 9–10 · Lăng và Nhà sàn',book('mausoleum',true)],['Khách muốn nghỉ',book('airport/tren-duong')]],
+      learn:'Ở Một Cột, quan sát cột, mái, đài sen rồi kể giấc mơ và lần dựng lại. Với Trấn Quốc, đi từ bờ sông về đảo, qua cổng, vườn tháp và cây bồ đề.',
+      blocks:['Ôn 15′. Học Một Cột 30′ rồi bắt đầu Trấn Quốc 15′.','Học tiếp Trấn Quốc 15′. Nói thử 15′, tự dẫn Lăng Bác 15′ và Nhà sàn 15′.'],
+      speak:'Tự nói mỗi chùa 2–3 phút. Mời khách tìm hoa sen, phân biệt hai hình ảnh rồi chuyển sang phố cổ. Nghe lại và sửa một câu.',
+      rescue:'Mỗi chùa chọn một chi tiết rồi kể lại bằng tiếng Ý. Hỏi khách tìm hình ảnh hoa sen.'
     },
     27:{
-      title:'Ôn tuyến và sửa điểm yếu',timed:['tran-quoc','hang-bac'],
-      goal:'Không học điểm mới. Tự dẫn Trấn Quốc và Hàng Bạc, dành phần thời gian còn lại cho chỗ hay quên.',
-      review:'Đi một vòng mười điểm bằng trí nhớ. Mỗi điểm nói câu mở, một chi tiết và câu chuyển. Đánh dấu hai chỗ ngập ngừng lâu nhất.',
-      reviewLinks:[['Ôn gọn cả tuyến',book('temple',true)]],
-      learn:'Bù phần còn thiếu của tuần. Nếu đã đủ, tập nói lại hai đoạn yếu nhất rồi đối chiếu với mẫu. Chỉ tra mốc đang bí.',
-      links:[['Ôn Trấn Quốc',book('tran-quoc',true)],['Ôn Hàng Bạc',book('hang-bac',true)]],
-      speak:'Tự đáp hai tình huống, khách muốn nghỉ và khách lạc đoàn. Cuối buổi, nghe lại một bản thu rồi nói lại câu vấp.',
-      speakLinks:[['Tình huống cuối tuyến',book('closing')]],
-      rescue:'Ôn một trong hai điểm chưa chắc nhất rồi tự kể một mạch.'
+      title:'Phố Hàng Bạc và hồ Hoàn Kiếm',
+      fresh:['hang-bac','hoan-kiem'],timed:['one-pillar','tran-quoc'],
+      goal:'Dẫn một đoạn phố, hẹn nơi gặp rồi nối câu chuyện phố nghề sang bờ hồ.',
+      review:'Nhắc vị trí hai bông sen, chuyện dựng lại chùa Một Cột và hành trình của Trấn Quốc từ bờ sông về đảo. Mỗi chùa chọn năm từ khóa.',
+      reviewLinks:[['Ôn tr. 11 · Một Cột',book('one-pillar',true)],['Ôn tr. 12 · Trấn Quốc',book('tran-quoc',true)]],
+      learn:'Từ phía Hàng Mắm, kể ba nghề, quê thợ và đình Kim Ngân. Dọc hồ, phân biệt hai đảo, Tháp Rùa và tháp Hòa Phong. Giới thiệu tích trả gươm như một truyền thuyết.',
+      blocks:['Ôn 15′. Học Hàng Bạc 30′ rồi bắt đầu bài hồ 15′.','Học tiếp về hồ 15′. Nói thử 15′, tự dẫn Một Cột 15′ và Trấn Quốc 15′.'],
+      speak:'Kể chuyện ba khách trên phố và xử lý khi khách gọi báo lạc. Thử câu chuyển sang hồ rồi kể lại tích trả gươm.',
+      speakLinks:[['Khách lạc đoàn',book('closing/logistics')]],
+      rescue:'Kể ba nghề, hẹn điểm gặp và nói một câu chuyển từ phố cổ sang hồ.'
     },
     28:{
-      title:'Tổng duyệt và chốt đón đoàn',timed:['hoan-kiem','ngoc-son'],
-      goal:'Hoàn tất hai lượt nói cuối. Kiểm tra những điểm còn thiếu trước ngày đón khách.',
-      review:'Tự chào đoàn, kiểm hành lý và kể chuyện Hà Nội trong 2 phút. Từ Hàng Bạc nói câu chuyển sang hồ rồi nhắc lối vào đền.',
-      reviewLinks:[['Đón đoàn',pickupPractice],['Chuyện trên xe',book('airport/ha-noi')]],
-      learn:'Bù một lượt 15 phút còn thiếu. Nếu đã đủ, tập lại điểm yếu nhất. Xem lại thông tin đón đoàn và thay tên, giờ, điểm hẹn mẫu bằng thông tin đã xác nhận.',
-      links:[['Ôn hồ và đền',book('hoan-kiem',true)],['Hẹn ở khách sạn',book('airport/hen-gap')]],
-      speak:'Nói liền lời mở tour và kết tour. Đáp khi khách đổi giờ hoặc một điểm không mở cửa. Nghe lại, sửa một câu rồi dừng.',
+      title:'Đền Ngọc Sơn, kết tour và tổng duyệt',
+      fresh:['ngoc-son'],closing:true,timed:['hang-bac','hoan-kiem','ngoc-son'],
+      goal:'Khép tuyến ở đền. Chốt thông tin đón khách, sửa hai chỗ vấp và tự dẫn ba điểm cuối.',
+      review:'Từ trí nhớ, mỗi điểm nhắc một hình ảnh. Tập câu chuyển từ Hàng Bạc sang hồ. Kiểm lại giờ hẹn, thông tin chuyến bay và dịch vụ tối 29/12.',
+      reviewLinks:[['Ôn sổ tr. 5–14',book('temple',true)],['Ôn tr. 13–14 · Phố và hồ',book('hang-bac',true)],['Đón đoàn',book('airport/len-xe~toi')]],
+      learn:'Theo Phúc – Lộc, Tháp Bút, Long Môn và Hổ Bảng, Đài Nghiên, cầu Thê Húc, cổng Đắc Nguyệt vào khu thờ. Tập kết tour.',
+      blocks:['Ôn 15′. Học đền 25′, kết tour 5′. Bù một lượt thiếu hoặc sửa hai chỗ vấp 15′.','Nói thử 15′. Tự dẫn Hàng Bạc, hồ Hoàn Kiếm rồi đền Ngọc Sơn, mỗi nơi 15′.'],
+      speak:'Gấp bài, nói liền lời chào, câu chuyển sang đền và lời kết. Đáp khi khách đổi giờ hoặc điểm tham quan đóng cửa. Nghe lại rồi sửa một câu.',
       speakLinks:[['Mở tour',book('airport/welcome')],['Kết tour',book('closing/rehearsal')]],
-      rescue:'Xác nhận thông tin đón đoàn rồi nói lại một đoạn còn vấp.'
+      rescue:'Chỉ đường qua cầu đến khu thờ, chào cuối tour và chốt nơi trả khách. Chỉ đánh dấu những lượt đã thực sự nói đủ giờ.'
     },
     29:{
       title:'Đón khách và ôn nhẹ',
@@ -131,15 +112,31 @@
   function requestedStop(day,step){
     return plan[day]?.timed?.find(id=>step==='tu-dan-'+id);
   }
-  const budget=data=>sizes.includes(data.sprint?.minutes)?data.sprint.minutes:85;
-  const session=d=>days.includes(Number(d))?Number(d):Math.max(20,window.HanoiCalendar.today()||20);
+  // Old printed links still open the intended timer. Date-only links from before
+  // the reset lead to the new start. Routes to original lessons keep their step.
+  const previousTimers={22:['temple'],23:['academy'],24:['square'],25:['mausoleum','stilt-house'],
+    26:['one-pillar'],27:['tran-quoc','hang-bac'],28:['hoan-kiem','ngoc-son']};
+  const previousTarget=(arg,step)=>previousTimers[arg]?.find(id=>step==='tu-dan-'+id);
+  const mainDays=days.filter(d=>!plan[d].optional);
+  const budget=data=>sizes.includes(data.sprint?.minutes83)?data.sprint.minutes83:defaultMinutes;
+  const dayKey=d=>'v83_'+d;
+  function session(arg,step){
+    const legacy=previousTarget(arg,step);
+    if(legacy)return practice(legacy).day;
+    if(days.includes(Number(arg)))return Number(arg);
+    if(arg)return first;
+    const now=window.HanoiCalendar.today();
+    return days.includes(now)?now:first;
+  }
   function continueRide(data){
     if(data.transfer?.step)return [window.HanoiTransfer.resumeLabel(data.transfer),pickup];
     try{
       const saved=JSON.parse(localStorage.getItem(oldKey+'-continuous'));
       if(saved?.id==='airport'&&saved.part)return ['Đọc tiếp chỗ đã lưu',book('airport/'+saved.part)];
     }catch{}
-    return ['Từ lúc lên xe',book('airport/len-xe')];
+    const info=window.HanoiContinuous.progress(data,'airport');
+    if(info.count&&info.count<info.total)return ['Tiếp tr. '+info.page+', đoạn '+info.line,info.href];
+    return ['Trên xe · xem lại lịch tối',book('airport/len-xe~toi')];
   }
   function previousLesson(data){
     const d=data.calendar?.resumeDay;
@@ -153,19 +150,19 @@
     const timed=(plan[d].timed?.length||0)*15;
     if(d===30)return {review:5,speak:5};
     if(d===29)return {review:5,speak:10,close:5};
-    // The 15-minute rehearsals come out of the speaking budget. On double runs
-    // the short warm-up is part of study, with its original independent checkbox.
-    if(size===85)return {review:15,learn:40,speak:30-timed,...(timed?{timed}:{})};
-    const review=size===60?10:size>=90?20:15;
-    const speak=size===60?(d>=27?5:d===20||d===21?20:10):size===120?35:d<=21?30:20;
-    return {review,learn:size-review-speak-timed,speak,...(timed?{timed}:{})};
+    if(d===23)return {review:5,learn:5,speak:10};
+    // Study always precedes the clock. In short sessions the brief oral task
+    // can be integrated into study, never into the 15-minute timed runs.
+    const review=size===120?15:size===60&&d===28?5:10;
+    const speak=size===120?(d===25?10:15):size===60?(d===28?0:5):10;
+    return {review,learn:size-review-speak-timed,speak,timed};
   }
   const minutes=(d,size)=>Object.values(split(d,size)).reduce((n,v)=>n+v,0);
   const done=(data,id)=>data.sprint?.timed?.[id]?.done===true;
-  const checked=(data,d,key)=>key==='timed'?plan[d].timed.every(id=>done(data,id)):data.sprint?.[d]?.checks?.[key]===true;
+  const checked=(data,d,key)=>key==='timed'?plan[d].timed.every(id=>done(data,id)):data.sprint?.[dayKey(d)]?.checks?.[key]===true;
   const complete=(data,d)=>Object.keys(split(d,budget(data))).every(k=>checked(data,d,k));
   function banner(){
-    const now=window.HanoiCalendar.today(),d=session(now);
+    const now=window.HanoiCalendar.today(),d=session();
     let data={};
     try{data=JSON.parse(localStorage.getItem(oldKey))||{};}catch{}
     const fragment=document.createDocumentFragment();
@@ -183,16 +180,16 @@
   // A glance at the calendar never changes the airport cursor, reader bookmark or review queue.
   function render(container,arg,api){
     const {el,detail,button,link,read,writeStage,speakingPractice}=api;
-    const day=session(arg),item=plan[day],now=window.HanoiCalendar.today();
+    const day=session(arg,api.step),item=plan[day],now=window.HanoiCalendar.today();
     const page=el('article',null,'hn-day hn-plan');page.dataset.day=day;
     container.replaceChildren(page);
-    const log=()=>read().sprint?.[day]||{};
-    const save=patch=>writeStage('sprint',{[day]:{...log(),...patch}});
+    const log=()=>read().sprint?.[dayKey(day)]||{};
+    const save=patch=>writeStage('sprint',{[dayKey(day)]:{...log(),...patch}});
     const nav=el('nav',null,'hn-nav');nav.setAttribute('aria-label','Đổi ngày học');
-    nav.append(day>20?link('‹ '+(day-1)+'/12',path(day-1)):el('span'),
-      now>=20&&day!==now?link('Về hôm nay',path(now)):el('strong',day+'/12/2026'),
+    nav.append(day>23?link('‹ '+(day-1)+'/12',path(day-1)):el('span'),
+      days.includes(now)&&day!==now?link('Về hôm nay',path(now)):el('strong',day+'/12/2026'),
       day<30?link((day+1)+'/12 ›',path(day+1)):el('span'));
-    const picker=detail('Lịch 20–30/12');picker.className='hn-picker';
+    const picker=detail('Lịch 23–30/12');picker.className='hn-picker';
     const list=el('nav',null,'hn-list');list.setAttribute('aria-label','Lịch học tháng 12');
     const rows=days.map(d=>{
       const a=link('',path(d));a.dataset.day=d;
@@ -206,15 +203,17 @@
     const top=el('div',null,'hn-plan-top');
     const size=el('select');size.setAttribute('aria-label','Thời gian học mỗi ngày đến 28/12');
     for(const n of sizes)size.add(new Option(n+' phút/ngày',String(n),false,n===budget(read())));
-    size.onchange=()=>{if(!writeStage('sprint',{minutes:Number(size.value)}))size.value=String(budget(read()));refresh();};
+    size.onchange=()=>{if(!writeStage('sprint',{minutes83:Number(size.value)}))size.value=String(budget(read()));refresh();};
     top.append(picker);
-    if(day<29)top.append(size);
+    if(item.blocks)top.append(size);
     page.append(nav,top);
     const head=el('header',null,'hn-hero');
     const subtitle=el('span');
     head.append(subtitle,el('h1',item.title),el('p',item.goal));
+    const blocks=el('div',null,'hn-blocks');
+    if(item.blocks)head.append(blocks);
     const tasks=el('section',null,'hn-plan-tasks');
-    const labels={review:day===20?'Ôn lại':day<29?'Ôn đầu ngày':'Ôn lại',learn:day>=27?'Bù và sửa lỗi':day===20?'Học tiếp · Bản chính':'Học bản chính · 76 trang',speak:'Tự nói tiếng Ý',timed:'Tự dẫn đủ 15 phút mỗi điểm',close:'Ôn nhẹ buổi tối'};
+    const labels={review:'Ôn lại',learn:day<=24?'Học tiếp · Bản chính':day===28?'Học và bù bài':'Học bản chính · 76 trang',speak:'Tự nói tiếng Ý',timed:'Tự dẫn đủ 15 phút mỗi điểm',close:'Ôn nhẹ buổi tối'};
     const controls={};
     const jumps=(parent,links)=>{
       if(!links?.length)return;
@@ -240,15 +239,16 @@
       return row;
     };
     const review=add('review',item.review,item.reviewLinks);
-    if(day===21){
+    if(day===24){
       const info=window.HanoiContinuous.progress(read(),'airport');
       if(info.page>=3&&info.count<info.total&&(info.line>1||info.page>3)){
         review.append(link('Đọc tiếp đón đoàn · tr. '+info.page+', đoạn '+info.line,info.href,'hn-airport-resume'));
       }
     }
     if(item.learn){
-      const row=add('learn',item.learn,day===20?[continueRide(read()),...item.links]:item.links);
-      if(day===20){
+      const row=add('learn',item.learn,day<=24?undefined:item.links);
+      if(day<=24){
+        jumps(row,[continueRide(read()),...item.links]);
         const {count,total}=window.HanoiContinuous.progress(read(),'airport');
         row.append(el('small','Bản chính · Tr. 2–4 · Đã đọc '+count+'/'+total+' đoạn. Đọc lời Việt rồi nói thành tiếng lời Ý.','hn-pages'));
         if(read().transfer?.step)jumps(row,[['Đọc liền bài đón đoàn',window.HanoiContinuous.progress(read(),'airport').href]]);
@@ -257,7 +257,7 @@
         row.append(el('small','Nắm ý tiếng Việt, đọc to tiếng Ý rồi kể lại bằng lời của bạn.','hn-pages'));
         const studies=el('div',null,'hn-studies');
         const data=read();
-        for(const id of day===26?[...item.fresh,'closing']:item.fresh){
+        for(const id of item.closing?[...item.fresh,'closing']:item.fresh){
           const info=window.HanoiContinuous.progress(data,id);
           const range=info.first===info.last?info.first:info.first+'–'+info.last;
           const a=link('',info.href,'hn-study-link');
@@ -268,7 +268,7 @@
           a.append(title,el('b',action+' →'));
           studies.append(a);
         }
-        row.querySelector('p').before(studies);
+        if(day===24)row.append(studies);else row.querySelector('p').before(studies);
         const quick=detail('Ôn nhanh · Sổ 18 trang');
         quick.append(el('p','Gấp bài và tự nhắc các mốc trước. Chỉ mở bản gọn để kiểm tra ý còn thiếu.'));
         jumps(quick,item.fresh.map(id=>['Ôn '+names[id],book(id,true)]));
@@ -299,8 +299,9 @@
       if(initial)requestAnimationFrame(()=>{if(clock.isConnected)clock.scrollIntoView({block:'start'});});
     }
     const voiceIds=item.fresh||item.timed||[];
-    const lines=voiceIds.length?voiceIds.flatMap(id=>stop(id).blocks.map(b=>b.model)):
-      day===30?[stops[0].guide.intro]:window.HanoiTransfer.scenes.flatMap(s=>s.quick.map(q=>q[1]));
+    const pickupLines=day<=24||day===29?window.HanoiTransfer.scenes.flatMap(s=>s.quick.map(q=>q[1])):[];
+    const lines=day===30?[stops[0].guide.intro]:
+      [...pickupLines,...voiceIds.flatMap(id=>stop(id).blocks.map(b=>b.model))];
     page.append(window.ItalianAIGrader.pronunciation(day===30?'day-30':'sprint-'+day,item.title,lines));
     const summary=detail('Các lượt tự dẫn');summary.className='hn-plan-review';
     const status=el('div');summary.append(status);page.append(summary);
@@ -311,8 +312,15 @@
       note.oninput=()=>{saved.textContent=save({note:note.value})?'Đã lưu trên thiết bị.':'Chưa lưu được. Hãy sao chép câu này.';};
       label.append(note,saved);page.append(label);
     }
-    const data=read(),last=days.filter(d=>d<day&&data.sprint?.[d]?.note?.trim()).at(-1);
-    if(last)tasks.firstChild.append(el('p','Câu cần sửa từ '+last+'/12 · '+data.sprint[last].note,'hn-plan-recall'));
+    const data=read();
+    const last=days.filter(d=>d<day&&data.sprint?.[dayKey(d)]?.note?.trim()).at(-1);
+    if(last)tasks.firstChild.append(el('p','Câu cần sửa từ '+last+'/12 · '+data.sprint[dayKey(last)].note,'hn-plan-recall'));
+    const older=Array.from({length:11},(_,i)=>i+20).filter(d=>data.sprint?.[d]?.note?.trim());
+    if(older.length){
+      const history=detail('Ghi chú từ lịch trước');
+      for(const d of older)history.append(el('p',d+'/12 · '+data.sprint[d].note));
+      page.append(history);
+    }
     page.append(window.HanoiReread.shortcuts(read()));
     const footer=el('nav',null,'hn-bottom');
     const lastLesson=previousLesson(data);
@@ -323,24 +331,29 @@
     page.append(footer);
     function refresh(){
       const data=read(),size=budget(data),times=split(day,size);
-      const rhythm=day<29?' · '+times.review+'′ ôn + '+times.learn+'′ '+(day>=27?'bù':'học')+' + '+(times.speak+(times.timed||0))+'′ nói':' · Ôn nhẹ';
+      const rhythm=day<29?' · '+times.review+'′ ôn + '+times.learn+'′ '+(day===28?'học và bù':'học')+' + '+(times.speak+(times.timed||0))+'′ nói':' · Ôn nhẹ';
       subtitle.textContent=(day===now?'Hôm nay · ':'')+day+'/12 · '+minutes(day,size)+' phút'+rhythm;
+      if(item.blocks){
+        const lines=size===defaultMinutes?item.blocks.map((text,i)=>'Buổi '+(i+1)+' · 60′ · '+text):
+          ['Lịch rút gọn. Học các mốc chính trước, đánh dấu phần cần bù. PDF dùng lịch 120 phút.'];
+        blocks.replaceChildren(...lines.map(t=>el('p',t)));
+      }
       for(const [key,n] of Object.entries(times)){
         controls[key].title.textContent=labels[key]+(key==='timed'&&checked(data,day,key)?' ✓':'');
         const time=controls[key].time;
         if(key==='speak'&&n===0){
-          controls[key].title.textContent='Nói thử trong phần '+(day>=27?'ôn bù':'học')+' ở trên';
+          controls[key].title.textContent='Nói thử trong phần '+(day===28?'học và bù':'học')+' ở trên';
           time.remove();
         }else{
           if(!time.parentNode)controls[key].title.after(time);
           time.textContent=n+' phút';
         }
       }
-      const completed=days.filter(d=>complete(data,d)).length;
-      picker.querySelector('summary').textContent='Lịch 20–30/12 · '+completed+'/11 ngày';
+      const completed=mainDays.filter(d=>complete(data,d)).length;
+      picker.querySelector('summary').textContent='Lịch 23–30/12 · '+completed+'/'+mainDays.length+' ngày';
       days.forEach((d,i)=>{
         const runs=plan[d].timed;
-        rows[i].querySelector('span small').textContent=minutes(d,size)+' phút'+(runs?' · Tự dẫn '+describe(runs):'');
+        rows[i].querySelector('span small').textContent=minutes(d,size)+' phút'+(plan[d].optional?' · Không tính vào 7 ngày':'')+(runs?' · Tự dẫn '+describe(runs):'');
         rows[i].lastChild.textContent=complete(data,d)?'✓ Xong':now===d?'Hôm nay':'';
       });
       const n=Object.keys(times).filter(k=>checked(data,day,k)).length;
@@ -363,6 +376,6 @@
     page.addEventListener('tour-speaking-updated',refresh);refresh();
     return page;
   }
-  const handles=(arg,step)=>step?Boolean(requestedStop(arg,step)):!arg||days.includes(Number(arg));
-  window.HanoiSprint={plan,days,split,session,handles,render,banner,practice};
+  const handles=(arg,step)=>step?Boolean(requestedStop(arg,step)||previousTarget(arg,step)):!arg||days.includes(Number(arg))||['20','21','22'].includes(String(arg));
+  window.HanoiSprint={plan,days,defaultMinutes,split,session,handles,render,banner,practice};
 })();

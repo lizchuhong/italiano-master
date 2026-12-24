@@ -26,13 +26,13 @@ const {pagination} = require('./hanoi-continuous.js');
 const {serviceNotes} = require('./hanoi-transfer.js');
 global.window = {HanoiTalks: require('./hanoi-talks.js')};
 require('./hanoi-sprint.js');
-const {days, split, plan, practice} = window.HanoiSprint;
+const {days, split, plan, practice, defaultMinutes} = window.HanoiSprint;
 const rows = book => book.map(({c,p,page,line,uid}) =>
   ({id:c.id,title:c.title,duration:c.duration,p,page,line,uid}));
 const version = require('node:fs').readFileSync('sw.js','utf8').match(/PREFIX [+] 'v([0-9]+)'/)[1];
 const schedule = days.map(day => {
   const {fresh=[], timed=[], reviewLinks=[]}=plan[day];
-  return {day, fresh, timed, reviewLinks, times:split(day,85), targets:timed.map(practice)};
+  return {day, fresh, timed, reviewLinks, times:split(day,defaultMinutes), targets:timed.map(practice)};
 });
 console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
   serviceNotes, version, schedule}));
@@ -42,7 +42,7 @@ console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.re
 def load():
     data = json.loads(subprocess.check_output(["node", "-e", SOURCE], cwd=ROOT))
     days = {a["day"]: a for a in data["schedule"]}
-    if list(days) != list(range(20, 31)):
+    if list(days) != list(range(23, 31)):
         raise ValueError("Review the dated PDF plan against hanoi-sprint.js")
     if not {"#tour-ha-noi-3012/doc-lien/airport/" + k for k in ("len-xe~toi", "le-tan~sim")} <= {
         href for _, href in days[29]["reviewLinks"]
@@ -50,12 +50,14 @@ def load():
         raise ValueError("Review the evening pickup prompts against the live plan")
     for d, a in days.items():
         t = a["times"]
-        if d < 29:
+        if d == 23:
+            valid = t == {"review": 5, "learn": 5, "speak": 10}
+        elif d < 29:
             timed = 15 * len(a["timed"])
             valid = (
                 t["review"] == 15
-                and t["learn"] == 40
-                and t["speak"] == 30 - timed
+                and t["learn"] == {24: 75, 25: 65, 26: 60, 27: 60, 28: 45}[d]
+                and sum(t.values()) == 120
                 and t.get("timed", 0) == timed
             )
         else:
@@ -105,6 +107,7 @@ class Book:
         host = f"https://lizchuhong.github.io/italiano-master/?v={self.version}"
         self.app = host + "#tour-ha-noi-3012/"
         self.notes = data["serviceNotes"]
+        self.past_checks = set()
         self.pages = defaultdict(list)
         self.ranges = {}
         self.full_ranges = {}
@@ -127,10 +130,10 @@ class Book:
             for d, a in self.plan.items()
             for key, target in zip(a["timed"], a["targets"], strict=True)
         }
-        study_days = {"airport": 20, "closing": 26}
+        study_days = {"airport": 24, "closing": 28}
         study_days.update({key: d for d, a in self.plan.items() for key in a["fresh"]})
         self.dates = {n: study_days[rows[0]["id"]] for n, rows in self.pages.items()}
-        self.sessions = {d: [n for n in self.pages if self.dates[n] == d] for d in range(20, 27)}
+        self.sessions = {d: [n for n in self.pages if self.dates[n] == d] for d in range(24, 29)}
         # The condensed prompts below mention specific pages. Fail closed on a changed route.
         if (
             list(self.ranges) != list(TITLES)
@@ -139,8 +142,8 @@ class Book:
             or len(set(self.read_ids.values())) != len(data[edition])
             or list(self.ranges.values()) != (BRIEF_RANGES if self.brief else FULL_RANGES)
             or list(self.dates[n] for n, _ in self.ranges.values())
-            != [20, 21, 22, 22, 23, 23, 24, 24, 25, 26, 26, 26]
-            or [d for d, _ in self.runs.values()] != [22, 23, 24, 25, 25, 26, 27, 27, 28, 28]
+            != [24, 24, 24, 25, 25, 25, 26, 26, 27, 27, 28, 28]
+            or [d for d, _ in self.runs.values()] != [24, 25, 25, 26, 26, 27, 27, 28, 28, 28]
         ):
             raise ValueError("Check chapter order, printed ranges and the compact daily prompts")
         self.raw = BytesIO()
@@ -150,7 +153,16 @@ class Book:
             + f" · Việt – Ý · v{self.version}"
         )
         self.c.setAuthor("Italiano Master")
-        self.c.setSubject("Lịch học, đánh dấu tiến độ và luyện dẫn tour 20–30/12/2026")
+        self.c.setSubject("Lịch học, đánh dấu tiến độ và luyện dẫn tour 23–30/12/2026")
+
+    @property
+    def expected(self):
+        fields = set(self.read_ids) | {"where_page", "where_part"}
+        fields.update(f"{kind}_{day}" for kind in ("review", "speak") for day in self.plan)
+        fields.update(f"page_{n:02d}" for n in self.pages)
+        if self.brief:
+            fields.update(f"{kind}_{i:02d}" for kind in ("minutes", "run") for i in range(1, 11))
+        return fields
 
     def date_url(self, d):
         return self.app + "lich/" + str(d)
@@ -273,8 +285,16 @@ class Book:
                         for label, page in column
                     ]
                 )
-            if self.brief and day in (27, 28):
-                cells[0][0] = ("Tr. 18 · Bù bài" if day == 27 else "Tr. 18 · Bù lượt thiếu", 18)
+            if 24 <= day <= 28:
+                times = self.plan[day]["times"]
+                cells[0].insert(
+                    0,
+                    (
+                        f"Học {times['learn']}′" if day != 28 else f"Học và bù {times['learn']}′",
+                        cells[0][0][1],
+                    ),
+                )
+                cells[2][0] = (f"{times['speak']}′ " + cells[2][0][0], cells[2][0][1])
             for key in self.plan[day]["timed"]:
                 first, last = self.ranges[key]
                 cells[2].append((f"15′ {TITLES[key]} · tr. {span(first,last)}", first))
@@ -288,7 +308,7 @@ class Book:
         self.put(
             M,
             22,
-            f"HÀ NỘI   /   VIỆT – Ý    •    {badge}    •    v{self.version}    /    20–30.12.2026",
+            f"HÀ NỘI   /   VIỆT – Ý    •    {badge}    •    v{self.version}    /    23–30.12.2026",
             "b",
             8.45,
             G,
@@ -302,8 +322,16 @@ class Book:
         ]:
             self.put(x, 46, label, "b", 9.6, G)
             self.field(name, x + 35, 30, 39, 21, v, label + " sẽ đọc tiếp")
-        self.put(M, 72, "20–28/12   •   85 phút mỗi ngày", "b", 10.15, G)
-        self.put(R, 72, "15 phút ôn   /   40 phút học hoặc bù   /   30 phút nói", "b", 10.05, G, "right")
+        self.put(M, 72, "24–28/12   •   2 buổi × 60 phút", "b", 10.15, G)
+        self.put(
+            R,
+            72,
+            "Buổi 1 · Ôn 15′, học 45′     /     Buổi 2 · Học phần còn lại và tự nói",
+            "b",
+            10.05,
+            G,
+            "right",
+        )
         self.put(
             M,
             89,
@@ -325,21 +353,22 @@ class Book:
             self.put(x, 113, t, "b", 8.5, WHITE)
         for x, t in [(cx1, "ÔN"), (cx2, "NÓI")]:
             self.put(x, 113, t, "b", 8.3, WHITE, "center")
-        h = 45.2
+        h = 59.2
         for d, columns in self.daily_table().items():
-            y = 121 + (d - 20) * h
+            y = 121 + (d - 23) * h
             if d % 2:
                 self.box(M, y, U, h, F)
             if d >= 29:
                 self.box(M, y, 43, h, Y)
             self.put(x0, y + 26, daydate(d), "b", 9.45, B)
+            self.put(x0, y + 42, str(sum(self.plan[d]["times"].values())) + "′", "r", 9, L)
             self.rule(x0, y + 28, x0 + 26, A)
             self.target(self.date_url(d), M, y + 1, 42, h - 2)
             for j, (x, rows, limit) in enumerate(
                 zip([x1, x2, x3], columns, [x2 - x1 - 7, x3 - x2 - 7, cx1 - x3 - 12])
             ):
                 for k, (txt, link) in enumerate(rows):
-                    main = j == 0 and (k == 0 or d in (22, 23, 24, 26))
+                    main = j == 0 and (k == 0 or 24 <= d <= 28)
                     timed = j == 2 and k >= len(rows) - len(self.plan[d]["timed"])
                     yline = y + h / 2 + 3.4 + (k - (len(rows) - 1) / 2) * 12.7
                     self.put(
@@ -355,6 +384,16 @@ class Book:
             for center, k, t in [(cx1, "review", "Đã ôn"), (cx2, "speak", "Đã luyện nói")]:
                 self.check(f"{k}_{d}", center - 6.5, y + h / 2 - 6.5, t + " ngày " + daydate(d))
             self.rule(M, y + h)
+        if self.past_checks:
+            old = []
+            for kind, label in [("review", "Ôn"), ("speak", "Nói")]:
+                checked = [str(d) for d in range(20, 31) if f"{kind}_{d}" in self.past_checks]
+                if checked:
+                    old.append(label + " " + ", ".join(checked))
+            reminder = "Lịch trước đã tích    /    " + "    •    ".join(old)
+        else:
+            reminder = "Buổi 23/12 là tùy chọn. Nếu chưa học, mở tr. 2 đoạn 3, rồi đọc tiếp tr. 3–4 trong buổi 24/12."
+        self.put(M, 612, reminder, "b", 9.4, G, mx=U)
         self.put(
             M,
             635,
@@ -420,7 +459,7 @@ class Book:
             self.put(
                 M,
                 772,
-                "Ngày có hai lượt tự dẫn, tập câu ngắn ngay trong 40 phút học hoặc bù. Dành trọn 30 phút để tự dẫn.",
+                "Ngày 28/12 dành 15 phút để bù một lượt thiếu hoặc sửa hai chỗ vấp. Mỗi lượt tự dẫn tính riêng.",
                 "r",
                 9.4,
                 L,
@@ -466,7 +505,7 @@ class Book:
         self.put(
             M + 55,
             22.3,
-            label + "   /   TRANG " + span(start, finish) + "    •    85 PHÚT CẢ BUỔI",
+            label + "   /   TRANG " + span(start, finish) + "    •    2 BUỔI × 60 PHÚT",
             "b",
             8.5,
             B if n in (start, finish) else G,
@@ -664,7 +703,7 @@ class Book:
     def practice(self):
         self.begin(18, "Theo dõi 10 lượt tự dẫn")
         self.put(M, 36, "HÀ NỘI    /    BẢNG TỰ LUYỆN", "b", 9, G)
-        self.put(R, 36, "22–28/12/2026    •    15 PHÚT MỖI ĐIỂM", "b", 9, B, "right")
+        self.put(R, 36, "24–28/12/2026    •    15 PHÚT MỖI ĐIỂM", "b", 9, B, "right")
         self.put(M, 75, "10 lượt tự dẫn", "t", 23.5, G)
         self.put(
             M,
@@ -707,8 +746,8 @@ class Book:
         self.put(M, 650, "BỐN NGÀY CUỐI    /    ÔN VÀ TỔNG DUYỆT", "b", 8.9, B)
         for j, t in enumerate(
             [
-                "Chọn hai chỗ hay vấp, đọc lại từng đoạn rồi tập đáp khi khách muốn nghỉ hoặc bị lạc.",
-                "Bù một lượt còn thiếu hoặc tập điểm yếu nhất. Xác nhận thông tin đón đoàn.",
+                "Ôn hai chùa. Học phố và hồ, tập đáp khi khách lạc rồi tự dẫn Một Cột và Trấn Quốc.",
+                "Học đền và kết tour. Bù 15 phút rồi tự dẫn Hàng Bạc, hồ và đền, mỗi nơi 15 phút.",
                 "Tr. 2–4 · Hỏi lịch tối, suất chay, tặng SIM, chỉ đường. Tối chốt giờ và nơi gặp sáng mai.",
                 "Tr. 4, 5 và 17 · Tập lời mở, một câu chuyển sang Văn Miếu và lời chào cuối.",
             ]
@@ -780,77 +819,63 @@ BRIEF_RANGES = [
     [17, 17],
 ]
 DAILY = {
-    20: (
-        [("2–4  Đón đoàn", 2), ("2  Hỏi lịch tối, ăn kiêng", 2), ("4  Trao SIM, chỉ đường", 4)],
-        [("Tr. 2 · Chào đoàn,", 2), ("kiểm người, hành lý", 2), ("rồi mời khách lên xe.", 2)],
-        [
-            ("Khách nghỉ hoặc nghe kể.", 3),
-            ("Đổi giờ, nhờ khách nhắc lại.", 4),
-            ("Thu chỗ vấp 60–90 giây.", 0),
-        ],
-    ),
-    21: (
-        [("{5-12}  Văn Miếu", 5), ("Từ bia Hạ Mã", 5), ("đến khu thờ", 11)],
-        [("Tr. 3–4 · Kể từ lúc", 3), ("lên xe tới khách sạn.", 4), ("Thử đổi giờ hẹn.", 4)],
-        [
-            ("Nói 3 phút ở lối vào, rồi", 5),
-            ("kể 5 ý, mỗi ý 2–3 phút.", 5),
-            ("Thu câu nối sang Tứ trụ.", 0),
-        ],
-    ),
-    22: (
-        [("{13-19}  Quốc Tử Giám", 13), ("{20-26}  Ba Đình", 20)],
-        [("Tr. 4 · Lời mở tour.", 4), ("Tr. {5-12} · Thứ tự các sân", 5), ("và chuyện một tấm bia.", 9)],
-        [("15′ nói thử hai điểm mới,", 13), ("tập câu chuyển giữa hai nơi.", 20)],
-    ),
     23: (
-        [("{27-33}  Lăng Bác", 27), ("{34-40}  Nhà sàn", 34)],
-        [
-            ("Tr. {15-16} · Chu Văn An.", 15),
-            ("Tr. {20-26} · Nối sang Lăng.", 20),
-            ("Tr. 2 · Khách muốn nghỉ.", 2),
-        ],
-        [("15′ tập dẫn khi chỉ được", 27), ("đứng ngoài và mời đi tiếp.", 34)],
+        [("Tùy chọn · 20′", 2), ("5′ xem chỗ dở tr. 2–4", 2), ("Có thể bỏ qua.", 0)],
+        [("5′ chào trưởng đoàn,", 2), ("kiểm người và hành lý", 2), ("rồi mời lên xe.", 2)],
+        [("10′ hỏi khách nghe hay nghỉ,", 2), ("tập trao SIM và hẹn giờ.", 4)],
     ),
     24: (
-        [("{41-47}  Chùa Một Cột", 41), ("{48-54}  Trấn Quốc", 48)],
+        [("2–4  Đón đoàn", 2), ("{5-12}  Văn Miếu", 5), ("{13-19}  Quốc Tử Giám", 13)],
         [
-            ("Tr. {27-40} · Mỗi nơi 1 ý.", 27),
-            ("Tr. {21-22} · Nơi soạn và", 21),
-            ("nơi đọc Tuyên ngôn.", 22),
+            ("15′ · Tr. 2, chào đoàn,", 2),
+            ("kiểm hành lý, hỏi giờ", 2),
+            ("massage 18h30, bữa", 2),
+            ("tối và món kiêng.", 2),
         ],
-        [("15′ kể hai chùa, hỏi khách", 41), ("về hoa sen rồi nối sang phố.", 48)],
+        [("tập hai cách đáp trên xe,", 3), ("đổi giờ hẹn, nối sang trường.", 4)],
     ),
     25: (
-        [("{55-61}  Phố Hàng Bạc", 55), ("Kể về ba khách,", 56), ("tập xử lý lạc đoàn.", 76)],
+        [("{20-26}  Ba Đình", 20), ("{27-33}  Lăng Bác", 27), ("{34-40}  Nhà sàn", 34)],
         [
-            ("Tr. {41-54} · Hai hoa sen.", 41),
-            ("Tr. {27-40} · Nhắc 5 ý", 27),
-            ("cho mỗi điểm tự dẫn.", 34),
+            ("15′ · Tr. {5-12}, thứ tự sân.", 5),
+            ("Tr. {13-19}, mốc 1070,", 13),
+            ("1076 và Chu Văn An.", 15),
+            ("Tr. 4 nếu quên giờ hẹn.", 4),
         ],
-        [],
+        [("nối quảng trường với", 20), ("Lăng, dẫn từ ngoài.", 27)],
     ),
     26: (
-        [("{62-68}  Hồ Hoàn Kiếm", 62), ("{69-75}  Đền Ngọc Sơn", 69), ("{76}  Kết tour", 76)],
+        [("{41-47}  Chùa Một Cột", 41), ("{48-54}  Trấn Quốc", 48)],
         [
-            ("Tr. {55-61} · Ba nghề.", 55),
-            ("Tr. {41-47} · Dáng chùa,", 41),
-            ("giấc mơ và lần dựng lại.", 42),
+            ("15′ · Tr. {20-40}, nhắc", 20),
+            ("5 ý về Lăng và 5 ý về", 27),
+            ("Nhà sàn. Tr. 2, đáp khi", 2),
+            ("khách muốn nghỉ.", 2),
         ],
-        [("15′ kể tích trả gươm, dẫn", 63), ("sang đền rồi hẹn trả khách.", 69)],
+        [("so sánh hai hoa sen,", 41), ("mời khách tìm rồi nối sang phố.", 48)],
     ),
     27: (
-        [("Bù bài · tr. {5-75}", 5), ("Sửa 2 chỗ vấp. Tập đáp", 76), ("khi khách lạc hoặc mệt.", 76)],
-        [("Tr. {5-75} · Mỗi điểm", 5), ("nhắc câu mở, một chi", 5), ("tiết và câu chuyển.", 5)],
-        [],
+        [("{55-61}  Hàng Bạc", 55), ("{62-68}  Hồ Hoàn Kiếm", 62)],
+        [
+            ("15′ · Tr. {41-54}, hai chùa.", 41),
+            ("Kể lần dựng lại và lý do", 41),
+            ("chùa về đảo. Nhắc 5 ý", 48),
+            ("ở mỗi nơi.", 48),
+        ],
+        [("xử lý khách lạc, nối phố", 76), ("với hồ rồi kể tích trả gươm.", 62)],
     ),
     28: (
-        [("Bù lượt còn thiếu", 76), ("Tr. 4, {76} · Tập mở tour,", 4), ("kết tour và đổi giờ hẹn.", 76)],
-        [("Tr. 2–4 · Đón đoàn.", 2), ("Tr. {55-75} · Nối phố cổ,", 55), ("bờ hồ và lối vào đền.", 69)],
-        [],
+        [("{69-75}  Đền Ngọc Sơn", 69), ("{76}  Kết tour", 76), ("Bù 15′ trong giờ học.", 0)],
+        [
+            ("15′ · Tr. {5-68}, mỗi điểm", 5),
+            ("một hình ảnh. Nối phố", 55),
+            ("với hồ. Kiểm lịch đón", 62),
+            ("và dịch vụ tối tr. 2–4.", 2),
+        ],
+        [("mở, kết tour và đổi giờ.", 76)],
     ),
     29: (
-        [("2–4  Đón khách · 20′", 2), ("2  Spa 18h30, bữa tối", 2), ("4  SIM và chỉ đường", 4)],
+        [("2–4  Đón khách", 2), ("2  Spa 18h30, bữa tối", 2), ("4  SIM và chỉ đường", 4)],
         [("5′ kiểm chuyến bay, tên", 2), ("đoàn, số người, nơi gặp", 2), ("và cách liên lạc.", 2)],
         [
             ("10′ hỏi giờ, suất chay, chốt", 2),
@@ -865,57 +890,45 @@ DAILY = {
     ),
 }
 NOTES = {
-    20: (
-        "Tr. 2 · Tự chào trưởng đoàn, kiểm người và hành lý rồi mời khách lên xe.",
-        2,
-        "Tr. 2 · Massage 18h30, bữa tối, ăn kiêng. Tr. 3 · Kể về Hà Nội. Tr. 4 · Trao SIM, chỉ đường, hẹn giờ.",
-        "Thử cả hai cách đáp khi khách muốn nghe hoặc nghỉ. Đổi giờ, nhờ khách nhắc lại. Thu 60–90 giây chỗ vấp.",
-    ),
-    21: (
-        "Tr. 3–4 · Kể từ lúc lên xe đến khi hẹn khách tại sảnh. Đổi giờ hẹn và thử nói lại.",
-        3,
-        "Tr. 5–12 · Hạ Mã, Tứ trụ, hai mặt cổng, các sân, Khuê Văn Các, giếng, bia và khu thờ.",
-        "Nói 3′ ở lối vào, kể 5 nhóm ý, mỗi nhóm 2–3′. Thu câu chuyển từ Hạ Mã sang Tứ trụ.",
-    ),
-    22: (
-        "Tr. 4–12 · Nhắc lời mở tour, thứ tự các sân Văn Miếu và kể chuyện một tấm bia.",
-        4,
-        "Tr. 13–19 · Quốc Tử Giám và thầy Chu Văn An. Tr. 20–26 · Nơi soạn và đọc Tuyên ngôn.",
-        "15′ tập kể từng điểm mới 2–3′ và nối hai điểm. 15′ tự dẫn Văn Miếu (tr. 5–12).",
-    ),
-    23: (
-        "Tr. 15–16, 20–26 · Kể về thầy Chu Văn An, nối Ba Đình sang Lăng. Tr. 2 · Khách muốn nghỉ.",
-        15,
-        "Tr. 27–33 · Bệ, cột, mái và vật liệu. Tr. 34–40 · Nhà 54, ao cá, Nhà sàn và vườn.",
-        "15′ tập dẫn từ ngoài, mỗi nơi 2–3′, rồi mời đi tiếp. 15′ tự dẫn Quốc Tử Giám (tr. 13–19).",
-    ),
     24: (
-        "Tr. 27–40 · Nhớ một chi tiết mỗi nơi. Tr. 21–22 · Kể từ 48 Hàng Ngang đến lễ đài.",
-        27,
-        "Tr. 41–47 · Đài sen, giấc mơ và lần dựng lại. Tr. 48–54 · Đảo, vườn tháp và cây bồ đề.",
-        "15′ nói 2–3′ mỗi chùa, hỏi về hoa sen và nối sang phố cổ. 15′ tự dẫn Ba Đình (tr. 20–26).",
+        "Tr. 2 · Chào đoàn, kiểm hành lý. Hỏi lịch massage 18h30, giờ ăn, suất chay và món kiêng.",
+        2,
+        "Tr. 2–4 · Đón đoàn 20′. Tr. 5–12 · Văn Miếu 30′. Tr. 13–19 · Quốc Tử Giám 25′.",
+        "15′ thử hai nhánh trên xe, hẹn giờ và nối sang trường. 15′ tự dẫn Văn Miếu (tr. 5–12).",
     ),
     25: (
-        "Tr. 41–54 · Chỉ hai hình ảnh hoa sen. Tr. 27–40 · Gợi lại 5 ý về Lăng và 5 ý về Nhà sàn.",
-        41,
-        "Tr. 55–61 · Ba nghề, quê thợ, đình Kim Ngân. Kể về ba khách và tập đáp khi khách lạc (tr. 76).",
-        "Tự dẫn Lăng Bác 15′ (tr. 27–33) rồi Nhà sàn 15′ (tr. 34–40). Mỗi điểm chia thành 5 ý.",
+        "Tr. 5–12 · Các sân. Tr. 13–19 · 1070, 1076 và Chu Văn An. Tr. 4 · Ôn lời hẹn nếu cần.",
+        5,
+        "Tr. 20–26 · Ba Đình 25′. Tr. 27–33 · Lăng 20′. Tr. 34–40 · Nhà 54, ao cá và Nhà sàn 20′.",
+        "10′ nối quảng trường sang Lăng. Tự dẫn Quốc Tử Giám 15′ (tr. 13–19) và Ba Đình 15′ (tr. 20–26).",
     ),
     26: (
-        "Tr. 55–61 · Nhắc ba nghề và nối sang hồ. Tr. 41–47 · Dáng chùa, giấc mơ và lần dựng lại.",
-        55,
-        "Tr. 62–68 · Hai ngọn tháp bên hồ. Tr. 69–75 · Lối vào đền và khu thờ. Tr. 76 · Kết tour.",
-        "15′ kể tích trả gươm, dẫn sang đền và hẹn trả khách. 15′ tự dẫn Chùa Một Cột (tr. 41–47).",
+        "Tr. 20–40 · Nối quảng trường sang Lăng. Nhắc 5 ý mỗi nơi ở Lăng và Nhà sàn. Tr. 2 · Khách muốn nghỉ.",
+        20,
+        "Tr. 41–47 · Đài sen, giấc mơ và lần dựng lại 30′. Tr. 48–54 · Đảo, tháp và cây bồ đề 30′.",
+        "15′ so sánh hoa sen, nối sang phố. Tự dẫn Lăng 15′ (tr. 27–33) và Nhà sàn 15′ (tr. 34–40).",
+    ),
+    27: (
+        "Tr. 41–54 · Nhắc hai bông sen, lần dựng lại chùa Một Cột và lý do Trấn Quốc chuyển về đảo.",
+        41,
+        "Tr. 55–61 · Ba nghề, đình Kim Ngân 30′. Tr. 62–68 · Hai đảo, hai tháp và truyền thuyết trả gươm 30′.",
+        "15′ xử lý khách lạc, nối phố với hồ. Tự dẫn Một Cột 15′ (tr. 41–47) và Trấn Quốc 15′ (tr. 48–54).",
+    ),
+    28: (
+        "Tr. 5–68 · Nhắc một hình ảnh mỗi điểm, nối phố với hồ. Tr. 2–4 · Kiểm lịch đón và dịch vụ tối.",
+        5,
+        "Tr. 69–75 · Đền 25′. Tr. 76 · Kết tour 5′. Bù một lượt thiếu hoặc sửa hai chỗ vấp 15′.",
+        "15′ mở và kết tour, đổi giờ. Tự dẫn Hàng Bạc, hồ Hoàn Kiếm và đền Ngọc Sơn, mỗi nơi 15′.",
     ),
 }
 LAST = [
     (
-        "Ôn 15′ qua 10 điểm (tr. 5–75). Nhắc câu mở, một chi tiết và câu chuyển. Bù 40′ để nghe lại, sửa 2 chỗ vấp,",
-        "tập đáp khi khách muốn nghỉ hoặc bị lạc (tr. 2 và 76). Nói 15′ Trấn Quốc và 15′ Hàng Bạc (tr. 48–61).",
+        "Ôn 15′ hai chùa (tr. 41–54). Học Hàng Bạc và hồ (tr. 55–68) mỗi nơi 30′. Nói thử 15′ khi khách lạc,",
+        "nối chuyện phố với hồ rồi kể tích trả gươm. Tự dẫn Chùa Một Cột và Trấn Quốc, mỗi nơi 15′.",
     ),
     (
-        "Ôn 15′ đón đoàn, kể 2′ về Hà Nội (tr. 2–4) và nối phố với hồ, đền (tr. 55–75). Bù 40′ cho lượt thiếu,",
-        "tập mở và kết tour, đổi giờ, xử lý điểm đóng cửa (tr. 4, 76). Nói 15′ Hồ Hoàn Kiếm và 15′ Ngọc Sơn (tr. 62–75).",
+        "Ôn 15′ từ Văn Miếu tới hồ và kiểm lịch đón. Học đền 25′, kết tour 5′ (tr. 69–76), bù 15′ cho lượt thiếu.",
+        "Nói thử 15′ phần mở, kết và đổi giờ. Tự dẫn Hàng Bạc, hồ Hoàn Kiếm, đền Ngọc Sơn, mỗi nơi 15′.",
     ),
     (
         "5′ kiểm chuyến bay, tên đoàn, số người, điểm hẹn, liên lạc. 10′ hỏi giờ spa, giờ ăn, suất chay, xác nhận với hai nơi,",
@@ -1058,8 +1071,8 @@ def main():
                 parser.error(f"Choose a new output path for {dest}")
             previous = dest
         book = Book(data, edition)
-        book.draw()
         changes = previous_values(book, previous) if previous else {}
+        book.draw()
         pdf = finish(book, changes)
         verify(book, pdf, changes)
         outputs[dest] = pdf

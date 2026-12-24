@@ -67,11 +67,25 @@ def previous_values(book, previous):
         remap[name] = positions[uid]
     if len(set(remap.values())) != len(remap):
         raise ValueError("Duplicate paragraph identity")
+    # The v82 calendar assigned different tasks to the same dates. Retain its
+    # checks separately, without marking the new assignments complete.
+    legacy_plan = "review_20" in fields or "speak_20" in fields
+    history = set(str(pdf.trailer["/Root"].get("/HanoiPastChecks", "")).split())
+    allowed = {f"{kind}_{day}" for kind in ("review", "speak") for day in range(20, 31)}
+    if not history <= allowed:
+        raise ValueError("Unknown archived calendar field")
+    book.past_checks.update(history)
     values = {}
     for name, ref in fields.items():
         field = ref.get_object()
         key = remap.get(name, name)
-        if key not in book.fields:
+        if legacy_plan and name in allowed:
+            if field["/V"] == "/Yes":
+                book.past_checks.add(name)
+            elif field["/V"] != "/Off":
+                raise ValueError(f"Unknown previous check {name}")
+            continue
+        if key not in book.expected:
             raise ValueError(f"Unknown field {name}")
         value = str(field["/V"])
         if field["/FT"] == "/Btn":
@@ -93,6 +107,8 @@ def previous_values(book, previous):
 def finish(book, changes):
     """Make the cover and footer two widgets of a single form field."""
     writer = PdfWriter(clone_from=book.raw)
+    if book.past_checks:
+        writer.root_object[N("/HanoiPastChecks")] = S(" ".join(sorted(book.past_checks)))
     form = writer.root_object["/AcroForm"]
     lookup = {r.get_object()["/T"]: r for r in form["/Fields"]}
     keep = ArrayObject([ref for k, ref in lookup.items() if not k.startswith(("map_", "foot_"))])
@@ -134,16 +150,12 @@ def verify(book, pdf, changes):
     """Reopen saved bytes, verify text, clickable areas and both representations of each field."""
     reader = PdfReader(BytesIO(pdf))
     fields = reader.get_fields()
+    assert set(reader.trailer["/Root"].get("/HanoiPastChecks", "").split()) == book.past_checks
     canonical = roots(reader)
     assert set(fields) == set(canonical) == set(book.fields)
-    expected = set(book.read_ids) | {"where_page", "where_part"}
-    expected.update(f"{kind}_{day}" for kind in ("review", "speak") for day in book.plan)
+    assert set(fields) == book.expected
     for n in book.pages:
         assert book.fields[f"page_{n:02d}"] == [1, n]
-        expected.add(f"page_{n:02d}")
-    if book.brief:
-        expected.update(f"{kind}_{i:02d}" for kind in ("minutes", "run") for i in range(1, 11))
-    assert set(fields) == expected
     seen = defaultdict(list)
     for n, page in enumerate(reader.pages, 1):
         for ref in page["/Annots"]:

@@ -2,6 +2,13 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Lịch từ nửa bài đón khách · v83
+
+- Tính bảy ngày 24–30/12. Buổi 23/12 là tự chọn, bỏ qua không phát sinh bài bù. Ngày 24 luôn có phần đón đoàn. Ưu tiên mở đúng câu đã lưu. Nếu chưa có dấu, gợi ý xem lại trang 2 đoạn 3 rồi tiếp tục trang 3–4.
+- Từ 24 đến 28/12 mặc định hai buổi 60 phút, mỗi ngày ôn 15 phút. Học điểm trước lượt tự dẫn, có thể trong cùng ngày. Dành 15 phút riêng cho mỗi lượt, kể cả khi đổi quỹ giờ. Tổng đủ mười điểm trước 29/12. Ngày 29 chỉ 20 phút và 30 chỉ 10 phút.
+- Tách ô ngày khi đổi nhiệm vụ. Giữ lượt 15 phút theo mã điểm, dữ liệu đọc và câu cần sửa. Khi chuyển mẫu v82, lưu riêng các ô Ôn và Nói đã tích của lịch cũ. Khi xuất lại cùng lịch v83, giữ nguyên các ô ngày hiện tại. Thử cả hai tình huống.
+- Liên kết lịch cũ 20–22/12 mở buổi 24/12. Liên kết bộ đếm cũ mở đúng địa điểm. Giữ cả các bước gốc có đường dẫn riêng. Chạy thử liên kết của đủ mười điểm trên cả hai bản.
+
 ## Hai bản PDF và tiến độ từ 23/12/2026
 
 - Xuất cả bản học 76 trang và sổ ôn 18 trang theo [hướng dẫn](../teaching-kit/README.md). Dùng nguồn chung với app. Giữ lịch trên bìa, trang học, phần ôn, nhiệm vụ nói, ô Ôn và Nói từng ngày, ô từng đoạn, ô chung cho cùng trang và dấu Trang/Đoạn. Giữ bảng 10 lượt và ô số phút trên trang 18. Khi sửa lịch hoặc mốc đầu trang, đối chiếu cả lời nhắc rút gọn trong công cụ.
@@ -17,12 +24,12 @@ Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hư�
 
 - Bài học mới mở thẳng bản Việt – Ý đầy đủ. Bản ngắn phục vụ nhớ tuyến, kiểm tra ý và ôn nhanh. Tách Hạ Mã, Tứ trụ, mặt ngoài và mặt trong cổng ở cả hai bản. Khi đổi phân trang, đối chiếu PDF trước rồi cập nhật `fullStarts`, `shortStarts` và kiểm thử số đoạn theo từng trang.
 - Lưu dấu đọc theo phiên bản dài hoặc gọn và mã chương, mã đoạn ổn định. Chỉ tích khi người học chọn. Xong trang tác động đúng một trang. Giữ dấu cuộn khi mở khung thu, khi tải lại và khi đổi bản. Không suy ra dấu đọc trong PDF từ dữ liệu trình duyệt hay ngược lại.
-- Giữ 15 phút ôn, 40 phút học hoặc bù và 30 phút nói cho quỹ 85 phút. Trừ các lượt tự dẫn từ 30 phút nói. Ngày có hai lượt, ghép phần nói thử ngắn vào giờ học. Lấy ngày tự dẫn theo mã điểm trong lịch. Mã ghi âm của bài cũ không phải ngày tự dẫn mới. Kiểm thử đủ mười liên kết, bao gồm điểm thứ hai trong một ngày, và chạy `tests/hanoi-book-plan.cjs`.
+- Lấy quỹ giờ ở `HanoiSprint.split` theo ngày và thời lượng đã chọn. Lịch 85 phút cố định chỉ áp dụng đến v82. Lấy ngày tự dẫn theo mã điểm trong lịch. Mã ghi âm của bài cũ không phải ngày tự dẫn mới. Kiểm thử đủ mười liên kết, bao gồm điểm thứ hai trong một ngày, và chạy `tests/hanoi-book-plan.cjs`.
 
 ## Khi đổi lịch học cấp tốc
 
 - Tách ngày học khỏi mã bài gốc. Chọn ngày Việt Nam bằng `HanoiCalendar.today()`. Giữ các liên kết có bước, dùng `lessonPath` cho bài theo mốc và `path` cho lịch. Không suy ra đã học xong vì đã qua ngày. Giữ đúng bước đón đoàn, dấu đọc, lịch nhắc và tiến độ cũ.
-- Quỹ giờ mỗi ngày phải bằng tổng các phần. Mỗi điểm có một buổi học trước và một lượt tự nói riêng sau đó. Khi rút thời gian, giữ phần ôn, phần nói và mục tiêu 15 phút mỗi lượt. Buổi bận 20 phút không tự tính là đủ bài. Ngày sát tour dành cho ôn và sửa.
+- Quỹ giờ mỗi ngày phải bằng tổng các phần. Học từng điểm trước khi tự dẫn điểm đó. Khi rút thời gian, giữ phần ôn, phần nói và mục tiêu 15 phút mỗi lượt. Buổi bận 20 phút không tự tính là đủ bài. Ngày sát tour dành cho ôn và sửa.
 - Đừng tự ghi nhận đủ 15 phút từ thao tác xem mẫu, đánh dấu mục học, thu âm ngắn hay bộ đếm của bài cũ. Giữ ghi chú sửa câu cho buổi sau. Nếu đổi PDF, kiểm tra chỉ số trang với mục lục trước khi sửa `hanoi-sprint.js`.
 - Thử `tests/hanoi-sprint.cjs` cùng bộ lịch, đón khách, đọc lại, đọc liền và giọng nói cả trước và sau phát hành. Cập nhật đồng thời `index.html`, `sw.js`, kiểm thử, quy tắc, nhật ký và bàn giao.
 

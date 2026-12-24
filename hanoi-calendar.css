@@ -365,3 +365,7 @@ body[data-academy] .hn-plan button.hn-record-link {margin-top:9px;min-height:40p
 @media(max-width:370px){
   .hn-page-strip small {display:none}
 }
+
+/* Each half of the full preparation day has a separate stopping point. */
+.hn-plan .hn-blocks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:13px}
+.hn-plan .hn-blocks p {padding:10px 12px;font-size:.91rem;background:#ffffff12;border-left:3px solid #e4bd72;border-radius:0 6px 6px 0}

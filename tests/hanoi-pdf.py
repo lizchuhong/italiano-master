@@ -64,13 +64,13 @@ def simulate_pre_v82(path, short):
 
 
 def inspect(path, short, filled):
-    total, pairs, fields, widgets = (18, 53, 113, 129) if short else (76, 232, 331, 406)
+    total, pairs, fields, widgets = (18, 53, 107, 123) if short else (76, 232, 325, 400)
     reader = PdfReader(path)
     fs = reader.get_fields()
     assert len(fs) == len(reader.trailer["/Root"]["/AcroForm"]["/Fields"]) == fields
     assert sum(k.startswith("read_") for k in fs) == pairs
     for prefix in ["review", "speak"]:
-        assert all(f"{prefix}_{d}" in fs for d in range(20, 31))
+        assert all(f"{prefix}_{d}" in fs for d in range(23, 31))
     for n in range(2, 18 if short else 77):
         assert len(fs[f"page_{n:02d}"]["/Kids"]) == 2
     assert all(fs[key]["/V"] == "/Off" for key in ["read_02_3", "read_02_4", "read_04_2", "read_04_3"])
@@ -85,7 +85,17 @@ def inspect(path, short, filled):
         assert len(doc) == total
         assert sum(len(list(page.widgets())) for page in doc) == widgets
         cover = doc[0].get_text()
-        for phrase in ["15 phút ôn", "40 phút học", "30 phút nói", "Spa 18h30", "20′", "10 phút"]:
+        for phrase in [
+            "2 buổi × 60 phút",
+            "Ôn 15′",
+            "Học 75′",
+            "Học 65′",
+            "Học và bù 45′",
+            "tr. 2 đoạn 3",
+            "Spa 18h30",
+            "20′",
+            "10 phút",
+        ]:
             assert phrase in cover, phrase
         assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
         for page, phrases in [
@@ -101,14 +111,14 @@ def inspect(path, short, filled):
                 if "/tu-dan-" in link.get("uri", "")
             ]
             assert clocks == [
-                "22/tu-dan-temple",
-                "23/tu-dan-academy",
-                "24/tu-dan-square",
-                "25/tu-dan-mausoleum",
-                "25/tu-dan-stilt-house",
-                "26/tu-dan-one-pillar",
+                "24/tu-dan-temple",
+                "25/tu-dan-academy",
+                "25/tu-dan-square",
+                "26/tu-dan-mausoleum",
+                "26/tu-dan-stilt-house",
+                "27/tu-dan-one-pillar",
                 "27/tu-dan-tran-quoc",
-                "27/tu-dan-hang-bac",
+                "28/tu-dan-hang-bac",
                 "28/tu-dan-hoan-kiem",
                 "28/tu-dan-ngoc-son",
             ]
@@ -131,6 +141,21 @@ def main():
         # The original single-output command must keep all fields, even on a rerun.
         export(other / FULL)
         inspect(other / FULL, False, True)
+        # A pre-reset calendar has reviews for 20/12. Don't apply its old
+        # check marks to changed assignments, even if dates overlap.
+        writer = PdfWriter(clone_from=other / FULL)
+        for ref in writer.root_object["/AcroForm"]["/Fields"]:
+            field = ref.get_object()
+            if field["/T"] == "review_23":
+                field[NameObject("/T")] = TextStringObject("review_20")
+        writer.write(other / FULL)
+        for _ in range(2):
+            export(other / FULL)
+            reader = PdfReader(other / FULL)
+            fields = reader.get_fields()
+            assert fields["review_23"]["/V"] == fields["speak_28"]["/V"] == "/Off"
+            assert fields["page_03"]["/V"] == "/Yes"
+            assert set(reader.trailer["/Root"]["/HanoiPastChecks"].split()) == {"review_20", "speak_28"}
         original = (other / BRIEF).read_bytes()
         export(other / BRIEF, "--edition", "full", success=False)
         assert (other / BRIEF).read_bytes() == original

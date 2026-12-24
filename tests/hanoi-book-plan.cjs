@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const root=process.argv[2]||'http://127.0.0.1:8000/';
 const base='#tour-ha-noi-3012',key='italiano-hanoi-tour-20261230-v1';
 const saved={transfer:{step:'tren-duong',cards:{'tren-duong':1}},reread:{'temple-1':{level:2,due:20820}},
-  sprint:{minutes:85,21:{note:'Buongiorno!'},timed:{academy:{done:true}}}};
+  sprint:{minutes:85,21:{note:'Buongiorno!'},24:{checks:{review:true,learn:true,speak:true},note:'Vecchio'},timed:{academy:{done:true}}}};
 async function run(){
   const browser=await chromium.launch({
     executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -25,18 +25,21 @@ async function run(){
         const strip=document.querySelector('.hn-page-strip');
         return Number(strip?.querySelector('select').value)===n&&strip.querySelector('small').textContent.startsWith('Đoạn '+line+'/');
       },[n,line]);
-      await goto('/lich/21');
+      await goto('/lich/24');
       await p.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),[key,saved]);
       await p.reload();
-      const day=p.locator('.hn-plan[data-day="21"]');
-      assert.match(await day.locator('.hn-study-link').textContent(),/Văn Miếu · tr. 5–12.*0\/28/);
-      await day.locator('[data-kind=review] a').first().click();await at(3);
+      const day=p.locator('.hn-plan[data-day="24"]');
+      assert.equal(await day.locator('.hn-plan-part input:checked').count(),0);
+      assert.match(await day.textContent(),/Vecchio/);
+      assert.equal(await day.locator('.hn-plan-top select').inputValue(),'120');
+      assert.match(await day.locator('.hn-study-link').first().textContent(),/Văn Miếu · tr. 5–12.*0\/28/);
+      await day.locator('[data-kind=learn] a[href$="/ha-noi"]').click();await at(3);
       assert.equal(await page.locator('option').count(),75);
       assert.deepEqual(await data(),saved);
       await check('airport','ha-noi').check();
       assert(await all.evaluate(input=>input.indeterminate));
       assert.equal((await data()).reading.full['airport/ha-noi'],true);
-      await goto('/lich/21');
+      await goto('/lich/24');
       assert.match(await day.locator('.hn-airport-resume').textContent(),/tr. 3, đoạn 2/);
       await day.locator('.hn-airport-resume').click();await at(3,2);
       await p.locator('.hn-voice-jump').click();
@@ -49,9 +52,9 @@ async function run(){
       assert.equal(await p.locator('[data-page="5"] .hn-mark input:checked').count(),3);
       assert(!(await check('temple','1d').isChecked()));
       assert.match(await p.locator('[data-chapter=temple]>small').innerText(),/3\/28/);
-      await goto('/lich/21');
-      assert.match(await day.locator('.hn-study-link').textContent(),/3\/28.*tr. 6, đoạn 1/);
-      await day.locator('.hn-study-link').click();await at(6);
+      await goto('/lich/24');
+      assert.match(await day.locator('.hn-study-link').first().textContent(),/3\/28.*tr. 6, đoạn 1/);
+      await day.locator('.hn-study-link').first().click();await at(6);
       await goto('/tom-tat/temple');await at(5);
       assert.equal(await page.locator('option').count(),16);
       assert(!(await all.isChecked()));
@@ -77,7 +80,7 @@ async function run(){
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       }
       assert.deepEqual((await data()).sprint,saved.sprint);
-      await goto('/lich/21');await day.locator('.hn-record-link').click();
+      await goto('/lich/24');await day.locator('.hn-record-link').click();
       await day.locator('.lesson-voice[open] .voice-controls').waitFor();
       await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
       await ctx.setOffline(true);

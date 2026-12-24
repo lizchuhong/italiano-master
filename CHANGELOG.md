@@ -1,5 +1,11 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-24 · Học tiếp từ giữa bài đón sân bay · v83
+
+- Lịch cũ đã sang điểm khác trong khi người học mới đi được nửa bài đón khách. Đổi lịch trên app và hai PDF. Có thể bỏ buổi 23/12 mà vẫn học đủ bài đón khách ngày 24. Từ 24–28/12, mỗi ngày hai buổi 60 phút với 15 phút ôn, phần học, nói thử và một đến ba lượt tự dẫn. Đủ mười lượt trước hai ngày ôn nhẹ 29–30/12.
+- Giữ chỗ đang học, ghi chú và lượt đã tự xác nhận. Chuyển liên kết bấm giờ cũ theo mã điểm. Dùng ô tiến độ mới cho lịch mới, giữ riêng dấu ngày cũ. Bản chính và sổ ôn có lịch, số trang, nhiệm vụ nói và ô tích theo từng bản. Xem [bàn giao](docs/BAN-GIAO.md) và [quy tắc](docs/QUY-TAC-SUA-APP.md).
+- Kiểm tra 9 bài, 158 ca Node, 8 bộ Chromium cục bộ, tổng phút ở bốn mức, các đường dẫn cũ, ngoại tuyến, 94 trang và biểu mẫu qua nhiều lần xuất. Dữ liệu ghi âm thử là mô phỏng. Các bản PDF tải về lưu tiến độ riêng, không tự đồng bộ với trình duyệt.
+
 ## 2026-12-23 · Lịch và tiến độ trong hai PDF v82
 
 - Người học cần cập nhật cả hai bản và giữ dấu khi xuất lại. Lệnh cũ chỉ tạo bản dài tĩnh. Nay [công cụ xuất](teaching-kit/hanoi-pdf.py) tạo bản học 76 trang và sổ ôn 18 trang từ cùng dữ liệu v82, gồm lịch 20–30/12, ô Ôn và Nói, dấu trang và đoạn, liên kết bài và bảng ghi phút ở cuối sổ ôn.
