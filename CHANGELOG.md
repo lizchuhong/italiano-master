@@ -4,7 +4,7 @@
 
 - Bài đón đoàn chỉ nói sẽ mở bản đồ. Bổ sung lời Việt và Ý theo từng chặng từ The Oriental Jade tới Serene Signature Spa, sang Viet Rice Essence rồi trở lại khách sạn. Có câu nhờ khách gửi vị trí khi lạc. Giữ giờ massage 18h30 theo chương trình và hỏi lại giờ ăn.
 - Mở từ lịch 24 và 29/12, bước 7 hoặc trang 4 đoạn 3 ở cả hai bản. Có 3 liên kết Google Maps riêng. Giữ dấu, lịch, số trang và các mã bài cũ. Bản đồ có thể chọn lối đi khác. Hướng rẽ cuối trên Phùng Hưng theo vị trí nhà hàng, không tự ấn định.
-- Kiểm tra 36 thẻ ngắn, đọc liền, thu âm mô phỏng, lưu và mở lại, liên kết cùng thứ tự 3 chặng, 9 bài, 158 ca Node và 8 bộ Chromium cục bộ. Dựng lại 94 trang, so lịch, các ô tiến độ và nội dung ngoài trang 4. [Bàn giao](docs/BAN-GIAO.md) ghi nguồn tra địa chỉ và giới hạn kiểm tra.
+- Kiểm tra 36 thẻ ngắn, đọc liền, thu âm mô phỏng, lưu và mở lại, liên kết cùng thứ tự 3 chặng, 9 bài, 158 ca Node và 8 bộ Chromium cục bộ và trên Pages. Mở 285 liên kết đoạn và kiểm tra địa chỉ đi bộ từ cả hai bản. Dựng lại 94 trang, so lịch, các ô tiến độ và nội dung ngoài trang 4. [Bàn giao](docs/BAN-GIAO.md) ghi nguồn tra địa chỉ và giới hạn kiểm tra.
 
 ## 2026-12-24 · Học tiếp từ giữa bài đón sân bay · v83
 

@@ -11,6 +11,7 @@ Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhậ
 - Trong `hanoi-transfer.js`, `walks` cấp câu học, điểm đầu và cuối cho ba chặng. `hanoi-continuous.js` hiển thị từng cặp theo chặng, vẫn dùng một dấu `airport/le-tan~duong`. Lịch 24 và 29 dẫn thẳng đến đó. Với `sw.js` v84, kiểm tra transfer 7, continuous 6, sprint 5 và calendar CSS 14 trong cả HTML và cache. Lịch học, bộ đếm và dữ liệu v83 giữ nguyên.
 - Dùng [lệnh xuất PDF](../teaching-kit/README.md#từ-v82--xuất-hai-pdf-có-lịch-và-ô-tích) với `--previous`. Công cụ lấy các chặng từ cùng nguồn, giữ 76 và 18 trang. Cả hai bản có 3 nút bản đồ ở chân trang 4. Chỉ liên kết bản đồ mới cần Internet khi người học đã lưu bài ngoại tuyến.
 - Kiểm thử 9 bài, 158 ca Node, 8 bộ thử trình duyệt cục bộ ở các kích thước điện thoại và máy tính, 36 thẻ, 232 và 53 cặp, 94 trang, các liên kết và biểu mẫu. Ghi âm thử dùng tín hiệu mô phỏng. Đối chiếu đầu cuối và chế độ đi bộ trong URL. Chưa xác nhận đường đi trên từng thiết bị.
+- [Bản đã phát hành c129a92](https://github.com/lizchuhong/italiano-master/commit/c129a92fef402ac7347e9f9053167a2d1bd82e8a) khớp ở 20 URL kiểm tra. Cả 8 bộ thử trên Pages đều đạt. Đã mở 232 và 53 liên kết từ PDF tới đúng đoạn. Thử ba nút trên từng bản bằng cách chặn yêu cầu ở lúc mở tab mới để so URL với PDF. Chưa thử định tuyến trực tiếp trong Google Maps. Đã so lại nội dung, liên kết, các trường điền và hình ảnh của 94 trang sau khi lưu.
 
 ## Lịch học từ nửa bài đón sân bay · v83 ngày 24/12/2026
 
