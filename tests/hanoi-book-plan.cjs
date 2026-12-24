@@ -66,7 +66,7 @@ async function run(){
       await all.uncheck();
       assert.equal(await p.locator('[data-page="5"] .hn-mark input:checked').count(),0);
       const d=await data();
-      assert.deepEqual(d.reading.full,{'airport/ha-noi':true});
+      assert.deepEqual(d.reading.full,{'airport/ha-noi':true,'airport/ha-noi~3':true});
       assert.equal(Object.keys(d.reading.brief).length,4);delete d.reading;assert.deepEqual(d,saved);
       const runs=await p.locator('.hn-timed-link').evaluateAll(links=>links.map(a=>[a.closest('.hn-chapter').dataset.chapter,a.hash]));
       assert.equal(runs.length,10);
@@ -96,7 +96,7 @@ async function run(){
       await all.click();
       assert.match(await p.locator('.hn-book-status').textContent(),/Chưa lưu/);
       assert(await all.evaluate(input=>input.indeterminate));
-      assert.deepEqual((await data()).reading.full,{'airport/ha-noi':true});
+      assert.deepEqual((await data()).reading.full,{'airport/ha-noi':true,'airport/ha-noi~3':true});
       assert.deepEqual(errors,[]);await ctx.close();
       console.log('PASS '+width+'px · page and paragraph marks · voice return · calendar resume · 10 practice routes · isolation · offline · quota');
     }

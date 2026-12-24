@@ -238,14 +238,19 @@
 
   const base='#tour-ha-noi-3012',path=base+'/doc-lien';
   const bookmark='italiano-hanoi-tour-20261230-v1-continuous';
-  const matches=(part,id)=>part[0].split(' ').includes(id);
+  // Old coffee and city-name links lead to the merged passages. Retain
+  // both old reading flags so that half a passage never counts as complete.
+  const merged={'ha-noi':'ha-noi~3','ha-noi~1':'ha-noi~2'};
+  const matches=(part,id)=>part[0].split(' ').includes(id)||(!!id&&merged[part[0]]===id);
+  const readingKeys=x=>x.c.id==='airport'&&merged[x.part]?[x.uid,'airport/'+merged[x.part]]:[x.uid];
+  const done=(marks,x)=>readingKeys(x).every(k=>marks?.[k]===true);
   function savedPosition(key){
     try{return JSON.parse(localStorage.getItem(key));}catch{return null;}
   }
   // A check is deliberate. Reading or scrolling only moves the existing bookmark.
   function progress(data,id){
     const items=pages.filter(x=>x.c.id===id),marks=data.reading?.full;
-    const pending=items.filter(x=>marks?.[x.uid]!==true);
+    const pending=items.filter(x=>!done(marks,x));
     const saved=savedPosition(bookmark);
     const current=saved?.id===id&&items.find(x=>matches(x.p,saved.part));
     const next=(current&&pending.find(x=>x.k>=current.k))||pending[0]||items[0];
@@ -350,6 +355,8 @@
         const section=el('section',null,'hn-paragraph');
         const vi=el('p',p[2]);vi.lang='vi';
         section.dataset.part=p[0].split(' ')[0];
+        if(p[0]===breakfast[0].key)
+          section.append(el('small','Chỉ đường khi khách hỏi · Chọn A hoặc B','hn-walk-hint'));
         if(p[1])section.append(el('h3',p[1]));
         if(p[0]==='le-tan~duong'){
           const {walks,mapLinks,mapHint}=window.HanoiTransfer;
@@ -418,7 +425,7 @@
     page.append(sources);root.replaceChildren(page);
     const find=(c,a)=>passages.find(x=>x.c===c&&matches(x.p,a))||passages.find(x=>x.c===c);
     let current=find(first,anchor),speaking,run=0,frame,ready=false;
-    const isDone=x=>marks[x.uid]===true;
+    const isDone=x=>done(marks,x);
     function position(){
       const group=byPage.get(current.page);
       picker.value=String(current.page);
@@ -442,8 +449,7 @@
     function mark(xs,value){
       const next={...read().reading?.[edition]};
       for(const x of xs){
-        if(value)next[x.uid]=true;
-        else delete next[x.uid];
+        for(const k of readingKeys(x)){if(value)next[k]=true;else delete next[k];}
       }
       if(writeStage('reading',{[edition]:next})){marks=next;status.textContent='';}
       else status.textContent='Chưa lưu được dấu đọc trên trình duyệt này.';
@@ -503,7 +509,7 @@
         if(chapter.id==='closing')return x===current;
         if(chapter.id==='airport'){
           if(matches(x.p,'welcome'))return x===current;
-          if(breakfast.some(r=>r.key===current.p[0]))return x===current;
+          if(breakfast.some(r=>r.key===x.p[0]||r.key===current.p[0]))return x===current;
           if(isStory(x)||isStory(current))return isStory(x)&&isStory(current);
         }
         return true;

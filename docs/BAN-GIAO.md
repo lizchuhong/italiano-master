@@ -2,6 +2,15 @@
 
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+## Từ lời dặn buổi sáng đến câu chuyện tên Hà Nội · v87 ngày 24/12/2026
+
+Người học muốn lời nói trên xe tự nhiên, không ngắt phần dạo hồ bằng niên đại rồi mới quay lại cà phê. Trang 3 có [lời dặn trước khi nhận phòng](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi) và [chuyện Hà Nội](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi~1). Kể chuyện nếu khách muốn nghe. Nếu khách cần chỉ đường, chọn A hoặc B. Giữ riêng hai tuyến này và các tuyến tối ngày 29/12.
+
+- `morning` và `city` trong `hanoi-transfer.js` cung cấp 9 câu mỗi phần. Dùng cùng thứ tự cho thẻ, hai đoạn, phần đọc lại và hai PDF. Có thể chuyển sang bước sắp đến khách sạn sau mỗi đoạn. Tuyến A bắt đầu từ câu 19, B từ câu 24. Với vị trí cũ ở tuyến đi bộ, cộng 12 đúng một lần khi lưu bước Hà Nội.
+- Nguồn [thành phố Hà Nội](https://hanoi.gov.vn/kinh-te-do-thi-ha-noi/khu-vuc-ho-hoan-kiem-lich-su-khong-gian-kien-truc-do-thi-42728710.htm) về phân lưu sông Hồng và [Sở Văn hóa và Thể thao](https://sovhttdl.hanoi.gov.vn/gioi-thieu/ha-noi-thu-do-viet-nam/) về nghĩa chữ “hà”. Xem `hanoiDragon` và `hanoiName` trong `hanoi-history.js` về mốc 1010, truyền thuyết rồng vàng và tỉnh Hà Nội năm 1831. Không gán điểm dừng thuyền cho hồ Hoàn Kiếm.
+- Giữ khóa cũ khi nhập dấu. Trong bài sân bay, `ha-noi~3` về đoạn 1 cùng `ha-noi`, `ha-noi~2` về đoạn 2 cùng `ha-noi~1`. Trên web lưu cặp dấu theo từng bản. PDF chuyển chỗ đọc theo mã, không theo thứ tự số. Tuyến A và B chuyển từ đoạn 5–6 xuống 3–4, giữ nguyên mã. Đối chiếu theo [hướng dẫn kiểm tra](../teaching-kit/README.md).
+- Bộ đệm v87 gồm transfer 10, history 12, continuous 9 và sprint 8. Kiểm tra văn bản đưa vào bộ đọc, không xác nhận giọng đọc trên thiết bị cá nhân. Không có thay đổi về phòng, giờ quán hay địa chỉ.
+
 ## Các quán ăn sáng và đường về khách sạn · v86 ngày 24/12/2026
 
 Người học cần lời chỉ đường tiếng Ý cho nhóm khách tự đi ăn sáng và uống cà phê trứng nếu phòng chưa sẵn sàng. Mời khách chọn một tuyến. Giữ mốc nhận phòng từ 14h. Kiểm tra món kiêng trước khi gợi ý.

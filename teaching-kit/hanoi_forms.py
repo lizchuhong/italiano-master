@@ -14,6 +14,10 @@ LEGACY = {
     "read_02_1": "airport/san-bay",
     "read_02_2": "airport/len-xe",
     "read_02_3": "airport/tren-duong",
+    "read_03_1": "airport/ha-noi",
+    "read_03_2": "airport/ha-noi~1",
+    "read_03_3": "airport/ha-noi~2",
+    "read_03_4": "airport/ha-noi~3",
     "read_04_1": "airport/sap-den",
     "read_04_2": "airport/hen-gap",
     "read_04_3": "airport/welcome",
@@ -50,6 +54,11 @@ def previous_values(book, previous):
             raise ValueError(
                 "Unrecognized untagged form. Keep the original and check the paragraph mapping."
             )
+    # Both earlier paragraphs must be checked before their merged paragraph
+    # is complete. Keep bookmarks from either half, including untagged books.
+    merge = {"airport/ha-noi~3": "airport/ha-noi", "airport/ha-noi~2": "airport/ha-noi~1"}
+    seen_uids = set()
+    origins = defaultdict(list)
     remap = {}
     for name, field in reads.items():
         if tagged:
@@ -62,11 +71,14 @@ def previous_values(book, previous):
             if compact(title) not in compact(field["/TU"]):
                 raise ValueError(f"Legacy heading changed at {name}. Check its mapping.")
             uid = book.read_ids[name]
+        if uid in seen_uids:
+            raise ValueError(f"Duplicate paragraph identity {uid}")
+        seen_uids.add(uid)
+        uid = merge.get(uid, uid)
         if uid not in positions:
             raise ValueError(f"Unknown reading key {uid}")
         remap[name] = positions[uid]
-    if len(set(remap.values())) != len(remap):
-        raise ValueError("Duplicate paragraph identity")
+        origins[positions[uid]].append(name)
     # The v82 calendar assigned different tasks to the same dates. Retain its
     # checks separately, without marking the new assignments complete.
     legacy_plan = "review_20" in fields or "speak_20" in fields
@@ -96,6 +108,10 @@ def previous_values(book, previous):
         elif field["/FT"] != "/Tx" or (value and (not value.isascii() or not value.isdecimal())):
             raise ValueError(f"Expected a numeric progress field at {name}")
         values[key] = value
+    for key, parts in origins.items():
+        if len(parts) > 1 and not all(reads[old]["/V"] == "/Yes" for old in parts):
+            values.pop(key, None)
+            values.pop("page_" + key.split("_")[1], None)
     # A page with new passages is no longer complete. Keep each individual
     # check, even if the paragraph moved, and leave the new ones blank.
     for key in set(positions.values()) - set(remap.values()):

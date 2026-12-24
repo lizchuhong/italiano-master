@@ -6,7 +6,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/';
 const route='#tour-ha-noi-3012/don-khach';
 const tour='italiano-hanoi-tour-20261230-v1';
 const steps=['san-bay','hanh-ly','len-xe','tren-duong','ha-noi','sap-den','le-tan','hen-gap','thuc-hanh'];
-const lengths=[2,7,8,2,16,2,16,2];
+const lengths=[2,7,8,2,28,2,16,2];
 const answers=[0,1,1,0,1,0,1,0];
 
 async function run(){
@@ -35,6 +35,11 @@ async function run(){
       const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),tour);
       const card=async n=>view.locator('.hn-card[data-card="'+n+'"]').waitFor();
       const next=view.locator('.hn-turn .hn-next');
+      // A v86 learner stopped at the start of route B, after 6 cues plus route A.
+      await p.evaluate(k=>localStorage.setItem(k,JSON.stringify({transfer:{step:'ha-noi',cards:{'ha-noi':11}}})),tour);
+      await p.goto(root+route);await step('ha-noi');await card(24);
+      await p.reload();await step('ha-noi');await card(24);
+      await p.goto(root+'#giao-trinh');
       // A real v76 record has a scene ID but no short-card position.
       const previous={...saved,transfer:{step:'tren-duong',opened:{'len-xe':true},answers:{'len-xe':1},checks:{0:true}}};
       await p.evaluate(([k,data])=>localStorage.setItem(k,JSON.stringify(data)),[tour,previous]);
@@ -103,11 +108,11 @@ async function run(){
             assert.equal(await view.locator('.hn-spoken').innerText(),it);
             assert.equal(await view.locator('.hn-refs a').getAttribute('href'),require('../hanoi-history.js').airportExchange[2]);
           }
-          if(n===4&&j>=6){
-            const route=require('../hanoi-transfer.js').breakfast[j<11?0:1];
+          if(n===4&&j>=18){
+            const route=require('../hanoi-transfer.js').breakfast[j<23?0:1];
             const hrefs=await shown.locator('.hn-walks a').evaluateAll(links=>links.map(a=>a.href));
             assert.deepEqual(hrefs,route.legs.map(leg=>leg.href));
-            assert.equal(it,route.cues[(j-6)%5][1]);
+            assert.equal(it,route.cues[(j-18)%5][1]);
           }
           if(n===6&&j>=2)assert.match(await shown.locator('.hn-pair-label').last().innerText(),
             /Nói với khách/);
@@ -210,7 +215,7 @@ async function run(){
       assert.match(await view.locator('.hn-bookmark').innerText(),/Chưa lưu được/);
       assert.equal((await read()).transfer.cards['le-tan'],1);
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · 55 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
+      console.log('PASS '+width+'px · 67 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
     }
   }finally{await browser.close();}
 }

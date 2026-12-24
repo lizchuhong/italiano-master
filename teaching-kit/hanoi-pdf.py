@@ -697,9 +697,11 @@ class Book:
         leading += min(0.14 * size, (limit - y - used - gap * len(rows)) / line_count)
         for row, pair in zip(rows, wrapped):
             j = row["line"]
-            if j > 1:
+            if j > 1 and not (n == 3 and j >= 3):
                 self.rule(M, y)
             cy = y + 11 + gap * 0.25
+            if n == 3 and j >= 3:
+                self.box(M - 4, cy - 9, U + 8, 18, P if j == 3 else Y, 3)
             self.put(M, cy + 4, f"{j:02d}", "b", 9, B)
             self.put(M + 22, cy + 4, row["heading"], "b", 10.5, B, mx=U - 95)
             self.target(self.lesson_url(row), M + 19, cy - 9, U - 91, 17)
@@ -1005,9 +1007,9 @@ QUICK = [
         "",
     ),
     (
-        "Trên xe · Buổi sáng tự do",
-        "Đón khoảng 6h. Nhận phòng từ 14h. Nếu phải chờ, chọn A đi ven hồ hoặc B qua nhà thờ.",
-        "Đóng sổ và kể lại bằng ba hình ảnh. Bạn có thể bắt đầu từ mặt hồ, con rồng rồi tới tách cà phê.",
+        "Trên xe · Một buổi sáng Hà Nội",
+        "Nói liền hai đoạn đầu. Khi khách hỏi đường, chọn A đi ven hồ hoặc B qua nhà thờ.",
+        "Dặn khách trước khi nhận phòng. Từ hàng cây soi bóng xuống hồ, kể chuyện tên Hà Nội.",
     ),
     (
         "The Oriental Jade · Trao SIM và chỉ đường",

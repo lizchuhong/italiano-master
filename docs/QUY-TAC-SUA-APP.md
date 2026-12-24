@@ -2,6 +2,11 @@
 
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
+## Mạch lời dẫn trên xe · v87
+
+- Đọc liền phần dặn nhận phòng, dạo hồ, ăn sáng và cà phê trứng. Kể chuyện tên thành phố bằng một đoạn riêng nối tiếp hình ảnh mặt hồ. Không chèn bữa sáng vào giữa các mốc lịch sử.
+- Hai lựa chọn chỉ đường đứng sau lời dẫn chính. Khi nghe từ đầu, dừng trước chỉ đường. Khi mở một tuyến, chỉ nghe tuyến đó. Giữ chỗ đọc và từng dấu cũ khi gộp đoạn, kiểm tra cả bản đầy đủ và bản ôn.
+
 ## Tự đi ăn sáng trong lúc chờ phòng · v86
 
 - Giữ hai tuyến độc lập, mỗi tuyến có ba chặng đi bộ khép kín từ The Oriental Jade. Kiểm tra địa chỉ, giờ mở và nguồn khi đổi quán. Nêu giờ tham khảo, đừng hứa khách có bàn hoặc phòng đã sẵn sàng.

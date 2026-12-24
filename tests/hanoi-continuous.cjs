@@ -11,7 +11,7 @@ const ids=c=>c.parts.flatMap(p=>p[0].split(' ')).filter(k=>!/[~+]/.test(k));
 const translations=require('../hanoi-narration.js');
 const {brief}=chapters;
 const spoken=c=>c.parts.map(p=>p[3]).join(' ');
-const story=c=>c.parts.filter(p=>p[0].startsWith('ha-noi')).map(p=>p[3]).join(' ');
+const story=c=>c.parts.filter(p=>['ha-noi','ha-noi~1'].includes(p[0])).map(p=>p[3]).join(' ');
 const dates=s=>s.replaceAll('milletrecentoquattro','1.304').replaceAll('trecentoundici','311')
   .replace('negli anni Settanta di quel secolo','1870').match(/\d{3,4}/g);
 assert.deepEqual(chapters.map(c=>c.id),['airport',...stops.map(s=>s.id),'closing']);
@@ -22,8 +22,8 @@ for(const c of [...chapters,...brief]){
     assert.deepEqual(dates(vi),dates(it),c.id+title);
   }
 }
-assert.equal(brief.flatMap(c=>c.parts).length,56);
-assert.equal(chapters.flatMap(c=>c.parts).length,235);
+assert.equal(brief.flatMap(c=>c.parts).length,54);
+assert.equal(chapters.flatMap(c=>c.parts).length,233);
 const pickup=chapters[0].parts;
 assert.deepEqual(pickup.slice(0,3).map(p=>p[0]),['san-bay hanh-ly','hanh-ly~doi-tien','len-xe']);
 assert.match(pickup[1][2],/đổi euro.*Sóng Việt.*tỷ giá.*phí.*ngân hàng.*khách sạn/);
@@ -34,18 +34,18 @@ assert.deepEqual(pickup.slice(3,5).map(p=>p[0]),['len-xe~toi','len-xe~chay']);
 assert.match(pickup[3][2],/29.12.*massage.*18h30.*bữa tối.*mấy giờ.*spa.*nhà hàng/i);
 assert.match(pickup[3][3],/massaggio alle diciotto e trenta.*a che ora preferireste cenare.*centro massaggi e il ristorante/i);
 assert.match(pickup[4][3],/vegetariano o vegano.*allergici.*uova e latticini/);
-assert.match(pickup[13][1],/lễ tân The Oriental Jade.*nói với đoàn/);
-assert.match(pickup[13][3],/scheda SIM è un piccolo omaggio per il vostro gruppo.*A chi di voi posso consegnarla/);
+assert.match(pickup[11][1],/lễ tân The Oriental Jade.*nói với đoàn/);
+assert.match(pickup[11][3],/scheda SIM è un piccolo omaggio per il vostro gruppo.*A chi di voi posso consegnarla/);
 assert.equal(pickup.filter(p=>/\bSIM\b/.test(p[3])).length,1);
-assert.doesNotMatch(pickup[13][3],/reception|consegnarmela/);
-assert.equal(pickup[14][0],'le-tan~duong');
-for(const text of pickup[14].slice(2)){
+assert.doesNotMatch(pickup[11][3],/reception|consegnarmela/);
+assert.equal(pickup[12][0],'le-tan~duong');
+for(const text of pickup[12].slice(2)){
   assert.match(text,/Hàng Trống.*Hàng Gai.*Hàng Đào.*Hàng Bạc.*Mã Mây/);
   assert.match(text,/61.*Hàng Bạc.*Hàng Bồ.*Bát Đàn.*Phùng Hưng.*93.*Viet Rice Essence/);
   assert.match(text,/Viet Rice Essence.*Bát Đàn.*Hàng Bồ.*Hàng Đào.*Hàng Gai.*Hàng Trống.*92–94/);
   assert.doesNotMatch(text,/https|\d{8}/);
 }
-assert.match(pickup[14][3],/sulla mappa.*per conto vostro.*Serene Signature Spa.*diciotto e trenta.*posizione/);
+assert.match(pickup[12][3],/sulla mappa.*per conto vostro.*Serene Signature Spa.*diciotto e trenta.*posizione/);
 assert.doesNotMatch(spoken(chapters[0]),/hotel Aurora|\[giờ\]/);
 assert.deepEqual(pickup,brief[0].parts);
 const arrival=pickup.find(p=>p[0]==='ha-noi');
@@ -75,7 +75,7 @@ for(const c of chapters.slice(1,-1)){
   assert(c.count>=15*120,c.id);
   assert.equal(new Set(c.parts.map(p=>p[0])).size,c.parts.length);
 }
-assert.match(story(chapters[0]),/Hoàn Kiếm.*1010.*leggenda.*Thăng Long.*1831.*phở.*caffè all’uovo/);
+assert.match(story(chapters[0]),/Hoàn Kiếm.*phở.*caffè.*crema d’uovo.*cucchiaino.*specchiano.*Fiume Rosso.*1010.*leggenda.*Thăng Long.*1831.*nome della città/);
 assert.doesNotMatch(pickup.filter(p=>p[0]!=='le-tan~duong').flat().join(' '),/argento|Hàng Bạc/);
 assert.equal(story(brief[0]),story(chapters[0]));
 assert.deepEqual(chapters[1].parts.slice(0,4).map(p=>p[0]),['1','1b','1c','1d']);
@@ -86,8 +86,8 @@ assert.match(brief[1].parts[2][3],/Văn Miếu Môn.*Lê/);
 assert.match(brief[1].parts[3][3],/Nguyễn.*1070/);
 // Paragraph counts per printed page, from the two December PDF editions.
 for(const [rows,sizes] of [
-  [chapters.pagination.pages,'665344333442333333333323333332333333242333332334333333332333343233433334343'],
-  [chapters.pagination.reviewPages,'6654343333333223']
+  [chapters.pagination.pages,'645344333442333333333323333332333333242333332334333333332333343233433334343'],
+  [chapters.pagination.reviewPages,'6454343333333223']
 ]){
   assert.deepEqual(rows.map(x=>[x.page,x.line]),Array.from(sizes,(n,i)=>Array.from({length:Number(n)},(_,j)=>[i+2,j+1])).flat());
   assert.equal(new Set(rows.map(x=>x.uid)).size,rows.length);
@@ -118,7 +118,7 @@ async function run(){
       assert((await link.boundingBox()).y<500);
       await link.click();await focus('airport');
       assert.equal(await article.locator('.hn-chapter').count(),12);
-      assert.equal(await article.locator('.hn-paragraph:visible').count(),235);
+      assert.equal(await article.locator('.hn-paragraph:visible').count(),233);
       assert.equal(await article.locator('.hn-paragraph button').count(),0);
       assert.equal(await article.locator('.lesson-voice').count(),12);
       assert.equal(await article.locator('.hn-refs a:visible').count(),0);
@@ -188,13 +188,19 @@ async function run(){
         assert.equal(await item.getAttribute('data-page'),'3');
         assert.deepEqual(await item.locator('.hn-walks a').evaluateAll(as=>as.map(a=>a.href)),route.legs.map(l=>l.href));
         await p.evaluate(()=>spoken.length=0);await listen.click();
-        assert.equal(await p.evaluate(()=>spoken.join(' ')),pickup[10+i][3]);
+        assert.equal(await p.evaluate(()=>spoken.join(' ')),pickup[8+i][3]);
       }
+      for(const [old,now] of [['ha-noi~3','ha-noi'],['ha-noi~2','ha-noi~1']]){
+        await p.goto(root+book+'/airport/'+old);await pos('airport',now);
+      }
+      await p.goto(root+book+'/airport/ha-noi~1');await pos('airport','ha-noi~1');
+      await p.evaluate(()=>spoken.length=0);await listen.click();
+      assert.equal(await p.evaluate(()=>spoken.join(' ')),pickup[7][3]);
       await p.goto(root+book+'/airport/ha-noi');await pos('airport','ha-noi');
       await p.evaluate(()=>spoken.length=0);await listen.click();
       assert.equal(await p.evaluate(()=>spoken.join(' ')),story(chapters[0]));
-      assert.equal(await p.evaluate(()=>HanoiTransfer.scenes.find(s=>s.id==='ha-noi').lines.map(l=>l[0]).join(' ')),story(chapters[0]));
-      assert.equal(await p.evaluate(()=>HanoiTransfer.scenes.find(s=>s.id==='ha-noi').quick.slice(0,6).map(l=>l[1]).join(' ')),arrival[3]);
+      assert.equal(await p.evaluate(()=>HanoiTransfer.scenes.find(s=>s.id==='ha-noi').lines.slice(0,2).map(l=>l[0]).join(' ')),story(chapters[0]));
+      assert.equal(await p.evaluate(()=>HanoiTransfer.scenes.find(s=>s.id==='ha-noi').quick.slice(0,18).map(l=>l[1]).join(' ')),story(chapters[0]));
       await go('temple');
       await p.evaluate(()=>{window.say=(text,r,err,done)=>{window.last=text;window.finish=done;};});
       await listen.click();await listen.click();
@@ -208,7 +214,7 @@ async function run(){
         if(c.id==='temple'){
           await section.locator('.hn-book-info a').click();await focus('temple');
           await article.locator('[data-chapter=temple] .hn-book-info a').getByText('Đọc đủ 15 phút').waitFor();
-          assert.equal(await article.locator('.hn-paragraph:visible').count(),56);
+          assert.equal(await article.locator('.hn-paragraph:visible').count(),54);
           assert.deepEqual(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),savedKey),{id:'temple',part:'1'});
           await section.locator('.hn-book-info a').click();await focus('temple');
           await section.getByText(c.duration).waitFor();
@@ -237,7 +243,7 @@ async function run(){
       await pos('ngoc-son','1');
       assert(await article.locator('[data-chapter=ngoc-son]').getByText(chapters[10].parts[0][3],{exact:true}).first().isVisible());
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · one entry · 235 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
+      console.log('PASS '+width+'px · one entry · 233 bilingual passages · 74 landmarks · branch audio · long readings · voice · bookmark · offline');
     }
   }finally{await browser.close();}
 }
