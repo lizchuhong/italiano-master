@@ -24,6 +24,12 @@ Giữ tên khóa và thứ tự trang. Trong `hanoi-transfer.js`, năm câu đ�
 
 Kiểm tra bằng `node tests/hanoi-guest-listening.cjs http://127.0.0.1:8000/` và các bộ hiện có trong hướng dẫn. Kiểm thử so văn bản gửi tới hàm đọc với bản gốc từng chặng, dùng hàm phát mô phỏng. Không chứng thực chất giọng, tốc độ đọc tên Việt, lịch dịch vụ, quyền vào điểm tham quan hoặc trải nghiệm của khách thật.
 
+### Biên bản kiểm tra v89
+
+Bản chạy từ `78ac189` trên GitHub Pages khớp 11 tài nguyên kiểm tra. Chín bộ chạy cục bộ và trên Pages đều đạt, gồm calendar, continuous, guest-listening, transfer, book-plan, sprint, reread, voice và pages-smoke. Trình duyệt không đăng nhập mở đúng 233 đoạn chính và 54 đoạn ôn từ hai tệp PDF. Tổng cộng bộ phát mô phỏng nhận 1.483 câu hoặc cụm câu của bản đủ, 371 của bản ôn. Nội dung nhận được khớp toàn bộ lời Ý. Đã thử riêng liên kết mở thẳng đoạn đổi tiền và vị trí phát trên màn hình 390 px.
+
+Sau khi tạo lại sách từ hai bản đã lưu v88, so khớp 466 và 108 phần văn bản với nguồn, 326 và 108 giá trị trường cùng định danh dấu đọc với bản trước. Không đưa bản PDF của cá nhân lên Pages. Thử thêm biểu mẫu giả qua nhiều phiên bản bằng `python3 -B tests/hanoi-pdf.py`. Khi cập nhật tiếp, ghi rõ phạm vi các phép thử mô phỏng.
+
 ## Kể cho khách nghe trước khi yêu cầu người học tự luyện · v88 ngày 28/12/2026
 
 Khách cần biết nhân vật là ai và vì sao họ đến nơi này. Lỗi cũ dễ gặp nhất khi mở riêng [trang 27](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/mausoleum/1). Bản trước bắt đầu từ hình khối và yêu cầu vẽ. Bản mới giới thiệu Chủ tịch Hồ Chí Minh và hai tiếng Bác Hồ trước khi kể về công trình. Người học có thể bắt đầu ở [trang 20](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/square/1) để theo trọn câu chuyện tới Nhà sàn.

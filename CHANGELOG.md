@@ -7,6 +7,7 @@
 - Bổ sung lời hỏi đổi tiền trước khi ra xe ngày 29/12. Tách tiền trả cho một phòng Sapphire nhận sớm, kèm ăn sáng, với tiền tiêu trong ngày. Cập nhật bài nói, 73 thẻ, lời đón, sổ ôn và lịch. Không suy ra cả đoàn có phòng lúc 7h30, không giả định bắt buộc tiền mặt.
 - Khắc phục việc tự cuộn khi phát xong một đoạn ngắn có thể kéo dấu đọc về đoạn trên. Thêm kiểm thử phát toàn bộ lời Ý, từng nhánh tách biệt và dấu cuối mỗi lượt. Giữ các tệp PDF có thể chứa dữ liệu học cá nhân ngoài Git.
 - Kiểm tra cục bộ đạt 9 bộ trình duyệt, 158 phép thử tự động, 9 bài học và audit T1–T5. Đối chiếu đủ 466 phần văn bản bản chính và 108 phần bản ôn, giữ giá trị 326 và 108 trường từ hai bản v88. Chạy lại kiểm tra khôi phục dấu cũ. Giọng thật, micro vật lý, API cá nhân và phản hồi thực tế của đoàn chưa được kiểm chứng.
+- Đã kiểm tra [bản công khai 78ac189](https://github.com/lizchuhong/italiano-master/commit/78ac1899aa45672ebd08790d84889e80a790564d). Cả 11 lượt đối chiếu tài nguyên và 9 bộ kiểm thử đều đạt. Từ 287 liên kết đoạn của hai PDF, mở đúng trang và đúng vị trí ở cả 287 lượt. Đã thử mở riêng đoạn đổi tiền trên trình duyệt mới, chọn Nghe từ đây và kiểm tra câu đầu tiên.
 
 ## 2026-12-28 · Lời dẫn Hà Nội từ Văn Miếu đến Ngọc Sơn · v88
 
