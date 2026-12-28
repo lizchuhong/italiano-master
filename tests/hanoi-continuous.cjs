@@ -24,6 +24,28 @@ for(const c of [...chapters,...brief]){
 }
 assert.equal(brief.flatMap(c=>c.parts).length,54);
 assert.equal(chapters.flatMap(c=>c.parts).length,233);
+// A guide introduces the person before pointing out the construction.
+function checkStoryOrder(text, cues) {
+  let pos=0;
+  for (const cue of cues) {
+    const at=text.indexOf(cue,pos);
+    assert(at>=0,'Missing or misplaced story cue: '+cue);
+    pos=at+cue.length;
+  }
+}
+for(const edition of [chapters,brief]){
+  const text=id=>spoken(edition.find(c=>c.id===id));
+  checkStoryOrder(text('square'),['Hồ Chí Minh','primo presidente','Bác Hồ','48','Ba Đình']);
+  checkStoryOrder(text('mausoleum'),['Hồ Chí Minh','cremazione','salma','colonne','tetto']);
+}
+const script=id=>spoken(chapters.find(c=>c.id===id));
+checkStoryOrder(script('square'),['Bác Hồ','1890','1911','1919','1930','1941','Hàng Ngang','2 settembre 1945','Nguyễn Dực','Trần Huy Liệu','Bảo Đại','1954','1969']);
+checkStoryOrder(script('stilt-house'),['Casa 54','Mai Xuân Khiêm','tre pesci rossi','Nguyễn Sinh Sắc','Vũ Kỳ','Tố Hữu','2023']);
+checkStoryOrder(script('hoan-kiem'),['Lê Lợi','1418','Lam Sơn','1428','Tartaruga d’Oro','Tháp Rùa']);
+checkStoryOrder(script('ngoc-son'),['Văn Xương','Trần Hưng Đạo','1288','Hạ Mã']);
+for(const c of chapters.slice(1,-1)){
+  assert.doesNotMatch(spoken(c),/tre cartoline|piccolo esercizio|seconda cartolina|facciamo per un momento la parte|problema di arredamento|vi propongo un gioco|proviamo a dare un ordine/i);
+}
 const pickup=chapters[0].parts;
 assert.deepEqual(pickup.slice(0,3).map(p=>p[0]),['san-bay hanh-ly','hanh-ly~doi-tien','len-xe']);
 assert.match(pickup[1][2],/đổi euro.*Sóng Việt.*tỷ giá.*phí.*ngân hàng.*khách sạn/);

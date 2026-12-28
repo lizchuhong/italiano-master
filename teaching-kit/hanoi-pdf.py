@@ -21,6 +21,151 @@ from hanoi_forms import finish, verify, previous_values
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"full": "Ha-Noi-76-trang-co-danh-dau.pdf", "brief": "Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf"}
+# Keep the reading keys stable even when a printed cue is reworded.
+LEGACY_HEADINGS = {
+    "square/1": "Đường Hùng Vương · toàn cảnh",
+    "square/2": "Cột cờ · kể tại chỗ về 48 Hàng Ngang",
+    "square/4": "Cùng vị trí · lễ chuyển giao được thuật lại",
+    "mausoleum/1": "Từ quảng trường · bệ, cột, mái",
+    "mausoleum/2": "Cùng vị trí · nhìn mặt trước và hình dung bản thiết kế",
+    "mausoleum/3": "Cùng vị trí · từ nền lên mái, mốc thi công",
+    "one-pillar/4": "Cùng vị trí · chuông Quy Điền trong sử liệu"
+}
+
+PRINT_CUES = {
+    "temple/1d~2": "Một người thầy trong ký ức",
+    "temple/2b~1": "Khung cửa mở sang sân kế tiếp",
+    "temple/2b~2": "Đôi cá chép trên nóc Đại Trung",
+    "temple/2b~3": "Từ đường cong của đất nung đến nét chữ",
+    "temple/3b~2": "Vì sao Hà Nội chọn hình Khuê Văn Các?",
+    "temple/3b~3": "Từ ô cửa tròn đến bầu trời dưới nước",
+    "temple/4b~1": "Tên làng bên tên người đỗ",
+    "temple/4b~2": "Ba mốc của vườn bia",
+    "temple/4b+~1": "Ba người đứng đầu khoa Nhâm Tuất",
+    "temple/4b+~2": "Tìm quê các vị tiến sĩ trên bản đồ hôm nay",
+    "temple/4b+~3": "Vì sao Nguyễn Trực chưa từng thấy bia ghi tên mình?",
+    "temple/5d~1": "Điều ta còn nhớ về thầy",
+    "academy/1~2": "Kỳ thi có trước trường học",
+    "academy/1~4": "Vì sao gọi Quốc Tử Giám là trường đại học đầu tiên?",
+    "academy/3~1": "Từ trường làng Huỳnh Cung đến triều đình",
+    "academy/3~2": "Lời can vua và quyết định rời quan trường",
+    "academy/3+~1": "Khi người thầy không tiếp học trò cũ",
+    "academy/3+~2": "Lời đáp cho hai chữ tài và đức",
+    "academy/4b~2": "Mười năm sau ngày Nguyễn Trực qua đời",
+    "academy/5~1": "Khi triều đình chuyển vào Huế",
+    "academy/5~2": "Ngôi trường ở lại Hà Nội",
+    "academy/5~3": "Học trò hôm nay",
+    "square/1~2": "Từ cửa thành Thăng Long đến vòng xuyến Puginier",
+    "square/1~3": "Cái tên từ Thanh Hóa",
+    "square/2~2": "Từ bản yêu sách ở Versailles đến hội nghị năm 1930",
+    "square/2~3": "Trở về Pác Bó và những ngày ở 48 Hàng Ngang",
+    "square/2~5": "Căn gác nơi chuẩn bị cho ngày Độc lập",
+    "square/3~2": "Từ quyền con người đến quyền của các dân tộc",
+    "square/3~3": "“Tôi nói đồng bào nghe rõ không?”",
+    "square/3~4": "Hai chữ “đồng bào”",
+    "square/4~2": "Huế, chiều 30 tháng 8 năm 1945",
+    "square/4~3": "Từ buổi lễ ở Hà Nội đến những năm đất nước chia cắt",
+    "square/4+~1": "Cuộc hẹn của một gia đình Hà Nội",
+    "square/4+~3": "Khi con cháu cùng trở lại",
+    "square/5~2": "Hai ngày 2 tháng 9 cách nhau hai mươi bốn năm",
+    "square/5~3": "Từ lễ truy điệu đến ngày khởi công",
+    "mausoleum/1~2": "Tâm nguyện trong Di chúc và quyết định gìn giữ thi hài",
+    "mausoleum/1~4": "Lăng, bảo tàng và ngôi nhà bên ao",
+    "mausoleum/2~2": "Việt Nam và Liên Xô cùng tìm giải pháp cho khí hậu nhiệt đới",
+    "mausoleum/2~3": "Những bản vẽ được đưa đi triển lãm",
+    "mausoleum/2~4": "Góp ý từ gần xa",
+    "mausoleum/2~6": "Ai chọn phương án cuối cùng?",
+    "mausoleum/3~1": "Sáu mươi ngày đêm đào móng",
+    "mausoleum/3~3": "Từ mái Lăng đến từng nét chữ",
+    "mausoleum/4~2": "Hai lá cờ bằng đá Thanh Hóa",
+    "mausoleum/4~3": "Lời Bác, chữ ký và những cánh cửa gỗ",
+    "mausoleum/4+~2": "Đá cẩm thạch Hà Tây",
+    "mausoleum/5~1": "Những món quà bén rễ bên Lăng",
+    "mausoleum/5~2": "Tre và vạn tuế",
+    "mausoleum/5~4": "Người thợ từng dựng nhà cho Bác",
+    "stilt-house/1b~2": "Một nếp nhà từ Việt Bắc",
+    "stilt-house/2~2": "Mấy chiếc kẹo trong túi áo ông Khiêm",
+    "stilt-house/2~3": "Những vị khách nhỏ của Bác",
+    "stilt-house/2~4": "Hàng ghế dành cho các cháu",
+    "stilt-house/3~2": "Một phòng làm việc mở ra khu vườn",
+    "stilt-house/3~3": "Chiếc bàn họp dưới gầm sàn",
+    "stilt-house/4~2": "Hai tấm ảnh trên ngăn cao nhất",
+    "stilt-house/4~4": "Người con nhìn ảnh nơi cha yên nghỉ",
+    "stilt-house/4+~2": "Nhà sàn trong thơ Tố Hữu",
+    "stilt-house/4+~3": "Một ngôi nhà vừa trên phong bì",
+    "stilt-house/5~1": "Hai góc nhìn trong bộ tem năm 2023",
+    "stilt-house/5~2": "Hai ngày 17 tháng 5 cách nhau 65 năm",
+    "stilt-house/5~3": "Hai mái nhà soi bóng nước",
+    "one-pillar/1b~2": "Ba tên gọi của một nơi",
+    "one-pillar/1b~4": "Đóa sen vươn lên từ mặt nước",
+    "one-pillar/2~1": "Lời khuyên của nhà sư",
+    "one-pillar/2~2": "Từ giấc mơ đến tượng Quan Âm",
+    "one-pillar/3~1": "Nơi đá gặp gỗ",
+    "one-pillar/3~2": "Khoảng trống dưới tòa sen",
+    "one-pillar/3~4": "Đường cong của mái",
+    "one-pillar/3+~1": "Đường kính cột so với bề ngang gian thờ",
+    "one-pillar/3+~2": "Từ bờ hồ nhìn nghiêng qua mái",
+    "one-pillar/4~2": "Quả chuông mang tên một thửa ruộng",
+    "one-pillar/4~3": "Những lần tu sửa qua các triều đại",
+    "one-pillar/5~1": "Diên Hựu thời Lý qua hình ảnh phục dựng",
+    "one-pillar/5~2": "Từ đóa sen ở Diên Hựu đến chùa Trấn Quốc",
+    "tran-quoc/1~2": "Hai chữ Trấn Quốc",
+    "tran-quoc/1~3": "Những tên gọi qua các triều đại",
+    "tran-quoc/1~4": "Lời cầu bình an",
+    "tran-quoc/1~5": "Tuổi của chùa và tuổi của cổng",
+    "tran-quoc/2~2": "Vì sao chùa rời bờ sông Hồng?",
+    "tran-quoc/2~3": "Đảo Kim Ngư trước năm 1615",
+    "tran-quoc/2~4": "Hai vai trò của nước",
+    "tran-quoc/2+~2": "Khi Thăng Long tròn nghìn tuổi",
+    "tran-quoc/4~2": "Mười một tầng và sáu mươi sáu pho tượng",
+    "tran-quoc/4~4": "Đóa sen trên đỉnh tháp",
+    "tran-quoc/3~2": "Từ Tiền đường đến Thượng điện",
+    "tran-quoc/3~3": "Bia trong chùa khác bia ở Văn Miếu thế nào?",
+    "tran-quoc/5~1": "Bồ Đề Đạo Tràng ở Ấn Độ",
+    "tran-quoc/5~2": "Một chiếc lá tặng Hoàng hậu Bhutan",
+    "hang-bac/1~1": "Một phố, một nghề",
+    "hang-bac/1~2": "Chuyện cũ và mới trên biển hiệu",
+    "hang-bac/1~3": "Ai đến phố bạc mà không mua trang sức?",
+    "hang-bac/2~1": "Người cần bạc nén và người tìm quà",
+    "hang-bac/2~2": "Vì sao người Pháp gọi đây là phố Đổi Tiền?",
+    "hang-bac/2~3": "Từ cửa hiệu tìm về làng",
+    "hang-bac/3~1": "Lưu Xuân Tín và người làng Châu Khê",
+    "hang-bac/3~2": "Từ chiếc khay đến vành nhẫn",
+    "hang-bac/4~2": "Nét chạm, sợi bạc và độ bóng",
+    "hang-bac/4~3": "Nơi tưởng nhớ tổ nghề",
+    "hang-bac/4+~2": "Từ đình chung đến gian thờ gia đình",
+    "hang-bac/5~1": "Trò chuyện với người làm bạc",
+    "hang-bac/5~2": "Nghệ nhân Nguyễn Chí Thành",
+    "hang-bac/5~3": "Hẹn nhau trước khi ra hồ",
+    "hoan-kiem/1~2": "Lục Thủy và màu nước",
+    "hoan-kiem/1~3": "Tên hồ gợi chuyện luyện quân",
+    "hoan-kiem/1~4": "Thanh gươm được trả cho ai?",
+    "hoan-kiem/2~1": "Một thanh gươm cho mượn",
+    "hoan-kiem/2~2": "Khi Rùa Vàng nhận lại gươm",
+    "hoan-kiem/2~3": "Món đồ nhà vua buông xuống khi hòa bình trở lại",
+    "hoan-kiem/3~2": "Hai góc chụp từ bờ hồ",
+    "hoan-kiem/4~2": "Dải đất ven hồ trong hồ sơ quy hoạch",
+    "hoan-kiem/4~3": "Tên phố và tiếng tàu điện",
+    "hoan-kiem/4+~1": "Ánh điện và đường ray bên hồ",
+    "hoan-kiem/4+~2": "Khi đường mới mở qua những ngôi chùa cũ",
+    "hoan-kiem/5~1": "Phố đi bộ từ năm 2016",
+    "hoan-kiem/5~2": "Khi đường phố nhường chỗ cho người đi bộ",
+    "hoan-kiem/5~3": "Những trò chơi tuổi thơ",
+    "hoan-kiem/5b~2": "Điểm hẹn bên bờ hồ",
+    "ngoc-son/1b~1": "Ngọn bút trên đỉnh Độc Tôn",
+    "ngoc-son/1b~2": "Ba chữ Tả Thanh Thiên",
+    "ngoc-son/2b~2": "Ba con cóc đội nghiên",
+    "ngoc-son/2b~3": "Nguyễn Văn Siêu và bài minh trên đá",
+    "ngoc-son/3~1": "Mười lăm nhịp cầu",
+    "ngoc-son/4~2": "Đình Trấn Ba",
+    "ngoc-son/4+~1": "Từ gian hành lễ đến hậu cung",
+    "ngoc-son/4+~2": "Hai hồ, hai nơi thờ tự",
+    "ngoc-son/4b~1": "Từ chuyện học đến việc phụng sự đất nước",
+    "ngoc-son/4b~2": "Trần Hưng Đạo và trận Bạch Đằng",
+    "ngoc-son/5~2": "Rùa Hồ Gươm và Rùa Vàng trong truyền thuyết",
+    "ngoc-son/5b~1": "Trở lại điểm hẹn trên bờ",
+}
+
 SOURCE = r"""
 const exchangeUrl = require('./hanoi-history.js').airportExchange[2];
 const {pagination} = require('./hanoi-continuous.js');
@@ -117,6 +262,7 @@ class Book:
         self.ranges = {}
         self.full_ranges = {}
         self.read_ids = {}
+        self.legacy_headings = {}
         self.fields = defaultdict(list)
         self.sizes = []
         for r in data["full"]:
@@ -128,6 +274,14 @@ class Book:
             if r["p"][1]:
                 head = r["p"][1]
             r["heading"] = r["p"][1] or head + "  ·  tiếp"
+            # Untagged first editions used the landmark and a continuation marker.
+            if self.brief:
+                old = "Từ bệ đá lên mái" if r["uid"] == "mausoleum/1" else head
+            else:
+                old = LEGACY_HEADINGS.get(r["uid"].split("~")[0], head)
+            self.legacy_headings[read_key(n, r["line"])] = old if r["p"][1] else old + "  ·  tiếp"
+            if not self.brief and not r["p"][1]:
+                r["heading"] = PRINT_CUES[r["uid"]]
             self.pages[n].append(r)
             self.read_ids[read_key(n, r["line"])] = r["uid"]
         self.runs = {
@@ -1033,12 +1187,12 @@ QUICK = [
     ),
     (
         "Quảng trường Ba Đình",
-        "Hình dung hai không gian, ngôi nhà nơi soạn Tuyên ngôn và quảng trường nơi công bố.",
+        "Kể về Bác Hồ rồi nối căn nhà 48 Hàng Ngang với lễ đài Ba Đình.",
         "Gấp sổ và nối câu chuyện từ số 48 Hàng Ngang ra quảng trường. Sau đó chuyển ánh nhìn sang Lăng.",
     ),
     (
         "Lăng Chủ tịch Hồ Chí Minh",
-        "Tập dẫn từ ngoài quảng trường. Chỉ bệ, hàng cột và mái trước khi kể chuyện xây dựng.",
+        "Giới thiệu Bác và lý do người dân đến viếng trước khi kể về kiến trúc Lăng.",
         "Nếu không thể vào trong, bạn chỉ cho đoàn xem chi tiết nào? Kể một câu chuyện về vật liệu.",
     ),
     (
@@ -1074,7 +1228,7 @@ QUICK = [
     (
         "Đền Ngọc Sơn · Qua cầu",
         "Chỉ mời đoàn dừng khi đã qua cầu và tìm được chỗ trống. Hạ giọng khi vào khu thờ.",
-        "Nối lời từ ánh nắng ở cầu Thê Húc tới ánh trăng ở cổng Đắc Nguyệt. Khép lại bên hồ bằng hình ảnh bút và nghiên.",
+        "Nối lời từ ánh nắng ở cầu Thê Húc tới ánh trăng ở cổng Đắc Nguyệt. Nối Hạ Mã với chuyện trả gươm.",
     ),
     (
         "Tình huống và kết tour",
@@ -1085,8 +1239,8 @@ QUICK = [
 CUES = [
     "Hạ Mã đến cổng · Đại Trung · Khuê Văn Các · giếng và bia · khu thờ",
     "Cổng Thái Học · Tiền đường · thầy Chu Văn An · ba vua · trống và chuông",
-    "Đường Hùng Vương · 48 Hàng Ngang · lễ đài · lễ chuyển giao · ô cỏ",
-    "Bệ, cột và mái · bản thiết kế · thi công · vật liệu · hàng tre",
+    "Bác Hồ · 48 Hàng Ngang · lễ đài · ấn kiếm · ô cỏ",
+    "Bác và người đến viếng · bệ, cột, mái · thi công · vật liệu · hàng tre",
     "Nhà 54 và ao cá · mái ngói · gầm sàn · hai phòng · vườn",
     "Sân chùa · giấc mơ · cột và mái · chuông Quy Điền · dựng lại",
     "Hồ Tây · đảo Kim Ngư · bảo tháp · ba nếp nhà · cây bồ đề",

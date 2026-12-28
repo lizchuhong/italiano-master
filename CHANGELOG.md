@@ -1,5 +1,13 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-28 · Lời dẫn Hà Nội từ Văn Miếu đến Ngọc Sơn · v88
+
+- Người học phản ánh bản 76 trang ngắt lời dẫn để làm bài tập, đến Lăng đã chỉ bệ và cột khi khách chưa biết Bác là ai. Đã rà lại cả hai cột, sửa 132 đoạn trong 71 trang tham quan (5–75), giữ phần đón đoàn, lựa chọn của khách và tình huống trả khách.
+- Từ Ba Đình giới thiệu con người, quê hương, những tên gọi, hành trình ra đi và trở về, 48 Hàng Ngang, buổi lễ và lời kể của người phụ trách âm thanh. Tách lễ trao ấn kiếm tại Huế với phần thuật lại ở Hà Nội. Tại Lăng, giới thiệu lại Bác cho người mở thẳng trang 27, nói về Di chúc, lý do gìn giữ thi hài rồi mới đến kiến trúc. Nhà sàn kể qua người thợ, các em nhỏ và đôi ảnh trên giá sách.
+- Nối Hạ Mã với thầy Chu Văn An, từ ao cá sang đài sen, từ Hồ Tây đến âm thanh phố bạc, từ Lê Lợi đến chuyện trả gươm. Giới thiệu Văn Xương và Trần Hưng Đạo trước khi về bờ. Tách chuyện kể, truyền thuyết, lời nhân chứng và mốc có tư liệu. Bổ sung 25 mục nguồn tra cứu cho các điểm liên quan.
+- Đồng bộ sổ ôn, bài đọc đầy đủ, câu nhớ, mẫu tự dẫn, lịch học và công cụ tạo PDF. Giữ nguyên mã và số trang của 233 đoạn đầy đủ và 54 đoạn ôn. Bản mới đặt tiêu đề riêng cho các đoạn tiếp theo. Nguồn và cách tạo lại sách nằm trong Git, không lưu PDF có thể chứa dấu đọc cá nhân.
+- Kiểm tra cục bộ gồm 158 phép thử chạy tuần tự, 9 bài học, kiểm tra nội dung và hai cỡ màn hình, biểu mẫu, mở lại dấu đọc và bấm giờ. Đã trích lại cả hai cột của 76 và 18 trang, so 466 và 108 phần văn bản với nguồn, đối chiếu 326 và 108 trường với v87. Thời lượng tính theo 120 từ/phút. Chưa thử với đoàn thật, giọng Ý thật, micro vật lý hoặc API cá nhân.
+
 ## 2026-12-24 · Viết lại trang 3 thành hai đoạn nói liền · v87
 
 - Lời cũ ngắt buổi sáng bằng hai mẩu lịch sử rồi quay về bữa sáng. [Đoạn đầu](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi) dặn giờ nhận phòng và gửi hành lý, rủ khách dạo hồ, ăn phở và thử cà phê trứng. [Đoạn sau](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi~1) kể chuyện tên Hà Nội từ hàng cây ven hồ qua sông Hồng, thuyền vua, Thăng Long và trở lại bờ hồ.

@@ -68,7 +68,8 @@ def previous_values(book, previous):
         else:
             _, page, index = name.split("_")
             title = book.pages[int(page)][int(index) - 1]["heading"]
-            if compact(title) not in compact(field["/TU"]):
+            legacy = getattr(book, "legacy_headings", {}).get(name, title)
+            if not any(compact(label) in compact(field["/TU"]) for label in {title, legacy}):
                 raise ValueError(f"Legacy heading changed at {name}. Check its mapping.")
             uid = book.read_ids[name]
         if uid in seen_uids:

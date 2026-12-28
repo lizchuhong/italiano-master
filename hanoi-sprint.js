@@ -43,13 +43,13 @@
     25:{
       title:'Ba Đình, Lăng Bác và Nhà sàn',
       fresh:['square','mausoleum','stilt-house'],timed:['academy','square'],
-      goal:'Đi từ quảng trường tới Lăng, rồi từ Nhà 54 qua ao cá tới Nhà sàn.',
+      goal:'Giới thiệu Bác Hồ, kể ngày Độc lập, dẫn tới Lăng rồi vào khu nhà ở.',
       review:'Nhắc đường đi từ bia Hạ Mã vào khu thờ, phân biệt mốc 1070 và 1076. Kể lại chuyện thầy Chu Văn An. Nếu còn vấp lời hẹn đón khách, mở tr. 4.',
       reviewLinks:[['Ôn tr. 5–6 · Văn Miếu',book('temple',true)],['Ôn tr. 7 · Quốc Tử Giám',book('academy',true)],['Lời hẹn',book('airport/hen-gap')]],
-      learn:'Phân biệt nơi soạn và nơi đọc Tuyên ngôn. Từ quảng trường, chỉ bệ, cột, mái Lăng và kể về vật liệu. Qua Nhà 54, ao cá, gầm sàn, hai phòng trên tầng và vườn.',
+      learn:'Giới thiệu Bác từ tuổi trẻ đến ngày đọc Tuyên ngôn. Nối 48 Hàng Ngang với Ba Đình. Kể vì sao người dân đến viếng rồi chỉ bệ, cột, mái và vật liệu. Từ Nhà 54 đi qua ao cá, gầm sàn và hai phòng trên tầng.',
       blocks:['Ôn 15′. Học Ba Đình 25′ và Lăng Bác 20′.','Học Nhà sàn 20′. Nói thử 10′, tự dẫn Quốc Tử Giám 15′ và Ba Đình 15′.'],
       speak:'Nối Ba Đình với Lăng, giải thích khi chỉ được đứng bên ngoài rồi mời khách sang khu Nhà sàn. Thu lại câu hay vấp.',
-      rescue:'Nói rõ nơi soạn và nơi đọc Tuyên ngôn. Mỗi điểm còn lại chọn một chi tiết để giới thiệu.'
+      rescue:'Bác là ai? Ai đã nghe Bác đọc Tuyên ngôn ở Ba Đình? Kể một kỷ niệm ở nhà sàn.'
     },
     26:{
       title:'Chùa Một Cột và chùa Trấn Quốc',

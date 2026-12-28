@@ -77,8 +77,8 @@
     ]},
     {id:'square',title:'Quảng trường Ba Đình',parts:[
       ['1','Nhìn từ đường Hùng Vương',
-       'Từ đường Hùng Vương, mời quý vị nhìn qua cột cờ tới mặt trước của Lăng. Ở khu vực này từng có cửa phía tây thành Thăng Long. Đầu thế kỷ XX, người Pháp mở một vòng xuyến gọi là Rond-Point Puginier. Vậy tên Ba Đình từ đâu đến? Năm 1945, Thị trưởng Trần Văn Lai chọn cái tên ấy để gợi nhớ căn cứ của nghĩa quân Đinh Công Tráng ở Nga Sơn, Thanh Hóa, trong cuộc kháng chiến chống Pháp cuối thế kỷ XIX.',
-       'Da via Hùng Vương, guardate oltre l’asta della bandiera, verso la facciata del mausoleo. In questa zona si trovava la porta occidentale della cittadella di Thăng Long. All’inizio del Novecento i francesi crearono una rotonda chiamata Rond-Point Puginier. Da dove viene allora il nome Ba Đình? Nel 1945 il sindaco Trần Văn Lai lo scelse per ricordare la base degli insorti guidati da Đinh Công Tráng a Nga Sơn, nella provincia di Thanh Hóa, durante la resistenza contro i francesi alla fine dell’Ottocento.'],
+       'Từ đường Hùng Vương, nhìn qua cột cờ là tên Chủ tịch Hồ Chí Minh trên mặt Lăng. Bác lãnh đạo cuộc đấu tranh giành độc lập và là Chủ tịch đầu tiên của nước Việt Nam Dân chủ Cộng hòa. Người Việt thường gọi thân thương là Bác Hồ. Ở khu vực này từng có cửa phía tây thành Thăng Long. Đầu thế kỷ XX, người Pháp mở một vòng xuyến gọi là Rond-Point Puginier. Vậy tên Ba Đình từ đâu đến? Năm 1945, Thị trưởng Trần Văn Lai chọn cái tên ấy để gợi nhớ căn cứ của nghĩa quân Đinh Công Tráng ở Nga Sơn, Thanh Hóa, trong cuộc kháng chiến chống Pháp cuối thế kỷ XIX.',
+       'Da via Hùng Vương, oltre l’asta della bandiera, si legge il nome di Hồ Chí Minh. Guidò la lotta per l’indipendenza e fu il primo presidente della Repubblica Democratica del Vietnam. Molti di noi lo chiamano Bác Hồ, zio Hồ. In questa zona si trovava la porta occidentale della cittadella di Thăng Long. All’inizio del Novecento i francesi crearono una rotonda chiamata Rond-Point Puginier. Da dove viene allora il nome Ba Đình? Nel 1945 il sindaco Trần Văn Lai lo scelse per ricordare la base degli insorti guidati da Đinh Công Tráng a Nga Sơn, nella provincia di Thanh Hóa, durante la resistenza contro i francesi alla fine dell’Ottocento.'],
       ['2 3','Từ một căn nhà phố cổ đến lễ đài',
        'Để hình dung chuyện đã xảy ra trên quảng trường này, trước hết hãy nghĩ đến một căn nhà trong phố cổ. Cuối tháng Tám năm 1945, tại số 48 Hàng Ngang, nhà của gia đình Trịnh Văn Bô, Chủ tịch Hồ Chí Minh soạn Tuyên ngôn Độc lập. Bây giờ, mời quý vị nhìn lại khoảng sân trước mặt và hình dung một lễ đài phủ vải đỏ khi chưa có Lăng. Chính tại Ba Đình, ngày 2 tháng 9 năm 1945, Người đọc bản Tuyên ngôn, khai sinh nước Việt Nam Dân chủ Cộng hòa. Sau đó Chính phủ lâm thời tuyên thệ.',
        'Per capire che cosa accadde in questa piazza, immaginiamo prima una casa del Quartiere Antico. Alla fine di agosto del 1945, al numero 48 di via Hàng Ngang, nella casa della famiglia di Trịnh Văn Bô, Hồ Chí Minh scrisse la Dichiarazione d’indipendenza. Ora guardate di nuovo lo spazio davanti a noi. Immaginate un palco rivestito di stoffa rossa, quando il mausoleo ancora non c’era. Proprio qui, a Ba Đình, il 2 settembre 1945 Hồ Chí Minh lesse la Dichiarazione, proclamando la nascita della Repubblica Democratica del Vietnam. Seguì il giuramento del governo provvisorio.'],
@@ -87,9 +87,9 @@
        'Dopo il giuramento, Võ Nguyên Giáp parlò della situazione del paese. Trần Huy Liệu raccontò come i rappresentanti della dinastia Nguyễn avessero consegnato il sigillo e la spada ai rappresentanti del nuovo governo. Qui in piazza i due oggetti furono mostrati al pubblico. Ora seguite con lo sguardo i riquadri d’erba fino al mausoleo. La data del 2 settembre ritorna altre due volte in questa storia. Quel giorno, nel 1969, morì Hồ Chí Minh. Esattamente quattro anni dopo iniziarono i lavori dell’edificio che abbiamo davanti.']
     ]},
     {id:'mausoleum',title:'Lăng Chủ tịch Hồ Chí Minh',parts:[
-      ['1 2','Từ bệ đá lên mái',
-       'Mời quý vị nhìn từ bệ ba cấp lên hàng cột, rồi tới phần mái. Công trình cao 21,6 mét, mặt trước rộng 31 mét. Đây là nơi lưu giữ thi hài Chủ tịch Hồ Chí Minh. Trước khi có hình dáng như hôm nay, hơn hai trăm phương án đã được gửi tới ban tổ chức vào năm 1970. Trong số ấy, 24 phương án được đưa đi trưng bày để lấy ý kiến. Quý vị thử đoán xem ban tổ chức nhận được bao nhiêu phản hồi? Hơn 34 nghìn ý kiến.',
-       'Seguite con lo sguardo il basamento a tre livelli, poi le colonne e infine il tetto. L’edificio è alto 21,6 metri e la facciata è larga 31 metri. Qui è conservata la salma del presidente Hồ Chí Minh. Prima che il mausoleo assumesse la forma che vedete, nel 1970 furono presentati più di duecento progetti. Di questi, 24 furono esposti per raccogliere i pareri dei cittadini. Secondo voi, quante risposte arrivarono? Più di 34 mila.'],
+      ['1 2','Vì sao người Việt đến viếng Bác?',
+       'Đây là nơi an nghỉ của Chủ tịch Hồ Chí Minh, người từng tuyên bố độc lập ngay trên quảng trường này. Bác mong được hỏa táng. Sau khi Bác mất, Bộ Chính trị quyết định gìn giữ thi hài để đồng bào, nhất là ở miền Nam, có thể đến viếng. Mời quý vị nhìn từ bệ ba cấp lên hàng cột, rồi tới phần mái. Công trình cao 21,6 mét, mặt trước rộng 31 mét. Trước khi có hình dáng như hôm nay, hơn hai trăm phương án đã được gửi tới ban tổ chức vào năm 1970. Trong số ấy, 24 phương án được đưa đi trưng bày để lấy ý kiến. Quý vị thử đoán xem ban tổ chức nhận được bao nhiêu phản hồi? Hơn 34 nghìn ý kiến.',
+       'Qui riposa Hồ Chí Minh, il presidente che proclamò l’indipendenza in questa piazza. Aveva chiesto la cremazione. Dopo la sua morte, la direzione del Partito decise di conservarne la salma perché tutti, soprattutto gli abitanti del Sud, potessero venire a rendergli omaggio. Seguite con lo sguardo il basamento a tre livelli, poi le colonne e infine il tetto. L’edificio è alto 21,6 metri e la facciata è larga 31 metri. Prima che il mausoleo assumesse la forma che vedete, nel 1970 furono presentati più di duecento progetti. Di questi, 24 furono esposti per raccogliere i pareri dei cittadini. Secondo voi, quante risposte arrivarono? Più di 34 mila.'],
       ['3 4','Thời gian xây dựng và vật liệu',
        'Các kiến trúc sư Việt Nam và chuyên gia Liên Xô cùng nghiên cứu thiết kế. Lăng được khởi công ngày 2 tháng 9 năm 1973 và khánh thành ngày 29 tháng 8 năm 1975. Nhìn lên dòng chữ “Chủ tịch Hồ Chí Minh”, quý vị có thể thấy một phần đóng góp của các địa phương. Chữ trên mặt trước được làm bằng đá ngọc Cao Bằng. Bên trong, hai lá cờ ở phòng đặt thi hài được ghép từ hàng nghìn mảnh đá đỏ Thanh Hóa. Gỗ quý từ miền Nam được dùng làm cửa.',
        'Architetti vietnamiti e specialisti sovietici lavorarono insieme al progetto. I lavori iniziarono il 2 settembre 1973 e il mausoleo fu inaugurato il 29 agosto 1975. Guardate la scritta «Chủ tịch Hồ Chí Minh». Già qui possiamo riconoscere il contributo di diverse regioni. Le lettere sulla facciata sono in pietra pregiata di Cao Bằng. All’interno, nella sala che custodisce la salma, le due bandiere sono composte da migliaia di frammenti di pietra rossa di Thanh Hóa. Per le porte si usò legno pregiato proveniente dal sud.'],
@@ -181,6 +181,20 @@
   const words=text=>text.trim().split(/\s+/u).length;
   // Pair first, then join adjacent paragraphs at the same landmark. A page,
   // audio playback and the exported PDF must all have the same running order.
+  // Offsets in each landmark's bilingual source. A longer sentence must not
+  // move a saved reading position, PDF checkbox or audio link to another story.
+  const paragraphStarts = {
+    "temple": {"1d":[2],"2b":[1,2,3],"3b":[2,3],"4b":[1,2],"4b+":[1,2,3],"5d":[1]},
+    "academy": {"1":[2,4],"3":[1,2],"3+":[1,2],"4b":[2],"5":[1,2,3]},
+    "square": {"1":[2,3],"2":[2,3,5],"3":[2,3,4],"4":[2,3],"4+":[1,3],"5":[2,3]},
+    "mausoleum": {"1":[2,4],"2":[2,3,4,6],"3":[1,3],"4":[2,3],"4+":[2],"5":[1,2,4]},
+    "stilt-house": {"1b":[2],"2":[2,3,4],"3":[2,3],"4":[2,4],"4+":[2,3],"5":[1,2,3]},
+    "one-pillar": {"1b":[2,4],"2":[1,2],"3":[1,2,4],"3+":[1,2],"4":[2,3],"5":[1,2]},
+    "tran-quoc": {"1":[2,3,4,5],"2":[2,3,4],"2+":[2],"4":[2,4],"3":[2,3],"5":[1,2]},
+    "hang-bac": {"1":[1,2,3],"2":[1,2,3],"3":[1,2],"4":[2,3],"4+":[2],"5":[1,2,3]},
+    "hoan-kiem": {"1":[2,3,4],"2":[1,2,3],"3":[2],"4":[2,3],"4+":[1,2],"5":[1,2,3],"5b":[2]},
+    "ngoc-son": {"1b":[1,2],"2b":[2,3],"3":[1],"4":[2],"4+":[1,2],"4b":[1,2],"5":[2],"5b":[1]},
+  };
   function expand(c){
     if(!guides[c.id])return c;
     const parts=[];
@@ -194,7 +208,7 @@
       function add(id,title,rows){
         let block;
         for(const [i,[vi,it]] of rows.entries()){
-          if(!block||words(block[3])+words(it)>135){
+          if(!block||paragraphStarts[c.id][id]?.includes(i)){
             block=[i?id+'~'+i:id,i?'':title,vi,it];parts.push(block);
           }else{
             block[2]+=' '+vi;block[3]+=' '+it;

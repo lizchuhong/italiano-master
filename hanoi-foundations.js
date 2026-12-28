@@ -38,10 +38,10 @@
       "Guardate hướng sự chú ý của khách. Siamo in… chỉ vị trí của cả đoàn."
     ],
     "mausoleum": [
-      "Davanti a noi c’è il mausoleo.",
-      "Trước mặt chúng ta là lăng.",
-      "Guardiamo la base.",
-      "Chúng ta cùng nhìn phần bệ.",
+      "Davanti a noi c’è il mausoleo di Hồ Chí Minh.",
+      "Trước mặt chúng ta là Lăng Chủ tịch Hồ Chí Minh.",
+      "Guardiamo il nome del presidente.",
+      "Chúng ta cùng nhìn tên vị Chủ tịch.",
       "C’è giới thiệu một vật trước mắt. Guardiamo mời cả đoàn, kể cả người dẫn, cùng quan sát.",
       "Cụm nào mời cả đoàn cùng nhìn?",
       0,
@@ -159,7 +159,7 @@
       ["Le aiuole|các ô cỏ","ricordano|gợi nhớ","le stuoie dei villaggi.|những chiếc chiếu nơi làng quê"]
     ],
     "mausoleum": [
-      ["La base|phần bệ","è formata|được tạo thành","da tre gradoni.|từ ba bậc lớn"],
+      ["Molti vietnamiti|nhiều người Việt","lo chiamano|gọi Người là","Bác Hồ.|Bác Hồ"],
       ["Ventiquattro proposte|24 phương án","furono esposte|đã được trưng bày","al pubblico.|cho công chúng"],
       ["Il cantiere|công trường","aprì|bắt đầu hoạt động","nel 1973.|vào năm 1973"],
       ["Le lettere|các chữ","sono in giada|được làm từ đá ngọc","di Cao Bằng.|của Cao Bằng"],

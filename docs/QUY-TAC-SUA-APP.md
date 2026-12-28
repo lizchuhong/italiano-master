@@ -1,5 +1,11 @@
 # Quy tắc sửa Italiano Master
 
+## Thuyết minh khi mở lẻ và khi đọc liền · v88
+
+1. Đọc cả hai cột như đang dẫn khách. Mở đầu mỗi chặng cần tự đứng được nếu khách vừa nhập đoàn. Lúc chuyển chặng, nối với chi tiết vừa gặp. Ở Lăng, giới thiệu Bác và lý do đến viếng trước kích thước, cột và vật liệu.
+2. Để bài tập ghi nhớ, câu đố và yêu cầu đóng vai trong phần tự luyện. Khi thay lời nối, đối chiếu mốc, nhân vật, công năng, xuất xứ, đồ vật, chỉ đường và nguồn của đoạn trước. Đủ số từ vẫn phải đọc lại để phát hiện chỗ nhảy thời gian hoặc hứa kể rồi bỏ quên.
+3. Bảo toàn khóa đoạn và trang của cả hai bản sách. Cập nhật tiêu đề in, nguồn, câu nhớ, mẫu nói và lịch nếu mạch kể thay đổi. Thử cả đường dẫn trực tiếp vào chương, khôi phục dấu cũ và phần nghe ngoại tuyến. Dùng dữ liệu giả khi kiểm tra ghi âm và API.
+
 Bản công khai chạy từ thư mục gốc trên nhánh `main`. Đọc [hướng dẫn cho người sửa](../AGENTS.md), [bàn giao](BAN-GIAO.md) và [lịch sử thay đổi](../CHANGELOG.md) khi bắt đầu. Dùng `git log --oneline -12` để biết phiên bản gần nhất và `git show <mã-commit>` để xem thay đổi thực tế.
 
 ## Mạch lời dẫn trên xe · v87

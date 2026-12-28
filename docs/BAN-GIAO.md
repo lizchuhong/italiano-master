@@ -1,5 +1,26 @@
 # Bàn giao phát triển Italiano Master
 
+## Kể cho khách nghe trước khi yêu cầu người học tự luyện · v88 ngày 28/12/2026
+
+Khách cần biết nhân vật là ai và vì sao họ đến nơi này. Lỗi cũ dễ gặp nhất khi mở riêng [trang 27](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/mausoleum/1). Bản trước bắt đầu từ hình khối và yêu cầu vẽ. Bản mới giới thiệu Chủ tịch Hồ Chí Minh và hai tiếng Bác Hồ trước khi kể về công trình. Người học có thể bắt đầu ở [trang 20](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/square/1) để theo trọn câu chuyện tới Nhà sàn.
+
+| Trang | Mạch dẫn phải giữ khi biên tập |
+| --- | --- |
+| 1–4 | Lịch, đón khách, hai lựa chọn nghe hay nghỉ, bữa sáng bên hồ, chỉ đường, hẹn giờ. Giữ tình huống riêng và thông tin dịch vụ của v87. |
+| 5–19 | Lời hẹn ở Hạ Mã được trả lời qua chuyện thầy Chu và Nguyễn Trực. Phân biệt lập đền, mở thi, lập trường và dựng bia. |
+| 20–26 | Quê Bác và tên gọi, 1911–1941, nhà 48, lễ đài, nhân chứng, ấn kiếm, 1954, gia đình trở lại và ngày mất. |
+| 27–33 | Vị Chủ tịch và người đi viếng, Di chúc và quyết định sau đó, thiết kế, giành thống nhất, vật liệu, lời dặn khi viếng, cây được tặng. |
+| 34–40 | Nhà 54, Việt Bắc, người thợ, ghế cho trẻ và bể cá, bàn họp, hai bức ảnh, thơ, tem, hình ảnh mặt nước. |
+| 41–54 | Giấc mơ và sử liệu, bia chùa Đọi, Quy Điền, dựng lại, Trấn Quốc từ sông ra hồ, tháp, cây bồ đề. |
+| 55–68 | Tên phố, người mua và người làm bạc, đình và nhà dân. Lê Lợi trước khi kể chuyện trả gươm. Hai tháp, lịch sử đô thị và phố đi bộ. |
+| 69–76 | Phúc Lộc, bút và nghiên, cầu và cổng, văn và võ, phân biệt rùa thật với truyền thuyết, khép vòng về Hạ Mã. Trang 76 dành cho các tình huống cuối tour. |
+
+Mã nguồn gốc là `hanoi-guides.js` và `hanoi-narration.js`. Kiểm tra hai ngôn ngữ cùng mốc, cùng nhân vật, đúng điểm dừng. Đối chiếu các mã nguồn trong `hanoi-history.js` qua phần tài liệu thu gọn dưới bài. Nguồn tiểu sử tổng quát và trang chuyên đề của Bảo tàng Hồ Chí Minh có cách ghi ngày tháng 6/1911 khác nhau. Dùng chuyên đề con tàu để tách ngày nhận việc (3/6) khỏi ngày tàu rời bến (5/6). Không suy diễn giờ mở cửa, tình trạng tuyến đi hay quyền vào viếng.
+
+Trong `hanoi-continuous.js`, `paragraphStarts` đánh dấu vị trí tách đoạn theo từng khóa trong cùng một điểm. Dùng sau khi chuyển lời mời lên gác của Quốc Tử Giám về cuối chuyện thầy Chu. Đã bỏ việc chia tự động theo 135 từ vì sửa câu khiến mất mốc, lệch dấu và trang. Đối chiếu `fullStarts`, `shortStarts`, `PRINT_CUES` và tiêu đề của bản chưa gắn mã trong `LEGACY_HEADINGS`. Bản đầy đủ có 233 cặp, bản ôn 54 cặp. Mọi vị trí của v87 được giữ. Không đánh dấu đã luyện nói khi chỉ đọc.
+
+Bộ nhớ đệm v88 cập nhật history 13, guides 6, narration 2, continuous 10, talks 5, foundations 3 và sprint 9 trong cả `index.html` và `sw.js`. Dùng `python -B teaching-kit/hanoi-pdf.py THU_MUC_MOI --previous THU_MUC_CU` để giữ dấu ở hai bản. Chạy `python -B tests/hanoi-pdf.py`, các bài kiểm tra trong bộ công cụ, và mở cả hai đường dẫn trên ở 390 và 1280 px. So lại toàn văn, URL, dấu đọc và cách kể khi mở thẳng từng chặng. Các phép thử không xác nhận chất lượng phát âm, dịch vụ thật hay tốc độ của người dẫn thực tế.
+
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
 ## Từ lời dặn buổi sáng đến câu chuyện tên Hà Nội · v87 ngày 24/12/2026
