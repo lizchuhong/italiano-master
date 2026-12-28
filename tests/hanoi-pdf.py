@@ -133,7 +133,7 @@ def inspect(path, short, filled):
             assert phrase in cover, phrase
         assert ("9  Lăng Bác" if short else "27–33  Lăng Bác") in cover
         for page, phrases in [
-            (2, ["Sóng Việt", "tasso di cambio", "commissioni", "đổi tiền", "18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
+            (2, ["29/12/2026", "7h30", "6.000.000", "Sapphire", "colazione inclusa", "sei milioni di dong", "Hà Trung", "Sóng Việt", "tasso di cambio", "commissioni", "đổi tiền", "18h30", "vegetariano", "The Oriental Jade", "Spa ·", "Nhà hàng ·"]),
             (3, ["6h", "14h", "mattinata libera", "due del pomeriggio", "lasciare i bagagli", "Hoàn Kiếm", "Tuệ An", "Café Đinh", "Phở 10", "Loading T", "al primo piano"]),
             (4, ["14h", "scheda SIM", "sulla mappa", "The Oriental Jade", "Serene Signature Spa", "Viet Rice Essence", "92–94"]),
         ]:

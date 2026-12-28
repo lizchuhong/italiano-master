@@ -6,7 +6,7 @@ const root=process.argv[2]||'http://127.0.0.1:8000/';
 const route='#tour-ha-noi-3012/don-khach';
 const tour='italiano-hanoi-tour-20261230-v1';
 const steps=['san-bay','hanh-ly','len-xe','tren-duong','ha-noi','sap-den','le-tan','hen-gap','thuc-hanh'];
-const lengths=[2,7,8,2,28,2,16,2];
+const lengths=[2,13,8,2,28,2,16,2];
 const answers=[0,1,1,0,1,0,1,0];
 
 async function run(){
@@ -215,7 +215,7 @@ async function run(){
       assert.match(await view.locator('.hn-bookmark').innerText(),/Chưa lưu được/);
       assert.equal((await read()).transfer.cards['le-tan'],1);
       assert.deepEqual(errors,[]);await ctx.close();
-      console.log('PASS '+width+'px · 67 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
+      console.log('PASS '+width+'px · 73 paired cues, v76 resume, pause, both bus choices, 8 dialogues, feedback, 3 practice rounds, WebM, draft isolation, calendar and offline');
     }
   }finally{await browser.close();}
 }

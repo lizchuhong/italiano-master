@@ -49,7 +49,7 @@ const hanoiTalks = [
     "blocks": [
       {
         "title": "Bia Hạ Mã → Tứ trụ · Nghi môn ngoại → Văn Miếu Môn · mặt ngoài → Văn Miếu Môn · mặt trong",
-        "model": "Benvenuti al Văn Miếu, il Tempio della Letteratura di Hanoi. Mi piacerebbe farvi conoscere un maestro che osò dire di no a un re. Prima però fermiamoci qui, accanto a queste due pietre. Ci spiegano come ci si presentava, un tempo, davanti a un maestro. Adesso alziamo gli occhi verso i quattro pilastri di mattoni, chiamati Tứ trụ. I due centrali sono più alti. Sulla sommità si fronteggiano due animali che in vietnamita chiamiamo nghê. Sui pilastri esterni cercate invece le ali e le code delle fenici. Quale delle due coppie riuscite a distinguere meglio? Ora siamo davanti alla porta principale, il Nghi môn nội. I tre caratteri che vedete in alto si leggono Văn Miếu Môn. Môn significa porta. Contate con me i tre passaggi. Quello al centro è più alto. Sopra la grande apertura si distingue un secondo piano. Ora possiamo voltarci senza ostacolare chi entra. Da questo lato i due draghi di pietra sono di epoca Nguyễn. Quelli che abbiamo appena visto all’esterno risalgono invece all’epoca Lê. La porta che attraversiamo oggi fu costruita agli inizi del Novecento. Come mai il tempio è tanto più antico?",
+        "model": "Benvenuti al Văn Miếu, il Tempio della Letteratura di Hanoi. Fra i maestri che ricordiamo qui ce n’è uno che ebbe tra i suoi allievi un futuro re. Che cosa può fare un maestro quando il suo allievo sale sul trono e non gli dà ascolto? Prima di incontrare il maestro, fermiamoci accanto a queste due pietre. Ci dicono come ci si presentava davanti a lui. Davanti a noi ci sono quattro pilastri di mattoni, i Tứ trụ. Sui due più alti, al centro, si fronteggiano due creature fantastiche. Le chiamiamo nghê. Sembrano fare la guardia all’ingresso. Se invece spostate lo sguardo sui due pilastri esterni, riconoscerete le fenici dalle ali e dalle lunghe code. Ecco la porta principale, detta anche Nghi môn nội. I tre caratteri in alto si leggono Văn Miếu Môn. L’ultima parola, môn, vuol dire proprio «porta». Dei tre passaggi, quello centrale è il più alto e, se guardate sopra l’arco, si vede che la costruzione ha anche un piano superiore. Ora possiamo voltarci senza intralciare chi entra. Anche da questa parte ci sono due draghi di pietra, ma sono di epoca Nguyễn. Quelli all’esterno sono più antichi, di epoca Lê. E la porta che abbiamo appena attraversato risale ai primi del Novecento. Allora, per sapere da quanto tempo esiste il tempio, a quale data dobbiamo risalire?",
         "develop": "Hạ Mã nghĩa là gì? Ai phải làm theo và vì sao? Hai trụ giữa và hai trụ ngoài khác nhau về độ cao và hình trang trí thế nào? Ba chữ trên cổng đọc thế nào? Nhìn lên mái và xuống hai bên lối đi thấy gì? Rồng đá phía trong có từ thời nào? Năm 1070 nói về đền hay cổng hiện tại?",
         "guest": "Anche un funzionario doveva scendere da cavallo?",
         "reply": "Sì, il gesto di rispetto era richiesto a tutti, ancora prima di entrare.",
@@ -62,7 +62,7 @@ const hanoiTalks = [
       },
       {
         "title": "Sân Nhập Đạo → Cổng Đại Trung",
-        "model": "Davanti a noi si apre il primo dei cinque cortili. Si chiama Nhập Đạo, l’inizio del cammino. Il sentiero di mattoni rossi, fra due piccoli specchi d’acqua, ci accompagnerà verso il fondo del complesso. Di tanto in tanto mi fermerò un poco di lato, così potrete vedere come i due lati del cortile si rispondono. In fondo al sentiero c’è il portale Đại Trung. Ma per capire che cosa ci si aspettava da chi passava di qui, vi invito a leggere con me i nomi delle due porte laterali. Thành Đức richiama la virtù e Đạt Tài il talento. Sono le due qualità che si sperava di trovare nella stessa persona, soprattutto se un giorno avrebbe dovuto prendere decisioni per gli altri. Fra poco vedremo perché, per il maestro di cui vi parlavo, il talento da solo non bastava.",
+        "model": "Entriamo nel primo dei cinque cortili. Si chiama Nhập Đạo, l’inizio del cammino. Da qui si capisce perché vi ho portati proprio al centro. Il sentiero di mattoni rossi divide il giardino in due metà quasi speculari, con uno specchio d’acqua per parte. Seguiamolo fino alla prossima porta. In fondo al sentiero c’è il portale Đại Trung. Ma per capire che cosa ci si aspettava da chi passava di qui, vi invito a leggere con me i nomi delle due porte laterali. Thành Đức richiama la virtù e Đạt Tài il talento. Sono le due qualità che si sperava di trovare nella stessa persona, soprattutto se un giorno avrebbe dovuto prendere decisioni per gli altri. Fra poco vedremo perché, per il maestro di cui vi parlavo, il talento da solo non bastava.",
         "develop": "Từ sân đầu tiên, làm sao chỉ cho khách thấy sự đối xứng? Hai cổng bên tên gì? Đôi cá chép trên mái được làm từ chất liệu nào?",
         "guest": "Come riconosco la porta Đại Trung?",
         "reply": "Cercate le due carpe rivolte verso un vaso sul tetto. Sulla porta principale abbiamo visto dei draghi.",
@@ -73,7 +73,7 @@ const hanoiTalks = [
       },
       {
         "title": "Sân Thành Đạt → Khuê Văn Các",
-        "model": "Superata la porta Đại Trung siamo nel secondo cortile, Thành Đạt. Dai due sentieri laterali si raggiungono le porte Bí Văn e Súc Văn. La prima evoca una scrittura chiara e curata, la seconda la capacità di dire molto in poche parole. Vi ricordate il talento e la virtù del primo cortile? Qui l’attenzione si sposta sul modo di scrivere. Il padiglione che ci aspetta in fondo al cortile è il Khuê Văn Các. Guardate come la finestra rotonda si apre al centro di un quadrato. È una sagoma che chi vive ad Hanoi riconosce anche in un disegno di pochi centimetri. Eppure per gran parte della storia del tempio, chi percorreva questo stesso sentiero non la vedeva affatto.",
+        "model": "Superata la porta Đại Trung siamo nel secondo cortile, Thành Đạt. Dai due sentieri laterali si raggiungono le porte Bí Văn e Súc Văn. La prima evoca una scrittura chiara e curata, la seconda la capacità di dire molto in poche parole. Vi ricordate il talento e la virtù del primo cortile? Qui l’attenzione si sposta sul modo di scrivere. Il padiglione che ci aspetta in fondo al cortile è il Khuê Văn Các. Guardate come la finestra rotonda si apre al centro di un quadrato. Chi vive ad Hanoi riconoscerebbe questa sagoma anche in un disegno di pochi centimetri. Eppure per gran parte della storia del tempio, chi percorreva questo stesso sentiero non la vedeva affatto.",
         "develop": "Bí Văn và Súc Văn gợi hai phẩm chất nào của một bài văn? Vì sao không nên nói Khuê Văn Các có từ năm 1070?",
         "guest": "Anche il padiglione risale al 1070?",
         "reply": "Il 1070 riguarda il tempio. Per il padiglione Khuê Văn la data da ricordare è il 1805.",
@@ -84,7 +84,7 @@ const hanoiTalks = [
       },
       {
         "title": "Giếng Thiên Quang → Vườn bia tiến sĩ",
-        "model": "Siamo arrivati al terzo cortile. Il nome del pozzo, Thiên Quang, richiama la luce del cielo. In italiano, quando diciamo «pozzo», spesso pensiamo a una piccola apertura circolare da cui attingere acqua con un secchio. Qui invece ci troviamo davanti a un quadrato di trenta metri per lato. Una balaustra di mattoni segue il contorno e sui lati orientale e occidentale ci sono gradini che scendono verso l’acqua. È uno spazio abbastanza grande perché vi si rifletta un intero tratto di cielo. Ai lati del pozzo, a est e a ovest, osservate le due file di pietre. Al riparo delle tettoie si allineano le stele dei dottori. La parola «dottore» qui può trarre in inganno un visitatore italiano. Parliamo di persone che superarono esami di alto livello nel sistema di selezione degli studiosi. Quante persone ricordano queste pietre? Restano ottantadue stele, una per ciascuna delle ottantadue sessioni documentate, e su di esse sono registrati ben milletrecentoquattro nomi. Accanto a un nome compare anche il luogo di provenienza. Per chi ritrova il nome del proprio paese, una storia nazionale può diventare improvvisamente molto vicina.",
+        "model": "Siamo arrivati al terzo cortile. Il nome del pozzo, Thiên Quang, richiama la luce del cielo. In italiano, quando diciamo «pozzo», spesso pensiamo a una piccola apertura circolare da cui attingere acqua con un secchio. Qui invece ci troviamo davanti a un quadrato di trenta metri per lato. Una balaustra di mattoni segue il contorno e sui lati orientale e occidentale ci sono gradini che scendono verso l’acqua. È uno spazio abbastanza grande perché vi si rifletta un intero tratto di cielo. Sui due lati del pozzo, a est e a ovest, vedete quelle file di lastre di pietra sotto le tettoie? Sono le stele dei cosiddetti «dottori». Se vi viene in mente un medico, qui la parola ha tutt’altro significato. In vietnamita si dice tiến sĩ. Era un titolo che si conquistava superando gli esami più impegnativi del regno. Ci restano ottantadue stele, una per ogni sessione documentata. Su queste pietre si possono leggere ben milletrecentoquattro nomi. E accanto al nome di ogni candidato c’è un altro dato che per molte famiglie conta altrettanto, il paese da cui veniva.",
         "develop": "Giếng có hình gì, mỗi cạnh dài bao nhiêu? Vì sao tên giếng gợi ánh sáng? 82 là số bia hay số người? Bia cho biết gì về từng người?",
         "guest": "Da dove posso cominciare se non leggo le iscrizioni?",
         "reply": "Cominci dalla disposizione. Individui il pozzo e le file di stele; poi le racconto che cosa registrano i nomi incisi.",
@@ -95,7 +95,7 @@ const hanoiTalks = [
       },
       {
         "title": "Cổng Đại Thành → Sân Đại Bái → Bái Đường → Điện Đại Thành · điện thờ → Lối bên điện hướng tới Thái Học",
-        "model": "Davanti a noi c’è la porta Đại Thành, con il nome scritto sopra il passaggio centrale. Ai lati ci sono due porte più piccole, Kim Thanh e Ngọc Chấn. I loro nomi ci invitano ad ascoltare una musica che qui possiamo immaginare. Il suono della campana apre la musica cerimoniale, quello della pietra sonora di giada la conclude. Attraversiamo la porta per vedere dove si svolgevano le cerimonie. Fermiamoci nel cortile Đại Bái. A destra e a sinistra si allungano due file di edifici. Guardate lo spazio che rimane libero nel mezzo. Immaginate quante persone potrebbero raccogliersi qui e quanto spazio occorrerebbe per accoglierle in modo ordinato in una giornata di cerimonie. Davanti a noi si apre il Bái Đường. Per spiegarne la funzione in italiano usiamo l’espressione «sala delle cerimonie». Pensate al passaggio dallo spazio aperto a un ambiente coperto, dove le persone si raccolgono per partecipare a un rito. Manteniamo un tono di voce basso e lasciamo libero il passaggio. Al centro, rivolta verso sud, c’è la statua di Confucio. È vissuto in Cina più di duemila anni fa, eppure il modo in cui è ricordato qui a Hanoi dice ancora molto di che cosa significhi essere un maestro. Accanto a lui si onorano quattro grandi figure della tradizione confuciana, i Tứ phối e dieci fra i suoi allievi più illustri. A chi si domanda come le sue idee siano arrivate così lontano, il santuario dà già una risposta. Attraverso le persone a cui insegnò. Possiamo lasciare questo cortile con un’immagine molto semplice. Davanti al pozzo abbiamo visto i nomi di chi riuscì a superare una prova. Qui abbiamo incontrato le figure delle persone a cui si riconosce la capacità di formare gli altri. Nella prossima parte della visita, nell’area chiamata Thái Học, queste due storie si incontrano nella vita di una scuola.",
+        "model": "Davanti a noi c’è la porta Đại Thành, con il nome scritto sopra il passaggio centrale. Ai lati ci sono due porte più piccole, Kim Thanh e Ngọc Chấn. I loro nomi ci invitano ad ascoltare una musica che qui possiamo immaginare. Il suono della campana apre la musica cerimoniale, quello della pietra sonora di giada la conclude. Attraversiamo la porta per vedere dove si svolgevano le cerimonie. Siamo nel quarto cortile, il Đại Bái. Ai lati si allungano due file di edifici. In mezzo, dopo i giardini e il grande pozzo, forse vi colpisce tutto questo spazio libero. Nei giorni delle cerimonie era proprio qui che ci si poteva riunire in tanti davanti alla sala. Facciamo ancora qualche passo ed eccoci al riparo, nel Bái Đường, la sala delle cerimonie. Dal cortile si poteva seguire il rito anche quando qui sotto il tetto non c’era posto per tutti. Da questo punto parliamo sottovoce e teniamoci di lato per lasciare libero il passaggio. Al centro, rivolta verso sud, c’è la statua di Confucio. È vissuto in Cina più di duemila anni fa, eppure il modo in cui è ricordato qui a Hanoi dice ancora molto di che cosa significhi essere un maestro. Accanto a lui si onorano quattro grandi figure della tradizione confuciana, i Tứ phối, e dieci fra i suoi allievi più illustri. A chi si domanda come le sue idee siano arrivate così lontano, il santuario dà già una risposta. Attraverso le persone a cui insegnò. Finora abbiamo visto i nomi di chi superava gli esami e le statue dei maestri. Ci manca ancora un pezzo della storia. Dove si preparavano i ragazzi che sognavano di vedere un giorno il proprio nome su una stele?",
         "develop": "Hai cửa Kim Thanh và Ngọc Chấn gợi âm thanh mở đầu và kết thúc nào? Nếu đang đứng giữa sân, bạn sẽ mời khách nhìn sang hai phía như thế nào? Bái Đường có chức năng gì? Mời đoàn đứng thế nào để không cản lối? Ai được thờ ở giữa điện? Tứ Phối và Thập Triết gắn với ai? Nếu một bên đóng, bạn sẽ hướng dẫn cả đoàn đi thế nào?",
         "guest": "La porta Đại Thành e il santuario sono lo stesso edificio?",
         "reply": "No, hanno lo stesso nome. Oltre la porta attraversiamo il cortile e troviamo la sala delle cerimonie davanti al santuario.",
@@ -156,7 +156,7 @@ const hanoiTalks = [
     "blocks": [
       {
         "title": "Cổng Thái Học",
-        "model": "Eccoci alla porta Thái Học, dietro il santuario di Confucio. Guardate i tre vani e le ante di legno rosso. La porta assomiglia a quella che abbiamo attraversato per raggiungere il luogo delle cerimonie. Da questa soglia il nostro racconto cambia protagonista. Al posto del maestro che riceve un omaggio, proviamo a seguire uno studente che arriva a scuola.",
+        "model": "Avete notato che anche la porta Thái Học ha tre vani? Con le ante di legno rosso assomiglia a quella che abbiamo attraversato per entrare nel cortile delle cerimonie. Se passate di qui, però, vi ritrovate nel quinto e ultimo cortile. Siamo arrivati alla scuola.",
         "develop": "Ba mốc 1070, 1075, 1076 ứng với ba việc gì? Nối sang Sân Thái Học · Tiền đường · nhìn về Hậu đường.",
         "guest": "Il fondatore era lo stesso per entrambe le istituzioni?",
         "reply": "I due nomi si somigliano. Per il tempio ricordiamo Lý Thánh Tông, per l’accademia Lý Nhân Tông.",
@@ -166,7 +166,7 @@ const hanoiTalks = [
       },
       {
         "title": "Sân Thái Học → Tiền đường",
-        "model": "Qui nel cortile Thái Học siamo sul terreno dell’antico Quốc Tử Giám. Se i pilastri e i tetti vi sembrano molto più giovani della scuola, avete ragione. Gli edifici che vedete appartengono alla ricostruzione del 2000. La storia della scuola, invece, è passata attraverso molti cantieri, ben prima di quest’ultimo. Siamo davanti al Tiền Đường, la sala anteriore. La scuola conobbe molti interventi già in epoca monarchica. Nel 1243 il re Trần Thái Tông fece eseguire lavori all’accademia. Nel 1483, sotto Lê Thánh Tông, la scuola venne ampliata. Nel 1536 ritroviamo nella cronologia un intervento durante la dinastia Mạc. Il complesso che si presenta a noi oggi fu iniziato nel 1999 e terminato nel 2000. Immaginate quante generazioni di studenti e maestri separano queste date.",
+        "model": "Qui nel cortile Thái Học siamo sul terreno dell’antico Quốc Tử Giám. Se i pilastri e i tetti vi sembrano molto più giovani della scuola, avete ragione. Quelli che vedete sono gli edifici ricostruiti nel 2000. La storia della scuola, invece, è passata attraverso molti cantieri, ben prima di quest’ultimo. La sala che abbiamo di fronte si chiama Tiền Đường, la sala anteriore. Se potessimo tornare qui in epoche diverse, faremmo fatica a riconoscere il posto. Già nel 1243 il re Trần Thái Tông ordinò dei lavori all’accademia. Sotto Lê Thánh Tông, nel 1483, la scuola fu ampliata. Nel 1536, con la dinastia Mạc, si intervenne di nuovo. Gli ultimi lavori, quelli che hanno dato al complesso l’aspetto che vedete, cominciarono nel 1999 e finirono nel 2000.",
         "develop": "Tại sao trường có gốc từ thế kỷ XI lại có công trình năm 2000? Tiền đường được dùng vào việc gì? Những mốc tu sửa nào gắn với trường xưa?",
         "guest": "Queste travi sono del secolo undicesimo?",
         "reply": "La fondazione dell’accademia risale al 1076. L’area Thái Học che stiamo osservando fu ricostruita nel 2000.",
@@ -187,7 +187,7 @@ const hanoiTalks = [
       },
       {
         "title": "Hậu đường · tầng trên → Tầng trên · chuyện khoa thi",
-        "model": "Al piano di sopra sono onorati tre sovrani. Due hanno nomi tanto simili che anche chi parla vietnamita a volte si ferma un istante prima di pronunciarli. Lý Thánh Tông, della dinastia Lý, fece fondare il tempio nel 1070. Suo figlio Lý Nhân Tông istituì l’accademia sei anni dopo. E Lê Thánh Tông, di un’altra dinastia, quella dei Lê, volle nel 1484 che i risultati degli esami fossero incisi sulla pietra. Dobbiamo a lui la possibilità di leggere ancora oggi i nomi di quei giovani nel giardino delle stele. Ripensate adesso al giardino delle stele che abbiamo attraversato. Restiamo qui e torniamo con la memoria al primo esame registrato, quello del 1442. Lê Thánh Tông fece erigere le prime stele nel 1484. La sua decisione permise di ricordare anche studenti che avevano sostenuto la prova molto prima del suo regno.",
+        "model": "Al piano di sopra sono onorati tre sovrani. Due hanno nomi tanto simili che anche chi parla vietnamita a volte si ferma un istante prima di pronunciarli. Lý Thánh Tông, della dinastia Lý, fece fondare il tempio nel 1070. Suo figlio Lý Nhân Tông istituì l’accademia sei anni dopo. E Lê Thánh Tông, di un’altra dinastia, quella dei Lê, volle nel 1484 che i risultati degli esami fossero incisi sulla pietra. Dobbiamo a lui la possibilità di leggere ancora oggi i nomi di quei giovani nel giardino delle stele. Quello che colpisce nella decisione di questo terzo sovrano è che pensò anche al passato. Poteva limitarsi a far incidere i nomi di chi superava gli esami sotto il suo regno. Invece volle ricordare anche chi aveva sostenuto la prova sotto i re che lo avevano preceduto.",
         "develop": "Ba vị vua gắn với việc lập đền, lập trường và dựng bia là ai? Nguyễn Trực đỗ năm nào và bia được dựng sau bao nhiêu năm?",
         "guest": "Come può una stele ricordare un esame precedente alla sua costruzione?",
         "reply": "Come una targa commemorativa, può registrare a distanza di tempo il nome di una persona e il risultato di un evento.",
@@ -198,7 +198,7 @@ const hanoiTalks = [
       },
       {
         "title": "Trở lại sân Thái Học → Lầu Trống và Lầu Chuông → Lối ra khu Thái Học",
-        "model": "Al termine della visita ritroviamoci nel cortile, nel punto che vi indicherò senza occupare la porta. Diamo ancora un’occhiata alla sala anteriore. Che cosa accade a una scuola quando la capitale cambia città? Le persone e le funzioni possono spostarsi anche quando il terreno rimane qui. Se ci orientiamo con il suono possiamo immaginare anche due strumenti diversi. L’edificio della campana e quello del tamburo ci ricordano quanto possa essere importante in uno spazio così ampio un segnale che raggiunga nello stesso momento persone che si trovano in luoghi diversi. Vi ricordate il suono che annunciava la fine delle lezioni nella vostra scuola? Guardate ora il cartello dell’uscita. Ci sono percorsi diversi. Confermiamo insieme il punto di ritrovo, così nessuno dovrà tornare alla porta da cui siamo entrati.",
+        "model": "Ritroviamoci in cortile, nel punto che vi indico, lasciando libero il passaggio. Da qui si vede di nuovo la sala anteriore. Finora abbiamo parlato di come si preparavano i funzionari per la corte. Ma se la corte si trasferisce a centinaia di chilometri da qui, che fine fa la scuola? A proposito di scuola, da voi come si capiva che la lezione era finita? Suonava una campanella? Qui ci sono addirittura due edifici, uno per la campana e uno per il tamburo. A guardare quanto è grande il cortile si capisce quanto fosse utile un suono che tutti potessero sentire nello stesso momento, anche da lontano. Guardate ora il cartello dell’uscita. Ci sono percorsi diversi. Confermiamo insieme il punto di ritrovo, così nessuno dovrà tornare alla porta da cui siamo entrati.",
         "develop": "Năm 1802 điều gì chuyển đi và điều gì còn lại tại Hà Nội? Sau nhà Thái Học, hai công trình nào được đánh dấu trên sơ đồ? Bạn sẽ kiểm tra gì trước khi báo điểm hẹn cho đoàn?",
         "guest": "Posso paragonare l’accademia a un’università di oggi?",
         "reply": "Il paragone aiuta a capire l’importanza degli studi. Per i corsi e i titoli moderni serve però cautela: siamo in un contesto diverso.",
@@ -280,7 +280,7 @@ const hanoiTalks = [
       },
       {
         "title": "Từ Huế ra Hà Nội · cuộc chuyển giao ấn kiếm",
-        "model": "Finita la lettura, i membri del governo provvisorio prestarono giuramento. Fra loro c’era un uomo che forse conoscete per le battaglie che avrebbe comandato, Võ Nguyên Giáp.",
+        "model": "Finita la lettura, i membri del governo provvisorio prestarono giuramento. Fra loro c’era un uomo che forse conoscete per il ruolo che avrebbe avuto a Điện Biên Phủ, il generale Võ Nguyên Giáp.",
         "develop": "Tại Ba Đình, Trần Huy Liệu thuật lại việc gì? Có phải đây là nơi bàn giao ban đầu? Nối sang Ô cỏ · hướng nhìn sang Lăng.",
         "guest": "La consegna del sigillo avvenne qui?",
         "reply": "Il pubblico di Ba Đình ne ascoltò il racconto e vide gli oggetti. La consegna era già avvenuta.",
@@ -352,7 +352,7 @@ const hanoiTalks = [
       },
       {
         "title": "Bệ, cột và mái · bài toán thiết kế Lăng",
-        "model": "Da qui si capisce bene la prima difficoltà degli architetti. Come dare una sede permanente alla memoria di un uomo lasciando alla piazza tutto lo spazio per le grandi cerimonie pubbliche?",
+        "model": "Da qui si capisce bene la prima difficoltà degli architetti. Come si fa a costruire qui un mausoleo che si veda bene anche da lontano, senza togliere spazio a chi si raduna in piazza per le grandi cerimonie?",
         "develop": "Người dân đóng góp ý kiến thiết kế bằng cách nào? Nối sang Từ nền lên mái · mốc thi công.",
         "guest": "Tutte le proposte furono presentate al pubblico?",
         "reply": "Furono esposte ventiquattro proposte tra le molte ricevute.",
@@ -372,7 +372,7 @@ const hanoiTalks = [
       },
       {
         "title": "Đứng ngoài Lăng · dòng chữ và câu chuyện vật liệu",
-        "model": "Partiamo dalle lettere sulla facciata. Vi parlerò anche dei materiali delle sale interne mentre siamo ancora qui all’aperto. Così, se sarà possibile entrare, potremo farlo in silenzio.",
+        "model": "Vi racconto adesso anche che cosa vedreste nelle sale interne, mentre siamo ancora all’aperto. Così, se sarà possibile entrare, potremo farlo in silenzio.",
         "develop": "Chữ trên mặt chính và hai lá cờ bên trong gắn với hai tỉnh nào? Nối sang Hàng tre · dặn đoàn trước khi viếng.",
         "guest": "Ci garantisce che entreremo dopo la spiegazione?",
         "reply": "Controllo le indicazioni di oggi. Intanto vi propongo di osservare la facciata e di collocare l’inaugurazione sulla nostra linea del tempo.",
@@ -382,7 +382,7 @@ const hanoiTalks = [
       },
       {
         "title": "Hàng tre · dặn đoàn trước khi viếng",
-        "model": "Fermiamoci a lato, dove ci è consentito aspettare. Se oggi si può entrare, seguiamo le istruzioni del personale. All’interno restiamo in silenzio e non scattiamo fotografie. Prima di metterci in fila fissiamo un punto d’incontro per l’uscita. Se la visita è solo esterna, possiamo concluderla qui, osservando il verde attorno all’edificio.",
+        "model": "Fermiamoci di lato, dove il personale ci permette di aspettare. Prima di metterci in fila scegliamo un punto che tutti possano riconoscere all’uscita. Se la visita di oggi è solo esterna, ci ritroviamo nello stesso punto dopo le foto. Abbiamo ancora qualche minuto per guardare insieme il giardino.",
         "develop": "Nếu chỉ được đứng bên ngoài bạn kể gì? Khi vào cần nhắc khách điều gì? Khép phần tham quan và hẹn lại đoàn.",
         "guest": "Che cosa aggiunge la casa alla visita del mausoleo?",
         "reply": "Cambiano le domande: qui ricordiamo una figura pubblica, alla casa possiamo chiederci come si organizzavano lavoro e vita quotidiana.",
@@ -443,7 +443,7 @@ const hanoiTalks = [
       },
       {
         "title": "Mái ngói · chuyện người dựng nhà",
-        "model": "Fra le prime persone che il presidente ricevette qui ci furono proprio l’architetto e gli operai. Li invitò a un piccolo rinfresco il diciassette maggio del 1958, il giorno dell’inaugurazione della casa. E ora posso finalmente presentarvi l’uomo di cui vi parlavo all’ombra dei bambù.",
+        "model": "Fra le prime persone che il presidente ricevette qui ci furono proprio l’architetto e gli operai. Li invitò a un piccolo rinfresco il diciassette maggio del 1958, il giorno dell’inaugurazione della casa. E ora posso finalmente presentarvi l’uomo di cui vi parlavo davanti al mausoleo.",
         "develop": "Ông Mai Xuân Khiêm nhớ gì về ngày 17/5/1958? Nối sang Gầm sàn · bàn họp và điện thoại.",
         "guest": "Questa è una casa costruita dopo la sua morte per ricordarlo?",
         "reply": "Fu la casa in cui visse e lavorò. Il periodo documentato che ci interessa va dal 1958 al 1969.",
@@ -463,7 +463,7 @@ const hanoiTalks = [
       },
       {
         "title": "Nhìn lên gác · hai phòng và giá sách",
-        "model": "Seguiamo la scala con gli occhi, rimanendo sul percorso aperto al pubblico. Anche se da qui non riuscite a vedere l’interno, potete immaginare il piano superiore diviso in due ambienti.",
+        "model": "Dal percorso aperto al pubblico, seguite con gli occhi la scala che sale al piano di sopra. Se da qui non riuscite a vedere le stanze, vi aiuto a orientarvi. Su quel piano ci sono soltanto lo studio del presidente e la camera da letto.",
         "develop": "Giá sách có hai công dụng nào? Bảo tàng kể gì về ngăn trên cùng? Nối sang Vườn và ao · nhìn lại toàn cảnh.",
         "guest": "Lo studio e la sala per riunirsi erano sullo stesso piano?",
         "reply": "Lo studio era al piano superiore; lo spazio per le riunioni si trovava sotto. Il percorso ci aiuta a ricordare la differenza.",
@@ -554,7 +554,7 @@ const hanoiTalks = [
       },
       {
         "title": "Diên Hựu xưa và quả chuông Quy Điền",
-        "model": "Anche il fatto di poter vedere tutto da un punto solo è piuttosto recente, se pensiamo alla lunga storia di Diên Hựu. Per secoli chi arrivava qui trovava ben altro attorno al fiore di loto.",
+        "model": "Oggi con pochi passi riusciamo a vedere il padiglione quasi per intero. Quanto avremmo dovuto camminare, invece, per visitare la pagoda ai tempi dei Lý? Un indizio è arrivato fino a noi da un luogo piuttosto lontano da qui.",
         "develop": "Vì sao quả chuông lại mang tên Quy Điền? Nối sang Góc nhìn toàn đài · lối ra.",
         "guest": "Possiamo vedere qui la campana Quy Điền?",
         "reply": "Vi sto raccontando la sua storia. Qui possiamo osservare il padiglione sullo stagno.",
@@ -564,7 +564,7 @@ const hanoiTalks = [
       },
       {
         "title": "Góc nhìn toàn đài · lối ra",
-        "model": "Fra le fotografie esposte al Museo di Belle Arti del Vietnam ce ne sono due serie che vale la pena vedere insieme. Nelle prime, del 1954, si vedono i danni subiti dalla pagoda. Nelle altre, del 1955, si segue la ricostruzione diretta dall’architetto Nguyễn Bá Lăng. Un anno appena separa le immagini della distruzione da quelle in cui torna a delinearsi il fiore. Naturalmente la data della ricostruzione non ci dice quanti anni abbia ogni singola trave. Per quello ci vorrebbe il registro dei restauri.",
+        "model": "In una mostra al Museo di Belle Arti del Vietnam si potevano confrontare due serie di fotografie. Nelle prime, del 1954, si vedono i danni subiti dalla pagoda. Nelle altre, del 1955, si segue la ricostruzione diretta dall’architetto Nguyễn Bá Lăng. Un anno appena separa le immagini della distruzione da quelle in cui torna a delinearsi il fiore. Naturalmente la data della ricostruzione non ci dice quanti anni abbia ogni singola trave. Per quello ci vorrebbe il registro dei restauri.",
         "develop": "Vì sao không thể nói toàn bộ phần gỗ hiện tại có từ năm 1049? Khép phần tham quan và hẹn lại đoàn.",
         "guest": "Ritroveremo la stessa forma alla prossima pagoda?",
         "reply": "Ritroveremo l’acqua accanto a un luogo di culto. Per la prossima tappa osserviamo prima il paesaggio e poi la storia della sua posizione.",
@@ -654,7 +654,7 @@ const hanoiTalks = [
       },
       {
         "title": "Cây bồ đề → Trở ra tam quan",
-        "model": "Dei rapporti fra questa pagoda e un Paese lontano ci parla invece un albero. Torniamo per un momento al giardino della casa su palafitte e al presidente che vi si era appena trasferito. L’anno dopo, nel 1959, il presidente indiano Rajendra Prasad donò a Hồ Chí Minh un albero della Bodhi. Quel dono è qui, a Trấn Quốc. È un gesto di amicizia fra l’India e il Vietnam, ma per chi viene a pregare la scelta di quest’albero ha un significato ancora più antico. Prima di tornare in strada vi lascio qualche istante di tranquillità. Se volete rivedere la torre, dalla parte del cancello si ritrova quel profilo che si vedeva da via Thanh Niên. Ormai sapete anche dove cercare il loto. Fra poco, per riconoscere il mestiere che ha dato il nome a una strada del Quartiere Antico, ci serviranno soprattutto le orecchie.",
+        "model": "Vi ricordate in che anno Hồ Chí Minh si trasferì nella casa su palafitte? Era il 1958. Un anno dopo, nel 1959, ricevette un regalo dal presidente dell’India, Rajendra Prasad. Per vederlo, però, dovete guardare qui, nel giardino della pagoda. È quest’albero della Bodhi. Prima di dirvi perché la scelta di quell’albero fosse così significativa per un luogo di culto buddista, vorrei che guardaste la forma di una delle sue foglie. Prima di tornare in strada vi lascio qualche istante di tranquillità. Se volete rivedere la torre, dalla parte del cancello si ritrova quel profilo che si vedeva da via Thanh Niên. Ormai sapete anche dove cercare il loto. La prossima tappa è nel Quartiere Antico. Se fossimo arrivati lì qualche generazione fa, forse avremmo riconosciuto il mestiere della via dal rumore, ancora prima di vedere una bottega.",
         "develop": "1959 là năm tặng cây hay năm lập chùa? Ai tặng ai? Bạn sẽ mời khách tập hợp ở đâu để không cản lối lễ?",
         "guest": "Se qualcuno sta pregando, dove ci dà la spiegazione?",
         "reply": "Ci fermiamo in disparte dove è consentito e lasciamo libero il passaggio. Da lì possiamo continuare a osservare il paesaggio.",
@@ -706,7 +706,7 @@ const hanoiTalks = [
     "blocks": [
       {
         "title": "Phía Hàng Mắm · biển phố Hàng Bạc",
-        "model": "Arrivando da Hàng Mắm, prima di entrare in via Hàng Bạc, scegliamo un punto in cui possiamo stare insieme senza occupare l’ingresso di una casa o di un negozio. Guardate la targa della via. Per qualche minuto sarà la nostra carta del Quartiere Antico. Fra tutte le parole vietnamite che potete imparare oggi, Hàng è particolarmente utile. La incontrerete all’inizio di molti nomi di strade. Qui ci invita a chiederci quale merce si vendeva e quale attività riuniva le persone lungo la stessa via. La risposta si trova nella seconda parola, Bạc, argento.",
+        "model": "Adesso che siamo arrivati da Hàng Mắm, fermiamoci dove c’è spazio per tutti, senza bloccare gli ingressi. Fra le voci e i motorini, riuscite a distinguere il rumore di un martelletto? Oggi è raro, ma chi abitava qui lo ricorda bene. La targa della strada ci dà un indizio. La prima parola, Hàng, la ritroverete su tante altre targhe del Quartiere Antico. Per sapere che cosa si vendeva o si lavorava in una via bisogna leggere la seconda. Qui è Bạc, argento.",
         "develop": "Hàng Bạc, Hàng Đồng và Lò Rèn gợi nghề nào? Nối sang Tủ hàng · ba nghề xưa.",
         "guest": "Basta leggere il nome per sapere che cosa vende ogni negozio?",
         "reply": "Il nome suggerisce una storia comune. Per ogni bottega guardiamo ciò che espone o chiediamo a chi ci lavora.",
@@ -716,7 +716,7 @@ const hanoiTalks = [
       },
       {
         "title": "Tủ hàng · ba nghề xưa",
-        "model": "Per noi oggi l’argento dietro il vetro è spesso un anello pronto da indossare. Ma qui si fondeva l’argento, si facevano gioielli e si cambiava denaro. Erano tre attività diverse che avevano in comune una cosa molto concreta. Prima di affidare a qualcuno un metallo prezioso, bisognava potersi fidare di lui. Vi faccio tre esempi di persone che avreste potuto incontrare nella strada, ognuna con un motivo diverso per cercare una bottega di fiducia.",
+        "model": "Prendiamo un anello come quelli che vedete in vetrina. Oggi, se entraste in negozio per comprarlo, probabilmente vi chiederebbero per chi è e che misura porta. Un tempo, alla domanda «Cerco dell’argento», qui si poteva rispondere in almeno tre modi. C’era chi fondeva il metallo, chi ne faceva gioielli e chi cambiava denaro. Tre mestieri per i quali bisognava conoscere una persona di fiducia.",
         "develop": "Ba nhu cầu nào từng đưa khách đến Hàng Bạc? Nối sang Mặt tiền phố nghề · quê người thợ.",
         "guest": "Come sappiamo che questo bracciale è fatto proprio qui?",
         "reply": "Lo possiamo chiedere al negoziante. Il legame storico con il mestiere da solo non documenta l’origine di un singolo pezzo.",
@@ -726,7 +726,7 @@ const hanoiTalks = [
       },
       {
         "title": "Mặt tiền phố nghề · quê người thợ",
-        "model": "Come si forma un mestiere capace di dare un nome a una via? Un servizio della radio vietnamita raccoglie un racconto locale che collega la corporazione di Thăng Long agli artigiani di Châu Khê, Đồng Xâm e Định Công. Pensate a ciò che una persona porta con sé quando lascia un villaggio per lavorare in città. Alcune cose entrano in una borsa: un attrezzo, un campione, un oggetto già finito. Altre viaggiano con le mani: un movimento imparato da un maestro, l’occhio che riconosce un difetto. È una maniera concreta di parlare di trasmissione di un sapere. Quali gesti vorreste vedere per capire come nasce un bracciale?",
+        "model": "Come si forma un mestiere capace di dare un nome a una via? Un servizio della radio vietnamita raccoglie un racconto locale che collega la corporazione di Thăng Long agli artigiani di Châu Khê, Đồng Xâm e Định Công. Pensate a ciò che una persona porta con sé quando lascia un villaggio per lavorare in città. In un fagotto ci stanno gli attrezzi, un campione, magari un bracciale già finito. Ma quanti anni ci vogliono perché le mani sappiano ripetere il gesto del maestro e basti un’occhiata per accorgersi di un difetto? È anche così che un po’ della storia di quei tre villaggi è arrivata qui.",
         "develop": "Vì sao câu chuyện về phố phải bắt đầu từ các làng nghề? Nối sang Số 42 Hàng Bạc · đình Kim Ngân.",
         "guest": "Dobbiamo cercare l’argento in via Hàng Đồng?",
         "reply": "Per la nostra storia dell’argento il riferimento è Hàng Bạc. Hàng Đồng ci offre un confronto perché il nome richiama il rame.",
@@ -806,7 +806,7 @@ const hanoiTalks = [
       },
       {
         "title": "Mặt hồ · chuyện Lê Lợi",
-        "model": "Il protagonista è Lê Lợi. Nel 1418, a Lam Sơn, nella provincia di Thanh Hóa, guidò l’insurrezione contro il dominio dei Ming, la dinastia cinese che allora occupava il Paese. Dopo quasi dieci anni di lotta, nel 1428 salì al trono. Lo ritrovate anche sulle targhe intorno al lago, con il nome regale di Lê Thái Tổ. Fin qui siamo nella storia. Come sia arrivata nelle sue mani la spada, invece, ce lo racconta la leggenda.",
+        "model": "Per prima cosa vi presento il proprietario, o meglio, l’uomo che portava la spada. Si chiamava Lê Lợi. Nel 1418, a Lam Sơn, in provincia di Thanh Hóa, guidò l’insurrezione contro i Ming, la dinastia cinese che allora dominava il Vietnam. Dopo quasi dieci anni di lotta, nel 1428 salì al trono. La strada lungo il lago si chiama Lê Thái Tổ, il nome con cui lo ricordiamo come sovrano. Fin qui vi ho raccontato la storia del paese. Per scoprire perché esito a chiamarlo «proprietario» dobbiamo passare alla leggenda.",
         "develop": "Đâu là nhân vật lịch sử và đâu là truyền thuyết? Nối sang Tháp Rùa · phân biệt đảo Ngọc.",
         "guest": "Stiamo per ascoltare una cronaca con testimoni identificati?",
         "reply": "Vi sto raccontando una leggenda legata al nome del lago. È importante presentarla così fin dalla prima frase.",
@@ -889,7 +889,7 @@ const hanoiTalks = [
     "blocks": [
       {
         "title": "Nghi môn · Phúc và Lộc → Tháp Bút · núi Độc Tôn",
-        "model": "Benvenuti a Ngọc Sơn. Facciamo una breve sosta qui sulla riva, ai lati dell’ingresso, per cominciare con un augurio. Prima di alzare lo sguardo, fermiamoci alla prima porta, il Nghi môn. Cercate due grandi caratteri, uno per lato. In vietnamita si leggono Phúc e Lộc. Il primo esprime un augurio di felicità, il secondo di prosperità. Sono parole con cui possiamo accogliere un ospite. Da qui provate a cercare qualcosa che sembra appartenere a uno scrittoio. Nel 1865 il letterato Nguyễn Văn Siêu avviò lavori di rinnovamento in quest’area e fece erigere la Torre del Pennello. Sul corpo della torre compaiono tre caratteri letti in vietnamita «Tả Thanh Thiên». Rendono l’idea di scrivere sul cielo azzurro. Immaginate la differenza fra un pennello che entra nel palmo della mano e un pennello tanto grande da invitare chi cammina ad alzare la testa. La scrittura, che di solito associamo a un foglio vicino agli occhi, diventa qui un modo per guidare lo sguardo nello spazio.",
+        "model": "Benvenuti a Ngọc Sơn! Vedete i due grandi caratteri ai lati della prima porta, il Nghi môn? Si leggono Phúc e Lộc. Phúc è la felicità. Lộc è la prosperità. Mi piace che le prime parole che si incontrano qui siano un augurio. E naturalmente lo rivolgo anche a voi. Nel 1865 il letterato Nguyễn Văn Siêu promosse il restauro di questa zona e fece costruire la Torre del Pennello, in vietnamita Tháp Bút. A casa, per vedere la punta di un pennello, basta guardarsi la mano. Qui, se vi mettete troppo vicino alla torre, rischiate di perdervi proprio la punta. Per questo ci siamo fermati un po’ prima.",
         "develop": "Phúc và Lộc có ý nghĩa gì khi dùng để đón khách? Ba chữ Tả Thanh Thiên gợi hình ảnh gì?",
         "guest": "Che cosa significano i due caratteri alla prima porta?",
         "reply": "Phúc è un augurio di felicità e Lộc di prosperità.",
@@ -922,7 +922,7 @@ const hanoiTalks = [
       },
       {
         "title": "Sân đền · đình Trấn Ba → Khu thờ",
-        "model": "Una volta attraversata la porta, riuniamoci nel cortile. Prima di entrare nelle sale di culto, orientiamoci cercando il padiglione Trấn Ba dalla parte del lago. Da qui possiamo ancora ripensare alle acque che abbiamo appena attraversato. Vorrei presentarvi qui, a bassa voce, due delle figure a cui il tempio rende omaggio. La prima è Văn Xương Đế Quân, una divinità associata alle lettere, allo studio e agli esami. Provate a immaginare uno studente che ha dedicato anni alla preparazione di una prova da cui potrebbe dipendere la sua carriera. Quando attraversa il ponte ha già visto davanti a sé due oggetti che conosce molto bene. Forse adesso anche voi capite perché ci siamo fermati così a lungo prima di entrare.",
+        "model": "Una volta attraversata la porta, riuniamoci nel cortile. Prima di avvicinarci alle sale di culto, voltatevi verso il lago. Fra noi e la riva c’è un piccolo padiglione aperto sull’acqua. È il Trấn Ba. Avviciniamoci in silenzio. Vi presento sottovoce due delle figure venerate qui. La prima è Văn Xương Đế Quân, la divinità delle lettere a cui si affidava chi studiava e si preparava agli esami. Pensate a un ragazzo che ha passato anni sui libri e fra pochi giorni si gioca buona parte del futuro in una prova. Che cosa avrà pensato vedendo, ancora prima del ponte, il suo pennello e la sua pietra da inchiostro grandi come monumenti?",
         "develop": "Tên Ngọc Sơn và tên đình Trấn Ba gợi hai hình ảnh nào? Văn Xương và Trần Hưng Đạo gắn với hai lĩnh vực nào?",
         "guest": "Trần Hưng Đạo è il re che restituisce la spada nel racconto del lago?",
         "reply": "Il protagonista di quella leggenda è Lê Lợi. A Ngọc Sơn parliamo anche di Trần Hưng Đạo, una figura storica diversa.",
@@ -933,7 +933,7 @@ const hanoiTalks = [
       },
       {
         "title": "Khu trưng bày rùa · nếu mở cửa → Điểm hẹn cuối tour",
-        "model": "Prima di lasciare l’isola vi devo ancora il secondo incontro con la tartaruga. Il primo, ricordate, era stato da lontano, con la torre sull’altro isolotto. Questa volta possiamo avvicinarci molto di più. Eccoci di nuovo davanti al ponte. All’andata vi ho mostrato un pennello e una pietra da inchiostro. Ora che torniamo in città mi viene in mente la prima scritta che abbiamo letto insieme stamattina, Hạ Mã. Chiedeva persino ai più potenti di scendere da cavallo davanti ai maestri. Poco oltre ci aspettavano i nomi degli studiosi incisi sulla pietra. E qui la storia che dà il nome al lago finisce con un re che restituisce la spada. Sono due gesti che mi piace ricordare insieme, alla fine di questa passeggiata per Hanoi.",
+        "model": "Prima di tornare sulla riva vorrei mantenere una promessa. Dal lungolago vi ho indicato una torre intitolata alla tartaruga. Qui, sull’Isola di Giada, possiamo finalmente rispondere a una domanda che la leggenda lascia aperta. Eccoci di nuovo davanti al ponte. All’andata vi ho mostrato un pennello e una pietra da inchiostro. Ora che torniamo in città mi viene in mente la prima scritta che abbiamo letto insieme stamattina, Hạ Mã. Chiedeva persino ai più potenti di scendere da cavallo davanti ai maestri. Poco oltre ci aspettavano i nomi degli studiosi incisi sulla pietra. E qui la storia che dà il nome al lago finisce con un re che restituisce la spada. Sono due gesti che mi piace ricordare insieme, alla fine di questa passeggiata per Hanoi.",
         "develop": "Tiêu bản rùa giúp khách hiểu điều gì và không chứng minh điều gì? Bạn sẽ kiểm tra gì với cả đoàn trước khi chia tay?",
         "guest": "Se devo ricordare soltanto un’immagine del tempio, quale mi consiglia?",
         "reply": "Scelga quella che le è rimasta più chiara, per esempio il pennello. Partendo da quella possiamo ritrovare il tema dello studio e ricostruire il percorso.",

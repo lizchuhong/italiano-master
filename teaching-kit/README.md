@@ -62,6 +62,7 @@ Xem [quy tắc sửa](../docs/QUY-TAC-SUA-APP.md) trước khi cập nhật. Dù
 node --test tests/studio.test.cjs
 node tests/hanoi-calendar.cjs http://127.0.0.1:8000/
 node tests/hanoi-transfer.cjs http://127.0.0.1:8000/
+node tests/hanoi-guest-listening.cjs http://127.0.0.1:8000/
 node tests/hanoi-reread.cjs http://127.0.0.1:8000/
 node tests/hanoi-voice.cjs http://127.0.0.1:8000/
 node tests/gemini-device.cjs http://127.0.0.1:8000/

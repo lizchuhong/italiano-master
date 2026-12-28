@@ -1,5 +1,11 @@
 # Quy tắc sửa Italiano Master
 
+## Nghe theo góc nhìn khách và kiểm tra thông tin đoàn · v89
+
+1. Đọc liền các điểm rồi mở lẻ từng điểm. Khi đổi nhân vật, quay về một mốc cũ hay kể chuyện dân gian, phải có câu dẫn đủ để khách chưa biết lịch sử Việt Nam theo kịp. Đừng cho hướng dẫn viên trả lời thay khách. Đối chiếu số liệu, tên người và lời hẹn kể tiếp trước khi bỏ câu lặp.
+2. Ở sảnh đến, phân biệt khoản cần thanh toán khi tới khách sạn với khoản có thể đổi sau. Kiểm tra thời gian, số phòng, loại giường, ăn sáng, đơn giá theo phòng, nơi trả tiền và điều kiện đổi tiền. Đổi dữ kiện ở bài đón phải rà lại cả bài trên xe, sảnh khách sạn, câu luyện ngắn, lịch và cả hai PDF.
+3. Giữ `airport/hanh-ly~doi-tien` cùng mã dấu đọc. Kiểm tra riêng nhánh nghỉ, nhánh kể, hai tuyến ăn sáng, sáng hôm sau và ba tình huống cuối. Phát thử đoạn ngắn cuối chương trên màn hình rộng để chắc chắn dấu đọc không lùi. Chạy cả `tests/hanoi-guest-listening.cjs` trước và sau khi triển khai.
+
 ## Thuyết minh khi mở lẻ và khi đọc liền · v88
 
 1. Đọc cả hai cột như đang dẫn khách. Mở đầu mỗi chặng cần tự đứng được nếu khách vừa nhập đoàn. Lúc chuyển chặng, nối với chi tiết vừa gặp. Ở Lăng, giới thiệu Bác và lý do đến viếng trước kích thước, cột và vật liệu.

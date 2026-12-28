@@ -1,5 +1,13 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-28 · Nghe tour như khách Ý và nhận phòng sớm · v89
+
+- Đọc lại lời kể từ sân bay đến khi trả khách. So với v88, sửa 127 trong 233 đoạn chính trên 66 trang và 18 trong 54 đoạn ôn. Giữ cả 10 điểm, các năm lịch sử, câu chuyện mở rộng, mã đoạn và trang cũ. Mỗi điểm còn từ 1.809 đến 2.051 từ Ý khi kể cả phần mở rộng.
+- Bỏ lối tự hỏi rồi trả lời thay khách. Đặt lại câu hỏi đầu Văn Miếu về người thầy can vua, trả lời trong chuyện Chu Văn An. Kể mạch lạc chuyện bia của Nguyễn Trực, buổi lễ Ba Đình, lời dặn vào Lăng và đời sống ở Nhà sàn. Phân biệt tên chùa và tên tòa sen, tuổi của chùa và tuổi bảo tháp, hai đảo ở hồ Gươm, hai nhân vật lịch sử và tích trả gươm.
+- Bổ sung lời hỏi đổi tiền trước khi ra xe ngày 29/12. Tách tiền trả cho một phòng Sapphire nhận sớm, kèm ăn sáng, với tiền tiêu trong ngày. Cập nhật bài nói, 73 thẻ, lời đón, sổ ôn và lịch. Không suy ra cả đoàn có phòng lúc 7h30, không giả định bắt buộc tiền mặt.
+- Khắc phục việc tự cuộn khi phát xong một đoạn ngắn có thể kéo dấu đọc về đoạn trên. Thêm kiểm thử phát toàn bộ lời Ý, từng nhánh tách biệt và dấu cuối mỗi lượt. Giữ các tệp PDF có thể chứa dữ liệu học cá nhân ngoài Git.
+- Kiểm tra cục bộ đạt 9 bộ trình duyệt, 158 phép thử tự động, 9 bài học và audit T1–T5. Đối chiếu đủ 466 phần văn bản bản chính và 108 phần bản ôn, giữ giá trị 326 và 108 trường từ hai bản v88. Chạy lại kiểm tra khôi phục dấu cũ. Giọng thật, micro vật lý, API cá nhân và phản hồi thực tế của đoàn chưa được kiểm chứng.
+
 ## 2026-12-28 · Lời dẫn Hà Nội từ Văn Miếu đến Ngọc Sơn · v88
 
 - Người học phản ánh bản 76 trang ngắt lời dẫn để làm bài tập, đến Lăng đã chỉ bệ và cột khi khách chưa biết Bác là ai. Đã rà lại cả hai cột, sửa 132 đoạn trong 71 trang tham quan (5–75), giữ phần đón đoàn, lựa chọn của khách và tình huống trả khách.

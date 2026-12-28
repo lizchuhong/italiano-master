@@ -1,5 +1,29 @@
 # Bàn giao phát triển Italiano Master
 
+## Từ sảnh đến ở Nội Bài tới lời chào cuối · v89 ngày 28/12/2026
+
+Mở [trang 2, đoạn 2](https://lizchuhong.github.io/italiano-master/?v=89#tour-ha-noi-3012/doc-lien/airport/hanh-ly~doi-tien) hoặc [bài luyện ở sân bay](https://lizchuhong.github.io/italiano-master/?v=89#tour-ha-noi-3012/don-khach/hanh-ly). Bản gốc đối chiếu là v88, commit `8531136`. PDF riêng được tạo lại bằng lệnh ở [hướng dẫn](../teaching-kit/README.md).
+
+### Yêu cầu đón khách
+
+- Dữ liệu tình huống do người học cung cấp cho 29/12/2026. Đón khoảng 6h. Khách đăng ký nhận sớm **một** phòng Sapphire giường đôi nhìn ra phố cổ tại The Oriental Jade, khoảng 7h30–14h, đã gồm ăn sáng. Giá thỏa thuận 6.000.000 đồng cho cả phòng, khách trả trực tiếp tại lễ tân. Đây là thông tin của tình huống, không phải giá niêm yết áp dụng cho khách khác. [Trang loại phòng](https://www.theorientaljadehotel.com/rooms/sapphire-old-quarter-view-room) mô tả hạng phòng và giường. Không dùng trang đó để xác nhận đặt chỗ, giá hay cách thanh toán.
+- Hỏi nhu cầu đổi euro ở Nội Bài. Quầy Sóng Việt, tỷ giá, phí và số thực nhận là một phần riêng. Hỏi dịch vụ đổi trực tiếp ở khách sạn hoặc tìm ngân hàng gần đó. Nếu trả tiền mặt, cân nhắc khoản cần lúc nhận phòng trước khi chờ tới phố Hà Trung. Chỉ gợi ý tìm điểm được phép. Chưa kiểm tra quầy thực tế, giờ mở cửa hay tỷ giá ngày đón.
+- Khách có cả ngày tự do trước lịch buổi tối. Giờ chung từ 14h, kiểm tra phòng thực tế, nếu chờ thì gửi hành lý. Bữa sáng ngoài phố và hai tuyến cà phê là lựa chọn. Giữ massage dự kiến 18h30, hỏi giờ ăn và món kiêng, xác nhận với dịch vụ, tặng SIM với đoàn, hướng dẫn đi và về. Tên, số khách, lái xe và giờ hẹn ở mẫu luyện cần đối chiếu trước khi dùng. Không đưa tên khách, liên hệ, mã đặt phòng hoặc chứng từ vào mã nguồn hay liên kết bản đồ.
+
+### Mạch kể và kiểm tra khi sửa tiếp
+
+| Trang | Điều cần giữ |
+| --- | --- |
+| 5–19 | Người thầy can gián, học trò đã là vua không nghe. Mốc lập đền, tổ chức thi, mở trường khác nhau. Người đỗ đầu mất trước khi dựng bia. |
+| 20–33 | Giới thiệu Bác trước kiến trúc. Lời nhân chứng khác văn bản Tuyên ngôn. Báo rõ khi quay về năm 1945. Dặn khách trước khi xếp hàng, gặp lại sau khi viếng. |
+| 34–54 | Từ Nhà 54 đến nhà sàn, người thợ, khách nhỏ, chỗ họp, ảnh và tem. Diên Hựu và Liên Hoa Đài. Đối chiếu niên đại chùa, cổng, tháp Trấn Quốc. |
+| 55–68 | Tiếng búa, ba nghề và người thực sự kể chuyện. Họ tên lịch sử của Lê Lợi, lời kể về thanh gươm mượn, hai đảo và hai tháp. |
+| 69–76 | Từ bút đến nghiên và nơi thờ. Phân biệt Trần Hưng Đạo với Lê Lợi, tiêu bản rùa với Rùa Vàng. Cuộc gọi lạc đoàn và phố đường tàu chỉ dùng khi cần. |
+
+Giữ tên khóa và thứ tự trang. Trong `hanoi-transfer.js`, năm câu đổi tiền có trước vẫn ở vị trí cũ. Sáu câu tiếp theo thuộc cùng đoạn để giữ dấu cũ. Bộ in chia ba ý trong đoạn này. `hanoi-continuous.js` giữ vị trí sau khi chương trình tự cuộn, cho đến khi vị trí cuộn thực sự thay đổi. Cache v89 dùng guides 7, narration 3, continuous 11, talks 6, transfer 11, sprint 10.
+
+Kiểm tra bằng `node tests/hanoi-guest-listening.cjs http://127.0.0.1:8000/` và các bộ hiện có trong hướng dẫn. Kiểm thử so văn bản gửi tới hàm đọc với bản gốc từng chặng, dùng hàm phát mô phỏng. Không chứng thực chất giọng, tốc độ đọc tên Việt, lịch dịch vụ, quyền vào điểm tham quan hoặc trải nghiệm của khách thật.
+
 ## Kể cho khách nghe trước khi yêu cầu người học tự luyện · v88 ngày 28/12/2026
 
 Khách cần biết nhân vật là ai và vì sao họ đến nơi này. Lỗi cũ dễ gặp nhất khi mở riêng [trang 27](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/mausoleum/1). Bản trước bắt đầu từ hình khối và yêu cầu vẽ. Bản mới giới thiệu Chủ tịch Hồ Chí Minh và hai tiếng Bác Hồ trước khi kể về công trình. Người học có thể bắt đầu ở [trang 20](https://lizchuhong.github.io/italiano-master/?v=88#tour-ha-noi-3012/doc-lien/square/1) để theo trọn câu chuyện tới Nhà sàn.

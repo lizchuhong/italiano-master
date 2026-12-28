@@ -81,7 +81,7 @@ PRINT_CUES = {
     "mausoleum/4~3": "Lời Bác, chữ ký và những cánh cửa gỗ",
     "mausoleum/4+~2": "Đá cẩm thạch Hà Tây",
     "mausoleum/5~1": "Những món quà bén rễ bên Lăng",
-    "mausoleum/5~2": "Tre và vạn tuế",
+    "mausoleum/5~2": "Tre, vạn tuế và lời dặn trước khi viếng",
     "mausoleum/5~4": "Người thợ từng dựng nhà cho Bác",
     "stilt-house/1b~2": "Một nếp nhà từ Việt Bắc",
     "stilt-house/2~2": "Mấy chiếc kẹo trong túi áo ông Khiêm",
@@ -169,7 +169,7 @@ PRINT_CUES = {
 SOURCE = r"""
 const exchangeUrl = require('./hanoi-history.js').airportExchange[2];
 const {pagination} = require('./hanoi-continuous.js');
-const {serviceNotes,walks,breakfast,evening} = require('./hanoi-transfer.js');
+const {serviceNotes,walks,breakfast,evening,exchange} = require('./hanoi-transfer.js');
 global.window = {HanoiTalks: require('./hanoi-talks.js')};
 require('./hanoi-sprint.js');
 const {days, split, plan, practice, defaultMinutes} = window.HanoiSprint;
@@ -181,7 +181,7 @@ const schedule = days.map(day => {
   return {day, fresh, timed, reviewLinks, times:split(day,defaultMinutes), targets:timed.map(practice)};
 });
 console.log(JSON.stringify({full:rows(pagination.pages),brief:rows(pagination.reviewPages),
-  serviceNotes, exchangeUrl, walks, breakfast, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
+  serviceNotes, exchange, exchangeUrl, walks, breakfast, intro:evening.directions.filter(c=>!walks.some(w=>w.cues.includes(c))), version, schedule}));
 """
 
 
@@ -253,6 +253,7 @@ class Book:
         host = f"https://lizchuhong.github.io/italiano-master/?v={self.version}"
         self.app = host + "#tour-ha-noi-3012/"
         self.notes = data["serviceNotes"]
+        self.exchange = data["exchange"]
         self.exchange_url = data["exchangeUrl"]
         self.walks = data["walks"]
         self.breakfast = data["breakfast"]
@@ -551,7 +552,7 @@ class Book:
                     old.append(label + " " + ", ".join(checked))
             reminder = "Lịch trước đã tích    /    " + "    •    ".join(old)
         else:
-            reminder = "Đón đoàn · Tr. 2 đoạn 2 hỏi đổi tiền, đoạn 4–5 hỏi lịch tối và ăn kiêng. Đọc tiếp tr. 3–4."
+            reminder = "Đón đoàn · Tr. 2 đoạn 2 đổi tiền và phòng sớm, đoạn 4–5 lịch tối và ăn kiêng. Đọc tiếp tr. 3–4."
         self.put(M, 612, reminder, "b", 9.4, G, mx=U)
         self.put(
             M,
@@ -664,7 +665,7 @@ class Book:
         self.put(
             M + 55,
             22.3,
-            label + "   /   TRANG " + span(start, finish) + "    •    2 BUỔI × 60 PHÚT",
+            ("LỊCH HỌC · " if key == "airport" else "") + label + "   /   TRANG " + span(start, finish) + "    •    2 BUỔI × 60 PHÚT",
             "b",
             8.5,
             B if n in (start, finish) else G,
@@ -696,7 +697,7 @@ class Book:
             self.put(R, 42.2, "Ôn và tự dẫn 27–30/12  ›", "b", 9.1, B, "right")
             self.target(18 if self.brief else 1, R - 135, 29, 135, 18)
         if n == 2:
-            self.put(M, 63, "Hỏi nhu cầu đổi tiền trước khi ra xe. Kiểm tra giờ mở cửa tại quầy.", "r", 9.6, L)
+            self.put(M, 63, "Hỏi nhu cầu đổi tiền. Nhắc riêng khách về phí nhận phòng sớm.", "r", 9.6, L)
             self.put(R, 63, "Sóng Việt · T2, tầng 1, cánh Đông  ›", "b", 9.0, B, "right")
             self.target(self.exchange_url, R - 179, 50, 179, 18)
             return 74
@@ -821,6 +822,14 @@ class Book:
         leg_starts = []
 
         def wrap_pair(row, size):
+            if row["uid"] == "airport/hanh-ly~doi-tien":
+                # Keep exchange, early room and cash decision on separate lines, one bookmark.
+                groups = (self.exchange[:5], self.exchange[5:9], self.exchange[9:])
+                return [
+                    [line for group in groups for line in simpleSplit(
+                        " ".join(cue[k] for cue in group), "r", size, col - 0.5)]
+                    for k in (2, 1)
+                ]
             if row["uid"] != "airport/le-tan~duong":
                 return [simpleSplit(row["p"][k], "r", size, col - 0.5) for k in (2, 3)]
             # Keep the same start line for both languages at each turn of the route.
@@ -834,11 +843,11 @@ class Book:
                     lines.extend(part + [""] * (height - len(part)))
             return pair
 
-        spacing = 27 if n in (3, 4) else 30
+        spacing = 27 if n in (2, 3, 4) else 30
         # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
         for tenth in range(119, 89, -1):
             size = tenth / 10
-            leading = size * (1.23 if n in (2, 3, 4) else 1.315)
+            leading = size * (1.21 if n == 2 else 1.23 if n in (3, 4) else 1.315)
             wrapped = [wrap_pair(p, size) for p in rows]
             line_count = sum(max(len(a), len(b)) for a, b in wrapped)
             used = line_count * leading + spacing * len(rows)
@@ -883,7 +892,7 @@ class Book:
                 link = 1
             else:
                 hint = {
-                    2: "Tên và số người là ví dụ. Khách muốn nghe chuyện thì sang tr. 3, muốn nghỉ thì sang tr. 4.",
+                    2: "Khách muốn nghe chuyện thì sang tr. 3, muốn nghỉ thì sang tr. 4. Kiểm tra cách thanh toán.",
                 }[n]
                 action = "Tập 3 lượt đón đoàn  ›"
                 link = self.app + "don-khach/thuc-hanh"
@@ -963,7 +972,7 @@ class Book:
             [
                 "Ôn hai chùa. Học phố và hồ, tập đáp khi khách lạc rồi tự dẫn Một Cột và Trấn Quốc.",
                 "Học đền và kết tour. Bù 15 phút rồi tự dẫn Hàng Bạc, hồ và đền, mỗi nơi 15 phút.",
-                "Tr. 2–4 · Đón 6h, nhận phòng 14h, hỏi lịch tối, trao SIM. Tối chốt giờ và nơi gặp sáng mai.",
+                "Tr. 2–4 · Đón 6h, phòng sớm 7h30 có ăn sáng, trao SIM. Chốt lịch tối và hẹn sáng mai.",
                 "Tr. 4, 5 và 17 · Tập lời mở, một câu chuyển sang Văn Miếu và lời chào cuối.",
             ]
         ):
@@ -1106,7 +1115,7 @@ DAILY = {
 }
 NOTES = {
     24: (
-        "Tr. 2 · Hành lý và đổi tiền. Hỏi giờ massage 18h30, giờ ăn, suất chay và món kiêng.",
+        "Tr. 2 · Đổi tiền, phòng sớm, ăn sáng. Hỏi giờ massage 18h30, giờ ăn, suất chay và món kiêng.",
         2,
         "Tr. 2–4 · Đón đoàn 20′. Tr. 5–12 · Văn Miếu 30′. Tr. 13–19 · Quốc Tử Giám 25′.",
         "15′ thử hai nhánh trên xe, hẹn giờ và nối sang trường. 15′ tự dẫn Văn Miếu (tr. 5–12).",

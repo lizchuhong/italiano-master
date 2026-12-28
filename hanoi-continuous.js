@@ -13,30 +13,30 @@
   const brief=[
     {id:'airport',title:'Đón khách từ sân bay về khách sạn',parts:[
       ['san-bay hanh-ly','Ở sảnh đến',
-       'Xin chào! Chị là trưởng đoàn Aurora phải không ạ? Chào mừng cả đoàn đến Việt Nam! Tôi là Linh, hướng dẫn viên của quý vị tại Hà Nội. Chuyến bay thế nào ạ? Trước khi ra xe, mình kiểm tra một chút nhé. Đoàn mình có tám người, đã có mặt đông đủ và lấy hết hành lý chưa ạ? Ai cần tôi giúp mang va li không? Nếu muốn đi vệ sinh hoặc mua nước, quý vị cứ thong thả. Trước khi ra xe, mình gặp lại ngay đây, cạnh quầy thông tin nhé.',
-       'Buongiorno! È Lei la responsabile del gruppo Aurora? Benvenuti in Vietnam! Mi chiamo Linh e sono la vostra guida ad Hanoi. Com’è andato il volo? Prima di raggiungere il pulmino, facciamo un controllo. Siete in otto, giusto? Ci siamo tutti? Avete ritirato tutti i bagagli? Qualcuno ha bisogno di una mano con le valigie? Se volete andare in bagno o comprare dell’acqua, fate pure con calma. Prima di andare al pulmino ci ritroviamo qui, accanto al banco informazioni.'],
-      pickupPart('hanh-ly~doi-tien','Trước khi ra xe · Đổi tiền ở sân bay hay gần khách sạn?',exchange),
+       'Xin chào, chị là trưởng đoàn phải không ạ? Tôi là Linh, hướng dẫn viên tại Hà Nội. Chào mừng quý vị đến Việt Nam! Chuyến bay thế nào ạ? Mình đủ người, đủ va li chưa? Ai cần tôi giúp không? Nếu cần đi vệ sinh hoặc mua nước, mình gặp lại tại quầy thông tin này trước khi ra xe nhé.',
+       'Buongiorno, è lei la capogruppo? Piacere, sono Linh, la vostra guida ad Hanoi. Benvenuti in Vietnam! Com’è andato il volo? Ci siamo tutti? Avete tutte le valigie? Vi serve una mano? Se volete andare in bagno o prendere dell’acqua, ci ritroviamo qui al banco informazioni prima di andare al pulmino.'],
+      pickupPart('hanh-ly~doi-tien','29/12/2026 · Đổi tiền · Nhận sớm 1 phòng Sapphire · 7h30–14h · 6.000.000 đ/phòng',exchange),
       ['len-xe','Khi mọi người đã lên xe',
        'Mọi người đã ngồi ổn cả rồi chứ ạ? Xin giới thiệu anh Minh, lái xe của đoàn. Từ sân bay Nội Bài, chúng ta sẽ đi thẳng về khách sạn The Oriental Jade. Tùy giao thông, dự kiến khoảng bốn mươi phút nữa sẽ đến nơi. Mời quý vị cài dây an toàn. Nhiệt độ trong xe ổn chứ ạ? Nếu cần gì, cứ nói với tôi nhé.',
        'Siete tutti comodi? Vi presento Minh, il nostro autista. Dall’aeroporto di Nội Bài andremo direttamente all’hotel The Oriental Jade. Il tragitto dovrebbe durare circa quaranta minuti, a seconda del traffico. Allacciate le cinture, per favore. La temperatura va bene? Se avete bisogno di qualcosa, ditemelo pure.'],
       pickupPart('len-xe~toi','Tối 29/12 · Massage 18h30 và giờ ăn tối',evening.hours),
       pickupPart('len-xe~chay','Hỏi món kiêng và số suất nếu có khách ăn chay',evening.diet),
       ['tren-duong','Hỏi khách trước khi kể · Nếu khách muốn nghỉ',
-       'Đây có phải lần đầu quý vị đến Hà Nội không? Quý vị thích nghỉ một lát hay muốn nghe đôi điều về thành phố? Vâng, quý vị cứ nghỉ nhé. Khi gần đến khách sạn, tôi sẽ báo để mọi người chuẩn bị đồ đạc.',
-       'È la prima volta che venite ad Hanoi? Preferite riposarvi un po’ o vi va di sentire qualcosa sulla città? Certo, vi lascio riposare. Vi avviso poco prima di arrivare in hotel, così avrete il tempo di preparare le vostre cose.'],
+       'Lần đầu quý vị đến Hà Nội phải không ạ? Quý vị muốn nghe đôi điều về thành phố không? Nếu muốn nghỉ, khi gần tới tôi sẽ báo để mọi người thu xếp đồ đạc.',
+       'È la prima volta che venite ad Hanoi? Vi va di sentire qualcosa sulla città? Se preferite riposarvi, vi avviso poco prima di arrivare, così avete il tempo di raccogliere le vostre cose.'],
       ...story.map((row,i)=>[i?'ha-noi~'+i:'ha-noi',...row]),
       ...breakfast.map(route=>pickupPart(route.key,route.title,route.cues)),
       ['sap-den le-tan','Từ xe đến quầy lễ tân',
-       'Chúng ta sắp đến khách sạn The Oriental Jade. Trước khi xuống, quý vị nhớ kiểm tra điện thoại, túi xách và giấy tờ, nhìn cả dưới ghế nhé. Xin chờ xe dừng hẳn, rồi kiểm tra thẻ va li và gặp tôi trước quầy lễ tân. Giờ nhận phòng từ 14h. Tôi sẽ hỏi xem có phòng sớm không. Nếu phải chờ, quý vị có thể gửi hành lý tại đây và tự do đi chơi hoặc ăn sáng.',
-       'Tra poco arriveremo all’hotel The Oriental Jade. Prima di scendere, controllate di avere con voi telefoni, borse e documenti. Date un’occhiata anche sotto il sedile. Aspettate che il pulmino si fermi, poi controllate l’etichetta della valigia e raggiungetemi davanti alla reception. Il check-in è dalle due del pomeriggio. Chiedo se le camere sono già pronte. Se c’è da aspettare, potete lasciare qui i bagagli e uscire a fare due passi o a fare colazione.'],
+       'Sắp đến khách sạn The Oriental Jade rồi. Quý vị kiểm tra điện thoại, túi, giấy tờ và nhìn dưới ghế nhé. Xin chờ xe dừng hẳn, kiểm tra thẻ va li rồi gặp tôi tại quầy lễ tân. Riêng phòng Sapphire, tôi hỏi ngay xem mình lên được chưa và ăn sáng ở đâu. Giờ nhận phòng thông thường từ 14h. Nếu phải đợi, quý vị cứ gửi hành lý ở đây.',
+       'Siamo quasi arrivati all’hotel The Oriental Jade. Controllate telefoni, borse e documenti e date un’occhiata sotto il sedile. Aspettate che il pulmino si fermi, controllate l’etichetta della valigia e raggiungetemi alla reception. Per la Sapphire verifico subito se potete già salire e dove fare colazione. Il check-in normale è dalle due del pomeriggio. Se dovete aspettare, potete lasciare qui i bagagli.'],
       pickupPart('le-tan~sim',evening.gift[0][0],evening.gift),
       pickupPart('le-tan~duong','Chỉ đường đi bộ · Khách sạn, spa, nhà hàng và đường về',evening.directions),
       ['hen-gap','Hẹn sáng mai · Ví dụ khi đã xác nhận giờ',
-       'Nếu phòng chưa sẵn sàng, quý vị có thể quay lại lúc 14h. Nếu muốn nghỉ gần đây, tôi có thể chỉ một quán cà phê. Sáng mai mình gặp nhau lúc tám giờ mười lăm ngay tại sảnh này, trước quầy lễ tân. Tám giờ rưỡi xe chạy. Nếu đến muộn, quý vị báo tôi nhé. Vậy mình gặp nhau lúc mấy giờ nhỉ? Đúng rồi, tám giờ mười lăm. Chúc quý vị nghỉ ngơi và hẹn gặp lại ngày mai!',
-       'Se la camera non è ancora pronta, potete tornare alle due del pomeriggio. Se volete, vi indico un bar qui vicino. Domani ci ritroviamo alle otto e un quarto qui nella hall, davanti alla reception. Alle otto e mezza partiamo. Se siete in ritardo, avvisatemi, per favore. Allora, a che ora ci vediamo? Esatto, alle otto e un quarto. Buon riposo e a domani!'],
+       'Nếu muốn chờ ở gần đây, tôi sẽ chỉ cho quý vị một quán cà phê cách vài bước chân. Sáng mai, mình gặp nhau ngay trong sảnh này, trước quầy lễ tân, lúc tám giờ mười lăm. Tám giờ rưỡi xe chạy. Nếu đến muộn, quý vị báo tôi nhé. Chúc quý vị nghỉ ngơi thoải mái và hẹn gặp lại ngày mai!',
+       'Se preferite aspettare qui vicino, vi indico un bar a due passi. Per domani, ci diamo appuntamento qui nella hall, davanti alla reception, alle otto e un quarto. Alle otto e mezza il pulmino parte. Se fate tardi, avvisatemi, per favore. Buon riposo e a domani!'],
       ['welcome','Sáng hôm sau · Trước khi khởi hành',
-       'Chào buổi sáng, quý vị ngủ ngon chứ ạ? Hôm nay chúng ta sẽ bắt đầu ở Văn Miếu, nơi kể câu chuyện học hành của người Việt. Sau đó chúng ta sẽ đến Ba Đình, thăm các ngôi chùa rồi đi bộ qua phố cổ đến hồ Hoàn Kiếm. Dọc đường, nếu quý vị có câu hỏi hoặc muốn tôi nói chậm hơn, cứ ngắt lời tôi nhé. Trước khi đi, mình cùng kiểm tra xem đã đủ cả đoàn chưa nào.',
-       'Buongiorno a tutti, avete dormito bene? Oggi inizieremo dal Tempio della Letteratura, dove scopriremo la storia dell’istruzione in Vietnam. Poi andremo a Ba Đình, visiteremo alcune pagode e attraverseremo a piedi il Quartiere Antico fino al lago Hoàn Kiếm. Se avete domande o volete che parli più lentamente, interrompetemi pure. Prima di partire, vediamo se ci siamo tutti.']
+       'Chào buổi sáng, quý vị ngủ ngon chứ ạ? Mình bắt đầu ở Văn Miếu, nơi tôi sẽ kể chuyện đi học của người Việt thời xưa. Kế đó là Quảng trường Ba Đình, Lăng và nhà ở của Chủ tịch Hồ Chí Minh. Sau khi thăm các ngôi chùa, mình đi bộ qua phố cổ ra hồ Hoàn Kiếm và đền Ngọc Sơn. Nếu có câu hỏi hoặc thấy tôi nói nhanh quá, quý vị cứ ngắt lời nhé. Đủ cả đoàn rồi chứ ạ? Mình khởi hành nhé?',
+       'Buongiorno a tutti! Avete dormito bene? Oggi cominciamo dal Tempio della Letteratura. Lì vi racconterò che cosa voleva dire andare a scuola nel Vietnam di un tempo. Poi andremo in piazza Ba Đình, visiteremo il mausoleo e la casa di Hồ Chí Minh. Dopo le pagode, faremo una passeggiata nel Quartiere Antico fino al lago Hoàn Kiếm e al tempio di Ngọc Sơn. Se avete domande o se parlo troppo in fretta, fermatemi pure. Ci siamo tutti? Possiamo partire?']
     ]},
     {id:'temple',title:'Văn Miếu',parts:[
       ['1','Bia Hạ Mã',
@@ -66,8 +66,8 @@
        'Qua cổng Thái Học, câu chuyện chuyển từ những người được tôn kính sang những người từng đến đây học tập. Quý vị còn nhớ năm 1070, khi Văn Miếu được lập chứ ạ? Năm năm sau diễn ra khoa thi Nho học đầu tiên. Năm 1076, vua Lý Nhân Tông lập Quốc Tử Giám. Từ sân nhìn vào, ta thấy một quần thể được xây lại trên nền cũ từ năm 1999 đến năm 2000. Ngôi nhà phía trước là Tiền đường, nơi tổ chức triển lãm và các hoạt động văn hóa.',
        'Varcata la porta del Thái Học, passiamo dai maestri che venivano onorati agli allievi che venivano qui a studiare. Ricordate il 1070, l’anno di fondazione del tempio? Cinque anni dopo si tenne il primo esame confuciano. Nel 1076 il re Lý Nhân Tông fondò il Quốc Tử Giám, l’Accademia imperiale. Dal cortile vediamo il complesso ricostruito sul sito dell’antica scuola tra il 1999 e il 2000. Il primo edificio, il Tiền đường, ospita mostre e attività culturali.'],
       ['3','Thầy Chu Văn An',
-       'Ở tầng dưới Hậu đường, ta gặp tượng một người thầy. Trước khi phụ trách việc học ở Quốc Tử Giám, Chu Văn An đã mở trường Huỳnh Cung tại quê nhà. Hai học trò của ông sau này trở thành vua. Điều khiến tôi nhớ nhất về ông lại là một lần ông từ quan. Khi bản tấu nổi tiếng mang tên Thất trảm sớ không được chấp thuận, ông rời triều đình. Theo quý vị, một người thầy dạy học trò điều gì qua chính cách mình sống?',
-       'Al piano terra dell’edificio posteriore, il Hậu đường, incontriamo la statua di un maestro. Prima di dirigere gli studi all’Accademia, Chu Văn An aveva aperto la scuola Huỳnh Cung nel suo villaggio. Due suoi allievi sarebbero diventati re. Di lui mi colpisce soprattutto la decisione di lasciare l’incarico. Quando la sua celebre petizione, nota come Thất trảm sớ, fu respinta, lasciò la corte. Secondo voi, che cosa può insegnare un maestro con il proprio esempio?'],
+       'Ở tầng dưới Hậu Đường có tượng thầy Chu Văn An. Trước khi dạy tại Quốc Tử Giám, thầy từng mở trường ở Huỳnh Cung trên quê mình. Hai học trò sau này làm vua. Thầy dâng Thất trảm sớ lên một trong hai người là vua Trần Dụ Tông, xin xử tử bảy viên quan mà thầy cho là tham nhũng. Vua không chấp thuận. Thầy rời triều đình.',
+       'Al piano terra della sala posteriore, detta Hậu Đường, trovate la statua di Chu Văn An. Prima di insegnare all’Accademia aveva aperto una scuola a Huỳnh Cung, nel suo villaggio. Due suoi allievi diventarono re. A uno di loro, Trần Dụ Tông, presentò la celebre petizione Thất trảm sớ. Chiedeva la condanna a morte di sette funzionari che riteneva corrotti. Il re non accolse la richiesta. Il maestro lasciò la corte.'],
       ['4 4b','Ba vị vua và tấm bia dựng muộn',
        'Tầng trên thờ ba vị vua. Lý Thánh Tông lập đền, Lý Nhân Tông lập trường, còn Lê Thánh Tông cho dựng bia năm 1484. Có một chi tiết thú vị về khoảng cách giữa ngày thi và ngày dựng bia. Năm 1442 có 33 người đỗ. Người đứng đầu là Nguyễn Trực, quê ở Bối Khê. Ông mất năm 1474, tức là mười năm trước khi tấm bia ghi tên ông được dựng lên.',
        'Al piano superiore si rende omaggio a tre sovrani. Lý Thánh Tông fondò il tempio, Lý Nhân Tông l’Accademia e Lê Thánh Tông ordinò di erigere le stele nel 1484. Quanto tempo poteva passare fra l’esame e la posa della stele? Nel 1442 superarono la prova 33 candidati. Il primo in graduatoria fu Nguyễn Trực, originario di Bối Khê. Morì nel 1474, dieci anni prima che venisse eretta la stele con il suo nome.'],
@@ -83,8 +83,8 @@
        'Để hình dung chuyện đã xảy ra trên quảng trường này, trước hết hãy nghĩ đến một căn nhà trong phố cổ. Cuối tháng Tám năm 1945, tại số 48 Hàng Ngang, nhà của gia đình Trịnh Văn Bô, Chủ tịch Hồ Chí Minh soạn Tuyên ngôn Độc lập. Bây giờ, mời quý vị nhìn lại khoảng sân trước mặt và hình dung một lễ đài phủ vải đỏ khi chưa có Lăng. Chính tại Ba Đình, ngày 2 tháng 9 năm 1945, Người đọc bản Tuyên ngôn, khai sinh nước Việt Nam Dân chủ Cộng hòa. Sau đó Chính phủ lâm thời tuyên thệ.',
        'Per capire che cosa accadde in questa piazza, immaginiamo prima una casa del Quartiere Antico. Alla fine di agosto del 1945, al numero 48 di via Hàng Ngang, nella casa della famiglia di Trịnh Văn Bô, Hồ Chí Minh scrisse la Dichiarazione d’indipendenza. Ora guardate di nuovo lo spazio davanti a noi. Immaginate un palco rivestito di stoffa rossa, quando il mausoleo ancora non c’era. Proprio qui, a Ba Đình, il 2 settembre 1945 Hồ Chí Minh lesse la Dichiarazione, proclamando la nascita della Repubblica Democratica del Vietnam. Seguì il giuramento del governo provvisorio.'],
       ['4 5','Ấn, kiếm và ba ngày 2 tháng 9',
-       'Sau lễ tuyên thệ, Võ Nguyên Giáp trình bày về tình hình đất nước. Trần Huy Liệu kể lại việc đại diện triều Nguyễn đã trao ấn và kiếm cho đại diện chính quyền mới. Tại quảng trường, công chúng được xem hai hiện vật ấy. Giờ hãy nhìn dọc theo những ô cỏ về phía Lăng. Ngày 2 tháng 9 còn trở lại hai lần trong câu chuyện ở đây. Chủ tịch Hồ Chí Minh mất vào ngày ấy năm 1969. Đúng bốn năm sau, công trình trước mặt chúng ta được khởi công.',
-       'Dopo il giuramento, Võ Nguyên Giáp parlò della situazione del paese. Trần Huy Liệu raccontò come i rappresentanti della dinastia Nguyễn avessero consegnato il sigillo e la spada ai rappresentanti del nuovo governo. Qui in piazza i due oggetti furono mostrati al pubblico. Ora seguite con lo sguardo i riquadri d’erba fino al mausoleo. La data del 2 settembre ritorna altre due volte in questa storia. Quel giorno, nel 1969, morì Hồ Chí Minh. Esattamente quattro anni dopo iniziarono i lavori dell’edificio che abbiamo davanti.']
+       'Sau lễ tuyên thệ, Võ Nguyên Giáp trình bày tình hình đất nước. Trần Huy Liệu cho đồng bào xem ấn và kiếm mà vị vua cuối cùng, Bảo Đại, đã trao cho phái đoàn Chính phủ mới tại Huế. Bây giờ mời quý vị nhìn qua những ô cỏ về phía Lăng. Ngày 2 tháng 9 cũng là ngày Bác mất, năm 1969. Đúng ngày ấy bốn năm sau, công trình Lăng được khởi công.',
+       'Dopo il giuramento, Võ Nguyên Giáp parlò della situazione del Paese. Trần Huy Liệu mostrò alla folla il sigillo e la spada che l’ultimo imperatore, Bảo Đại, aveva consegnato alla delegazione del nuovo governo a Huế. E ora guardate oltre i riquadri d’erba, verso il mausoleo. Il 2 settembre è anche il giorno in cui morì Hồ Chí Minh, nel 1969. Quattro anni dopo, nello stesso giorno, cominciarono i lavori per costruirlo.']
     ]},
     {id:'mausoleum',title:'Lăng Chủ tịch Hồ Chí Minh',parts:[
       ['1 2','Vì sao người Việt đến viếng Bác?',
@@ -132,11 +132,11 @@
     ]},
     {id:'hang-bac',title:'Phố cổ và phố Hàng Bạc',parts:[
       ['1 2','Đọc biển phố từ phía Hàng Mắm',
-       'Quý vị có biết con phố nào ở Hà Nội mang tên một kim loại không? Từ phía Hàng Mắm, ta đã có thể đọc được biển Hàng Bạc. Tên phố là một cách để đọc lịch sử Hà Nội. Hàng Đồng gợi đồ đồng, Lò Rèn gợi nghề rèn. Còn ở Hàng Bạc, hãy tưởng tượng ba người cùng làm việc với bạc. Một người đúc bạc, người thứ hai làm đồ trang sức và người thứ ba đổi tiền. Tên tiếng Pháp của con phố thời thuộc địa cũng gợi nghề đổi bạc.',
-       'Conoscete una via di Hanoi che porta il nome di un metallo? Arrivando da Hàng Mắm possiamo leggere la targa di Hàng Bạc. I nomi delle strade ci raccontano la storia di Hanoi. Hàng Đồng ricorda gli oggetti di rame e Lò Rèn il lavoro dei fabbri. Qui a Hàng Bạc immaginate tre persone che lavorano con l’argento. Una lo fonde, la seconda crea gioielli e la terza cambia denaro. Anche il nome francese della strada in epoca coloniale richiamava il mestiere dei cambiavalute.'],
+       'Đi từ Hàng Mắm sang, mời quý vị nhìn biển phố. Mình đang ở phố Hàng Bạc. “Bạc” nghĩa là argento. Cũng như Hàng Đồng gợi đồ đồng và Lò Rèn gợi nghề rèn, tên phố cho ta biết xưa ở đây người ta làm gì. Có người đúc bạc, người làm trang sức, người đổi tiền. Thời thuộc địa, người Pháp gọi đây là “rue des Changeurs”, phố của những người đổi tiền.',
+       'Venendo da Hàng Mắm, guardate la targa della strada. Siamo in via Hàng Bạc. Bạc vuol dire argento. Come Hàng Đồng ricorda gli oggetti di rame e Lò Rèn il mestiere del fabbro, questo nome ci racconta che cosa si faceva qui. C’era chi fondeva l’argento, chi creava gioielli e chi cambiava denaro. In epoca coloniale i francesi la chiamavano proprio «rue des Changeurs», la via dei cambiavalute.'],
       ['3 4','Từ làng nghề tới đình Kim Ngân',
        'Những người thợ ấy đến từ đâu? Theo lời kể địa phương, Lưu Xuân Tín đã đưa thợ làng Châu Khê về kinh thành để đúc bạc. Thợ Đồng Xâm và Định Công cũng góp phần tạo nên phố nghề này. Bây giờ mời quý vị tìm số 42. Biển đình Kim Ngân cho ta biết đã đến nơi cộng đồng thợ kim hoàn tưởng nhớ tổ nghề. Hãy hình dung sự khéo léo cần có để kéo bạc thành sợi, chạm từng nét hoa văn rồi đánh bóng món đồ.',
-       'Da dove venivano quegli artigiani? Secondo la tradizione locale, Lưu Xuân Tín portò nella capitale alcuni artigiani del villaggio di Châu Khê per fondere l’argento. Anche gli artigiani di Đồng Xâm e Định Công contribuirono alla vita della strada. Ora cercate il numero 42. L’insegna della casa comunale Kim Ngân ci indica il luogo in cui gli orafi rendono omaggio ai fondatori del loro mestiere. Immaginate la precisione necessaria per ridurre l’argento in fili, cesellare i motivi decorativi e infine lucidare l’oggetto.'],
+       'Da dove venivano quegli artigiani? Secondo la tradizione locale, Lưu Xuân Tín portò nella capitale alcuni artigiani del villaggio di Châu Khê per fondere l’argento. Anche gli artigiani di Đồng Xâm e Định Công contribuirono alla vita della strada. Ora cercate il numero 42. L’insegna della casa comune Kim Ngân ci indica il luogo in cui gli orafi rendono omaggio ai fondatori del loro mestiere. Immaginate la precisione necessaria per ridurre l’argento in fili, cesellare i motivi decorativi e infine lucidare l’oggetto.'],
       ['5','Về phía Hàng Ngang và Hàng Đào',
        'Trên đường đi, quý vị thử chọn một món đồ trong tủ kính. Nếu gặp người thợ, quý vị có thể hỏi xem những công đoạn nào vẫn được làm bằng tay. Nghệ nhân Nguyễn Chí Thành từng kể về việc gia đình ông giữ nghề thủ công khi máy móc đã phổ biến. Món đồ bày ở đây có thể được làm ở một nơi khác. Ta hãy hỏi chủ cửa hàng và xin phép trước khi chụp ảnh. Trước chỗ giao phố, mình cùng chọn một biển hiệu dễ nhận để hẹn nhau nhé.',
        'Mentre camminiamo, scegliete un oggetto in vetrina. Se incontrate l’artigiano, potete chiedergli quali fasi della lavorazione si fanno ancora a mano. L’artigiano Nguyễn Chí Thành ha raccontato come la sua famiglia abbia conservato il lavoro manuale anche con la diffusione delle macchine. Un oggetto esposto qui può essere stato realizzato altrove. Chiediamolo al negoziante e chiediamo il permesso prima di fotografare. Prima dell’incrocio scegliamo insieme un’insegna ben visibile come punto d’incontro.']
@@ -163,19 +163,19 @@
        'Từ bờ, quý vị có thể ngắm trọn đường cong của cây cầu gỗ màu đỏ. Cầu Thê Húc có mười lăm nhịp, được dựng năm 1865 và đã qua nhiều lần sửa chữa. Tên cầu gợi ánh nắng ban mai. Mời quý vị đi thành hàng và qua hết cầu rồi mới dừng. Trên đảo, ta gặp cổng Đắc Nguyệt, cái tên gợi hình ảnh đón trăng. Vậy là ta vừa đi từ nắng sớm đến ánh trăng! Từ sân đền nhìn ra hồ, quý vị sẽ thấy đình Trấn Ba. Tên đình gợi ý chắn sóng.',
        'Dalla riva possiamo ammirare tutta la curva del ponte di legno rosso. Il ponte Thê Húc ha quindici campate. Fu costruito nel 1865 e restaurato più volte. Il nome evoca la luce del primo mattino. Attraversiamolo in fila e fermiamoci solo quando saremo dall’altra parte. Sull’isola troviamo la porta Đắc Nguyệt, il cui nome suggerisce l’immagine di accogliere la luna. Siamo passati dalla luce dell’alba a quella della luna! Dal cortile, guardando verso il lago, vediamo il padiglione Trấn Ba. Il nome evoca l’idea di fermare le onde.'],
       ['4b 5 5b','Nơi thờ và câu chuyện khép lại bên hồ',
-       'Mời quý vị nói nhỏ khi vào khu thờ. Văn Xương Đế Quân gắn với văn chương và khoa cử. Hưng Đạo Đại Vương Trần Quốc Tuấn gắn với chiến thắng Bạch Đằng năm 1288. Còn vị vua trong chuyện trả gươm là Lê Lợi. Nếu phòng trưng bày mở cửa, ta có thể xem tiêu bản rùa từng sống trong hồ. Rùa Vàng nhận gươm thuộc về truyền thuyết. Trước khi ra, quý vị còn nhớ những tấm bia ghi danh ở Văn Miếu không? Đến cuối hành trình, cây bút và nghiên mực lại đưa ta trở về với câu chuyện học hành.',
-       'Abbassiamo la voce nella zona di culto. Văn Xương Đế Quân è associato alla letteratura e agli esami. Il principe Trần Quốc Tuấn, noto come Hưng Đạo Đại Vương, è legato alla vittoria di Bạch Đằng del 1288. Il sovrano della leggenda della spada era invece Lê Lợi. Se la sala è aperta, possiamo vedere gli esemplari conservati delle tartarughe che vivevano nel lago. La Tartaruga d’Oro che ricevette la spada appartiene alla leggenda. Prima di uscire, ricordate le stele con i nomi degli studiosi al Văn Miếu? Alla fine del percorso il pennello e la pietra da inchiostro ci riportano al tema dello studio.']
+       'Mời quý vị nói khẽ. Đền thờ Văn Xương Đế Quân, vị thần văn chương và thi cử, cùng Trần Quốc Tuấn, tức Trần Hưng Đạo, tước Hưng Đạo Đại Vương. Vị tướng chiến thắng ở Bạch Đằng năm 1288, trước thời vua Lê Lợi trong truyền thuyết rất lâu. Nếu phòng trưng bày mở, ta sẽ xem tiêu bản rùa từng sống trong hồ. Rùa Vàng nhận gươm thuộc về truyền thuyết. Khi ra cầu, hãy nhớ hai cử chỉ. Ở Văn Miếu, người quyền cao cũng xuống ngựa. Còn ở đây, một vị vua trả lại gươm.',
+       'Abbassiamo la voce. Qui si onorano Văn Xương Đế Quân, divinità dello studio e degli esami, e Trần Quốc Tuấn, noto come Trần Hưng Đạo, col titolo di Hưng Đạo Đại Vương. Il generale vinse a Bạch Đằng nel 1288, molto prima di Lê Lợi, il re della leggenda. Se la sala è aperta, vedremo gli esemplari conservati delle tartarughe del lago. La Tartaruga d’Oro che ricevette la spada appartiene alla leggenda. Tornando al ponte ripensate a due gesti. Al Văn Miếu persino i potenti scendevano da cavallo. Qui un re restituì la spada.']
     ]},
     {id:'closing',title:'Xử lý thay đổi và chào đoàn',parts:[
       ['logistics','Khi một khách gọi báo lạc đoàn',
-       'Anh chị đang ở đâu ạ? Anh chị có thể đọc giúp tôi tên con phố hoặc tên cửa hiệu ngay bên cạnh không? Xin cho tôi một lát để đối chiếu vị trí và thống nhất một điểm gặp dễ nhận ra. Tôi sẽ nhắc lại thật chậm. Anh chị nhắc lại giúp tôi tên điểm hẹn và giờ gặp nhé, để mình chắc chắn đã hiểu đúng ý nhau.',
-       'Dove si trova in questo momento? Mi può leggere il nome della strada o l’insegna del negozio accanto a Lei? Mi dia un momento per verificare la posizione e concordare un punto d’incontro facile da riconoscere. Glielo ripeto lentamente. Mi può ripetere il nome del posto e l’ora dell’appuntamento, così siamo sicuri di esserci capiti?'],
+       'Anh chị gọi cho tôi là đúng rồi. Anh chị đang đứng ở chỗ an toàn chứ ạ? Nếu vậy thì cứ ở yên đó nhé. Anh chị đọc giúp tôi tên phố và số nhà nếu thấy được không? Tên cửa hiệu cũng được. Tôi sẽ xem vị trí trên bản đồ để mình cùng chọn một điểm dễ nhận ra. Tôi sẽ nhắc chậm lại chỗ gặp và giờ hẹn, rồi anh chị xác nhận lại giúp tôi nhé?',
+       'Ha fatto bene a chiamarmi. È in un posto sicuro? Se sì, resti lì. Mi legge il nome della strada e, se lo vede, il numero civico? Va bene anche l’insegna di un negozio. Controllo sulla mappa dove si trova, così scegliamo insieme un punto d’incontro facile da riconoscere. Le ripeto con calma il posto e l’ora, poi me li conferma anche lei, d’accordo?'],
       ['closing','Nếu đoàn hỏi về phố đường tàu',
-       'Trước khi quyết định có đến khu phố đường tàu hay không, tôi cần kiểm tra xem hôm nay có được phép tham quan không. Nếu không thể vào, tôi xin đề xuất một vòng đi dạo bên hồ. Nếu quý vị muốn dừng uống nước, tôi sẽ kiểm tra lại chương trình và báo rõ đồ uống có nằm trong giá tour hay không. Quý vị thích phương án nào hơn?',
-       'Prima di decidere se andare nella zona della ferrovia, devo verificare se oggi la visita è consentita. Se non possiamo entrare, vi propongo una passeggiata lungo il lago. Se preferite fermarvi a bere qualcosa, controllo il programma e vi confermo se le bevande sono comprese nel prezzo del tour. Quale soluzione preferite?'],
+       'Quý vị tò mò về con phố có tàu chạy giữa hai dãy nhà phải không ạ? Để tôi hỏi xem hôm nay có được phép vào không. Nếu phố đóng cửa với khách tham quan, mình có thể đi dạo ven hồ hoặc ngồi uống nước. Quý vị thích phương án nào hơn? Nếu ghé quán, tôi sẽ kiểm tra và báo trước khi gọi món xem giá tour đã bao gồm đồ uống chưa.',
+       'Vi incuriosisce la strada dove il treno passa fra le case? Per prima cosa mi informo se oggi è consentito l’accesso. Se la strada è chiusa ai visitatori, possiamo fare due passi lungo il lago oppure sederci a bere qualcosa. Che cosa vi andrebbe di più? Se scegliete il bar, prima di ordinare controllo se le bevande sono comprese nel prezzo del tour e ve lo faccio sapere.'],
       ['rehearsal','Chốt điểm trả khách và kết thúc',
-       'Trước khi về, mình cùng xác nhận lại điểm trả khách nhé. Đã đủ cả đoàn chưa ạ? Quý vị nhớ kiểm tra điện thoại, túi và giấy tờ. Trước khi chia tay, tôi muốn hỏi một câu. Nếu chỉ được chọn một hình ảnh của Hà Nội để kể với bạn bè, quý vị sẽ chọn hình ảnh nào? Cảm ơn quý vị đã dành ngày hôm nay cùng tôi và đã chia sẻ những câu chuyện của mình. Chúc quý vị thượng lộ bình an và hẹn gặp lại!',
-       'Prima di ripartire, confermiamo insieme dove vi lasceremo. Ci siamo tutti? Ricordatevi di controllare telefoni, borse e documenti. Prima di salutarci vorrei farvi una domanda. Se poteste scegliere una sola immagine di Hanoi da raccontare agli amici, quale scegliereste? Grazie per aver trascorso questa giornata con me e per aver condiviso le vostre storie. Buon proseguimento di viaggio e arrivederci!']
+       'Đủ cả đoàn rồi chứ ạ? Trước khi xe chạy, quý vị xác nhận lại giúp tôi điểm xuống xe thuận tiện nhất nhé. Quý vị nhớ kiểm tra điện thoại, túi và giấy tờ. Tôi tò mò một chút. Khi về nhà, nếu có người hỏi Hà Nội thế nào, điều đầu tiên quý vị kể sẽ là gì? Cảm ơn quý vị đã dành một ngày cùng tôi và chia sẻ những câu chuyện của mình. Chúc quý vị đi tiếp thật vui và hẹn gặp lại!',
+       'Ci siamo tutti? Prima di ripartire, mi confermate dove vi fa più comodo scendere? Controllate di avere con voi telefoni, borse e documenti. Mi piacerebbe chiedervi una cosa. Quando tornerete a casa e qualcuno vi chiederà com’è Hanoi, qual è la prima cosa che gli racconterete? Grazie per la giornata che abbiamo passato insieme e per le storie che mi avete raccontato. Buon proseguimento di viaggio e arrivederci!']
     ]}
   ];
   const words=text=>text.trim().split(/\s+/u).length;
@@ -358,7 +358,7 @@
       const heading=el(n===0?'h1':'h2',c.title);
       const counter=el('small');counters.set(c.id,{counter,number});
       chapter.append(counter,heading);
-      if(!n)chapter.append(el('p','Đón khách khoảng 6h, nhận phòng từ 14h nếu chưa có phòng sớm. Tên, số khách và giờ hẹn sáng hôm sau là ví dụ. Ngày 29/12, hỏi lại khách về massage lúc 18h30 và giờ ăn tối. Chỉ báo giờ đã chốt sau khi từng nơi xác nhận.','hn-fiction'));
+      if(!n)chapter.append(el('p','Đón khoảng 6h ngày 29/12/2026. Một phòng Sapphire giường đôi nhìn ra phố cổ đăng ký nhận sớm khoảng 7h30–14h, đã gồm ăn sáng. Khách trả trực tiếp 6.000.000 đ/phòng tại lễ tân. Kiểm tra giờ thực nhận, cách thanh toán và dịch vụ đổi tiền. Tên, số khách và giờ hẹn sáng hôm sau là ví dụ. Ngày 29/12, hỏi lại khách về massage lúc 18h30 và giờ ăn tối. Chỉ báo giờ đã chốt sau khi từng nơi xác nhận.','hn-fiction'));
       const info=el('div',null,'hn-book-info');
       const switchText=compact?(guides[c.id]?'Đọc đủ 15 phút':'Bản đầy đủ'):'Ôn nhanh · 18 trang';
       const switchBook=link(switchText,(compact?path:base+'/tom-tat')+'/'+c.id);
@@ -438,7 +438,7 @@
     }
     page.append(sources);root.replaceChildren(page);
     const find=(c,a)=>passages.find(x=>x.c===c&&matches(x.p,a))||passages.find(x=>x.c===c);
-    let current=find(first,anchor),speaking,run=0,frame,ready=false;
+    let current=find(first,anchor),speaking,run=0,frame,ready=false,anchoredY=null;
     const isDone=x=>done(marks,x);
     function position(){
       const group=byPage.get(current.page);
@@ -486,9 +486,13 @@
       returnToBook();
       remember(x);
       x.target.scrollIntoView({block:'start',behavior:'instant'});
+      anchoredY=scrollY;
     }
     function locate(){
-      if(!ready||!page.isConnected)return;
+      // A short last paragraph can leave its neighbour in the viewport.
+      // Keep explicit links and audio bookmarks until the reader scrolls.
+      if(!ready||!page.isConnected||anchoredY===scrollY)return;
+      anchoredY=null;
       if(recordingFrom){
         const bounds=recordingFrom.voice.getBoundingClientRect();
         if(bounds.top<innerHeight&&bounds.bottom>tools.getBoundingClientRect().bottom)return;
@@ -541,6 +545,7 @@
            spoken.getBoundingClientRect().top<tools.getBoundingClientRect().bottom){
           spoken.scrollIntoView({block:'start',behavior:'instant'});
         }
+        anchoredY=scrollY;
         speaking=x;x.section.classList.add('hn-speaking');
         // A full stop inside a number such as 1.304 is not a boundary.
         const chunks=[...x.section.querySelectorAll('p[lang=it]')].flatMap(p=>
@@ -552,6 +557,7 @@
           if(p!==spoken&&p.getBoundingClientRect().bottom>innerHeight-64){
             p.scrollIntoView({block:'start',behavior:'instant'});
           }
+          anchoredY=scrollY;
           window.say(text,.87,()=>{
             if(ticket===run){stop();status.textContent='Chưa phát được giọng đọc trên thiết bị này.';}
           },say);
