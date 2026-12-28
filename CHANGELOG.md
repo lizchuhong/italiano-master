@@ -7,6 +7,7 @@
 - Nối Hạ Mã với thầy Chu Văn An, từ ao cá sang đài sen, từ Hồ Tây đến âm thanh phố bạc, từ Lê Lợi đến chuyện trả gươm. Giới thiệu Văn Xương và Trần Hưng Đạo trước khi về bờ. Tách chuyện kể, truyền thuyết, lời nhân chứng và mốc có tư liệu. Bổ sung 25 mục nguồn tra cứu cho các điểm liên quan.
 - Đồng bộ sổ ôn, bài đọc đầy đủ, câu nhớ, mẫu tự dẫn, lịch học và công cụ tạo PDF. Giữ nguyên mã và số trang của 233 đoạn đầy đủ và 54 đoạn ôn. Bản mới đặt tiêu đề riêng cho các đoạn tiếp theo. Nguồn và cách tạo lại sách nằm trong Git, không lưu PDF có thể chứa dấu đọc cá nhân.
 - Kiểm tra cục bộ gồm 158 phép thử chạy tuần tự, 9 bài học, kiểm tra nội dung và hai cỡ màn hình, biểu mẫu, mở lại dấu đọc và bấm giờ. Đã trích lại cả hai cột của 76 và 18 trang, so 466 và 108 phần văn bản với nguồn, đối chiếu 326 và 108 trường với v87. Thời lượng tính theo 120 từ/phút. Chưa thử với đoàn thật, giọng Ý thật, micro vật lý hoặc API cá nhân.
+- Sau khi triển khai [9392f1d](https://github.com/lizchuhong/italiano-master/commit/9392f1db3cbe2d916a8c6a23708e44c977067915), 11 lượt so sánh trên Pages khớp Git, 8 bộ kiểm thử đạt cả cục bộ và trên trang công khai. Mở 233 liên kết bản đầy đủ và 54 liên kết bản ôn từ PDF, đúng trang, đúng đoạn. Bổ sung kiểm thử nhập dấu của tên bài trước v88 và thứ tự giới thiệu Bác trong cả hai PDF.
 
 ## 2026-12-24 · Viết lại trang 3 thành hai đoạn nói liền · v87
 

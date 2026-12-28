@@ -23,6 +23,12 @@ Bộ nhớ đệm v88 cập nhật history 13, guides 6, narration 2, continuous
 
 Cập nhật ngày 24/12/2026. Đây là điểm bắt đầu cho người nhận repo khi không còn lịch sử chat. Địa chỉ phát hành cho người học là [GitHub Pages](https://lizchuhong.github.io/italiano-master/). Mã nguồn chuẩn nằm ở nhánh `main` của [lizchuhong/italiano-master](https://github.com/lizchuhong/italiano-master). Trang chủ đọc tệp ở **gốc repo**; không cần máy chủ ứng dụng, bước build, tài khoản ChatGPT hay dịch vụ trả phí. Bản Site riêng tư trước đây là bản thử ở một địa chỉ khác.
 
+### Kết quả trên GitHub Pages ngày 28/12/2026
+
+- Đối chiếu [mã đã triển khai](https://github.com/lizchuhong/italiano-master/commit/9392f1db3cbe2d916a8c6a23708e44c977067915) với trang chủ, URL v88, sw.js và 8 tệp bài học. Mở trên Chromium không đăng nhập. Tám bộ đạt gồm `pages-smoke`, `hanoi-calendar`, `hanoi-continuous`, `hanoi-transfer`, `hanoi-book-plan`, `hanoi-sprint`, `hanoi-voice`, `hanoi-reread`. Thử khung màn hình 390 và 1280 px cho các luồng học. Dùng giọng giả lập, phản hồi chấm mô phỏng và thử gửi lại thủ công khi gặp 503.
+- Đọc liên kết từ hai PDF thành phẩm, mở riêng 233 đoạn đầy đủ và 54 đoạn ôn trong trình duyệt 390 px rồi kiểm tra mã chương, mã đoạn được ghi nhớ và số trang hiển thị. Trích hai cột khớp toàn văn. Mã ô đánh dấu và giá trị ban đầu khớp bản trước. Kiểm thử `tests/hanoi-pdf.py` bao gồm tiêu đề cũ chưa có mã của trang 20, 27 và trang 9 bản ôn, nhập lại dấu và kiểm tra thứ tự trên bản in.
+- 18.871 từ tiếng Ý ở 10 điểm tham quan, từng điểm 1.820–2.112 từ. Không tính phần đón và kết tour. Đã rà các mốc bằng chữ số theo điểm, phân biệt lời kể với tư liệu. Chưa kiểm chứng trực tiếp ở hiện trường hay với đoàn khách. Kiểm thử web không kiểm tra đường ngoài ứng dụng hoặc xác nhận dịch vụ.
+
 ## Từ lời dặn buổi sáng đến câu chuyện tên Hà Nội · v87 ngày 24/12/2026
 
 Người học muốn lời nói trên xe tự nhiên, không ngắt phần dạo hồ bằng niên đại rồi mới quay lại cà phê. Trang 3 có [lời dặn trước khi nhận phòng](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi) và [chuyện Hà Nội](https://lizchuhong.github.io/italiano-master/?v=87#tour-ha-noi-3012/doc-lien/airport/ha-noi~1). Kể chuyện nếu khách muốn nghe. Nếu khách cần chỉ đường, chọn A hoặc B. Giữ riêng hai tuyến này và các tuyến tối ngày 29/12.

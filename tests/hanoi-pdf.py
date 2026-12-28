@@ -35,6 +35,12 @@ def simulate_pre_v82(path, short):
         "read_04_4": ("read_04_2", "Trước khi chia tay ở khách sạn"),
         "read_04_5": ("read_04_3", "Sáng hôm sau"),
     }
+    # Exercise real pre-v88 titles, including a continuation, without copying any marks.
+    if short:
+        old["read_09_1"] = ("read_09_1", "Từ bệ đá lên mái")
+    else:
+        old["read_20_1"] = ("read_20_1", "Đường Hùng Vương · toàn cảnh")
+        old["read_27_2"] = ("read_27_2", "Từ quảng trường · bệ, cột, mái  ·  tiếp")
     form[NameObject("/Fields")] = ArrayObject(
         [ref for ref in form["/Fields"] if ref.get_object()["/T"] not in drop]
     )
@@ -56,6 +62,7 @@ def simulate_pre_v82(path, short):
         "read_02_3": "/Yes",
         "read_04_2": "/Yes",
         "read_05_1": "/Yes",
+        ("read_09_1" if short else "read_27_2"): "/Yes",
         "review_23": "/Yes",
         "speak_28": "/Yes",
     }
@@ -104,6 +111,7 @@ def inspect(path, short, filled):
     assert all(fs[name]["/V"] == "/Off" for name in ("page_03", "read_03_3", "read_03_4"))
     for k in ("read_02_6", "read_04_4", "read_05_1", "review_23", "speak_28"):
         assert fs[k]["/V"] == ("/Yes" if filled else "/Off"), k
+    assert fs["read_09_1" if short else "read_27_2"]["/V"] == ("/Yes" if filled else "/Off")
     if short:
         assert fs["minutes_05"]["/V"] == ("16" if filled else "")
         assert fs["run_05"]["/V"] == ("/Yes" if filled else "/Off")
@@ -131,6 +139,18 @@ def inspect(path, short, filled):
         ]:
             text = " ".join(doc[page - 1].get_text().split())
             assert all(p in text for p in phrases)
+        # Both editions must be readable starting directly at either chapter.
+        square = " ".join(doc[7 if short else 19].get_text().split())
+        mausoleum = " ".join(doc[8 if short else 26].get_text().split())
+        assert "Bác Hồ" in square and "primo presidente" in square
+        assert mausoleum.index("Hồ Chí Minh") < mausoleum.index("cremazione")
+        if short:
+            assert mausoleum.index("cremazione") < mausoleum.index("colonne")
+        else:
+            assert "Tâm nguyện trong Di chúc" in mausoleum
+            assert "primo presidente" in mausoleum and "gradoni" not in mausoleum
+            assert "gradoni" in doc[27].get_text()
+            assert all("· tiếp" not in " ".join(doc[i].get_text().split()) for i in range(4,75))
         page3 = " ".join(doc[2].get_text().split())
         sequence = ["mattinata libera", "Hoàn Kiếm è", "colazione con", "crema d’uovo", "cucchiaino",
                     "Fiume Rosso", "Nel 1010", "Secondo la leggenda", "Nel 1831", "nome della città", "A · Ven hồ", "B · Nhà thờ"]
