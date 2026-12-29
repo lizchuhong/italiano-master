@@ -306,6 +306,19 @@ class Book:
             or [d for d, _ in self.runs.values()] != [24, 25, 25, 26, 26, 27, 27, 28, 28, 28]
         ):
             raise ValueError("Check chapter order, printed ranges and the compact daily prompts")
+        self.openings = {}
+        self.profiles = {}
+        if not self.brief:
+            items = json.loads(Path(__file__).with_name("hanoi-openings.json").read_text(encoding="utf-8"))
+            if [(a["id"], a["page"]) for a in items] != [(k, self.ranges[k][0]) for k in self.runs]:
+                raise ValueError("Update historical openings to match the route and page breaks")
+            self.openings = {a["id"]: a for a in items}
+            people = json.loads(Path(__file__).with_name("hanoi-people.json").read_text(encoding="utf-8"))
+            for person in people:
+                page, start = person["page"], person["chapter"]
+                if page in self.profiles or not start < page <= self.ranges[self.pages[start][0]["id"]][1]:
+                    raise ValueError("Check the location of " + person["name"])
+                self.profiles[page] = person
         self.raw = BytesIO()
         self.c = Canvas(self.raw, pagesize=A4, pageCompression=1)
         self.c.setTitle(
@@ -463,7 +476,7 @@ class Book:
 
     def cover(self):
         self.begin(1, "Lịch học và tiến độ")
-        title = "Sổ ôn theo ngày" if self.brief else "Lịch học và tự dẫn"
+        title = "Sổ ôn theo ngày" if self.brief else "Hà Nội · 10 bài thuyết minh"
         badge = "ÔN NHANH" if self.brief else "BẢN ĐẦY ĐỦ"
         self.put(
             M,
@@ -495,7 +508,8 @@ class Book:
         self.put(
             M,
             89,
-            "Nhấn ngày để mở app, nhấn tên bài để đọc. Số trang thuộc sổ này. Tích Ôn và Nói khi tập xong.",
+            ("Nhấn ngày để mở app, nhấn tên bài để đọc. Số trang thuộc sổ này. Tích Ôn và Nói khi tập xong."
+             if self.brief else "Ôn nhanh · Nhấn Văn Miếu ở dòng 24/12, đọc MỞ LỜI rồi nhấn Điểm tiếp. Khung NHÂN VẬT nằm trong từng bài."),
             "r",
             9.6,
             L,
@@ -650,6 +664,27 @@ class Book:
         self.put(R, 817, f"01    /    {self.total}", "b", 9, G, "right")
         self.c.showPage()
 
+    def panel(self, item, hi=None):
+        width = (U - 34) / 2
+        size, leading = (10.5, 13.45) if hi else (10.0, 12.3)
+        lines = [simpleSplit(item[k], "r", size, width) for k in ("vi", "it")]
+        bottom = 75 + leading * max(map(len, lines))
+        self.box(M, 51, U, bottom - 51, Y if hi else F, 4)
+        if hi:
+            self.put(M + 9, 65, "MỞ LỜI", "b", 8.8, B)
+            self.put(M + 58, 65, item["cue"], "b", 9.4, G, mx=U - 142)
+            self.put(R - 9, 65, "Điểm tiếp  ›" if hi < 75 else "Kết tour  ›", "b", 9.1, B, "right")
+            self.target(hi + 1, R - 78, 51, 78, 19)
+        else:
+            self.put(M + 9, 65, "NHÂN VẬT", "b", 8.8, B)
+            self.put(M + 74, 65, item["name"] + "    /    " + item["dates"], "b", 9.4, G, mx=U-183)
+            self.put(R - 9, 65, "‹  Về đầu điểm", "b", 9.1, B, "right")
+            self.target(item["chapter"], R-94, 51, 94, 19)
+        for x, column in zip((M + 9, M + 25 + width), lines):
+            for i, text in enumerate(column):
+                self.put(x, 81 + leading * i, text, "r", size, D)
+        return bottom + 5
+
     def header(self, n, key, d, title):
         session = self.sessions[d]
         start, finish = session[0], session[-1]
@@ -696,6 +731,10 @@ class Book:
         else:
             self.put(R, 42.2, "Ôn và tự dẫn 27–30/12  ›", "b", 9.1, B, "right")
             self.target(18 if self.brief else 1, R - 135, 29, 135, 18)
+        if key in self.openings and n == lo:
+            return self.panel(self.openings[key], hi)
+        if n in self.profiles:
+            return self.panel(self.profiles[n])
         if n == 2:
             self.put(M, 63, "Hỏi nhu cầu đổi tiền. Nhắc riêng khách về phí nhận phòng sớm.", "r", 9.6, L)
             self.put(R, 63, "Sóng Việt · T2, tầng 1, cánh Đông  ›", "b", 9.0, B, "right")
@@ -758,8 +797,11 @@ class Book:
         it = M + col + 18
         self.box(M, y, U, 19, P, 3)
         self.put(M + 7, y + 13, "TIẾNG VIỆT    /    NẮM Ý", "b", 8.4, G)
-        self.put(it, y + 13, "ITALIANO    /    LỜI DẪN", "b", 8.4, G)
-        self.put(R - 7, y + 13, "Nhấn tiêu đề để mở bài", "r", 8.4, L, "right")
+        opening = first and key in self.openings
+        italian = self.openings[key]["spoken"] if opening else "LỜI DẪN"
+        self.put(it, y + 13, "ITALIANO    /    " + italian, "b", 8.4, G, mx=col-8)
+        if not opening:
+            self.put(R - 7, y + 13, "Nhấn tiêu đề để mở bài", "r", 8.4, L, "right")
         y += 21
         limit = 777 if self.brief else 766
         if n == 2:
@@ -843,11 +885,12 @@ class Book:
                     lines.extend(part + [""] * (height - len(part)))
             return pair
 
-        spacing = 27 if n in (2, 3, 4) else 30
+        compact = opening or n in self.profiles
+        spacing = 27 if n in (2, 3, 4) else 31 if compact else 30
         # Share one baseline per pair. Pick the largest legible size within fixed page breaks.
         for tenth in range(119, 89, -1):
             size = tenth / 10
-            leading = size * (1.21 if n == 2 else 1.23 if n in (3, 4) else 1.315)
+            leading = size * (1.21 if n == 2 else 1.23 if n in (3, 4) or compact else 1.315)
             wrapped = [wrap_pair(p, size) for p in rows]
             line_count = sum(max(len(a), len(b)) for a, b in wrapped)
             used = line_count * leading + spacing * len(rows)

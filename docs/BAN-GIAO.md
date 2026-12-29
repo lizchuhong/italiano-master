@@ -1,5 +1,14 @@
 # Bàn giao phát triển Italiano Master
 
+## Ôn trước tour 30/12 · Bản in 29/12/2026 theo v89
+
+Trước đây người đọc phải tìm ngày dựng Văn Miếu sau đoạn giới thiệu cổng. Người học cần mở bài tại chỗ, kể về con người và tập trong một buổi chiều. Xem [hướng dẫn xuất](../teaching-kit/README.md) và [quy tắc](QUY-TAC-SUA-APP.md). Giữ nguyên các đoạn của app và lộ trình ngày. Các khung in thêm chưa có giọng đọc riêng trên app.
+
+- [Mười điểm](../teaching-kit/hanoi-openings.json) dùng khóa chương và trang 5, 13, 20, 27, 34, 41, 48, 55, 62, 69. Tập trung vào chỗ đứng hiện tại, mốc có căn cứ, mục đích, sự kiện và dấu ấn. Nút Điểm tiếp bỏ qua phần chi tiết. Đầu chương và các trang nhân vật dùng chỗ của bảng nhắc ôn lặp lại. Lịch đầy đủ ở trang 1.
+- [Nhân vật](../teaching-kit/hanoi-people.json) có trang đọc thật, trang đầu chương và các nguồn tra. Trang 9–12 bản ôn sắp theo nội dung. Bản dài đặt từng người vào phần gắn với câu chuyện, thí dụ Chu Văn An ở trang 15 và Hồ Chí Minh ở trang 22. Nếu đổi thứ tự, kiểm tra điều hướng hai chiều và số trang.
+- Bản ôn mở lịch ở trang 8, trình tự tự dẫn ở trang 7. Trang 1–6 học nói. Trang 9–12 dùng khi cần. Không cộng số từ của khung tóm tắt và tiểu sử vào phút bài dài. Chỉ tính giờ tự dẫn khi người học đã bấm giờ. Không đồng bộ tiến độ giữa tệp và app.
+- Đã kiểm tra bản in bằng `tests/hanoi-pdf.py`, gồm đổi phiên bản và liên kết. Đã mở cả 233 liên kết bài đọc theo trang và đoạn trên v89. Chín bộ kiểm thử trình duyệt đạt cả cục bộ và công khai. Chưa đánh giá khả năng dẫn thực tế hay giọng của người học.
+
 ## Từ sảnh đến ở Nội Bài tới lời chào cuối · v89 ngày 28/12/2026
 
 Mở [trang 2, đoạn 2](https://lizchuhong.github.io/italiano-master/?v=89#tour-ha-noi-3012/doc-lien/airport/hanh-ly~doi-tien) hoặc [bài luyện ở sân bay](https://lizchuhong.github.io/italiano-master/?v=89#tour-ha-noi-3012/don-khach/hanh-ly). Bản gốc đối chiếu là v88, commit `8531136`. PDF riêng được tạo lại bằng lệnh ở [hướng dẫn](../teaching-kit/README.md).

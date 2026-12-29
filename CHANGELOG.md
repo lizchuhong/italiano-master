@@ -1,5 +1,11 @@
 # Lịch sử thay đổi Italiano Master
 
+## 2026-12-29 · Ôn một buổi chiều, bản in theo v89
+
+- Người học mở Văn Miếu ở trang 5 nhưng mốc dựng đền nằm ở trang 6. Các mốc, chức năng, sự kiện, ảnh hưởng và nhân vật cần đủ để dẫn ngắn trước khi kể theo đường đi. Bổ sung khung MỞ LỜI Việt – Ý và cách đọc mốc ở đầu 10 điểm, khung NHÂN VẬT tại 16 vị trí. Giữ số trang, các đoạn đọc, lịch gốc và dấu đọc. Ôn nhanh bằng liên kết Điểm tiếp. Khi kể bài dài, dùng khung như gợi ý để tránh kể lặp.
+- [Bản ôn riêng](teaching-kit/hanoi-recall.py) dùng chung nội dung. Sáu trang cốt lõi, hai trang tập dẫn có lịch 4 giờ và phương án 150 phút, bốn trang tra cứu. 10 ô tự nói tách khỏi 10 ô đủ 15 phút. Đọc lại dấu cũ ở bản 6 hoặc 12 trang. Nguồn đặt riêng ngoài lời kể.
+- Đã thử xuất lại và phục hồi tiến độ bằng dữ liệu giả lập, kiểm tra 233 cặp lời dẫn, 326 trường ở bản dài, 20 ô ở bản tập, liên kết đoạn, 10 mở đầu và 16 khung nhân vật. 158 kiểm thử Node và chín bộ trình duyệt đều đạt ở môi trường tương ứng. Không có thay đổi mã ứng dụng, bản sổ 18 trang hoặc bộ nhớ đệm v89. Phần bổ sung dành cho PDF. Thời lượng tính theo bài dài và cần tự đo khi nói.
+
 ## 2026-12-28 · Nghe tour như khách Ý và nhận phòng sớm · v89
 
 - Đọc lại lời kể từ sân bay đến khi trả khách. So với v88, sửa 127 trong 233 đoạn chính trên 66 trang và 18 trong 54 đoạn ôn. Giữ cả 10 điểm, các năm lịch sử, câu chuyện mở rộng, mã đoạn và trang cũ. Mỗi điểm còn từ 1.809 đến 2.051 từ Ý khi kể cả phần mở rộng.

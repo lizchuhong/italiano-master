@@ -105,6 +105,16 @@ python3 -B tests/hanoi-pdf.py
 
 Thư mục đích nhận **Ha-Noi-76-trang-co-danh-dau.pdf** để học và **Ha-Noi-So-doc-theo-ngay-Viet-Y.pdf** để ôn. Lệnh cũ nhận một tên `.pdf` bất kỳ vẫn xuất bản đầy đủ có lịch. Với tên khác cho bản ôn, thêm `--edition brief`. Không đưa hai bản đã điền vào repo.
 
+Bản dài tự thêm lời mở, cách đọc năm và tiểu sử từ [hanoi-openings.json](hanoi-openings.json) và [hanoi-people.json](hanoi-people.json). Để in thêm **Ha-Noi-10-diem-on-nhanh-Viet-Y.pdf**, chạy lệnh đầu bên dưới. Chạy lệnh thứ hai khi muốn mang theo ô tích của bản 6 hoặc 12 trang, dùng thư mục đích mới.
+
+```sh
+python3 -B teaching-kit/hanoi-recall.py ../hanoi-pdf
+python3 -B teaching-kit/hanoi-recall.py ../hanoi-moi --previous ../hanoi-pdf/Ha-Noi-10-diem-on-nhanh-Viet-Y.pdf
+```
+
+Bản này có 12 trang. Mở lịch ở trang 8, thử từ trang 1 sang trang 2–6, tập ở trang 7 rồi tra nhân vật ở trang 9–12. Kiểm tra câu hỏi, liên kết nguồn, quay về điểm và hai loại ô tích. Trên bản 76 trang kiểm tra vòng Điểm tiếp từ trang 5 đến trang 76, kiểm tra chữ Việt – Ý trên cả hai cột. Dùng bài dài cho lượt bấm giờ. Chỉ đọc khung ngắn khi cần gợi ý.
+
+
 #### Giữ tiến độ khi xuất lại
 
 - Khi tệp cũ có ô ngày 20/12, các dấu Ôn và Nói đã tích được giữ riêng ở `/HanoiPastChecks` trong PDF. Bìa liệt kê ngày đã tích ở lịch cũ. Chưa tích các nhiệm vụ mới. Các lần xuất sau từ mẫu v83 giữ cả phần lưu riêng lẫn dấu ngày mới. Bản dài có 325 trường tại 400 vị trí. Sổ ôn có 107 trường tại 123 vị trí.

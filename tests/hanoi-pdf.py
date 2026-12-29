@@ -1,6 +1,7 @@
 """Regression test the two live exports and round-trip synthetic progress. No learner data."""
 
 from pathlib import Path
+import json
 import subprocess
 import sys
 from urllib.parse import parse_qs, urlsplit
@@ -139,6 +140,30 @@ def inspect(path, short, filled):
         ]:
             text = " ".join(doc[page - 1].get_text().split())
             assert all(p in text for p in phrases)
+        if not short:
+            items = json.loads(SCRIPT.with_name("hanoi-openings.json").read_text(encoding="utf-8"))
+            starts = [5, 13, 20, 27, 34, 41, 48, 55, 62, 69]
+            assert [p["page"] for p in items] == starts
+            assert "MỞ LỜI" in cover
+            for item, target in zip(items, starts[1:] + [76], strict=True):
+                page = doc[item["page"] - 1]
+                text = "".join(page.get_text().split())
+                assert text.index("MỞLỜI") < text.index("TIẾNGVIỆT")
+                for k in ("vi", "it", "cue", "spoken"):
+                    assert "".join(item[k].split()) in text, (item["id"], k)
+                assert any(x.get("page") in (target - 1, str(target)) for x in page.get_links())
+            profiles = json.loads(SCRIPT.with_name("hanoi-people.json").read_text(encoding="utf-8"))
+            assert len(profiles) == 16
+            for profile in profiles:
+                page = doc[profile["page"] - 1]
+                text = "".join(page.get_text().split())
+                assert "NHÂNVẬT" in text
+                for k in ("vi", "it", "name", "dates"):
+                    assert "".join(profile[k].split()) in text, (profile["name"], k)
+                assert any(link.get("page") in (profile["chapter"]-1, str(profile["chapter"]))
+                           for link in page.get_links())
+            assert "1070" in items[0]["it"] and "1076" in items[1]["it"]
+            assert "leggenda" in items[5]["it"] and "leggenda" in items[8]["it"]
         # Both editions must be readable starting directly at either chapter.
         square = " ".join(doc[7 if short else 19].get_text().split())
         mausoleum = " ".join(doc[8 if short else 26].get_text().split())
@@ -200,6 +225,28 @@ def inspect(path, short, filled):
 def main():
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
+        recall = [sys.executable, "-B", SCRIPT.with_name("hanoi-recall.py"), folder]
+        subprocess.run(recall, check=True)
+        with fitz.open(folder / "Ha-Noi-10-diem-on-nhanh-Viet-Y.pdf") as guide:
+            assert len(guide) == 12
+            assert len(set(w.field_name for w in guide[0].widgets())) == 10
+            assert "millesettanta" in guide[1].get_text()
+            assert "milleottocentoquarantuno" in guide[5].get_text()
+            assert "13h10–13h40" in guide[7].get_text()
+            assert "Trần Hưng Đạo" in guide[11].get_text()
+            for n in (0, 6):
+                page = guide[n]
+                tick = next(page.widgets())
+                tick.field_value = True
+                tick.update()
+            guide.save(folder / "ticks.pdf")
+        subprocess.run([*recall[:-1], folder / "trial", "--previous", folder / "ticks.pdf"], check=True)
+        with fitz.open(folder / "trial" / "Ha-Noi-10-diem-on-nhanh-Viet-Y.pdf") as migrated:
+            for n in (0, 6):
+                assert [w.field_value for w in migrated[n].widgets()].count("Yes")==1
+        # Never erase practice checkmarks by exporting a clean copy in place.
+        collision = subprocess.run(recall, capture_output=True, text=True)
+        assert collision.returncode and "FileExistsError" in collision.stderr
         export(folder)
         for name in [FULL, BRIEF]:
             inspect(folder / name, name == BRIEF, False)

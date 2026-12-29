@@ -1,0 +1,659 @@
+[
+  {
+    "id": "temple",
+    "page": 5,
+    "name": "Văn Miếu",
+    "cue": "1070 lập đền   /   1484 dựng bia   /   82 bia còn lại",
+    "short_vi": "Văn Miếu được lập năm 1070 để thờ Khổng Tử.",
+    "short_it": "Il Tempio della Letteratura fu fondato nel 1070 in onore di Confucio.",
+    "events": [
+      [
+        "Tháng 8 âm · 1070",
+        "Lý Thánh Tông lập đền thờ Khổng Tử và các bậc hiền triết."
+      ],
+      [
+        "1484",
+        "Lê Thánh Tông cho dựng những bia tiến sĩ đầu tiên."
+      ],
+      [
+        "Đầu thế kỷ XX",
+        "Cổng lớn hiện nay được xây sau khi lập đền nhiều thế kỷ."
+      ]
+    ],
+    "vi": "Quý vị nhìn hai bia Hạ Mã ở lối vào nhé. Xưa kia, người qua đây phải xuống ngựa để tỏ lòng kính trọng. Vua Lý Thánh Tông cho lập Văn Miếu vào tháng Tám âm lịch năm 1070 để thờ Khổng Tử. Năm 1484, vua Lê Thánh Tông cho dựng những bia tiến sĩ đầu tiên. 82 tấm bia còn lại vừa lưu danh người đỗ, vừa khích lệ người học.",
+    "it": "Guardate le due stele Hạ Mã all’ingresso. Qui si scendeva da cavallo in segno di rispetto. Nell’ottavo mese del calendario lunare del 1070, il re Lý Thánh Tông fece costruire il Tempio della Letteratura in onore di Confucio. Nel 1484 il re Lê Thánh Tông fece erigere le prime stele con i nomi di chi superava gli esami. Le 82 stele rimaste ne conservano la memoria e incoraggiano chi studia.",
+    "rescue": "1070 lập đền, 1076 mở trường. Ngoài cổng nhắc xuống ngựa, trong sân ghi tên người đỗ.",
+    "bridge_vi": "Từ nơi tôn kính thầy, mời quý vị đến nơi học trò từng theo học.",
+    "bridge_it": "Dal luogo in cui si onoravano i maestri passiamo alla scuola dei loro allievi.",
+    "sources": [
+      "https://baotanglichsu.vn/VI/Articles/3096/17507/van-mieu-quoc-tu-giam-bieu-tuong-van-hoa-viet-nam.html",
+      "https://vanmieu.gov.vn/vi/doctoral-stelae-garden",
+      "https://vanmieu.gov.vn/vi/van-mieu-gate"
+    ],
+    "events_it": [
+      [
+        "8º mese lunare 1070",
+        "Lý Thánh Tông fonda il tempio dedicato a Confucio e ai saggi."
+      ],
+      [
+        "1484",
+        "Lê Thánh Tông fa erigere le prime stele dei laureati."
+      ],
+      [
+        "Inizio Novecento",
+        "La porta principale attuale è di molti secoli più recente."
+      ]
+    ],
+    "spoken": "1070 · millesettanta",
+    "practice": {
+      "vi": [
+        "Hạ Mã, Tứ trụ, cổng",
+        "Đại Trung",
+        "Khuê Văn Các",
+        "giếng và bia",
+        "khu thờ"
+      ],
+      "it": [
+        "Stele, pilastri e porta",
+        "Đại Trung",
+        "padiglione",
+        "pozzo e stele",
+        "altare"
+      ],
+      "q_vi": "Vì sao xưa phải xuống ngựa?",
+      "q_it": "Perché qui si scendeva da cavallo?",
+      "people": 9
+    }
+  },
+  {
+    "id": "academy",
+    "page": 13,
+    "name": "Quốc Tử Giám",
+    "cue": "1075 thi Nho học   /   1076 lập trường   /   1999–2000 dựng lại khu Thái Học",
+    "short_vi": "Năm 1076, triều đình lập trường này để đào tạo quan lại.",
+    "short_it": "Nel 1076 la corte fondò questa scuola per formare i futuri funzionari.",
+    "events": [
+      [
+        "1075 · 1076",
+        "Thi Nho học lần đầu, rồi Lý Nhân Tông cho lập trường một năm sau."
+      ],
+      [
+        "Thế kỷ XIV",
+        "Vua Trần Minh Tông mời thầy Chu Văn An làm Tư nghiệp."
+      ],
+      [
+        "1999–2000",
+        "Xây lại khu Thái Học trên nền trường xưa."
+      ]
+    ],
+    "vi": "Qua cổng Thái Học, ta đến nền trường Quốc Tử Giám. Tháng Tư âm lịch năm 1076, vua Lý Nhân Tông lập trường để đào tạo nhân tài cho triều đình. Thế kỷ XIV, thầy Chu Văn An phụ trách việc dạy học tại đây. Ngày nay, tượng thầy gợi nhớ cả một truyền thống coi trọng học vấn và tư cách của người làm quan.",
+    "it": "Varcata la porta Thái Học, siamo sul sito dell’antica Accademia imperiale. Il re Lý Nhân Tông la fondò nel quarto mese del calendario lunare del 1076 per formare i futuri funzionari di corte. Nel Trecento, il maestro Chu Văn An diresse qui gli studi. La sua statua ci ricorda che a un funzionario si chiedevano sia una solida preparazione sia l’integrità morale.",
+    "rescue": "Thi trước, trường sau. Ngôi trường có từ thế kỷ XI, các tòa nhà trước mắt được dựng lại gần đây.",
+    "bridge_vi": "Ở điểm tiếp theo, quý vị sẽ nghe về ngày Việt Nam tuyên bố độc lập.",
+    "bridge_it": "Alla prossima tappa vi racconterò il giorno in cui il Vietnam proclamò l’indipendenza.",
+    "sources": [
+      "https://www.vanmieu.gov.vn/vi/introduction/site-history",
+      "https://vanmieu.gov.vn/vi/thai-hoc-area",
+      "https://baotanglichsu.vn/VI/Articles/3096/17507/van-mieu-quoc-tu-giam-bieu-tuong-van-hoa-viet-nam.html"
+    ],
+    "events_it": [
+      [
+        "1075 e 1076",
+        "Al primo esame confuciano segue la fondazione della scuola per volere di Lý Nhân Tông."
+      ],
+      [
+        "Trecento",
+        "Il re Trần Minh Tông affida a Chu Văn An la direzione degli studi."
+      ],
+      [
+        "1999–2000",
+        "Si ricostruisce il complesso Thái Học sul sito della scuola."
+      ]
+    ],
+    "spoken": "1076 · millesettantasei",
+    "practice": {
+      "vi": [
+        "Cổng Thái Học",
+        "tiền đường",
+        "thầy Chu Văn An",
+        "ba vua",
+        "trống và chuông"
+      ],
+      "it": [
+        "Porta",
+        "sala anteriore",
+        "maestro Chu Văn An",
+        "tre re",
+        "tamburo e campana"
+      ],
+      "q_vi": "Năm nào mở trường?",
+      "q_it": "In che anno fu fondata la scuola?",
+      "people": 10
+    }
+  },
+  {
+    "id": "square",
+    "page": 20,
+    "name": "Quảng trường Ba Đình",
+    "cue": "Viết ở 48 Hàng Ngang   /   2.9.1945 đọc ở Ba Đình   /   9.9.1969 lễ truy điệu",
+    "short_vi": "Ngày 2/9/1945, Hồ Chí Minh tuyên bố Việt Nam độc lập tại đây.",
+    "short_it": "Qui, il 2 settembre 1945, Hồ Chí Minh proclamò l’indipendenza del Vietnam.",
+    "events": [
+      [
+        "Giữa năm 1945",
+        "Khu vực vòng xuyến Puginier được đặt tên Ba Đình."
+      ],
+      [
+        "2.9.1945",
+        "Đọc Tuyên ngôn tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+      ],
+      [
+        "9.9.1969",
+        "Lễ truy điệu Chủ tịch Hồ Chí Minh diễn ra ở quảng trường."
+      ]
+    ],
+    "vi": "Mời quý vị nhìn qua cột cờ và hình dung quảng trường khi chưa có Lăng. Ngày 2 tháng 9 năm 1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại đây, khai sinh nước Việt Nam Dân chủ Cộng hòa. Văn bản được soạn trong một căn nhà ở phố cổ, số 48 Hàng Ngang. Ngày 2 tháng 9 trở thành Quốc khánh Việt Nam.",
+    "it": "Guardate l’asta della bandiera e immaginate la piazza prima che ci fosse il mausoleo. Qui, il 2 settembre 1945, il presidente Hồ Chí Minh lesse la Dichiarazione d’indipendenza. Nasceva la Repubblica Democratica del Vietnam. Aveva scritto il testo in una casa del Quartiere Antico, al numero 48 di via Hàng Ngang. Il 2 settembre è oggi la nostra festa nazionale.",
+    "rescue": "Nhà số 48 là nơi viết, quảng trường là nơi đọc. Ngày 2 tháng 9 là ngày Quốc khánh.",
+    "bridge_vi": "Bây giờ mời quý vị nhìn công trình phía bên kia quảng trường.",
+    "bridge_it": "Ora guardate l’edificio dall’altra parte della piazza.",
+    "sources": [
+      "https://baotanglichsu.vn/VI/Articles/3097/16905/nhung-ngay-chuan-bi-cho-le-djoc-lap-2-9-1945.html",
+      "https://btllang.mod.gov.vn/tu-lieu/quang-truong-ba-dinh.html",
+      "https://btllang.mod.gov.vn/tin-tuc/tin-tu-bo-tu-lenh-lang/565-quang-truong-ba-dinh-va-lang-chu-tich-ho-chi-minh-khong-gian-thieng-lieng-cua-thu-do-ha-noi-va-cua-ca-nuoc.html",
+      "https://btllang.mod.gov.vn/tin-tuc/tin-tu-bo-tu-lenh-lang/9710-quang-truong-ba-dinh-va-mot-vai-su-kien-lich-su-trong-dai-lien-quan-den-chu-tich-ho-chi-minh.html"
+    ],
+    "events_it": [
+      [
+        "Metà del 1945",
+        "La zona della rotonda Puginier prende il nome di Ba Đình."
+      ],
+      [
+        "2 settembre 1945",
+        "Alla lettura a Ba Đình nasce la Repubblica Democratica del Vietnam."
+      ],
+      [
+        "9 settembre 1969",
+        "La piazza ospita la commemorazione di Hồ Chí Minh."
+      ]
+    ],
+    "spoken": "1945 · millenovecentoquarantacinque",
+    "practice": {
+      "vi": [
+        "Bác Hồ",
+        "48 Hàng Ngang",
+        "lễ đài",
+        "chuyện trao ấn kiếm ở Huế",
+        "ô cỏ"
+      ],
+      "it": [
+        "Il presidente",
+        "la casa",
+        "il palco",
+        "il sigillo e la spada a Huế",
+        "il prato"
+      ],
+      "q_vi": "Bác viết ở đâu, đọc ở đâu?",
+      "q_it": "Dove scrisse il testo e dove lo lesse?",
+      "people": 10
+    }
+  },
+  {
+    "id": "mausoleum",
+    "page": 27,
+    "name": "Lăng Chủ tịch Hồ Chí Minh",
+    "cue": "2.9.1969 Bác mất   /   2.9.1973 khởi công   /   29.8.1975 khánh thành",
+    "short_vi": "Từ năm 1975, người dân đến đây để tưởng nhớ Chủ tịch Hồ Chí Minh.",
+    "short_it": "Dal 1975 si viene qui a rendere omaggio al presidente Hồ Chí Minh.",
+    "events": [
+      [
+        "2.9.1969",
+        "Hồ Chí Minh qua đời, đúng 24 năm sau ngày đọc Tuyên ngôn."
+      ],
+      [
+        "2.9.1973",
+        "Khởi công xây Lăng tại Quảng trường Ba Đình."
+      ],
+      [
+        "29.8.1975",
+        "Khánh thành Lăng và bắt đầu đón khách vào viếng."
+      ]
+    ],
+    "vi": "Trên mặt Lăng là tên Hồ Chí Minh, vị Chủ tịch đầu tiên của nước Việt Nam Dân chủ Cộng hòa. Ông mất năm 1969. Lăng được khởi công năm 1973 và khánh thành ngày 29 tháng 8 năm 1975. Thi hài ông được gìn giữ bên trong. Nhiều gia đình từ khắp cả nước đến đây để tưởng nhớ người đã đọc Tuyên ngôn trên quảng trường này.",
+    "it": "Sulla facciata leggete il nome di Hồ Chí Minh, primo presidente della Repubblica Democratica del Vietnam. Morì nel 1969. I lavori iniziarono nel 1973 e il mausoleo fu inaugurato il 29 agosto 1975. Al suo interno è custodito il corpo del presidente. Famiglie da tutto il Paese vengono qui per rendere omaggio all’uomo che proclamò l’indipendenza in questa piazza.",
+    "rescue": "Đứng ngoài vẫn kể được tên trên mặt Lăng, năm 1975 và lý do người dân đến viếng.",
+    "bridge_vi": "Để biết ông sống ra sao, ta cùng đi vào khu vườn.",
+    "bridge_it": "Per capire come viveva, entriamo insieme nel giardino.",
+    "sources": [
+      "https://btllang.mod.gov.vn/hoi-thao-khoa-hoc-phat-huy-gia-tri-di-tich-chu-tich-ho-chi-minh-vao-giao-duc-chinh-tri-trong-quan-doi-nhan-dan-viet-nam/13597-thuc-hien-tot-nhiem-vu-giu-gin-lau-dai-bao-ve-tuyet-doi-an-toan-thi-hai-chu-tich-ho-chi-minh-la-gop-phan-phat-huy-gia-tri-tu-tuong-dao-duc-phong-cach-ho-chi-minh-cho-can-bo-chien-si-quan-doi.html",
+      "https://btllang.mod.gov.vn/tin-tuc/tin-tu-bo-tu-lenh-lang/565-quang-truong-ba-dinh-va-lang-chu-tich-ho-chi-minh-khong-gian-thieng-lieng-cua-thu-do-ha-noi-va-cua-ca-nuoc.html"
+    ],
+    "events_it": [
+      [
+        "2 settembre 1969",
+        "Hồ Chí Minh muore 24 anni dopo la proclamazione dell’indipendenza."
+      ],
+      [
+        "2 settembre 1973",
+        "Iniziano i lavori di costruzione del mausoleo in piazza Ba Đình."
+      ],
+      [
+        "29 agosto 1975",
+        "Il mausoleo viene inaugurato e apre al pubblico."
+      ]
+    ],
+    "spoken": "1975 · millenovecentosettantacinque",
+    "practice": {
+      "vi": [
+        "Bác và người viếng",
+        "bệ, cột, mái",
+        "thi công",
+        "vật liệu",
+        "tre"
+      ],
+      "it": [
+        "I visitatori",
+        "base, colonne e tetto",
+        "cantiere",
+        "materiali",
+        "bambù"
+      ],
+      "q_vi": "Có thể kể gì từ ngoài Lăng?",
+      "q_it": "Che cosa si vede da fuori?",
+      "people": 10
+    }
+  },
+  {
+    "id": "stilt-house",
+    "page": 34,
+    "name": "Nhà sàn Bác Hồ",
+    "cue": "1954 về Nhà 54   /   17.5.1958 khánh thành Nhà sàn   /   Ở đến năm 1969",
+    "short_vi": "Từ năm 1958 đến 1969, Hồ Chí Minh sống và làm việc trong ngôi nhà sàn này.",
+    "short_it": "Dal 1958 al 1969 Hồ Chí Minh visse e lavorò in questa casa su palafitte.",
+    "events": [
+      [
+        "Cuối 1954",
+        "Bác về ở và làm việc tại Nhà 54 trong khu Phủ Chủ tịch."
+      ],
+      [
+        "17.5.1958",
+        "Khánh thành Nhà sàn. Bác mời những người xây nhà dự liên hoan."
+      ],
+      [
+        "1958–1969",
+        "Ở và làm việc trên nhà, tiếp khách và họp dưới gầm sàn."
+      ]
+    ],
+    "vi": "Quý vị đếm thử xem tầng trên có mấy phòng? Chỉ có hai, một phòng làm việc và một phòng ngủ. Nhà sàn khánh thành ngày 17 tháng 5 năm 1958. Chủ tịch Hồ Chí Minh sống và làm việc ở đây đến năm 1969. Dưới gầm sàn, ông tiếp khách và họp bàn việc nước. Căn nhà nhỏ giúp ta hình dung nếp sống giản dị của ông.",
+    "it": "Quante stanze vedete al piano di sopra? Solo due, uno studio e una camera da letto. La casa su palafitte fu inaugurata il 17 maggio 1958. Hồ Chí Minh vi abitò e lavorò fino al 1969. Nello spazio aperto sotto la casa riceveva ospiti e teneva riunioni. Queste due piccole stanze raccontano molto della semplicità della sua vita quotidiana.",
+    "rescue": "Nhà 54 có trước. Nhà sàn có hai phòng phía trên, còn phía dưới là nơi tiếp khách và họp.",
+    "bridge_vi": "Hãy nhớ những cột gỗ này. Ở chùa tiếp theo, quý vị sẽ thấy một cột đá.",
+    "bridge_it": "Ricordate questi pali di legno. Alla prossima tappa vedremo un unico pilastro di pietra.",
+    "sources": [
+      "https://btllang.mod.gov.vn/tin-tuc/tin-tong-hop/1036-khu-di-tich-ph-ch-t-ch.html",
+      "https://btllang.bqp.vn/tin-tuc/tin-tu-bo-tu-lenh-lang/13689-phat-huy-gia-tri-van-hoa-di-tich-nha-san-trong-hoc-tap-lam-theo-tu-tuong-dao-duc-phong-cach-ho-chi-minh.html",
+      "https://baotanghochiminh.vn/ky-vat-ve-cu-pho-bang-nguyen-sinh-sac-duoc-bac-ho-cat-giu-tai-nha-san.htm"
+    ],
+    "events_it": [
+      [
+        "Fine 1954",
+        "Hồ Chí Minh si trasferisce nella Casa 54, nel parco presidenziale."
+      ],
+      [
+        "17 maggio 1958",
+        "Per l’inaugurazione della casa invita gli operai a festeggiare."
+      ],
+      [
+        "1958–1969",
+        "Vive e lavora al piano superiore. Sotto riceve ospiti e tiene riunioni."
+      ]
+    ],
+    "spoken": "1958 · millenovecentocinquantotto",
+    "practice": {
+      "vi": [
+        "Nhà 54 và ao cá",
+        "mái ngói",
+        "gầm sàn",
+        "hai phòng",
+        "vườn"
+      ],
+      "it": [
+        "Casa 54 e stagno",
+        "tegole",
+        "sotto la casa",
+        "due stanze",
+        "giardino"
+      ],
+      "q_vi": "Bác tiếp khách ở đâu?",
+      "q_it": "Dove riceveva gli ospiti?",
+      "people": 10
+    }
+  },
+  {
+    "id": "one-pillar",
+    "page": 41,
+    "name": "Chùa Một Cột",
+    "cue": "1049 khởi dựng Diên Hựu   /   1954 bị phá   /   1955 dựng lại Liên Hoa Đài",
+    "short_vi": "Ngôi điện trên một cột gợi hình bông sen vươn lên từ mặt nước.",
+    "short_it": "Il santuario su un solo pilastro ricorda un fiore di loto che emerge dall’acqua.",
+    "events": [
+      [
+        "1049",
+        "Vua Lý Thái Tông cho dựng chùa Diên Hựu."
+      ],
+      [
+        "1954",
+        "Liên Hoa Đài bị phá hủy. Đây là phần thường gọi là chùa Một Cột."
+      ],
+      [
+        "1955",
+        "Phục dựng đài trên trụ đá. Bên trong thờ Bồ Tát Quan Âm."
+      ]
+    ],
+    "vi": "Hãy nhìn từ mặt nước lên mái. Cột đá giống cuống sen, còn ngôi điện nhỏ là bông sen. Vua Lý Thái Tông cho dựng chùa Diên Hựu năm 1049. Theo truyền thuyết, vua mơ thấy Quan Âm trên tòa sen. Liên Hoa Đài thờ Quan Âm trước mắt ta được dựng lại năm 1955, sau khi bị phá hủy năm 1954. Hình ảnh đóa sen này đã trở thành một biểu tượng của Hà Nội.",
+    "it": "Seguite con lo sguardo il pilastro, dall’acqua fino al tetto. Il pilastro è lo stelo e il piccolo santuario è il fiore di loto. Nel 1049 il re Lý Thái Tông fece costruire la pagoda Diên Hựu. Secondo la leggenda, aveva sognato Quan Âm su un loto. Il padiglione dedicato a Quan Âm che vedete oggi fu ricostruito nel 1955, dopo la distruzione del 1954. Questo loto è diventato uno dei simboli di Hanoi.",
+    "rescue": "Diên Hựu là cả chùa, Liên Hoa Đài là phần trên một cột. Giấc mơ là chuyện truyền lại.",
+    "bridge_vi": "Từ bông sen trên một cột, ta sẽ đến ngôi chùa trên đảo giữa Hồ Tây.",
+    "bridge_it": "Dal loto su un pilastro passeremo a una pagoda su un isolotto del Lago dell’Ovest.",
+    "sources": [
+      "https://baotanglichsu.vn/VI/Articles/3091/12748/chua-mot-cot-nhan-ky-luc-chau-a.html",
+      "https://baotanglichsu.vn/vi/Articles/2001/66300/dji-tim-net-xua-cua-chua-mot-cot.html"
+    ],
+    "events_it": [
+      [
+        "1049",
+        "Il re Lý Thái Tông fa costruire la pagoda Diên Hựu."
+      ],
+      [
+        "1954",
+        "Il padiglione del Loto, noto come Pagoda a Pilastro Unico, viene distrutto."
+      ],
+      [
+        "1955",
+        "Si ricostruisce il padiglione sul pilastro di pietra. Vi si venera Quan Âm."
+      ]
+    ],
+    "spoken": "1049 · millequarantanove",
+    "practice": {
+      "vi": [
+        "Sân chùa",
+        "giấc mơ",
+        "cột và mái",
+        "chuyện chuông Quy Điền",
+        "dựng lại"
+      ],
+      "it": [
+        "Cortile",
+        "il sogno",
+        "pilastro e tetto",
+        "la campana",
+        "ricostruzione"
+      ],
+      "q_vi": "Phần nào giống cuống sen?",
+      "q_it": "Quale parte ricorda lo stelo del loto?",
+      "people": 11
+    }
+  },
+  {
+    "id": "tran-quoc",
+    "page": 48,
+    "name": "Chùa Trấn Quốc",
+    "cue": "Thế kỷ VI bên sông Hồng   /   1615 dời ra Hồ Tây   /   1998 xây bảo tháp",
+    "short_vi": "Chùa xưa ở bên sông Hồng, đến năm 1615 mới chuyển ra đây.",
+    "short_it": "La pagoda sorgeva sulle rive del Fiume Rosso e fu trasferita qui nel 1615.",
+    "events": [
+      [
+        "Thế kỷ VI",
+        "Chùa Khai Quốc hình thành bên sông Hồng thời Lý Nam Đế."
+      ],
+      [
+        "1615",
+        "Bờ sông sạt lở, chùa được dời lên đảo Kim Ngư ở Hồ Tây."
+      ],
+      [
+        "1998",
+        "Xây bảo tháp 11 tầng sau khi lập chùa hơn một nghìn năm."
+      ]
+    ],
+    "vi": "Quý vị có hình dung được ngôi chùa bên hồ này từng nằm cạnh một dòng sông không? Chùa có từ thế kỷ VI, khi ấy tên là Khai Quốc, bên sông Hồng. Bờ sông sạt lở nên năm 1615 chùa được chuyển ra đảo Kim Ngư ở Hồ Tây. Nơi đây vẫn là một trung tâm Phật giáo của Hà Nội. Bảo tháp 11 tầng chỉ mới có từ năm 1998.",
+    "it": "Immaginereste che questa pagoda sul lago un tempo sorgesse sulle rive di un fiume? Risale al sesto secolo e allora si chiamava Khai Quốc. Nel 1615, a causa dell’erosione delle rive del Fiume Rosso, fu trasferita sull’isolotto di Kim Ngư, nel Lago dell’Ovest. È tuttora un centro del buddismo ad Hanoi. La torre a undici piani, invece, risale al 1998.",
+    "rescue": "Chùa xưa bên sông, chùa nay bên hồ. Tháp 11 tầng là phần xây muộn.",
+    "bridge_vi": "Rời khoảng lặng bên hồ, chúng ta sẽ nghe những âm thanh của phố nghề.",
+    "bridge_it": "Lasciamo la quiete del lago per ritrovare i suoni delle botteghe del Quartiere Antico.",
+    "sources": [
+      "https://www.vietnamplus.vn/hoan-thanh-tu-bo-chua-co-tran-quoc-ben-ho-tay-post61222.vnp",
+      "https://hanoigo.hanoi.gov.vn/place/chua-tran-quoc-8g5yv",
+      "https://en.vietnamplus.vn/tran-quoc-pagoda-hanoi-tourist-attraction-post135139.vnp"
+    ],
+    "events_it": [
+      [
+        "VI secolo",
+        "La pagoda Khai Quốc nasce sul Fiume Rosso sotto Lý Nam Đế."
+      ],
+      [
+        "1615",
+        "A causa dell’erosione la pagoda si sposta sull’isola di Kim Ngư, nel Lago dell’Ovest."
+      ],
+      [
+        "1998",
+        "La torre a undici piani è più recente della pagoda di oltre mille anni."
+      ]
+    ],
+    "spoken": "1615 · milleseicentoquindici",
+    "practice": {
+      "vi": [
+        "Hồ Tây",
+        "đảo Kim Ngư",
+        "bảo tháp",
+        "ba nếp nhà",
+        "cây bồ đề"
+      ],
+      "it": [
+        "Lago dell’Ovest",
+        "isolotto",
+        "torre",
+        "tre edifici",
+        "albero della Bodhi"
+      ],
+      "q_vi": "Vì sao chùa chuyển ra đây?",
+      "q_it": "Perché la pagoda fu trasferita qui?",
+      "people": 11
+    }
+  },
+  {
+    "id": "hang-bac",
+    "page": 55,
+    "name": "Phố cổ và Hàng Bạc",
+    "cue": "Thế kỷ XV thợ Châu Khê   /   Đầu thế kỷ XIX xưởng vào Huế   /   Thợ ở lại",
+    "short_vi": "Xưa người ta đúc bạc nén ở đây. Ngày nay thợ vẫn làm đồ trang sức.",
+    "short_it": "Qui si fondevano lingotti d’argento. Ancora oggi si creano gioielli.",
+    "events": [
+      [
+        "Thế kỷ XV",
+        "Theo chuyện nghề, thợ Châu Khê lên Thăng Long đúc bạc nén cho triều đình."
+      ],
+      [
+        "Đầu thế kỷ XIX",
+        "Xưởng đúc của triều đình chuyển vào Huế. Nhiều thợ ở lại."
+      ],
+      [
+        "Ngày nay",
+        "Tiệm kim hoàn và đình Kim Ngân lưu dấu cộng đồng thợ bạc."
+      ]
+    ],
+    "vi": "Vì sao phố này lại mang tên Hàng Bạc? Theo chuyện truyền trong nghề, từ thế kỷ XV, thợ làng Châu Khê đã đến Thăng Long đúc bạc nén cho triều đình. Đầu thế kỷ XIX, xưởng đúc chuyển vào Huế, nhưng nhiều người thợ ở lại. Những tiệm trang sức trước mắt ta cho thấy một nghề có thể giữ tên cho cả con phố.",
+    "it": "Perché questa strada si chiama Hàng Bạc, la via dell’argento? Secondo la tradizione, nel Quattrocento gli artigiani di Châu Khê vennero a Thăng Long per fondere lingotti d’argento per la corte. All’inizio dell’Ottocento la fonderia si trasferì a Huế, ma molti artigiani rimasero. Le gioiellerie che vedete oggi spiegano perché la strada porta ancora questo nome.",
+    "rescue": "Đây là mốc kể về nghề, phố hình thành dần. Ba nghề là đúc bạc, đổi tiền và làm đồ trang sức.",
+    "bridge_vi": "Phố lấy tên từ một nghề. Còn tên hồ sắp tới lại bắt nguồn từ một truyền thuyết.",
+    "bridge_it": "Questa via prende il nome da un mestiere. Il lago che vedremo ora lo prende da una leggenda.",
+    "sources": [
+      "https://nhandan.vn/pho-hang-bac-post367183.html",
+      "https://scov.gov.vn/dat-nuoc-con-nguoi/1000-nam-thang-long-ha-noi/pho-hang-bac.html"
+    ],
+    "events_it": [
+      [
+        "Quattrocento",
+        "Secondo la tradizione, gli artigiani di Châu Khê fondono argento per la corte a Thăng Long."
+      ],
+      [
+        "Inizio Ottocento",
+        "La fonderia si sposta a Huế. Molti artigiani restano qui."
+      ],
+      [
+        "Oggi",
+        "Le gioiellerie e la casa comunale Kim Ngân ricordano gli argentieri."
+      ]
+    ],
+    "spoken": "Thế kỷ XV · il Quattrocento",
+    "practice": {
+      "vi": [
+        "Biển phố",
+        "ba nghề",
+        "quê người thợ",
+        "đình Kim Ngân",
+        "điểm hẹn"
+      ],
+      "it": [
+        "Insegna",
+        "tre mestieri",
+        "villaggi",
+        "casa comunale Kim Ngân",
+        "ritrovo"
+      ],
+      "q_vi": "Nghề nào còn thấy hôm nay?",
+      "q_it": "Quale mestiere si pratica ancora oggi?",
+      "people": 12
+    }
+  },
+  {
+    "id": "hoan-kiem",
+    "page": 62,
+    "name": "Hồ Hoàn Kiếm",
+    "cue": "1428 Lê Lợi lên ngôi   /   Truyền thuyết trả gươm   /   2016 phố đi bộ",
+    "short_vi": "Theo truyền thuyết, vua Lê Lợi trả gươm cho Rùa Vàng tại đây.",
+    "short_it": "Secondo la leggenda, qui il re Lê Lợi restituì la spada alla Tartaruga d’Oro.",
+    "events": [
+      [
+        "1428 · lịch sử",
+        "Sau thắng lợi của khởi nghĩa Lam Sơn, Lê Lợi lên ngôi, tức Lê Thái Tổ."
+      ],
+      [
+        "Chuyện dân gian",
+        "Rùa Vàng nhận lại gươm. Câu chuyện giải thích tên hồ, không định ngày."
+      ],
+      [
+        "Tháng 9.2016",
+        "Hà Nội thí điểm không gian đi bộ quanh hồ và vùng phụ cận."
+      ]
+    ],
+    "vi": "Hoàn Kiếm nghĩa là trả lại thanh gươm. Năm 1428, sau chiến thắng trước quân Minh, Lê Lợi lên ngôi. Theo truyền thuyết, một hôm vua đi thuyền trên hồ thì Rùa Vàng nổi lên nhận lại gươm. Tại sao câu chuyện kết thúc bằng việc trả gươm? Với tôi, đó là hình ảnh của hòa bình sau chiến tranh.",
+    "it": "Hoàn Kiếm significa «spada restituita». Nel 1428, dopo la vittoria sui Ming, Lê Lợi salì al trono. E qui comincia la leggenda. Mentre il re era in barca sul lago, emerse una tartaruga d’oro e il re le restituì la spada. Perché il racconto finisce proprio così? Per me è un’immagine della pace dopo la guerra.",
+    "rescue": "1428 là năm lên ngôi. Tháp Rùa đứng trên một đảo, cầu đỏ dẫn đến đền trên đảo khác.",
+    "bridge_vi": "Mời quý vị tìm cây cầu đỏ. Ta sẽ qua cầu để đến đền Ngọc Sơn.",
+    "bridge_it": "Cercate il ponte rosso. Lo attraverseremo per raggiungere il tempio di Ngọc Sơn.",
+    "sources": [
+      "https://baotanglichsu.vn/vi/Articles/2001/66275/tuong-mao-ky-la-cua-cac-ong-vua-vn.html",
+      "https://visithanoi.hanoi.gov.vn/experience-hanoi/article/hanoi-hoan-kiem-walk",
+      "https://thanglong.chinhphu.vn/pho-di-bo-ho-guom-diem-den-van-hoa-cua-thu-do-10328455.htm"
+    ],
+    "events_it": [
+      [
+        "1428 · storia",
+        "Dopo la vittoria di Lam Sơn, Lê Lợi diventa re con il nome di Lê Thái Tổ."
+      ],
+      [
+        "Leggenda",
+        "La tartaruga riceve la spada. La leggenda spiega il nome del lago, senza indicare una data."
+      ],
+      [
+        "Settembre 2016",
+        "Hanoi sperimenta una zona pedonale intorno al lago."
+      ]
+    ],
+    "spoken": "1428 · millequattrocentoventotto",
+    "practice": {
+      "vi": [
+        "Bờ đông",
+        "chuyện trả gươm",
+        "Tháp Rùa",
+        "tháp Hòa Phong",
+        "đảo Ngọc"
+      ],
+      "it": [
+        "Riva est",
+        "spada restituita",
+        "Torre della Tartaruga",
+        "torre Hòa Phong",
+        "isola"
+      ],
+      "q_vi": "Cầu đỏ dẫn đến đảo nào?",
+      "q_it": "A quale isola porta il ponte rosso?",
+      "people": 12
+    }
+  },
+  {
+    "id": "ngoc-son",
+    "page": 69,
+    "name": "Đền Ngọc Sơn",
+    "cue": "Thu 1841 khởi xây theo văn bia   /   1865 tôn tạo   /   Văn Xương và Trần Hưng Đạo",
+    "short_vi": "Đền thờ vị thần văn chương và một vị tướng có công giữ nước.",
+    "short_it": "Qui si venerano il dio delle lettere e un generale che difese il Paese.",
+    "events": [
+      [
+        "Thu 1841",
+        "Theo văn bia, bắt đầu xây đền trên đảo. Đảo đã có lịch sử từ trước."
+      ],
+      [
+        "1865",
+        "Nguyễn Văn Siêu chủ trì tôn tạo. Tháp Bút và Đài Nghiên gắn với lần này."
+      ],
+      [
+        "Nơi thờ",
+        "Văn Xương Đế Quân gắn với văn chương, Trần Hưng Đạo gắn với việc giữ nước."
+      ]
+    ],
+    "vi": "Trước khi qua cầu, mời quý vị nhìn ngọn tháp hình cây bút. Theo văn bia, đền Ngọc Sơn được khởi xây vào mùa thu năm 1841. Năm 1865, Nguyễn Văn Siêu chủ trì đợt tôn tạo lớn. Đền thờ Văn Xương Đế Quân, vị thần văn chương, và Trần Hưng Đạo, vị tướng có công giữ nước. Cây bút ở lối vào gợi một điều người Việt coi trọng, đó là sự học.",
+    "it": "Prima di attraversare il ponte, guardate la torre a forma di pennello. Secondo un’iscrizione, la costruzione del tempio iniziò nell’autunno del 1841. Nel 1865 lo studioso Nguyễn Văn Siêu ne diresse il restauro. Qui si venerano Văn Xương, divinità delle lettere, e il generale Trần Hưng Đạo, che difese il Paese. Quel pennello all’ingresso ci ricorda quanto conti lo studio nella cultura vietnamita.",
+    "rescue": "Lê Lợi là vua trong chuyện trả gươm. Trần Hưng Đạo là vị tướng được thờ trong đền.",
+    "bridge_vi": "Ta bắt đầu với những người thầy và kết thúc bên hình ảnh cây bút. Quý vị nhớ nhất hình ảnh nào?",
+    "bridge_it": "Abbiamo iniziato con i maestri e finiamo con un pennello. Quale immagine vi è rimasta più impressa?",
+    "sources": [
+      "https://sovhttdl.hanoi.gov.vn/den-ngoc-son/",
+      "https://visithanoi.hanoi.gov.vn/hanoi-heritage/ngoc-son-temple-renowned-religious-and-cultural-landmark"
+    ],
+    "events_it": [
+      [
+        "Autunno 1841",
+        "Secondo un’iscrizione iniziano i lavori del tempio su un’isola già frequentata."
+      ],
+      [
+        "1865",
+        "Nguyễn Văn Siêu dirige il restauro. Nascono la Torre del Pennello e il Calamaio."
+      ],
+      [
+        "Il culto",
+        "Văn Xương protegge le lettere. Trần Hưng Đạo ha difeso il Paese."
+      ]
+    ],
+    "spoken": "1841 · milleottocentoquarantuno",
+    "practice": {
+      "vi": [
+        "Tháp Bút",
+        "Đài Nghiên",
+        "cầu và cổng",
+        "sân và khu thờ",
+        "rùa và điểm hẹn"
+      ],
+      "it": [
+        "Pennello",
+        "calamaio",
+        "ponte e porta",
+        "cortile e altare",
+        "tartaruga e ritrovo"
+      ],
+      "q_vi": "Ai được thờ trong đền?",
+      "q_it": "Chi si venera nel tempio?",
+      "people": 12
+    }
+  }
+]

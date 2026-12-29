@@ -1,5 +1,12 @@
 # Quy tắc sửa Italiano Master
 
+## Mở lời, nhân vật và tập dẫn một buổi chiều · bản in v89
+
+1. Mỗi điểm cần mở độc lập được bằng tiếng Việt và tiếng Ý. Tách năm lập, thời điểm đổi tên, niên đại phần đang nhìn và lần dựng lại. Theo sử liệu, Văn Miếu dựng tháng Tám âm lịch năm 1070, Quốc Tử Giám lập năm 1076. Đừng tự đặt ngày khi chỉ biết tháng hoặc thế kỷ. Hàng Bạc dùng mốc nghề, Hồ Gươm tách năm lên ngôi khỏi truyền thuyết.
+2. Gắn nhân vật quan trọng với một vật hay không gian cụ thể. Chọn xuất thân, bước ngoặt, việc làm, cuối đời khi rõ và ảnh hưởng. Tôn trọng khác biệt giữa người thật, hình tượng tôn giáo và chuyện truyền lại. Kiểm tra từng nguồn ở trường `sources`. Không chèn URL giữa lời dẫn.
+3. Khi xuất lại, giữ sáu trang học chính, hai trang luyện và bốn trang tra. Kiểm tra 10 đường dẫn từ mục lục, 5 chặng theo đúng thứ tự mỗi điểm, 16 mục nhân vật và hai bộ dấu độc lập. Đủ 15 phút được xác định bằng tự dẫn. Chưa biết năng lực của người học từ số trang.
+4. Phải đối chiếu lại [dữ liệu mở lời](../teaching-kit/hanoi-openings.json), [nhân vật](../teaching-kit/hanoi-people.json) và lịch khi sửa đoạn, lịch, số trang hoặc nguồn. Không đưa PDF cá nhân vào Git.
+
 ## Nghe theo góc nhìn khách và kiểm tra thông tin đoàn · v89
 
 1. Đọc liền các điểm rồi mở lẻ từng điểm. Khi đổi nhân vật, quay về một mốc cũ hay kể chuyện dân gian, phải có câu dẫn đủ để khách chưa biết lịch sử Việt Nam theo kịp. Đừng cho hướng dẫn viên trả lời thay khách. Đối chiếu số liệu, tên người và lời hẹn kể tiếp trước khi bỏ câu lặp.
